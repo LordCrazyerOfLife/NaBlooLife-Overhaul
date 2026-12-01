@@ -12,6 +12,10 @@
     extortion: CHARGES.extortion || [1, 5],
     assault: CHARGES.assault || [1, 6],
   });
+  // [Laundering pack] cartel income is dirty money: it has to be laundered
+  const dirtyPay = (v) =>
+    (window.FL_LAUNDER && FL_LAUNDER.dirty(v, "cartel business", "cartel")) ||
+    (state.money += Math.round(Number(v) || 0));
   const n = (e) => {
       const t = new Audio(`sounds/${e}`);
       return t.play().catch(() => {}), t;
@@ -466,6 +470,7 @@
         )
         .join("")),
       (sList.scrollTop = 0),
+      window.FL_MYCARTEL && FL_MYCARTEL.mount(() => te(), null),
       sList.querySelectorAll("[data-ct]").forEach(
         (e) =>
           (e.onclick = () =>
@@ -727,6 +732,7 @@
         `<span>${n.debt > 0 ? "Not while you owe them" : "Walk away from the cartel"}</span>`,
       )),
       (sList.scrollTop = 0),
+      window.FL_MYCARTEL && FL_MYCARTEL.mount(() => se(), "Career"),
       sList.querySelectorAll("[data-ct]").forEach(
         (e) =>
           (e.onclick = () => {
@@ -1221,7 +1227,7 @@
     let r = 0;
     o.debt > 0 && ((r = Math.min(o.debt, n)), (o.debt -= r), o.debt || (o.debtAge = -1));
     const i = n - r;
-    (state.money += i),
+    dirtyPay(i),
       (o.year += i),
       (o.life += i),
       (e.made = i),
@@ -2214,7 +2220,7 @@
                         l = i / je[a.rank],
                         c = l < 8e3 ? 0.4 : l < 18e3 ? 0.3 : 0.2,
                         d = 100 * Math.round((i * c) / 100);
-                      (state.money += d),
+                      dirtyPay(d),
                         (a.year += d),
                         (a.life += d),
                         renderStats(),
@@ -2257,7 +2263,7 @@
     const o = v(),
       n = 100 * Math.round((a * We) / 100);
     (t.done = `Paid ${R(a)}`),
-      (state.money += n),
+      dirtyPay(n),
       (o.year += n),
       (o.life += n),
       (o.standing = C(o.standing + rint(2, 5))),
@@ -2786,7 +2792,7 @@
         const e = v();
         if (e.year < 1) return;
         const t = Math.round(e.year * (0.1 + 0.2 * Math.random()));
-        (state.money += t),
+        dirtyPay(t),
           (e.life += t),
           renderStats(),
           chaChing(),
@@ -2830,9 +2836,9 @@
           o = ot()
             .filter((e) => e.paying)
             .reduce((e, t) => e + Math.round(nt(t) * st), 0);
-        t && ((state.money += t), (e.life += t), a.push(`Your plazas paid you ${R(t)} this year.`)),
+        t && (dirtyPay(t), (e.life += t), a.push(`Your plazas paid you ${R(t)} this year.`)),
           o &&
-            ((state.money += o),
+            (dirtyPay(o),
             (e.life += o),
             a.push(`The businesses under your protection paid you ${R(o)}.`)),
           ot().forEach((e) => {
@@ -2930,7 +2936,7 @@
                 if (r) {
                   const r = Math.max(1e3, 100 * Math.round((0.2 * n.earned) / 100));
                   return (
-                    (state.money += r),
+                    dirtyPay(r),
                     (e.life += r),
                     (e.standing = C(e.standing + 5)),
                     a && (a.rel = clamp(a.rel + 5)),

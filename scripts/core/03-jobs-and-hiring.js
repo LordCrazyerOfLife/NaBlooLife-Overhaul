@@ -8,12 +8,12 @@
           t = state.partJob,
           a = state.school && state.school.college ? state.school : null,
           o = a
-            ? `<div class="sec">You</div><div class="row" data-go="college"><img src="edu/${EDU_PROGS[a.prog].ico}.png"><div class="t"><b>${a.level}</b>${sBar("Grades", a.grades)}</div>${CHEV}</div><div class="row" data-go="schedule"><img src="edu/schedule.png"><div class="t"><b>Schedule</b><div class="rel">Stress <i><u style="width:${Math.max(a.stress, 2)}%;background:${a.stress > 60 ? "#b3261e" : a.stress > 40 ? "#f5841f" : "#2fa03b"}"></u></i></div></div>${DOTS}</div>`
+            ? `<div class="sec">You</div>${window.FL_MAKE_FRIENDS && packOn("game-features-v2") ? `<div class="row" data-go="makefriends"><img src="emoji/1f91d.png"><div class="t"><b>Make Friends</b><span>Hang out with classmates and make new friends</span></div>${DOTS}</div>` : ""}<div class="row" data-go="college"><img src="edu/${EDU_PROGS[a.prog].ico}.png"><div class="t"><b>${a.level}</b>${sBar("Grades", a.grades)}</div>${CHEV}</div><div class="row" data-go="schedule"><img src="edu/schedule.png"><div class="t"><b>Schedule</b><div class="rel">Stress <i><u style="width:${Math.max(a.stress, 2)}%;background:${a.stress > 60 ? "#b3261e" : a.stress > 40 ? "#f5841f" : "#2fa03b"}"></u></i></div></div>${DOTS}</div>`
             : "";
         sList.innerHTML =
           o +
           (e
-            ? `<div class="sec">Your Job</div><div class="row" data-go="myjob"><img src="${e.icon || "emoji/1f4bc.png"}"><div class="t"><b>${e.t}</b><div class="rel">Performance <i><u style="width:${e.perf ?? 50}%"></u></i></div></div>${CHEV}</div>`
+            ? `<div class="sec">Your Job</div><div class="row" data-go="myjob"><img src="${e.icon || "emoji/1f4bc.png"}"><div class="t"><b>${e.t}</b><div class="rel">Performance <i><u style="width:${e.perf ?? 50}%"></u></i></div></div>${CHEV}</div>${window.FL_MAKE_FRIENDS && packOn("game-features-v2") ? `<div class="row" data-go="coworker_friends"><img src="emoji/1f91d.png"><div class="t"><b>Socialize & Make Friends</b><span>Hang out with coworkers after work</span></div>${DOTS}</div>` : ""}`
             : "") +
           (t
             ? `<div class="sec">Part-Time Job</div><div class="row" data-go="partjob"><img src="${t.icon || "occ/parttime.png"}"><div class="t"><b>${t.t}</b><span>${t.emp} · ${usd(t.pay)}/year</span></div>${DOTS}</div>`
@@ -68,7 +68,11 @@
                         ],
                       ],
                     })
-                  : "coworkers" === e.dataset.go
+                  : "coworker_friends" === e.dataset.go
+                    ? window.FL_MAKE_FRIENDS && window.FL_MAKE_FRIENDS.atWork()
+                    : "makefriends" === e.dataset.go
+                      ? window.FL_MAKE_FRIENDS && window.FL_MAKE_FRIENDS.atSchool()
+                      : "coworkers" === e.dataset.go
                     ? openCoworkers()
                     : "restaurants" === e.dataset.go
                       ? openRestaurants()
@@ -563,6 +567,7 @@
         rowEnd = () => DOTS,
         yearlyOf = (e) => (e.old ? oldWage(e.pay) : wage(e.hourly ? 2e3 * e.pay : e.pay));
       function openJob(e, t) {
+        const perkHire = () => !!(window.FL_PERKS && (FL_PERKS.owns("resume") || FL_PERKS.owns("diploma"))); // [Perks pack]
         const { e: a, t: o, pay: n } = e,
           s = employerFor(e);
         (jmIc.src = jobIcon(e)),
@@ -596,7 +601,7 @@
               const t = oldReqWhy(e);
               if (t) return notice("Not qualified", t, null, !0);
             }
-            if (e.needUni && !degrees().some((e) => "uni" === e.prog))
+            if (!perkHire() && e.needUni && !degrees().some((e) => "uni" === e.prog))
               return notice("Degree required", `${s} only hires people with a university degree.`, null, !0);
             if ((screen.classList.remove("open"), "freelance" === t)) {
               const e = 2 + Math.floor(7 * Math.random()),
@@ -616,7 +621,7 @@
                 )
               );
             }
-            if (Math.random() < 0.25 - 0.0015 * state.stats.Smarts)
+            if (!perkHire() && Math.random() < 0.25 - 0.0015 * state.stats.Smarts)
               return (
                 (state.stats.Happiness = clamp(
                   state.stats.Happiness - hit("parttime" === t ? "partTimeRejection" : "fullTimeRejection"),

@@ -776,6 +776,7 @@
           return e.length ? e : [...CARS];
         };
       function carUpkeep(b) {
+        if (window.FL_PERKS && FL_PERKS.owns("wrench")) return 0; // [Perks pack]
         // monthly cost of insurance + service + tires; annual = 5.63 * price^0.637 (2026 dollars)
         const k = inflFx();
         return Math.max(20, Math.round((5.63 * Math.pow(Math.max(1, b) / k, 0.637) * k) / 12));

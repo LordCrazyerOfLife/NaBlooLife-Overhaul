@@ -2169,11 +2169,16 @@
                 : `${NAMES[[...e.t].reduce((e, t) => e + t.charCodeAt(0), 0) % NAMES.length]} ${"Corporate" === e.c ? "Holdings" : e.c}`,
         screen = document.getElementById("screen"),
         sList = document.getElementById("sList"),
-        usd = (e) =>
-          cur() +
-          (e % 1
-            ? e.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-            : e.toLocaleString("en-US"));
+        usd = (e) => {
+          const r = fxRate();
+          r !== 1 && (e = Math.round((Number(e) || 0) * r * 100) / 100);
+          return (
+            cur() +
+            (e % 1
+              ? e.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              : e.toLocaleString("en-US"))
+          );
+        };
       function syncProfile() {
         const e = document.querySelector(".phone > .profile").cloneNode(!0);
         e.querySelector("#money").textContent = usd(Math.round(bankTotal()));

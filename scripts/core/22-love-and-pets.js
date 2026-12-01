@@ -749,6 +749,7 @@
           sList.querySelectorAll("[data-ex]").forEach(
             (t) =>
               (t.onclick = () => {
+                if (window.FL_OPEN_EX && packOn("game-features-v2")) return window.FL_OPEN_EX(+t.dataset.ex); // [Game Features v2 pack]
                 const a = state.exes[+t.dataset.ex];
                 profileCard(a, loverAge(a), `${a.first} ${a.last}`, e(a));
               }),

@@ -680,6 +680,18 @@
       function cur() {
         return CURRENCY[state.country] || "$";
       }
+      // [content packs] true when the pack is on (or the loader is missing)
+      function packOn(id) {
+        return !window.CONTENT_PACKS || window.CONTENT_PACKS.isOn({ id });
+      }
+      // [Local Currency pack] units of local money per US dollar; 1 when the pack is off or missing, and in old eras
+      function fxRate() {
+        return window.FL_FX &&
+          !(typeof isOldEra === "function" && isOldEra()) &&
+          !(window.CONTENT_PACKS && !window.CONTENT_PACKS.isOn({ id: "local-currency" }))
+          ? window.FL_FX.rate(state.country)
+          : 1;
+      }
       const PRICE_LVL = {
           us: 1,
           ad: 0.85,
@@ -1099,10 +1111,13 @@
           );
         }
         const e = document.getElementById("money"),
-          t = (e) =>
-            "1800s" === state.era && Math.abs(e) < 1e3 && e % 1
+          t = (e) => {
+            const r = fxRate();
+            r !== 1 && (e = Math.round((Number(e) || 0) * r * 100) / 100);
+            return "1800s" === state.era && Math.abs(e) < 1e3 && e % 1
               ? e.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
               : Math.round(e).toLocaleString("en-US");
+          };
         (e.textContent = cur() + t(bankTotal())), e.classList.toggle("zero", !bankTotal());
         const a = document.getElementById("cash");
         a && ((a.textContent = cur() + t(state.cash || 0)), a.classList.toggle("zero", !state.cash)),
@@ -1158,7 +1173,10 @@
         state.age++,
           log.insertAdjacentHTML(
             "beforeend",
-            `<div class="year"><h3>Age: ${state.age} years<span class="yr"> (${state.birthYear + state.age})</span></h3></div>`,
+            // [Game Features v2 pack] pandemic year check and yearly trip tick
+            (window.FL_CHECK_PANDEMIC_YEAR && packOn("game-features-v2") && window.FL_CHECK_PANDEMIC_YEAR(),
+            window.FL_VISIT_COUNTRY && packOn("game-features-v2") && window.FL_VISIT_COUNTRY._yearTick(),
+            `<div class="year"><h3>Age: ${state.age} years<span class="yr"> (${state.birthYear + state.age})</span></h3></div>`),
           );
         for (const e in state.stats)
           state.stats[e] = clamp(
@@ -1185,7 +1203,10 @@
         (avatarImg.width = avatarImg.height = 250),
         document.querySelector(".avatar").replaceWith(avatarImg);
       const pickR = (e) => e[Math.floor(Math.random() * e.length)],
-        randomLook = (e = "m", t = 0) => ({
+        randomLook = (e = "m", t = 0, c = null, o = null) =>
+          window.FL_GET_LOCAL_LOOK && packOn("game-features-v2") // [Game Features v2 pack] country-based looks
+            ? window.FL_GET_LOCAL_LOOK(e, t, c, o)
+            : ({
           skin: pickR(["#f6d3b3", "#eebd94", "#d9a274", "#b97c50", "#8a5a3a", "#5e3d27"]),
           eyes: pickR(["#6b4226", "#4a2c17", "#3f7fbf", "#4f8a4b", "#8a6a3a", "#5b6b7a"]),
           hair: pickR(["#2a201b", "#5b3a22", "#8a5a2c", "#d8b26a", "#a8471f"]),

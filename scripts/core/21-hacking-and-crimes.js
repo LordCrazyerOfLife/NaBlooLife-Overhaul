@@ -2025,6 +2025,7 @@
           });
         if ("burglary" === e) return burglaryCard();
         if ("gta" === e) return gtaCard();
+        if ("bank" === e && window.BANK_HEIST && !isOldEra()) return BANK_HEIST.open(); // [Bank Heist pack]
         if ("bank" === e) return bankRobberyCard();
         if ("train" === e)
           return o({

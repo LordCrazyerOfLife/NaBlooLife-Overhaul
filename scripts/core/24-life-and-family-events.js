@@ -1135,7 +1135,7 @@
                     ? 0.4
                     : 1,
         newBaby = (e, t) => {
-          const a = Math.random() < 0.5 ? "m" : "f",
+          const a = (window.FL_PERKS && FL_PERKS.owns("pacifier") && FL_PERKS.babySex()) || (Math.random() < 0.5 ? "m" : "f"), // [Perks pack]
             o = {
               kind: e,
               g: a,
