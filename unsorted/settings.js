@@ -68,6 +68,7 @@
     ],
     ["haptics", "emoji/1f941.png", "Haptics", "Good vibrations", { err: !0, shown: !0 }],
     ["minigames", "settings/minigames.png", "Mini-Games", "Mini-games, mega-fun", { err: !0, chev: !0 }],
+    ["perks", "emoji/1f381.png", "Perks", "Turn each premium perk on or off without losing it", { chev: !0 }],
     ["npcAcc", "emoji/1f452.png", "NPC Accessories", "NPCs can wear accessories"],
     ["npcMasks", "emoji/1f383.png", "NPC Masks", "NPCs can wear masks"],
     ["pcMode", "emoji/1f5a5-fe0f.png", "PC Mode", "Fit the game to your computer screen"],
@@ -1009,6 +1010,7 @@
             const n = e.dataset.st,
               i = a.find((e) => e[0] === n);
             if ("languages" === n) return openLanguages();
+            if ("perks" === n) return window.FL_PERKS && window.FL_PERKS.open();
             return i[4] && i[4].err
               ? comingSoon()
               : ((t[n] = !t[n]),

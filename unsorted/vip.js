@@ -276,6 +276,12 @@
       ISLANDS.private.map(([, name, desc, img]) => soonRow(name, desc, img)).join("") +
       `<div class="sec">Wild Islands</div>` +
       ISLANDS.wild.map(([, name, desc, img]) => soonRow(name, desc, img)).join("");
+    // [Perks pack] Golden Pacifier: pick the sex of your next baby
+    const P = window.FL_PERKS && packOn("perks") ? window.FL_PERKS : null;
+    const baby = P && P.owns("pacifier") ? (P.babySex() === "m" ? "Boy" : P.babySex() === "f" ? "Girl" : "Surprise me") : null;
+    const perkWish = baby
+      ? `<div class="sec">Perks</div><div class="row" id="perkBaby"><img src="mkt/pacifier.png" alt=""><div class="t"><b>Golden Pacifier</b><span>Next baby: ${baby}. Tap to change.</span></div></div>`
+      : "";
     sList.innerHTML =
       `<div class="sec">${on ? "All VIP unlocked" : "VIP locked"}</div>` +
       `<div class="row" id="vipToggle" style="background:${on ? "#eef8e8" : "#fbe6e6"}"><img src="mkt/bitizen.png" alt="">` +
@@ -287,9 +293,17 @@
           group.ids.map(([id, name, desc]) => row(id, name, desc)).join(""),
       ).join("") +
       islands +
+      perkWish +
       `<div class="mm-foot" style="padding:10px 14px;text-align:left">VIP Everything is a mod. The switch works immediately and the setting is saved in this browser.</div>`;
     const toggle = document.getElementById("vipToggle");
     if (toggle) toggle.onclick = () => setVip(!isOn());
+    const babyRow = document.getElementById("perkBaby");
+    if (babyRow)
+      babyRow.onclick = () => {
+        const cur = P.babySex();
+        P.setBabySex(cur === "m" ? "f" : cur === "f" ? null : "m");
+        openVip();
+      };
     sList.querySelectorAll("[data-vipisland]").forEach((el) => {
       el.onclick = () => {
         if (window.FL_ELITE_LIFE && FL_ELITE_LIFE.openVehicleStore) FL_ELITE_LIFE.openVehicleStore("islands");

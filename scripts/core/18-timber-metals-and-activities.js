@@ -1072,6 +1072,8 @@
           (sBack.onclick = () => screen.classList.remove("open"));
         const e = {
             hunting: 6,
+            writebook: 10,
+            visitcountry: 18,
             timemachine: 1,
             doctor: 4,
             identity: 4,
@@ -1105,7 +1107,9 @@
           t = [
             ["accessories", "Accessories", "Accessorize yourself"],
             ["adoption", "Adoption", "Adopt a child (21+)", 1],
+            ["fame_acts", "Celebrity Life", "Write books, give interviews, film commercials", 1],
             ["crime", "Crime", "Commit a crime"],
+            ["currency", "Currency Exchange", "Check exchange rates and foreign currencies", 1],
             ["doctor", "Doctor", "Visit the doctor"],
             ["emigrate", "Emigrate", "Move to another country", 1],
             ["fertility", "Fertility", "Visit a fertility clinic"],
@@ -1133,7 +1137,9 @@
             ["therapy", "Therapy", "Work on your mental health", 1],
             ["timemachine", "Time Machine", "Travel back in time", 1],
             ["vacation", "Vacation", "Go on a vacation"],
+            ["visitcountry", "Visit a Country", "Travel abroad for a while and experience local life", 1],
             ["will", "Will & Testament", "Manage your legacy", 1],
+            ["writebook", "Write a Book", "Write and publish a book", 1],
             ["zoo", "Zoo Trip", "Go to the zoo", 1],
           ],
           a = state.royal && !state.royal.abdicated;
@@ -1155,6 +1161,10 @@
                 !(
                   ("zoo" === e[0] && document.querySelector(".phone").classList.contains("flui")) ||
                   ("therapy" === e[0] && window.FL_noMH && FL_noMH()) ||
+                  // [Game Features v2 pack] these rows only exist while the pack is on
+                  (("fame_acts" === e[0] || "writebook" === e[0]) && !(window.FL_CELEB_ACTIVITIES && packOn("game-features-v2"))) ||
+                  ("currency" === e[0] && !(window.FL_CURRENCY && packOn("game-features-v2"))) ||
+                  ("visitcountry" === e[0] && !(window.FL_VISIT_COUNTRY && packOn("game-features-v2"))) ||
                   (isOldEra() &&
                     /^(social|fertility|surgery|movies|nightlife|fight|therapy|rehab|hunting|licenses)$/.test(
                       e[0],
@@ -1162,8 +1172,11 @@
                 ),
             )
             .map(
-              ([t, a, o, n, s]) =>
-                `<div class="row${(s = s || state.age < (e[t] || 0)) ? " dis" : ""}" data-act="${t}"><img src="${"therapy" === t ? "emoji/1f6cb-fe0f" : "hunting" === t ? "2018/emoji/1f98c" : `act/${"emigrate" === t ? "passport" : t}`}.png"><div class="t"><b>${a}</b><span>${o}</span></div>${s ? "" : n ? DOTS : CHEV}</div>`,
+              ([t, a, o, n, s]) => {
+                // [Game Features v2 pack] pandemic closes some activities
+                const _pl = !!(window.FL_PANDEMIC && packOn("game-features-v2") && "function" == typeof FL_PANDEMIC.locked && FL_PANDEMIC.locked(t));
+                return `<div class="row${(s = s || _pl || state.age < (e[t] || 0)) ? " dis" : ""}" data-act="${t}"><img src="${"therapy" === t ? "emoji/1f6cb-fe0f" : "hunting" === t ? "2018/emoji/1f98c" : "writebook" === t ? "emoji/1f4d6" : "visitcountry" === t ? "act/passport" : "fame_acts" === t ? "stat-emoji/star" : "currency" === t ? "emoji/1f4b0" : `act/${"emigrate" === t ? "passport" : t}`}.png"><div class="t"><b>${a}</b><span>${_pl ? " 🦠 Closed during the pandemic" : o}</span></div>${s ? "" : n ? DOTS : CHEV}</div>`;
+              },
             )
             .join("") +
           '<div class="act-surrender" id="actSurrender"><img src="act/surrender.png" alt=""><span>Surrender...</span></div>'),
@@ -1182,6 +1195,10 @@
           },
           will: willCard,
           licenses: () => drivingLicenseCard(),
+          fame_acts: () => window.FL_CELEB_ACTIVITIES && window.FL_CELEB_ACTIVITIES.openMenu(),
+          currency: () => window.FL_CURRENCY && window.FL_CURRENCY.openConverter(),
+          writebook: () => window.FL_CELEB_ACTIVITIES && FL_CELEB_ACTIVITIES.writeBook(),
+          visitcountry: () => window.FL_VISIT_COUNTRY && FL_VISIT_COUNTRY.open(),
           social: () => openSocial(openActivities),
           salon: openSalon,
           pets: openPets,
@@ -1849,7 +1866,7 @@
                   (state.suits = state.suits.filter((t) => t !== e));
                 const d = Math.max(
                     0.05,
-                    Math.min(0.92, e.strength + [0, 0.12, 0.22][r] - [0, 0.05, 0.1, 0.18, 0.28][i]),
+                    Math.min(0.92, e.strength + (window.FL_LAWYERS && FL_LAWYERS.civilBonus ? FL_LAWYERS.civilBonus() : 0) + [0, 0.12, 0.22][r] - [0, 0.05, 0.1, 0.18, 0.28][i]),
                   ),
                   u = `${/^(your|my) /i.test(e.who) ? "" : "your "}${e.who.toLowerCase()}, ${e.name}`;
                 if ((say(`I hired ${a[r]} for ${usd(l)} to sue ${e.name} for ${e.reason}.`), !chance(d)))

@@ -1037,7 +1037,8 @@
               n = "f" === a.g ? "She" : "He",
               s = a.rel.replace("your ", "my ");
             t(), screen.classList.remove("open"), mischief();
-            const r = mods.neverCaught ? 0.85 * Math.random() : Math.random();
+            const blade = !!(window.FL_PERKS && FL_PERKS.owns("blade")), // [Perks pack]
+              r = blade ? 0 : mods.neverCaught ? 0.85 * Math.random() : Math.random();
             return r < 0.45
               ? (say(`I ${o.replace("{v}", s)}! ${n} died.`),
                 (state.stats.Happiness = clamp(state.stats.Happiness - 8)),
@@ -1449,6 +1450,12 @@
             ["Public Defender", 0, 0.12],
           ];
         }
+        // [Lawyers pack] a retained lawyer joins the case for free
+        if (!isOldEra() && !e.retainerOpt && window.FL_LAWYERS && FL_LAWYERS.retained && FL_LAWYERS.retained()) {
+          const lw = FL_LAWYERS.retained();
+          e.retainerOpt = !0;
+          e.opts.unshift([`${lw.name} (on retainer)`, 0, Math.min(0.86, 0.42 + lw.skill / 250)]);
+        }
         const t = state.fugitive;
         e.said ||
           ((e.said = !0),
@@ -1522,7 +1529,7 @@
         const a = state.fugitive,
           o = a ? rint(2, 5) : 0;
         let n = null;
-        if (mods.alwaysWinCourt || ("not" === t && chance(Math.max(0.03, Math.min(0.85, e.q + e.lean))))) {
+        if (mods.alwaysWinCourt || ("not" === t && chance(Math.max(0.03, Math.min(0.9, e.q + e.lean + (window.FL_LAWYERS && FL_LAWYERS.bonus ? FL_LAWYERS.bonus() : 0)))))) {
           const o = "not" !== t;
           if (
             (say(o ? `The judge dismissed my ${e.crime} case!` : `I was found not guilty of ${e.crime}!`), !a)
@@ -1547,7 +1554,7 @@
         n ||
           ((s = rint(e.lo, e.hi)),
           "guilty" === t ? (s *= 0.6) : "nc" === t && (s *= 0.75),
-          (s = Math.max(1, Math.round(s * (1 - 0.35 * e.q - e.lean)))),
+          (s = Math.max(1, Math.round(s * (1 - 0.35 * e.q - e.lean - (window.FL_LAWYERS && FL_LAWYERS.sentenceCut ? FL_LAWYERS.sentenceCut() : 0))))),
           (r =
             e.dp &&
             chance(

@@ -611,6 +611,7 @@
           a("deal", "Deal", `Sell something to ${o}`, !0, "deal") +
           a("gift", "Gift", `Give ${o} a gift`, !0, "gift") +
           a("givemoney", "Give Money", `Give ${o} some money`, !0, "givemoney") +
+          (window.FL_SEND_GMAIL && packOn("game-features-v2") ? a("gmail", "Gmail", `Send an email to ${o}`, !0, "gmail") : "") +
           a("insult", "Insult", `Insult ${o}`, !0, "insult") +
           a("movie", "Movie Theater", `Go to the movies with ${o}`, !0, "movie") +
           a("recruit", "Recruit", `Recruit ${o} for your cult`, !1) +
@@ -624,6 +625,7 @@
             (a) =>
               (a.onclick = () => {
                 const o = a.dataset.a;
+                if ("gmail" === o) return window.FL_SEND_GMAIL && window.FL_SEND_GMAIL(t); // [Game Features v2 pack]
                 return "edit" === o
                   ? godEdit(t, { role: t.role, age: t.ageAtBirth + state.age, g: t.gender }, () =>
                       openParent(e),

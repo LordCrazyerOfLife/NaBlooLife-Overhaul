@@ -38,6 +38,16 @@
                         )),
                 ]),
               ];
+            if (window.FL_IS_ARMED && packOn("game-features-v2") && window.FL_IS_ARMED()) {
+              // [Game Features v2 pack] armed self-defense
+              a.unshift([
+                "Shoot and defend myself with my firearm",
+                () => (
+                  "function" == typeof playSnd && playSnd("buzzer"),
+                  fx({ Happiness: 15 }, "I drew my firearm and fired at the attacker in self-defense! They panicked and fled the scene.")
+                ),
+              ]);
+            }
             return (t.choices = a.sort(() => Math.random() - 0.5)), t;
           },
         }),
@@ -1031,6 +1041,7 @@
           );
       }
       function catchSTDs(e) {
+        if (window.FL_PERKS && FL_PERKS.owns("potion")) return []; // [Perks pack]
         const t = [];
         for (const [a, o] of Object.entries(STDS))
           hasIll(a) ||
