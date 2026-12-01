@@ -26,6 +26,7 @@
       if (state.art && state.art.fameOn) return; // the game's own Fame bar is already there
       if (typeof statBar !== "function") return;
       const v = Math.max(0, Math.min(100, fameNow()));
+      if (v <= 0) return;
       const el = document.getElementById("stats");
       el.insertAdjacentHTML(
         "beforeend",
