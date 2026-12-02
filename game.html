@@ -86,36 +86,26 @@
         );
       try {
         {
-          // [no-zoom] zoom and window-size scaling switched off. The PC layout stays on, at normal size.
+          // [zoom] The original zoom is back: the game is designed for a screen 760px tall and zooms to the real
+          // height (never below 100%, at most 160%). There is no fixed layout size: the game uses the full width
+          // of the screen. setGameSize(1.1) in the dev console makes it 10% bigger (saved on this device).
           document.documentElement.classList.add("pc");
           window.PCZ = 1;
-          // [fold-fix] Keep the game sized to the real visible screen. Folding/unfolding a foldable phone or
-          // rotating changes the screen size instantly, and phone browsers are slow to update 100vh, so the
-          // height is measured here and given to the CSS as --app-h. After a change, the stats bar and the
-          // avatar (drawn at a fixed size) are redrawn.
           {
             const root = document.documentElement;
-            let redrawTimer = 0;
-            // [zoom-lock] The game is always laid out at one fixed size (DESIGN_WIDTH wide, at least
-            // DESIGN_MIN_HEIGHT tall) and zoomed to fit the screen, so folded and unfolded show the same layout.
-            // A bigger DESIGN_WIDTH makes everything smaller. GAME SIZE: run setGameSize(1.1) in the dev console
-            // for 10% bigger (saved on this device), setGameSize(1) to go back to the default.
             const sizeFactor = Math.max(0.5, Math.min(2, Number(localStorage.getItem("nbl-game-size")) || 1));
-            const DESIGN_WIDTH = Math.round(400 / sizeFactor);
-            const DESIGN_MIN_HEIGHT = Math.round(680 / sizeFactor);
             window.setGameSize = (factor) => {
               localStorage.setItem("nbl-game-size", String(factor));
               location.reload();
             };
+            let redrawTimer = 0;
             const fitScreen = () => {
-              // the page's real size, not visualViewport (that shrinks when the browser itself is zoomed in,
-              // which made the game shrink every time you came back to it)
-              const screenW = document.documentElement.clientWidth || window.innerWidth;
+              // the page's real size, not visualViewport (that shrinks while the browser is pinch-zoomed)
               const screenH = window.innerHeight;
-              const zoom = Math.max(0.3, Math.min(screenW / DESIGN_WIDTH, screenH / DESIGN_MIN_HEIGHT));
-              root.style.setProperty("--app-z", zoom.toFixed(4));
-              root.style.setProperty("--app-w", DESIGN_WIDTH + "px");
+              window.PCZ = +(Math.max(1, Math.min(1.6, screenH / 760)) * sizeFactor).toFixed(3);
+              root.style.setProperty("--pcz", PCZ);
               root.style.setProperty("--app-h", Math.round(screenH) + "px");
+              // the stats bar and avatar are drawn at a fixed size: redraw them after a change
               clearTimeout(redrawTimer);
               redrawTimer = setTimeout(() => {
                 try {
@@ -124,7 +114,7 @@
                 } catch (e) {}
               }, 200);
             };
-            // Browsers often report the new size late after a fold/unfold, so measure again a few times over
+            // [fold-fix] Browsers report the new size late after a fold/unfold, so measure again a few times over
             // the next second, and whenever the game comes back on screen or the page's size changes.
             let settleTimers = [];
             const refit = () => {
@@ -140,9 +130,29 @@
             document.addEventListener("visibilitychange", () => {
               if (!document.hidden) refit();
             });
-            if (window.visualViewport) window.visualViewport.addEventListener("resize", refit);
             if (window.screen && screen.orientation) screen.orientation.addEventListener("change", refit);
             if (window.ResizeObserver) new ResizeObserver(refit).observe(document.documentElement);
+            // the original zoom's tap-position correction: positions read by the game are divided by the zoom
+            const realRect = Element.prototype.getBoundingClientRect;
+            Element.prototype.getBoundingClientRect = function () {
+              const rect = realRect.call(this);
+              const zoom = PCZ;
+              return zoom === 1 ? rect : new DOMRect(rect.x / zoom, rect.y / zoom, rect.width / zoom, rect.height / zoom);
+            };
+            for (const proto of [MouseEvent.prototype, window.Touch && Touch.prototype]) {
+              if (!proto) continue;
+              for (const prop of ["clientX", "clientY"]) {
+                const real = Object.getOwnPropertyDescriptor(proto, prop);
+                if (real && real.get) {
+                  Object.defineProperty(proto, prop, {
+                    ...real,
+                    get() {
+                      return real.get.call(this) / PCZ;
+                    },
+                  });
+                }
+              }
+            }
           }
           // /* [mod] wide windows (phone turned sideways, desktop) use the wide PC layout automatically and it follows
           // rotation / resizing live; PC mode is now forced on at all times. */
