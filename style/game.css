@@ -14,6 +14,20 @@
         --orange: #fa6f00;
         --bar: #279b3b;
         --track: #dbe0e8;
+        /* [ui-size] How big the whole game is drawn. 1 = normal size, 0.85 = 15% smaller, 0.75 = 25% smaller.
+           Set here in the stylesheet so it applies before the splash screen or any menu is shown. */
+        --ui-scale: 0.85;
+      }
+      /* [ui-size] shrink everything inside the game by --ui-scale. "zoom" also shrinks the 100vh height,
+         so the height is divided by the same factor to keep the game filling the whole screen. */
+      html body > .phone {
+        zoom: var(--ui-scale) !important;
+        height: calc(100vh / var(--ui-scale)) !important;
+      }
+      @supports (height: 100dvh) {
+        html body > .phone {
+          height: calc(100dvh / var(--ui-scale)) !important;
+        }
       }
       * {
         box-sizing: border-box;
@@ -10908,13 +10922,13 @@
       html:not(.pc) body > .phone {
         /* [no-zoom] margin-top: calc(var(--safe-top) / var(--ui-scale, 1)) !important; */
         /* [no-zoom] height: calc((100vh - var(--safe-top)) / var(--ui-scale, 1)) !important; */
-        margin-top: var(--safe-top) !important;
-        height: calc(100vh - var(--safe-top)) !important;
+        margin-top: calc(var(--safe-top) / var(--ui-scale, 1)) !important;
+        height: calc((100vh - var(--safe-top)) / var(--ui-scale, 1)) !important;
       }
       @supports (height: 100dvh) {
         html:not(.pc) body > .phone {
           /* [no-zoom] height: calc((100dvh - var(--safe-top)) / var(--ui-scale, 1)) !important; */
-          height: calc(100dvh - var(--safe-top)) !important;
+          height: calc((100dvh - var(--safe-top)) / var(--ui-scale, 1)) !important;
         }
       }
       /* the UI-scale mod adds its own spacer bars inside the game: they would double the gap */
