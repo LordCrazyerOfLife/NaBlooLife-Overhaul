@@ -94,7 +94,8 @@
             const root = document.documentElement;
             // The size depends only on the screen's shape (height / width). A folded Galaxy Fold7 (about 2.34 : 1)
             // gets REFERENCE_ZOOM; the wider a screen is compared to its height, the more the game zooms in,
-            // smoothly, up to MAX_ZOOM at a square screen (1 : 1). Screens wider than square stay at MAX_ZOOM.
+            // smoothly, up to MAX_ZOOM at a square screen (1 : 1). Wider than square it goes down again the same way
+            // (a phone held sideways gets the same zoom as upright).
             const REFERENCE_RATIO = 2.34; // height / width of a folded Fold7
             const REFERENCE_ZOOM = 0.85;
             const MIN_ZOOM = 0.8;
@@ -108,7 +109,8 @@
               location.reload();
             };
             const zoomForShape = (width, height) => {
-              const ratio = height / Math.max(1, width);
+              const tallness = height / Math.max(1, width);
+              const ratio = Math.max(tallness, 1 / tallness); // how far from square, either way
               // a smooth curve through (REFERENCE_RATIO, REFERENCE_ZOOM) and (MAX_ZOOM_RATIO, MAX_ZOOM)
               const curve = Math.log(MAX_ZOOM / REFERENCE_ZOOM) / Math.log(REFERENCE_RATIO / MAX_ZOOM_RATIO);
               const zoom = REFERENCE_ZOOM * Math.pow(REFERENCE_RATIO / ratio, curve) * OVERALL_SIZE;
