@@ -102,6 +102,7 @@
             const TALL_SIZE = savedSize("nbl-game-size-tall", 1.0); // a normal phone
             const THIN_SIZE = savedSize("nbl-game-size-thin", 0.8); // very thin phones (a folded Fold): smallest
             const OVERALL_SIZE = savedSize("nbl-game-size-overall", 0.7); // everything, on every screen
+            const MIN_ZOOM = 0.8; // the game is never drawn smaller than this
             const SQUARE_RATIO = 1.0; // height / width of a square screen
             const TALL_RATIO = 2.2; // a normal phone
             const THIN_RATIO = 2.6; // very thin phones and thinner
@@ -130,7 +131,8 @@
               const sizeFactor = sizeForShape(screenW, screenH);
               // the original zoom from the screen height (760px = 100%), without its old 100% floor,
               // times the shape factor and the overall size
-              window.PCZ = +(Math.min(1.6, screenH / 760) * sizeFactor * OVERALL_SIZE).toFixed(3);
+              // (never smaller than MIN_ZOOM)
+              window.PCZ = +Math.max(MIN_ZOOM, Math.min(1.6, screenH / 760) * sizeFactor * OVERALL_SIZE).toFixed(3);
               root.style.setProperty("--pcz", PCZ);
               root.style.setProperty("--app-h", Math.round(screenH) + "px");
               // the stats bar and avatar are drawn at a fixed size: redraw them after a change
