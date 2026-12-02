@@ -92,15 +92,16 @@
           window.PCZ = 1;
           {
             const root = document.documentElement;
-            // The size depends only on the screen's shape (height / width). A folded Galaxy Fold7 (about 2.34 : 1)
-            // gets REFERENCE_ZOOM; the wider a screen is compared to its height, the more the game zooms in,
-            // smoothly, up to MAX_ZOOM at a square screen (1 : 1). Wider than square it goes down again the same way
-            // (a phone held sideways gets the same zoom as upright).
-            const REFERENCE_RATIO = 2.34; // height / width of a folded Fold7
-            const REFERENCE_ZOOM = 0.85;
+            // The size depends only on the screen's shape: how far it is from square (height / width, or width /
+            // height when it's wider than tall). ZOOM_POINTS lists [shape, zoom] anchors; between two anchors the
+            // zoom changes smoothly, and past the last one it keeps the same trend, never below MIN_ZOOM.
+            // A square screen is the peak; tall and wide screens get smaller the further they are from square.
+            const ZOOM_POINTS = [
+              [1.0, 1.0], // square screen
+              [1.11, 0.95], // unfolded Galaxy Fold7
+              [2.34, 0.85], // folded Galaxy Fold7
+            ];
             const MIN_ZOOM = 0.8;
-            const MAX_ZOOM = 1;
-            const MAX_ZOOM_RATIO = 1; // the shape where the zoom reaches MAX_ZOOM
             // setGameSize(1.1) in the dev console: everything 10% bigger (saved on this device); setGameSize(1) resets
             const savedSize = (key, fallback) => Math.max(0.5, Math.min(2.5, Number(localStorage.getItem(key)) || fallback));
             const OVERALL_SIZE = savedSize("nbl-game-size-overall", 1);
@@ -110,11 +111,15 @@
             };
             const zoomForShape = (width, height) => {
               const tallness = height / Math.max(1, width);
-              const ratio = Math.max(tallness, 1 / tallness); // how far from square, either way
-              // a smooth curve through (REFERENCE_RATIO, REFERENCE_ZOOM) and (MAX_ZOOM_RATIO, MAX_ZOOM)
-              const curve = Math.log(MAX_ZOOM / REFERENCE_ZOOM) / Math.log(REFERENCE_RATIO / MAX_ZOOM_RATIO);
-              const zoom = REFERENCE_ZOOM * Math.pow(REFERENCE_RATIO / ratio, curve) * OVERALL_SIZE;
-              return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom));
+              const shape = Math.max(tallness, 1 / tallness); // how far from square, either way
+              const position = Math.log(shape); // anchors are interpolated on a log scale, so it's smooth
+              let i = 0;
+              while (i < ZOOM_POINTS.length - 2 && shape > ZOOM_POINTS[i + 1][0]) i++;
+              const [shapeA, zoomA] = ZOOM_POINTS[i];
+              const [shapeB, zoomB] = ZOOM_POINTS[i + 1];
+              const along = (position - Math.log(shapeA)) / (Math.log(shapeB) - Math.log(shapeA));
+              const zoom = (zoomA + (zoomB - zoomA) * Math.max(0, along)) * OVERALL_SIZE;
+              return Math.max(MIN_ZOOM, zoom);
             };
             let redrawTimer = 0;
             const fitScreen = () => {
