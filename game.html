@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <!-- game files live in unsorted/ for now: every relative path starts there -->
     <base href="unsorted/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
     <title>NaBlooLife</title>
     <link rel="manifest" href="../manifest.webmanifest" />
     <meta name="theme-color" content="#000000" />
@@ -89,6 +89,54 @@
           // [no-zoom] zoom and window-size scaling switched off. The PC layout stays on, at normal size.
           document.documentElement.classList.add("pc");
           window.PCZ = 1;
+          // [fold-fix] Keep the game sized to the real visible screen. Folding/unfolding a foldable phone or
+          // rotating changes the screen size instantly, and phone browsers are slow to update 100vh, so the
+          // height is measured here and given to the CSS as --app-h. After a change, the stats bar and the
+          // avatar (drawn at a fixed size) are redrawn.
+          {
+            const root = document.documentElement;
+            let redrawTimer = 0;
+            // [zoom-lock] The game is always laid out at one fixed size (DESIGN_WIDTH wide, at least
+            // DESIGN_MIN_HEIGHT tall) and zoomed to fit the screen, so folded and unfolded show the same layout.
+            // A bigger DESIGN_WIDTH makes everything smaller.
+            const DESIGN_WIDTH = 480;
+            const DESIGN_MIN_HEIGHT = 780;
+            const fitScreen = () => {
+              const vv = window.visualViewport;
+              const screenW = vv ? vv.width : window.innerWidth;
+              const screenH = vv ? vv.height : window.innerHeight;
+              const zoom = Math.max(0.3, Math.min(screenW / DESIGN_WIDTH, screenH / DESIGN_MIN_HEIGHT));
+              root.style.setProperty("--app-z", zoom.toFixed(4));
+              root.style.setProperty("--app-w", DESIGN_WIDTH + "px");
+              root.style.setProperty("--app-h", Math.round(screenH) + "px");
+              clearTimeout(redrawTimer);
+              redrawTimer = setTimeout(() => {
+                try {
+                  if (typeof renderStats === "function") renderStats();
+                  if (typeof renderAvatar === "function") renderAvatar();
+                } catch (e) {}
+              }, 200);
+            };
+            // Browsers often report the new size late after a fold/unfold, so measure again a few times over
+            // the next second, and whenever the game comes back on screen or the page's size changes.
+            let settleTimers = [];
+            const refit = () => {
+              fitScreen();
+              settleTimers.forEach(clearTimeout);
+              settleTimers = [120, 400, 1000].map((ms) => setTimeout(fitScreen, ms));
+            };
+            fitScreen();
+            window.addEventListener("resize", refit);
+            window.addEventListener("orientationchange", refit);
+            window.addEventListener("pageshow", refit);
+            window.addEventListener("focus", refit);
+            document.addEventListener("visibilitychange", () => {
+              if (!document.hidden) refit();
+            });
+            if (window.visualViewport) window.visualViewport.addEventListener("resize", refit);
+            if (window.screen && screen.orientation) screen.orientation.addEventListener("change", refit);
+            if (window.ResizeObserver) new ResizeObserver(refit).observe(document.documentElement);
+          }
           // /* [mod] wide windows (phone turned sideways, desktop) use the wide PC layout automatically and it follows
           // rotation / resizing live; PC mode is now forced on at all times. */
           // const e = document.documentElement,
