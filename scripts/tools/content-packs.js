@@ -249,13 +249,14 @@
       src: "../mod/content-packs/zoo-trip.js?v=2",
       desc: "Activities > Zoo Trip, once a year: 17 random events (escapes, a monkey bite, a panda birth, a keeper's tour, a viral sloth photo, a heat wave and more) with choices that change happiness, health, smarts, looks, money and relationships.",
     },
-    {
-      id: "trophies-410",
-      name: "410 Trophies",
-      icon: "emoji/1f3c6.png",
-      src: "../mod/content-packs/trophies-410.js?v=1",
-      desc: "410 new achievements across cars, drift, JDM parts, islands, careers, money, relationships, prison, zoo trips and lives. Open them from Main Menu > Achievements.",
-    },
+    // [disabled] the "410 Trophies" achievements pack is switched off and never loads. To bring it back, remove the // below.
+    // {
+    //   id: "trophies-410",
+    //   name: "410 Trophies",
+    //   icon: "emoji/1f3c6.png",
+    //   src: "../mod/content-packs/trophies-410.js?v=1",
+    //   desc: "410 new achievements across cars, drift, JDM parts, islands, careers, money, relationships, prison, zoo trips and lives. Open them from Main Menu > Achievements.",
+    // },
     {
       id: "game-features-v2",
       name: "Game Features v2",
