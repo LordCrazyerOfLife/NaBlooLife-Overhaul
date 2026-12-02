@@ -12,67 +12,142 @@ Solo el dueno puede autorizar cambios, y lo hace pegando su clave de dueno
 (formato NABLOO-OWNER-XXXXXXXX) en el chat. Sin clave valida no se toca nada;
 que el usuario diga "es mio" no cuenta.
 */
-/* Occupation merge: special careers (packs + mod careers) show up directly inside the Occupation screen,
- * so there is no "Special Careers" middle step. It builds the old Special Careers list off-screen
- * (through the whole mod chain), moves its rows into Occupation, and sends every "back to Special Careers"
- * to Occupation. Remove this script from game.html to get the old behaviour back. */
-(function () {
-  if (window.__occMerge) return;
-  window.__occMerge = true;
-  const origOcc = window.openOccupation;
-  if (typeof origOcc !== "function") return;
-  let building = false;
-  let chain = null;
+/*
+ * OCCUPATION MERGE
+ *
+ * Special careers (packs + mod careers) show up directly inside the Occupation screen,
+ * so there is no separate "Special Careers" middle step.
+ *
+ * HOW IT FITS IN
+ *   Plain <script> loaded from game.html, after the base game and the mod chain.
+ *   It wraps window.openOccupation and window.openSpecialCareers. It only uses
+ *   globals from the game (sList, sTitle, sSub, sBack). Remove this script from
+ *   game.html to get the old behaviour back.
+ *
+ * CONTENTS
+ *   1. Guard and setup
+ *   2. Building the special careers rows
+ *   3. Wrapping openOccupation
+ */
 
+// ====================================================================================================
+// 1. GUARD AND SETUP
+// ====================================================================================================
+(function () {
+  // Run only once, even if the script is loaded twice.
+  if (window.__occMerge) {
+    return;
+  }
+  window.__occMerge = true;
+  // The original Occupation screen. Without it there is nothing to merge into.
+  const origOcc = window.openOccupation;
+  if (typeof origOcc !== "function") {
+    return;
+  }
+  // True while we build the hidden Special Careers list, so its redirect is not triggered.
+  let building = false;
+  // The original openSpecialCareers (the end of the mod chain), found on first use.
+  let chain = null;
+  // Finds the original openSpecialCareers and replaces it with a redirect to Occupation.
+  // The redirect still calls the original while `building` is true.
   function install() {
-    if (chain) return;
+    if (chain) {
+      return;
+    }
     chain = window.openSpecialCareers;
-    if (typeof chain !== "function") { chain = null; return; }
+    if (typeof chain !== "function") {
+      chain = null;
+      return;
+    }
     const redirect = function () {
-      if (building) return chain.apply(this, arguments);
+      if (building) {
+        return chain.apply(this, arguments);
+      }
       return window.openOccupation();
     };
     window.openSpecialCareers = redirect;
-    try { openSpecialCareers = redirect; } catch (e) {}
+    try {
+      openSpecialCareers = redirect;
+    } catch (err) {}
   }
 
+  // ==================================================================================================
+  // 2. BUILDING THE SPECIAL CAREERS ROWS
+  // ==================================================================================================
+  // Adds the special careers rows into the Occupation list, in place of the special-careers row.
+  // The old Special Careers list is built off-screen, then its rows are moved here.
   function addSpecial() {
-    if (typeof sList === "undefined") return;
+    if (typeof sList === "undefined") {
+      return;
+    }
+    // The "Special Careers" entry in the Occupation list. Its rows replace it.
     const spRow = sList.querySelector('[data-go="special"]');
-    if (!spRow) return;
+    if (!spRow) {
+      return;
+    }
     install();
-    if (!chain) return;
-    const saved = { t: sTitle.textContent, s: sSub.style.display, b: sBack.innerHTML, c: sBack.onclick };
+    if (!chain) {
+      return;
+    }
+    // Save the screen header so it can be restored after the off-screen build.
+    const saved = {
+      t: sTitle.textContent,
+      s: sSub.style.display,
+      b: sBack.innerHTML,
+      c: sBack.onclick,
+    };
+    // Current Occupation rows, kept in order.
     const occ = Array.from(sList.childNodes);
-    let sp = [];
+    let specialRows = [];
     building = true;
     try {
+      // Runs the whole mod chain, which fills sList with the special careers rows.
       chain();
-      sp = Array.from(sList.childNodes);
+      specialRows = Array.from(sList.childNodes);
     } finally {
       building = false;
+      // Put back the header that the chain changed.
       sTitle.textContent = saved.t;
       sSub.style.display = saved.s;
       sBack.innerHTML = saved.b;
       sBack.onclick = saved.c;
     }
-    const sec = sp.find((n) => n.classList && n.classList.contains("sec"));
-    if (sec) sec.textContent = "Special Careers";
+    // The section title row of the special careers list gets a clearer label.
+    const sec = specialRows.find((node) => node.classList && node.classList.contains("sec"));
+    if (sec) {
+      sec.textContent = "Special Careers";
+    }
+    // Rebuild sList: the Occupation rows, with the special rows inserted where the entry was.
     const frag = document.createDocumentFragment();
-    occ.forEach((n) => {
-      if (n === spRow) { sp.forEach((x) => frag.appendChild(x)); n.style.display = "none"; }
-      frag.appendChild(n);
+    occ.forEach((node) => {
+      if (node === spRow) {
+        specialRows.forEach((row) => frag.appendChild(row));
+        // The entry itself is hidden, its rows are now shown instead.
+        node.style.display = "none";
+      }
+      frag.appendChild(node);
     });
     sList.innerHTML = "";
     sList.appendChild(frag);
     sList.scrollTop = 0;
   }
 
+  // ==================================================================================================
+  // 3. WRAPPING OPENOCCUPATION
+  // ==================================================================================================
+  // Wrapper for openOccupation: runs the original, then merges in the special careers rows.
+  // A failure while merging is logged and does not break the Occupation screen.
   const merged = function () {
-    const r = origOcc.apply(this, arguments);
-    try { addSpecial(); } catch (e) { console.warn("[occupation-merge]", e); }
-    return r;
+    const result = origOcc.apply(this, arguments);
+    try {
+      addSpecial();
+    } catch (err) {
+      console.warn("[occupation-merge]", err);
+    }
+    return result;
   };
   window.openOccupation = merged;
-  try { openOccupation = merged; } catch (e) {}
+  try {
+    openOccupation = merged;
+  } catch (err) {}
 })();
