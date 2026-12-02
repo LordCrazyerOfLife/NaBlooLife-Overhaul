@@ -426,7 +426,6 @@ const ATTACK_WEAPONS = [
 ];
 function survivorAttack(attacker) {
   const weapon = pickR(ATTACK_WEAPONS);
-  attacker.g;
   const relation = attacker.rel.replace("your ", "my ");
   const respond = () => {
     hurt();
@@ -2041,7 +2040,7 @@ function escapeGame() {
         Minimum: 6,
         Medium: 7,
         Maximum: 8,
-      }[prison.sec] + (prison.death, 0);
+      }[prison.sec] + (prison.death ? 1 : 0); // death row gets a bigger, harder maze
   const maze = makeMaze(size);
   if (!maze) {
     return prRes("Escape", "The guards are on high alert. There is no way out this year.");
