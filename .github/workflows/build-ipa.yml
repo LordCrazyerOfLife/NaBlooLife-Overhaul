@@ -1,0 +1,81 @@
+name: Build IPA
+
+# Packs the game into an iOS app with Capacitor and exports an UNSIGNED .ipa (no Apple account needed).
+# Download it from the run's "Artifacts" section, then install it with Sideloadly, AltStore or TrollStore,
+# which sign it with your own Apple ID. An unsigned IPA cannot be installed directly.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "unsorted/_art-src/**"
+      - "unsorted/dev/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: iOS IPA (unsigned)
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install Capacitor
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      # --webp is fine on iOS 14+. Do NOT pass --ogg: iOS WKWebView can't play Ogg Vorbis, so sounds stay .wav
+      - name: Copy the game into mobile/www
+        working-directory: mobile
+        run: node prepare-www.mjs --webp
+
+      - name: Create the iOS project
+        working-directory: mobile
+        run: |
+          npx cap add ios
+          npx cap sync ios
+          # app icon from unsorted/ui/navbarNabloo.png
+          node make-icons-ios.mjs
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.${{ github.run_number }}" ios/App/App/Info.plist || true
+
+      - name: Build the app without signing
+        working-directory: mobile/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+
+      - name: Pack the IPA
+        run: |
+          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" | head -1)
+          test -n "$APP" || { echo "::error::No .app was built"; exit 1; }
+          echo "app: $APP"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          (cd dist && zip -qry NaBlooLife-unsigned.ipa Payload && rm -rf Payload)
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NaBlooLife-ios-unsigned
+          path: dist/NaBlooLife-unsigned.ipa
+          retention-days: 30
+          compression-level: 0
