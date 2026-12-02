@@ -94,26 +94,31 @@
           {
             const root = document.documentElement;
             // The size depends on the screen's shape (height / width): square screens (an unfolded Fold) get
-            // SQUARE_SIZE, normal phones (about 2.2 : 1) get TALL_SIZE, very thin phones (2.6 : 1 and thinner) get
-            // THIN_SIZE, and shapes in between get a size in between. Saved settings: see setGameSize below.
+            // SQUARE_SIZE (biggest), normal phones (about 2.2 : 1) TALL_SIZE, very thin phones (2.6 : 1 and
+            // thinner, a folded Fold) THIN_SIZE (smallest), shapes in between a size in between. OVERALL_SIZE
+            // scales everything. Saved settings: see setGameSize below.
             const savedSize = (key, fallback) => Math.max(0.5, Math.min(2.5, Number(localStorage.getItem(key)) || fallback));
-            const TALL_SIZE = savedSize("nbl-game-size-tall", 1.35);
-            const SQUARE_SIZE = savedSize("nbl-game-size-square", 0.9);
-            const THIN_SIZE = savedSize("nbl-game-size-thin", 1.0);
-            const SQUARE_RATIO = 1.0; // height / width of a square screen (an unfolded Fold)
-            const TALL_RATIO = 2.2; // a normal phone: the biggest size
-            const THIN_RATIO = 2.6; // very thin phones and thinner: smaller again
-            // setGameSize(tall, square, thin) in the dev console; leave one out (or pass null) to keep it
-            window.setGameSize = (tall, square, thin) => {
-              if (tall) localStorage.setItem("nbl-game-size-tall", String(tall));
-              if (square) localStorage.setItem("nbl-game-size-square", String(square));
-              if (thin) localStorage.setItem("nbl-game-size-thin", String(thin));
+            const SQUARE_SIZE = savedSize("nbl-game-size-square", 1.35); // unfolded Fold: the biggest
+            const TALL_SIZE = savedSize("nbl-game-size-tall", 1.0); // a normal phone
+            const THIN_SIZE = savedSize("nbl-game-size-thin", 0.8); // very thin phones (a folded Fold): smallest
+            const OVERALL_SIZE = savedSize("nbl-game-size-overall", 0.7); // everything, on every screen
+            const SQUARE_RATIO = 1.0; // height / width of a square screen
+            const TALL_RATIO = 2.2; // a normal phone
+            const THIN_RATIO = 2.6; // very thin phones and thinner
+            // setGameSize(overall, square, tall, thin) in the dev console; leave one out (or pass null) to keep it.
+            // e.g. setGameSize(0.6) makes everything smaller still.
+            window.setGameSize = (overall, square, tall, thin) => {
+              const save = (key, value) => value && localStorage.setItem(key, String(value));
+              save("nbl-game-size-overall", overall);
+              save("nbl-game-size-square", square);
+              save("nbl-game-size-tall", tall);
+              save("nbl-game-size-thin", thin);
               location.reload();
             };
             const between = (value, from, to) => Math.max(0, Math.min(1, (value - from) / (to - from)));
             const sizeForShape = (width, height) => {
               const ratio = height / Math.max(1, width);
-              // square -> normal phone: grows; normal phone -> very thin: shrinks again
+              // square (biggest) -> normal phone -> very thin (smallest)
               if (ratio <= TALL_RATIO) return SQUARE_SIZE + (TALL_SIZE - SQUARE_SIZE) * between(ratio, SQUARE_RATIO, TALL_RATIO);
               return TALL_SIZE + (THIN_SIZE - TALL_SIZE) * between(ratio, TALL_RATIO, THIN_RATIO);
             };
@@ -123,7 +128,9 @@
               const screenH = window.innerHeight;
               const screenW = document.documentElement.clientWidth || window.innerWidth;
               const sizeFactor = sizeForShape(screenW, screenH);
-              window.PCZ = +(Math.max(1, Math.min(1.6, screenH / 760)) * sizeFactor).toFixed(3);
+              // the original zoom from the screen height (760px = 100%), without its old 100% floor,
+              // times the shape factor and the overall size
+              window.PCZ = +(Math.min(1.6, screenH / 760) * sizeFactor * OVERALL_SIZE).toFixed(3);
               root.style.setProperty("--pcz", PCZ);
               root.style.setProperty("--app-h", Math.round(screenH) + "px");
               // the stats bar and avatar are drawn at a fixed size: redraw them after a change
