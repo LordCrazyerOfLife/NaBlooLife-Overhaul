@@ -1,0 +1,400 @@
+10001	Find honest work in town
+10002	Are you sure you want to quit your part-time job as {1} {2}?
+10003	I quit my part-time job as {1} {2}.
+10004	coworkers
+10005	Crew Member (Cook)
+10006	fast
+10007	Crew from {1}/hr
+10008	amazon
+10009	delivery
+10010	employer
+10011	actor
+10012	Become a famous TV or movie star!
+10013	astronaut
+10014	Explore the cosmos!
+10015	Start up, acquire, or lead a company!
+10016	Join a drug cartel!
+10017	fighter
+10018	Fight your way to a world title!
+10019	mafia
+10020	Join an organized crime syndicate!
+10021	model
+10022	Become a famous supermodel!
+10023	producer
+10024	Become a famous music producer!
+10025	musician
+10026	Join a band or go for a solo career!
+10027	politician
+10028	Run for a political office!
+10029	Lead the Catholic Church!
+10030	athlete
+10031	Become a professional athlete!
+10032	hustler
+10033	Hit the streets and get your hustle on!
+10034	Your Job Packs
+10035	The {1} job pack is not available right now.
+10036	.row.jl .t b
+10037	Assistant Engineering Manager
+10038	Director of Engineering
+10039	Vice President of Engineering
+10040	Assistant Vice President
+10041	First Vice President
+10042	Senior Vice President
+10043	Executive Vice President
+10044	Chief Executive Officer (CEO)
+10045	Clinical Nurse Specialist
+10046	Magistrate Court Judge
+10047	District Court Judge
+10048	Associate Chief Justice
+10049	Head Tech Teacher
+10050	Legal Records Manager
+10051	Short Order Cook
+10052	Chef Garde Manger
+10053	Junior Sous Chef
+10054	Chef de Cuisine
+10055	Cadet (Police)
+10056	Chief of Police
+10057	Crime Scene Technician
+10058	Jr. Detective
+10059	Fire Equipment Operator
+10060	Lieutenant (Fire Department)
+10061	Captain (Fire Department)
+10062	Sr. Librarian
+10063	Greenhorn (Fishery)
+10064	Deck Hand (Fishery)
+10065	Deck Boss (Fishery)
+10066	Engineer (Fishery)
+10067	Captain (Fishery)
+10068	Crew Member (Fast Food)
+10069	Shift Manager (Fast Food)
+10070	Restaurant Manager (Fast Food)
+10071	General Manager (Fast Food)
+10072	Rank {1} of {2}
+10073	Apply for this position
+10074	Not qualified
+10075	Degree required
+10076	{1} only hires people with a university degree.
+10077	I worked a {1}-hour gig as a {2} and earned {3}.
+10078	You worked {1} hours as a {2} and earned {3}.
+10079	{1} decided not to hire me.
+10080	Ice Cream Shop
+10081	The military does not accept recruits with a felony conviction.
+10082	Law enforcement agencies do not hire convicted felons.
+10083	Fire departments require a clean criminal record.
+10084	Security guards need a state license, which felons cannot get.
+10085	Casino jobs need a gaming license, which felons cannot get.
+10086	Government jobs require a background check that felons cannot pass.
+10087	Schools do not hire felons to work with children.
+10088	Felons cannot get a license to practice law.
+10089	The medical board will not license a felon.
+10090	The nursing board will not license a felon.
+10091	The pharmacy board will not license a felon.
+10092	The dental board will not license a felon.
+10093	The veterinary board will not license a felon.
+10094	They do not hire felons to work with children.
+10095	Federal law (FDIC Section 19) bars people convicted of dishonesty crimes from working there.
+10096	Their insurance won't cover anyone with a felony in the last 7 years. (Yours was {1} ago.)
+10097	They won't trust someone convicted of {1} around cash and merchandise.
+10098	They do not hire people convicted of violent crimes to work with patients.
+10099	I was rejected by {1} because of my criminal record.
+10100	{1} doesn't hire felons.
+10101	{1} ran a background check and decided not to hire you because of your felony conviction.
+10102	The military disqualifies recruits with gang-related tattoos, and face tattoos break uniform regulations.
+10103	Police departments disqualify applicants with gang-related tattoos, no matter where they are.
+10104	Fire departments follow the same tattoo rules as the police, and gang tattoos are disqualifying.
+10105	Government jobs require a background check, and gang tattoos flag you as a gang member.
+10106	Courts and law firms will not put someone with gang tattoos on their face in front of a judge or client.
+10107	Schools will not hire someone with gang tattoos to work around children.
+10108	Airlines ban visible face tattoos for crew, even where other tattoos are allowed.
+10109	Banks will not trust someone with gang tattoos with customers' money.
+10110	Casino jobs need a gaming license, and suspected gang ties get it denied.
+10111	Hospitals will not hire someone with gang tattoos on their face to work with patients.
+10112	The church will not ordain someone with gang tattoos on their face.
+10113	Adult Film Studio
+10114	Ride Sharing App
+10115	Parents will not trust someone with gang tattoos on their face around their kids.
+10116	Nobody will trust someone with gang tattoos on their face with public office.
+10117	I was rejected by {1} because of my gang tattoos.
+10118	{1} won't hire someone with gang tattoos on their face.
+10119	The hiring manager at {1} took one look at the gang tattoos on your face and ended the interview.
+10120	{1} wouldn't hire me because I'm homeless.
+10121	No permanent address
+10122	{1} wouldn't hire me because of my drug use.
+10123	Failed the drug test
+10124	The interviewer noticed you were high
+10125	Your references mentioned your drug use
+10126	, on top of my job as {1} {2}
+10127	I got a part-time job as {1} {2} at {3}{4}.
+10128	Side hustle
+10129	You're keeping your job as {1} {2}.
+10130	You quit your old part-time job as {1} {2}.
+10131	You got a part-time job as {1} {2} at {3}!{4}{5}
+10132	I got a job as a {1} at {2}.
+10133	Welcome aboard
+10134	Welcome to the {1}!
+10135	When can you start?
+10136	Welcome to {1}!
+10137	accountant
+10138	nurse
+10139	landlord
+10140	chef
+10141	businessman
+10142	teacher
+10143	florist
+10144	firefighter
+10145	dentist
+10146	lawyer
+10147	plumber
+10148	grandmother
+10149	pilot
+10150	photographer
+10151	farmer
+10152	You must be at least {1} to work as a {2}.
+10153	Offer your services as a {1} today!
+10154	Pick your rate:
+10155	Post an ad
+10156	I couldn't find any more clients for {1} work this year.
+10157	All booked out
+10158	You've done {1} {2} gigs this year and nobody else needs one. Try again next year.
+10159	I posted an ad offering my services as a {1}, but nobody wanted to hire a felon.
+10160	Nobody wants to hire a felon as a {1}.
+10161	Homeowners run background checks before handing over their keys.
+10162	Families run background checks before letting anyone near their {1}.
+10163	I posted an ad offering my services as a {1}, but nobody wanted to hire someone so young.
+10164	Nobody wanted to hire a {1}-year-old {2}. People usually want someone with more experience.
+10165	I posted an ad offering my services as a {1} for {2}/hour, but nobody hired me.
+10166	Nobody wanted to pay {1}/hour for a {2}. Try a lower rate.
+10167	People want someone older or more experienced for {1} work.
+10168	Nobody responded to your ad for a {1}.
+10169	A {1} named {2} hired me as a {3} for {4} hours. I earned {5}.
+10170	Racks on racks
+10171	Hourly Rate:
+10172	Your {1} has a friend who works at {2} and can get you a job there as {3} {4}.
+10173	My {1} got me a job as {2} {3} at {4}.
+10174	That's not for me
+10175	I turned down my {1}'s offer to get me a job at {2}.
+10176	You must be at least 18 to use a job recruiter.
+10177	Let the job recruiter find the best possible full-time position for your skill set today!
+10178	Let's try it
+10179	You need {1} to hire a job recruiter.
+10180	You are {1} short.
+10181	I paid a job recruiter {1}.
+10182	The {1} Group
+10183	The job recruiter has identified the position of {1} at {2} as a good fit for your skill set and has already arranged an interview for you.
+10184	Attend the interview
+10185	I attended a job interview for {1} at {2}.
+10186	{1} decided not to hire you after the interview.
+10187	I attended a job interview for {1} at {2}, but they didn't hire me.
+10188	I turned down the interview for {1} at {2}.
+10189	Private Second Class
+10190	Private First Class
+10191	Sergeant First Class
+10192	Airman First Class
+10193	Senior Master Sergeant
+10194	Chief Master Sergeant
+10195	Petty Officer Third Class
+10196	Petty Officer Second Class
+10197	Petty Officer First Class
+10198	Senior Chief Petty Officer
+10199	Master Chief Petty Officer
+10200	Lieutenant Junior Grade
+10201	Defend the land
+10202	Defend the air
+10203	anchor
+10204	Defend the sea
+10205	Attack the beach
+10206	Defend the homeland
+10207	Confederate States Army
+10208	Serve in the Confederate army
+10209	Confederate States Navy
+10210	Run the Union blockade at sea
+10211	Boatswain's Mate
+10212	army
+10213	United States Army
+10214	Join a volunteer regiment and fight for the Union
+10215	Garrison the western frontier
+10216	Defend the nation
+10217	navy
+10218	United States Navy
+10219	Serve aboard steam and sail warships
+10220	Sail aboard the nation's warships
+10221	Engine room
+10222	Chief Boatswain's Mate
+10223	Fireman Second Class
+10224	Fireman First Class
+10225	marines
+10226	United States Marine Corps
+10227	Serve ashore and afloat
+10228	Ship's detachment
+10229	Navy yard guard
+10230	revenue
+10231	Revenue Cutter Service
+10232	Chase smugglers and enforce customs laws at sea
+10233	Cutter crew
+10234	Marine Barracks, {1} Navy Yard
+10235	Marine Detachment, USS {1}
+10236	Revenue Cutter {1}
+10237	was drafted into
+10238	swore the oath and joined
+10239	I {1} the {2} as {3} {4} for {5} a month. My enlistment runs {6} years.
+10240	Joining the {1} means leaving your job as {2}. Continue?
+10241	I had to leave my job as {1}.
+10242	town
+10243	Turned away
+10244	The {1} only enlists men in {2}.
+10245	The {1} won't take recruits younger than {2}.
+10246	Too old
+10247	The {1} doesn't enlist men older than {2}.
+10248	No commission
+10249	Commissions go to {1} graduates, university men, or gentlemen with powerful friends. You need a university degree or high standing.
+10250	I went to a recruiting office in {1} to join the {2}.
+10251	The army surgeon examined me and found me unfit for service.
+10252	Failed the physical
+10253	The surgeon examined you and found you unfit for service.
+10254	The {1} turned me away because of my criminal record.
+10255	The recruiting officer refused to enlist a man with a criminal record.
+10256	The recruiter had heard about my reputation and turned me away.
+10257	The recruiter had heard about your reputation and sent you away.
+10258	Fit for Service
+10259	Your commission in the {1} has been approved. Raise your right hand and swear the officer's oath.
+10260	and will train as a naval apprentice
+10261	You passed the physical examination{1}. Raise your right hand and swear the oath of enlistment. You'll serve for {2} years.
+10262	Take the oath
+10263	Where would you like to serve?
+10264	{1} (when older)
+10265	I walked out of the recruiting office before taking the oath.
+10266	You visit a recruiting office in {1} to enlist in the {2}. The recruiting sergeant asks whether you are prepared to undergo a physical examination.
+10267	Take the examination
+10268	Monthly pay, plus food, clothing and lodging. Equipment and other deductions come out of your wages.
+10269	Apply for a commission
+10270	Change my mind
+10271	I changed my mind about joining the {1}.
+10272	{1} · from {2} a month
+10273	Already serving
+10274	You're already serving in the {1}.
+10275	I was honorably discharged from the {1}.
+10276	You were honorably discharged from the {1}.
+10277	Your enlistment has {1} more year{2} to run. Leaving now is desertion, and deserters can be flogged, branded or thrown in the stockade.
+10278	I tried to desert the {1}, but I was caught and punished in the stockade.
+10279	You were caught deserting and punished. The {1} dismissed you in disgrace.
+10280	I deserted the {1} and slipped away in the night.
+10281	You deserted the {1}. Keep your head down.
+10282	Finish my service
+10283	Join the {1} today!
+10284	Enlist in the {1}
+10285	You must be at least 18 to join the {1}.
+10286	Apply as an officer
+10287	Your application to join the {1} as an officer has been rejected.
+10288	No College Degree
+10289	I began working harder at {1}.
+10290	Hard worker
+10291	You began working harder at {1}.
+10292	Your {1}-year enlistment in the {2} is up. Will you re-enlist?
+10293	I re-enlisted in the {1} for another {2} years.
+10294	Take my discharge
+10295	Your regiment ships out to Cuba to fight the Spanish.
+10296	Charge up the San Juan Heights
+10297	Guard the supply lines
+10298	Your ship steams into Manila Bay to attack the Spanish fleet.
+10299	Man the guns
+10300	Keep the engines running
+10301	Your battalion lands at Guantánamo Bay under Spanish fire.
+10302	Take the heights
+10303	Hold the beach
+10304	Your cutter is attached to the navy blockading Cuba.
+10305	Tow a crippled torpedo boat under fire
+10306	Patrol the blockade
+10307	War with Spain!
+10308	The United States has declared war on Spain. {1}
+10309	War with Spain
+10310	I was wounded during the war with Spain.
+10311	I was commended for bravery in the war with Spain.
+10312	I caught yellow fever during the war with Spain.
+10313	I served steadily through the war with Spain.
+10314	The Confederate conscription act has caught up with you. You have been ordered to report for service in the {1}.
+10315	Your name was drawn in the federal draft. You have been ordered to report for service in the {1}.
+10316	Pay the {1} commutation fee
+10317	I paid the {1} commutation fee to avoid the draft.
+10318	I was exempted from the draft because the army needs me as {1} {2}.
+10319	Hire a substitute ({1})
+10320	A substitute wants {1}.
+10321	I paid {1} for a substitute to serve in my place.
+10322	Hide from the conscription officers
+10323	Dodge the draft
+10324	I was caught dodging the draft and marched off to the army.
+10325	I dodged the draft and kept out of sight.
+10326	I was promoted to {1} in the {2}.
+10327	Your commanding officer has promoted you to {1}. You now earn {2} a month.
+10328	I was given a battlefield commission as {1} {2} for my courage under fire.
+10329	For your courage under fire, you've been commissioned as {1} {2}. You now earn {3} a month.
+10330	This year
+10331	Enlistment ends:
+10332	Top of the ladder!
+10333	Already asked this year
+10334	Ask for a Promotion
+10335	Years in this role:
+10336	Next promotion:
+10337	I asked for a promotion and was turned down.
+10338	Your boss says you just started. Put in more time first.
+10339	Your boss says your performance isn't there yet. Keep working hard!
+10340	I quit my job as a {1}.
+10341	I was promoted to {1}!
+10342	show
+10343	achievement
+10344	Your hard work paid off! You are now a
+10345	Old Title:
+10346	New Title:
+10347	Wounded in action
+10348	Heroic service in a combat zone
+10349	Gallantry in action
+10350	Conspicuous gallantry above and beyond the call of duty
+10351	The state award for courage
+10352	Extraordinary heroism in combat
+10353	Sustained meritorious service or acts of courage
+10354	Outstanding achievement or meritorious service
+10355	Exemplary behavior and efficiency
+10356	Served six or more years and left the military honorably
+10357	I earned my Veteran badge after {1} years of service in the {2}.
+10358	You served {1} years in the {2} and left with honor.
+10359	You earned the Veteran badge. You can find it with your medals in Assets.
+10360	Clear the squares that don't have mines and flag the ones that do! The number in a square indicates how many mines that square is touching, including corners.
+10361	Mines flagged:
+10362	Long press on a square to flag it
+10363	Use a metal detector
+10364	Desert my post
+10365	cleared
+10366	boom
+10367	desert
+10368	a deadly rebel encampment in
+10369	a war-torn outpost inside
+10370	a dangerous militant sector of
+10371	terrorist-controlled wilderness in
+10372	an unstable war zone in
+10373	an unstable guerilla-controlled region in
+10374	the waters off
+10375	nasty ocean channels off
+10376	a contested shipping lane off
+10377	sounds/marching-boots.mp3
+10378	Your commanding officer has ordered you to deploy to {1} {2} to clear a minefield.
+10379	How will you react?
+10380	Sir, yes sir
+10381	I eagerly accepted a deployment to {1} {2}.
+10382	I refused to deploy to {1}.
+10383	You were court-martialed for refusing orders and dishonorably discharged from the {1}.
+10384	Your commanding officer wrote you up for refusing orders. Your performance took a big hit.
+10385	I deserted my post in {1}.
+10386	You deserted your post in {1} and were dishonorably discharged from the {2}!
+10387	desertion
+10388	You deserted your post in {1} and were dishonorably discharged from the {2}.
+10389	I stepped on a landmine in {1} and was blown to smithereens.
+10390	stepping on a landmine in {1}
+10391	a seared ear, split lips and a charred nostril
+10392	a fried eyelid and an incinerated cheek, and lost an arm
+10393	a seared kneecap and a mutilated chest
+10394	a severed fist and a shattered jaw
+10395	I stepped on a landmine in {1}. I suffered {2}.
+10396	You stepped on a landmine in {1} and barely survived!
+10397	valor
+10398	heroism
+10399	bravery
+10400	spunk

@@ -1,0 +1,400 @@
+3601	Laisser une balle dans leur boîte aux lettres
+3602	a laissé une balle dans la boîte aux lettres de {n}
+3603	Te pointer à l'école de leur gamin
+3604	s'est pointé devant l'école du gamin de {n}
+3605	Les pendre par les chevilles à un pont
+3606	a pendu {n} par les chevilles à un pont
+3607	Leur casser les doigts
+3608	Un coup de masse sur la rotule
+3609	a frappé la rotule de {n} à coups de masse
+3610	Les traîner derrière un camion
+3611	a traîné {n} derrière un camion
+3612	Leur mettre une raclée
+3613	Leur tirer dessus
+3614	a fait tuer {n} dans un drive-by
+3615	Voiture piégée
+3616	a fait exploser {n} avec une voiture piégée
+3617	Les poignarder
+3618	Les faire disparaître
+3619	total
+3620	partiel
+3621	refuser
+3622	{1} te remet nerveusement le {2}.
+3623	{1} jure que {2} n'a que {3} pour l'instant.
+3624	{1} dit que {2} n'a pas un centime et te dit d'aller te faire voir.
+3625	Prendre le {1}
+3626	Comment vas-tu faire peur à {1} ?
+3627	{1} a payé.
+3628	Tu {1}, mais {2} refuse toujours de payer.
+3629	Faire pression sur eux
+3630	Comment vas-tu faire pression sur {1} ?
+3631	Tu retrouves {1}, {2}, qui doit {4} à {3}.
+3632	Ne paiera pas
+3633	Ils sont grisés dans ta liste. Tu peux encore perquisitionner chez eux ou les faire tuer, et d'autres devront de l'argent au cartel l'an prochain.
+3634	{1} {2} a refusé de payer ce que {3} doit au cartel.
+3635	Comment vas-tu t'occuper de {1} ? Les morts ne paient pas, mais tous les autres qui doivent de l'argent au cartel paieront.
+3636	Mort. Le message est passé.
+3637	J'ai {1} pour une dette due à {2}.
+3638	Quelqu'un a vu ce qui est arrivé à {1} et a appelé la police.
+3639	Tu {1}. Aucun autre débiteur de {2} ne sera en retard.
+3640	{1} était furieux qu'un {2} demande à perquisitionner une maison.
+3641	Reste à ta place
+3642	{1} te gifle pour te faire comprendre.
+3643	« Un {1} ne perquisitionne pas. Tu encaisses, tu conduis, et tu fermes ta gueule. »{2}
+3644	{1} t'a déjà répondu à propos de {2} cette année.
+3645	Tu demandes à {1} la permission de perquisitionner chez {2}.
+3646	« Vas-y. Prends tout ce qu'ils ont. Ramène la part du cartel. »
+3647	Perquisitionner
+3648	J'ai perquisitionné chez {1} pour {2}.
+3649	{1} m'a tué quand j'ai perquisitionné chez {2}.
+3650	être abattu par {1} lors d'une descente du cartel
+3651	{1} a sorti une arme et t'a touché avant que tu ne puisses la prendre à {2}.
+3652	Un voisin a entendu le vacarme chez {1} et a appelé la police.{2}
+3653	Perquisitionné · pris {1}
+3654	J'ai pris {1} chez {2} et j'ai gardé {3}.
+3655	Tu mets la maison de {1} sens dessus dessous et tu trouves du liquide caché partout.{2}
+3656	Le chef est impressionné. Ta réputation monte.
+3657	Liquide trouvé
+3658	Ta part
+3659	Changer d'avis
+3660	« Non. Trop d'attention en ce moment. Laisse tomber. »
+3661	J'ai récupéré {1} dus à {2} auprès de {3} {4} et j'ai gardé {5}.
+3662	{1} paie. Tu remets l'argent à {2} et tu gardes ta part.
+3663	{1} commerces sur {2} te paient
+3664	Tu touches
+3665	par an de leur part
+3666	Paie {1} par an
+3667	Sous ta protection
+3668	Pourrait payer {1} par an
+3669	Les laisser partir
+3670	{1} ne te paie plus.
+3671	J'ai arrêté de percevoir l'argent de la protection auprès de {1}.
+3672	Tu as déjà fait une offre à {1} cette année.
+3673	{1} regarde le sol et accepte de payer.
+3674	Tu dis à {1} que {2} est dans un quartier dangereux, et que {3} par an le protègerait.
+3675	J'ai {1}, et {2} a appelé la police.
+3676	Après que tu as {1}, {2} décide que payer revient moins cher.
+3677	Tu {1}, mais {2} refuse toujours de payer. Réessaie l'an prochain.
+3678	J'ai {1}, mais {2} a toujours refusé de payer la protection.
+3679	Brûler le commerce
+3680	J'ai mis le feu à {1}, et quelqu'un a appelé la police.
+3681	Quelqu'un t'a vu brûler {1} et a appelé la police.
+3682	incendie criminel
+3683	{1} brûle. Une fois reconstruit, {2} paie chaque année sans broncher.
+3684	{1} a brûlé, et {2} a déménagé.
+3685	J'ai brûlé {1}.
+3686	{1} a commencé à payer {2} pour sa protection.
+3687	Sous ta protection
+3688	La DEA a une cellule sur toi. Une descente peut arriver à tout moment.
+3689	Les inspecteurs montent un dossier contre toi.
+3690	La police locale connaît ton nom.
+3691	Personne ne te regarde.
+3692	inspecteur
+3693	Soudoyer un inspecteur
+3694	Un inspecteur perd des dossiers. La pression chute beaucoup.
+3695	masse salariale
+3696	Mettre un flic sur la paie
+3697	Pour le reste de l'année, tu es moins contrôlé, et les pots-de-vin marchent plus souvent.
+3698	témoin
+3699	Intimider un témoin
+3700	Gratuit, mais il pourrait aller voir la police.
+3701	preuves
+3702	Brûler les preuves
+3703	Te débarrasser des téléphones, des registres et de tout ce qui porte ton nom.
+3704	Chacun de ces choix ne marche qu'une fois par an.
+3705	Fait cette année
+3706	Ça coûte {1}. Tu as {2}.
+3707	L'inspecteur a porté ton argent direct aux affaires internes. La pression a monté à la place.
+3708	Un inspecteur que j'ai tenté de soudoyer m'a dénoncé.
+3709	L'inspecteur « égare » une caisse de preuves. La pression a baissé de {1}.
+3710	J'ai soudoyé un inspecteur.
+3711	Sur la paie
+3712	Un sergent de patrouille est à la solde du cartel. Les contrôles seront plus rares cette année, et les pots-de-vin tiendront.
+3713	J'ai mis un flic à la solde du cartel.
+3714	Un témoin que j'ai menacé est allé voir la police.
+3715	Le témoin ne se souvient plus de rien d'un coup. La pression a baissé de {1}.
+3716	J'ai intimidé un témoin.
+3717	Téléphones, registres et un portable partent dans un feu de baril. La pression a baissé de {1}.
+3718	J'ai brûlé des preuves.
+3719	Cartel del Sur
+3720	La Línea
+3721	Tes revenus de plazas :
+3722	Tu commences à gagner sur les plazas à {1}
+3723	{1} contrôle {2} plazas sur {3}
+3724	Tu as déjà poussé ici cette année
+3725	Contesté par {1}
+3726	{1} se bat contre {2} pour {3}. Tu en contrôles {4} %.
+3727	Comment vas-tu avancer sur {1} ?
+3728	Passe à l'action
+3729	J'ai été tué dans une guerre de territoire contre {1} à {2}.
+3730	une guerre de territoire entre cartels à {1}
+3731	blessures d'une guerre de territoire à {1}
+3732	J'ai été arrêté pendant une guerre de territoire à {1}.
+3733	Tu {1}. {2} contrôle maintenant {3} % de {4}.
+3734	Tu {1}, mais {2} a tenu bon.
+3735	J'ai {1}, mais ça n'a pas marché.
+3736	Soudoyer la police locale
+3737	Casser leurs prix
+3738	a inondé {c} de came moins chère
+3739	Passer un accord avec le gang local
+3740	Envoyer les sicarios
+3741	Frapper leurs planques
+3742	Un cartel rival tend une embuscade à ton équipe devant une planque.
+3743	J'ai été tué dans une fusillade avec un cartel rival.
+3744	une fusillade avec un cartel rival
+3745	Tenu la ligne
+3746	Toi et ton équipe les avez repoussés. {1} l'a remarqué.
+3747	J'ai repoussé une embuscade d'un cartel rival.
+3748	Tu t'en es sorti vivant. Ton équipe n'oubliera pas que tu as fui.
+3749	J'ai fui une embuscade d'un cartel rival.
+3750	un restaurant de fruits de mer sur la côte
+3751	une station de lavage après la fermeture
+3752	un entrepôt vide
+3753	{1} te convoque à {2}.
+3754	{1} avait des questions sur ta loyauté. {2} a fait passer le message à coups de {3} poings.
+3755	{1} m'a malmené.
+3756	{1} voulait juste te regarder dans les yeux.
+3757	J'ai rencontré {1}.
+3758	Tu ne t'es pas pointé. {1} l'a remarqué.
+3759	J'ai sauté une réunion avec {1}.
+3760	{1} m'a donné une prime de {2} pour une bonne année.
+3761	{1} a fait une bonne année et t'a envoyé une enveloppe avec {2} dedans.
+3762	J'ai entendu que la DEA posait des questions sur moi.
+3763	Un ami te dit que des agents de la DEA posent des questions sur toi. La pression monte.
+3764	Tes plazas t'ont rapporté {1} cette année.
+3765	Les commerces sous ta protection t'ont payé {1}.
+3766	{1} a arrêté de payer pour sa protection.
+3767	mort de causes naturelles
+3768	tué dans la violence du cartel
+3769	{1} est maintenant {2} de {3}.
+3770	La DEA m'a arrêté lors d'une descente à {1}.
+3771	Les agents de la DEA font une descente dans une planque et tu te fais prendre à l'intérieur.
+3772	{1} a arrêté de me donner du travail.
+3773	{1} n'a plus besoin de toi.
+3774	{1} m'a convoqué pour me dire que j'avais fait une super année, et m'a donné {2}.
+3775	Réunion avec le chef
+3776	{1} te convoque. « Chaque chargement à l'heure. Rien de perdu. C'est grâce à des gens comme toi que ce cartel tourne. »
+3777	{1} fait glisser une enveloppe sur la table.
+3778	{1} m'a rétrogradé de {2} à {3}.
+3779	Tu n'arrêtes pas de perdre notre marchandise.
+3780	Tu ne fais pas ta part.
+3781	{1} te convoque et ne t'offre pas de siège. « {2} Tu retournes à {3}. »
+3782	Nouveau rang
+3783	Ils ont repris
+3784	enfant
+3785	parent
+3786	{1} {2}, {3}, n'a pas pris la peine d'assister à l'enterrement de {4}.
+3787	femme
+3788	mari
+3789	petite amie
+3790	petit ami
+3791	fille
+3792	demi
+3793	par alliance
+3794	sœur
+3795	frère
+3796	capituler
+3797	Hélas, {1} a rendu les armes à l'âge de {2} ans.
+3798	le jeune âge
+3799	{1} est décédé(e) à {2} ans, de {3}.
+3800	Les obsèques de {1} ont réuni {2}.
+3801	Personne n'est venu aux obsèques de {1}.
+3802	{1} a travaillé comme {2} {3}{4}.
+3803	{1} a pris sa retraite de {2}.
+3804	{1} a réussi à éviter de travailler pendant toute {2} vie.
+3805	{1} était célèbre, et les fans ont déposé des fleurs sur la tombe de {2} pendant des semaines.
+3806	Les amis se rappellent le rire contagieux de {1}.
+3807	Les amis se rappellent la fierté de la famille de {1} quand {2} a eu son diplôme.
+3808	Les amis se rappellent les blagues nulles de {1}.
+3809	{1} ne ratait jamais une occasion de raconter une histoire.
+3810	Les amis disent que {1} illuminait n'importe quelle pièce.
+3811	Années de prison :
+3812	Patrimoine net :
+3813	impossible d'enregistrer les instantanés de la machine à remonter le temps
+3814	échec de l'enregistrement au cimetière
+3815	Annule la mort avec la machine à remonter le temps !
+3816	Il n'y a pas encore de moments enregistrés où revenir. Vieillis au moins une fois pour donner une destination à la machine.
+3817	Annule la mort en remontant le temps !
+3818	Vas-y !
+3819	sang
+3820	goutte
+3821	fondu
+3822	décédé
+3823	héritage
+3824	ruban
+3825	enfants
+3826	amants
+3827	{1} {2} est décédé(e) à l'âge de {3} ans.
+3828	Trier par :
+3829	long
+3830	Personne n'est encore enterré ici.
+3831	Le journal de
+3832	Les pages de ce journal sont vides.
+3833	Tu es sûr de vouloir raser cette tombe ?
+3834	sounds/a16_sndBulldoze.wav
+3835	raser
+3836	caché
+3837	contenir
+3838	couverture
+3839	Giovanni Maria Mastai-Ferretti
+3840	Vincenzo Gioacchino Pecci
+3841	Giacomo della Chiesa
+3842	Angelo Giuseppe Roncalli
+3843	Giovanni Battista Montini
+3844	Karol Wojtyła
+3845	a démissionné
+3846	Jorge Mario Bergoglio
+3847	Robert Francis Prevost
+3848	le soin des pauvres
+3849	le dialogue avec les autres religions
+3850	la réforme de la Curie
+3851	l'unité de l'Église
+3852	réforme
+3853	règne
+3854	séminaire
+3855	diacre
+3856	prêtre
+3857	évêque
+3858	archevêque
+3859	cardinal
+3860	pape
+3861	Saint-Joseph
+3862	Sainte-Marie
+3863	Saint-Antoine
+3864	Saint-Patrick
+3865	Saint-François-d'Assise
+3866	Saint-Michel
+3867	Notre-Dame-de-Grâce
+3868	Sainte-Thérèse
+3869	Saint-Pierre
+3870	Saint-Jude
+3871	Sainte-Monique
+3872	Saint-Augustin
+3873	Le Christ-Roi
+3874	Sainte-Catherine
+3875	Saint-Benoît
+3876	Saint-Luc
+3877	Évêque de {1}
+3878	Archevêque de {1}
+3879	Diocèse de {1}
+3880	Archidiocèse de {1}
+3881	Collège des cardinaux
+3882	{1} a fait une enquête de moralité et a refusé ta candidature.
+3883	Casier judiciaire ({1})
+3884	{1} a refusé ta candidature après avoir examiné tes antécédents avec la police.
+3885	Arrestations répétées
+3886	{1} ne pense pas que tu sois prêt pour les exigences académiques des études au séminaire.
+3887	Dossier scolaire trop faible
+3888	L'évaluation psychologique a soulevé des inquiétudes sur ton équilibre émotionnel. {1} te demande de repostuler quand tu iras mieux.
+3889	Évaluation psychologique
+3890	L'évaluation médicale a conclu que tu n'étais pas assez en bonne santé pour les exigences de la vie sacerdotale pour l'instant.
+3891	Évaluation médicale
+3892	Le directeur des vocations de {1} estime que tu n'as pas encore discerné un véritable appel au sacerdoce.
+3893	Discernement incomplet
+3894	Tu suis déjà une carrière dans l'Église catholique.
+3895	Le séminaire ne te réadmettra pas après ton renvoi.
+3896	Tu dois avoir au moins 18 ans pour entrer au séminaire.
+3897	L'Église catholique n'ordonne que des hommes prêtres.
+3898	Tu ne peux pas entrer au séminaire depuis la prison.
+3899	Les prêtres catholiques doivent être célibataires. Un homme marié ne peut pas entrer au séminaire pour devenir prêtre.
+3900	Termine {1} avant d'entrer au séminaire.
+3901	Tu ne peux pas suivre {1} et le séminaire en même temps. Termine ou abandonne tes études d'abord.
+3902	Les séminaires exigent un diplôme du secondaire. Termine le lycée (ou passe un équivalent) avant de postuler.
+3903	université
+3904	Grand séminaire {1}
+3905	Séminaire universitaire {1}
+3906	2 ans de pré-théologie (philosophie), puis 4 ans de théologie
+3907	4 ans de séminaire universitaire (licence de philosophie), puis 4 ans de théologie
+3908	L'Église catholique
+3909	{1}Consacre ta vie à Dieu et à l'Église catholique. Monte les échelons, gagne de l'influence, et un jour tu pourrais même avoir la chance de devenir pape.
+3910	Diplôme du secondaire, enquête de moralité, évaluation psychologique et médicale, célibataire et chaste
+3911	Ton diplôme de religion/philosophie aidera ta candidature
+3912	Postuler au séminaire
+3913	Entrer au séminaire implique de quitter ton boulot de {1}. Continuer ?
+3914	Les séminaristes vivent dans le célibat. Entrer au séminaire mettra fin à ta relation actuelle. Continuer ?
+3915	J'ai quitté mon boulot de {1} {2} pour entrer au séminaire.
+3916	J'ai mis fin à ma relation avec {1} pour entrer au séminaire.
+3917	Je suis entré à {1} pour étudier en vue du sacerdoce.
+3918	Bienvenue au séminaire
+3919	Tu es arrivé à {1} avec une seule valise. Ton directeur spirituel, {2}, t'a accueilli à la grille et t'a montré ta petite chambre.
+3920	Demain commence ta formation au sacerdoce.
+3921	{1} a déjà examiné ta candidature cette année. Tu pourras repostuler l'an prochain.
+3922	J'ai postulé à {1}, mais je n'ai pas été accepté.
+3923	Entrer au séminaire ?
+3924	Tu as été accepté à {1}, un séminaire catholique. C'est le début de ton parcours vers le sacerdoce.
+3925	Ta formation : {1}.
+3926	Rejoindre le séminaire
+3927	J'ai été accepté à {1}, mais j'ai décidé d'attendre.
+3928	Peut-être plus tard
+3929	« T'inquiète, personne ne connaît les réponses la première semaine. Remue juste les lèvres. »
+3930	« Tiens-toi droit. Le recteur remarque tout. »
+3931	« Bienvenue, mon frère. La première année est la plus dure. Après, ce n'est plus que très dur. »
+3932	« Reste près de {1}. Il a l'air sévère, mais c'est l'homme le plus gentil d'ici. »
+3933	J'ai assisté à ma première messe au séminaire.
+3934	Ta première messe
+3935	Le lendemain matin, tu es entré dans la chapelle du séminaire pour ta première messe. Des bougies vacillaient le long des murs pendant que les autres séminaristes prenaient place en silence sur les bancs.
+3936	Quand tu t'es assis, un séminariste plus âgé, {1}, s'est penché et a chuchoté : {2}
+3937	J'ai assisté à ma première réunion du Collège des cardinaux.
+3938	Ton premier jour
+3939	Le lendemain matin, tu as commencé ton premier jour comme cardinal. Habillé d'écarlate pour la première fois, tu as pris place parmi des cardinaux venus de {1} pays pour ta première réunion du Collège, sous les bannières papales.
+3940	{1} de {2} s'est penché et a chuchoté : « Bienvenue, mon frère. La première réunion est toujours la plus longue. »
+3941	Approfondir ta connaissance de la foi
+3942	Étudier l'histoire de l'Église
+3943	Apprendre de deux mille ans
+3944	messe
+3945	Assister aux offices religieux
+3946	Grandir dans ta vie spirituelle
+3947	bénévolat
+3948	Faire du bénévolat dans une paroisse
+3949	Donner un coup de main dans une église du coin
+3950	Rencontrer ton instructeur
+3951	Parler avec ton directeur spirituel
+3952	parler
+3953	T'entraîner à prêcher
+3954	La langue de l'Église
+3955	charité
+3956	Servir les pauvres
+3957	Prononcer une homélie
+3958	Prêcher à la messe du dimanche
+3959	baptiser
+3960	Célébrer un baptême
+3961	Accueillir un enfant dans l'Église
+3962	Te préparer à l'ordination
+3963	Demander à être ordonné prêtre
+3964	Guider ta congrégation
+3965	sermon
+3966	Prononcer un sermon
+3967	Prêcher à ta paroisse
+3968	confesser
+3969	Célébrer le sacrement de réconciliation
+3970	Accueillir les nouveaux membres
+3971	mariage
+3972	Célébrer un mariage
+3973	funérailles
+3974	Mener quelqu'un à sa dernière demeure
+3975	malades
+3976	Visiter les malades
+3977	Apporter du réconfort à l'hôpital
+3978	Organiser un événement caritatif
+3979	Récolter des fonds pour les démunis
+3980	conseil
+3981	Écouter et guider
+3982	mutation
+3983	Demander une mutation
+3984	Demander une nouvelle paroisse
+3985	Rencontrer l'évêque
+3986	Voir ton supérieur
+3987	réunion
+3988	Rencontrer les autres prêtres
+3989	visite
+3990	Visiter ton diocèse
+3991	nommer
+3992	Affecter des prêtres aux paroisses
+3993	clergé
+3994	Rencontrer le clergé
+3995	Écouter tes prêtres
+3996	finances
+3997	Examiner le budget du diocèse
+3998	conflit
+3999	Régler les conflits locaux
+4000	Apaiser un conflit

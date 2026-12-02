@@ -1,0 +1,400 @@
+10801	The base got rocketed anyway.
+10802	Ask the new guys to go
+10803	The new guys handled it fine.
+10804	They got lost. You had to go get them.
+10805	Very low
+10806	You've already served a combat tour this year.
+10807	No active wars
+10808	{1} isn't fighting any wars or sending troops anywhere in {2}.
+10809	Check back in another year. Things can change fast.
+10810	Active Conflicts · {1}
+10811	These are the conflicts {1} is involved in right now. Which one will you volunteer for?
+10812	This conflict started this year.
+10813	This has been going on for {1} year{2}.
+10814	Your role
+10815	ongoing
+10816	Deploy as a peacekeeper
+10817	Volunteer to fight
+10818	generic
+10819	I volunteered for a combat tour in {1} for {2}.
+10820	Your actions turned the fight.
+10821	The enemy retreated.
+10822	You completed the objective.
+10823	The enemy held their ground.
+10824	Your unit had to fall back.
+10825	The mission failed.
+10826	I was killed in action in {1}.
+10827	being killed in action in {1}
+10828	I was wounded in action in {1}.
+10829	You were wounded in the fighting.
+10830	wounds received in action
+10831	valor in combat
+10832	I came home from {1}{2}.
+10833	For wounds received in action in {1}
+10834	conspicuous gallantry above and beyond the call of duty
+10835	For {1} during {2}
+10836	{1}, you have been awarded the {2}.
+10837	Your tour in {1} for {2} is over. Welcome home!
+10838	senior
+10839	officer
+10840	junior
+10841	Air Force Achievement Medal
+10842	your commanding officer
+10843	You were awarded the Purple Heart.
+10844	You were awarded the {1}.
+10845	You received an Article 15 and forfeited half a month's pay.
+10846	honorable
+10847	I was dropped from the {1}.
+10848	You are no longer part of the {1}. You've been sent back to the regular {2}.
+10849	dishonorable
+10850	You received {1} {2} discharge from the {3}.
+10851	I was demoted to {1}.
+10852	You were reduced in rank to {1}.
+10853	You made it through.
+10854	It went badly.
+10855	You served your country in the {1} and left with honor in {2}. Thank you for your service.
+10856	Wear it with pride
+10857	You earned the nation's highest military honor in {1}{2}. It is a federal crime to sell or buy a Medal of Honor.
+10858	{1} (illegal to sell)
+10859	Sell it on the black market
+10860	I tried to sell my Medal of Honor on the black market.
+10861	selling a Medal of Honor
+10862	I sold my Medal of Honor to a shady collector for {1}.
+10863	A shady private collector paid you {1} for your Medal of Honor. Don't tell anyone.
+10864	, after clearing a minefield in {1}
+10865	, for your {1}
+10866	You earned this {1} in {2}{3} in the {4}{5}{6}.
+10867	You sold your {1} {2} for {3}.
+10868	Sell it to a pawn broker
+10869	to a pawn broker
+10870	I sold my {1} to a pawn broker for {2}.
+10871	List your {1} on eBay today!
+10872	Estimated Value:
+10873	Pick your list price:
+10874	a military collector
+10875	a history teacher
+10876	a war museum curator
+10877	a fellow veteran
+10878	an antiques dealer
+10879	a movie prop buyer
+10880	I listed my {1} on eBay for {2}.
+10881	No bids
+10882	. {1} might be too much
+10883	Nobody bid on your {1}{2}.
+10884	I sold my {1} on eBay to {2} for {3}.
+10885	{1} on eBay has offered you {2} for your {3}.
+10886	Take the offer
+10887	Insist on {1}
+10888	I insisted on {1} and sold my {2} on eBay.
+10889	I insisted on {1} for my {2}, but the buyer backed out.
+10890	You insisted on {1}, but {2} backed out.
+10891	Never mind, keep it
+10892	I decided to keep my {1}.
+10893	After returning home, you were nominated for the state award for courage and the president wants to reward you!
+10894	You wore your State Medal with pride.
+10895	Refuse the award
+10896	I refused the State Medal.
+10897	You refused the award. Some people thought it was noble; others thought it was rude.
+10898	I pawned my State Medal for {1}.
+10899	You pawned your State Medal for {1}.
+10900	They are coming!
+10901	The enemy is attacking your positions! Intelligence reports on the numerical superiority of the enemy.
+10902	Return attack!
+10903	I led a counterattack against the enemy!
+10904	Your counterattack drove the enemy back!
+10905	wounds sustained in combat
+10906	I was wounded in a counterattack.
+10907	You were shot during the counterattack.
+10908	Hold positions!
+10909	I held my position against an enemy attack.
+10910	Held the line
+10911	Your unit held its positions until reinforcements arrived.
+10912	Fall back!
+10913	I fell back during an enemy attack.
+10914	You fell back. Your commanding officer was not impressed.
+10915	I was promoted to {1}.
+10916	Rank up
+10917	You have been promoted to {1}.
+10918	New Rank:
+10919	New Salary:
+10920	point
+10921	You have reached the mandatory retirement {1} for the {2}.
+10922	Your commanding officer, {1}, thanked you for your service.
+10923	Retire from the {1}
+10924	I retired from the {1} as {2} {3} after {4} years of service.
+10925	I was dishonorably discharged from the {1}.
+10926	You have been dishonorably discharged from the {1}.
+10927	Insult my commanding officer
+10928	I insulted my commanding officer on my way out of the {1}.
+10929	Good riddance
+10930	You told {1} exactly what you think of the {2}.
+10931	Wish my commanding officer well
+10932	I wished my commanding officer well as I left the {1}.
+10933	No hard feelings
+10934	You wished {1} well and left the {2} with your head held high.
+10935	New Role:
+10936	War reunion
+10937	It has been over {1} years since you bravely served in the {2}. Would you like to travel to meet other vets?
+10938	I'll go
+10939	I went to a war reunion with the vets from my unit.
+10940	Old friends
+10941	You shared war stories with your old unit late into the night.
+10942	I'm too old
+10943	I skipped the war reunion. I am too old for that.
+10944	Maybe next time
+10945	You stayed home. Your knees thanked you.
+10946	I'll wear my medals there!
+10947	I wore my medals to the war reunion.
+10948	Everyone admired your {1} medal{2}!
+10949	You showed up to wear your medals… but you don't have any.
+10950	No way!
+10951	I refused to go to the war reunion.
+10952	You want nothing to do with those memories.
+10953	I was fired from my job as {1} at {2}.
+10954	terminating your employment
+10955	Your boss at {1} has fired you!
+10956	Your boss at {1} has fired you for poor performance!
+10957	Join Special Forces
+10958	Your special operations unit
+10959	Try out for an elite unit
+10960	{1} combat tour{2}
+10961	Volunteer for a combat tour
+10962	Pick your career field
+10963	Desert your post
+10964	resign
+10965	Request a discharge
+10966	taxes
+10967	See your paycheck and taxes
+10968	File a grievance against someone
+10969	Consider retirement
+10970	wanted
+10971	Pick an outlaw to hunt
+10972	Work a shift underground
+10973	mining
+10974	Mining & Prospecting
+10975	Your own caves, claims and ore
+10976	hours
+10977	Adjust your hours
+10978	Report someone to HR
+10979	Tender your resignation
+10980	Adjust the amount of hours you show up at {1} today!
+10981	Expected Hours:
+10982	Pick your hours:
+10983	Adjust my hours
+10984	You will now work {1} hours a week at {2}. Your boss will notice the extra effort.
+10985	You will now only work {1} hours a week at {2}. Your boss might not be happy about it.
+10986	You will work the normal 40 hours a week at {1}.
+10987	I decided to work {1} hours a week at my job.
+10988	Who would you like to file a grievance against?
+10989	hazing new recruits
+10990	sleeping on watch
+10991	abusing their rank
+10992	insubordination
+10993	their
+10994	Grievance filed
+10995	{1} was disciplined for {2} and transferred out of your unit.
+10996	I filed a grievance against {1} for {2}. {3} was transferred out.
+10997	The investigation cleared {1}, and now your unit sees you as a snitch.
+10998	I filed a grievance against {1}, but it backfired.
+10999	{1} received a formal reprimand for {2}.
+11000	I filed a grievance against {1} for {2}.
+11001	There is nobody to report.
+11002	You are not currently eligible to retire from the {1}.
+11003	Years Until Eligible
+11004	You are eligible to retire from the {1}!
+11005	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.
+11006	I retired from the {1} after {2} years of service.
+11007	Who would you like to report to HR?
+11008	stealing office supplies
+11009	sleeping at {1} desk
+11010	microwaving fish in the break room
+11011	taking credit for my work
+11012	showing up late every day
+11013	HR investigated {1} for {2} and fired {3}!
+11014	I reported my coworker, {1}, to HR for {2}. {3} was fired.
+11015	HR found nothing on {1}, and now your boss thinks you're a snitch.
+11016	I reported {1} to HR, but it backfired on me.
+11017	HR gave {1} a written warning for {2}.
+11018	I reported my coworker, {1}, to HR for {2}.
+11019	There is nobody at work to report.
+11020	You already requested an MOS change this year.
+11021	Desert the {1}? Desertion is a crime.
+11022	Request a discharge from the {1}?
+11023	Honorable discharge
+11024	You were honorably discharged from the {1}. Thank you for your service!
+11025	You were discharged from the {1} before finishing 4 years of service.
+11026	honorably
+11027	I was {1}discharged from the {2}.
+11028	Are you sure you want to resign from your job as {1} {2} at {3}?
+11029	You resigned from your job as {1} {2} at {3}.
+11030	I resigned from my job as {1} {2} at {3}.
+11031	You retired from {1}! You will receive a pension of {2} a year.
+11032	You retired from {1}. You don't get a pension, but you're free!
+11033	with a {1}/year pension
+11034	I retired from my job at {1}{2}.
+11035	You are not currently eligible for a pension from your employer, {1}.
+11036	Years at Company
+11037	Retire without a pension
+11038	You are eligible for a pension from your employer, {1}!
+11039	boss
+11040	Ask {1} out
+11041	deal
+11042	Sell something to {1}
+11043	prank
+11044	rumor
+11045	Start a rumor about {1}
+11046	edit
+11047	You are now friends with your co-worker, {1}!
+11048	{1} agreed to be my friend!
+11049	My co-worker, {1}, didn't want to be my friend.
+11050	Not appropriate
+11051	not someone you can date
+11052	{1} is {2}. That's not happening.
+11053	{1} turned you down. Things are a little awkward at work now.
+11054	I {1} my co-worker, {2}, but {3} said no.
+11055	Office romance
+11056	You hooked up with your co-worker, {1}. Don't let HR find out!
+11057	I hooked up with my co-worker, {1}.
+11058	{1} said yes! You are now dating your co-worker.{2}
+11059	I asked out my co-worker, {1}, and {2} said yes!
+11060	taped a photo of a celebrity over their family photo
+11061	filled their desk drawer with packing peanuts
+11062	put a "Kick Me" sign on their back
+11063	swapped their sugar for salt
+11064	wrapped their whole desk in tin foil
+11065	set their computer language to Klingon
+11066	You {1}. {2} thought it was hilarious!
+11067	I pranked my co-worker, {1}. I {2}.
+11068	Not funny
+11069	You {1}. {2} was NOT amused.
+11070	I pranked my co-worker, {1}, and {2} was not amused.
+11071	is secretly dating the boss
+11072	got fired from their last job for stealing
+11073	cheats at the office fantasy league
+11074	eats other people's lunches
+11075	has a secret second family
+11076	{1} found out you started the rumor that {2} {3}!
+11077	I started a rumor that my co-worker, {1}, {2}. {3} found out it was me.
+11078	Rumor mill
+11079	You told everyone at {1} that {2} {3}. The whole office is talking.
+11080	I started a rumor that my co-worker, {1}, {2}.
+11081	I had a nice conversation with my coworker, {1}.
+11082	your coworker, {1}
+11083	I complimented my coworker, {1}. {2} loved it.
+11084	I complimented {1}, but it came off as weird.
+11085	I pranked {1}. We both laughed.
+11086	I pranked {1} and {2} was NOT amused.
+11087	I insulted {1} and {2} punched me.
+11088	punched you in the face
+11089	shoved you into the copy machine
+11090	slapped you across the face
+11091	You insulted your coworker, {1}, and {2} {3}!
+11092	I insulted my coworker, {1}.
+11093	script
+11094	jobevents/1800s/{1}.js?v=1
+11095	jobevents/{1}.js?v=1
+11096	My family is poor. My parents work long hours for very little.
+11097	My family gets by on an honest trade.
+11098	I was born into a wealthy family.
+11099	1 year ago
+11100	{1} years ago
+11101	absolute
+11102	relative
+11103	Start a cult
+11104	, In prison
+11105	Nieces & Nephews
+11106	Aunts & Uncles
+11107	View your exes
+11108	, moved away
+11109	Spend Time With All...
+11110	your
+11111	your friend, {1}
+11112	Spend time with each of your relationships!
+11113	Spend time with them
+11114	Nobody around
+11115	You don't have anyone to spend time with right now.
+11116	Already done
+11117	You already spent time with everyone this year.
+11118	I spent time with {1}.
+11119	{1} refused to spend time with me.
+11120	Time well spent
+11121	Nobody showed up
+11122	You spent time with {1}.
+11123	{1}{2} refused to spend time with you.
+11124	Stop having anything to do with {1}
+11125	You asked out your {1}, {2}, and {3} said yes! You are now dating.{4}
+11126	I asked out my {1}, {2}, but {3} said no.
+11127	{1} said no. Family dinners are going to be weird for a while.
+11128	Are you sure you want to cut ties with {1}?
+11129	I cut ties with my {1}, {2}.
+11130	reconnect
+11131	Try to reconnect with {1}
+11132	abandon
+11133	Put {1} up for adoption
+11134	doctor
+11135	Take {1} to the doctor
+11136	recruit
+11137	Recruit {1} for your cult
+11138	Spy on {1}
+11139	Are you sure you want to abandon your {1}, {2}?
+11140	I abandoned my {1}, {2}.
+11141	You abandoned your {1}, {2}.
+11142	Are you sure you want to put your {1}, {2}, up for adoption?
+11143	I put my {1}, {2}, up for adoption.
+11144	You put your {1}, {2}, up for adoption.
+11145	I took my {1}, {2}, to the doctor.
+11146	The doctor found a mild ear infection and prescribed {1} some antibiotics.
+11147	The doctor says your {1}, {2}, is perfectly healthy!
+11148	I reconnected with my {1}, {2}.
+11149	You reconnected with your {1}, {2}. {3}'s willing to give you another chance.
+11150	I tried to reconnect with my {1}, {2}, but {3} wants nothing to do with me.
+11151	Your {1}, {2}, wants nothing to do with you.
+11152	Stop being friends with {1}
+11153	Are you sure you want to end your friendship with {1}?
+11154	I ended my friendship with {1}.
+11155	I tried to hook up with my {1}, {2}, but {3} said no.
+11156	{1} turned you down. Things are a little awkward between you now.
+11157	I asked out my friend {1}, and {2} said yes!
+11158	You asked out your friend {1}, and {2} said yes! You are now dating.{3}
+11159	I kept asking my friend {1} out, so {2} ended our friendship.
+11160	You kept asking {1} out even after {2} said no. {3} doesn't want to be friends anymore.
+11161	I asked out my friend {1}, but {2} said no.
+11162	{1} said no again and told you to stop asking.
+11163	{1} said {2} only sees you as a friend.
+11164	Ask for Money
+11165	Ask {1} for money
+11166	Go to the movies with {1}
+11167	A Homemade Flamethrower
+11168	A Portable Speaker
+11169	A Stolen Library Book
+11170	A Jar Of Nutmeg
+11171	A Reusable Water Bottle
+11172	Some Used Gym Socks
+11173	A Signed Baseball
+11174	A Lava Lamp
+11175	A Broken Toaster
+11176	A Pet Rock
+11177	A Vintage Lunchbox
+11178	A Knockoff Rolex
+11179	A Bag Of Marbles
+11180	A Haunted Doll
+11181	Can opener
+11182	Poker set
+11183	Box of mismatched socks
+11184	Vase of orchids
+11185	Bouquet of tulips
+11186	Scented candles
+11187	Coffee mug
+11188	Box of chocolates
+11189	Bottle of wine
+11190	Silk tie
+11191	Leather wallet
+11192	Gold watch
+11193	My Budding Flower
+11194	Explosion Street 4
+11195	The Last Laugh
+11196	Whispers in the Attic
+11197	Love in Lisbon
+11198	The Quiet Orchard
+11199	the secret ribbons on BitLife
+11200	politics

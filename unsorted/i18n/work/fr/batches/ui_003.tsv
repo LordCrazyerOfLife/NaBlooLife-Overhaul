@@ -1,0 +1,300 @@
+601	Car
+602	Pet
+603	Password
+604	Username
+605	Log In
+606	Login
+607	Sign in
+608	Sign In
+609	Sign Up
+610	Sign up
+611	Register
+612	Create an account
+613	Need an account?
+614	Forgot your password?
+615	Retype password
+616	This field is required
+617	You can't leave this empty.
+618	Date of Birth
+619	Privacy Policy
+620	Terms of Service
+621	Terms of Use
+622	Learn more
+623	Feedback
+624	Sexuality
+625	Straight
+626	Gay
+627	Bisexual
+628	Your new life has begun!
+629	Insanity
+630	Bank Balance:
+631	Two age-ups per year
+632	Play, train and compete
+633	My Chess
+634	Improve
+635	Tournaments
+636	Puzzles
+637	Train your tactics
+638	No coach
+639	Club coach
+640	IM coach
+641	GM coach
+642	Final Rounds
+643	Always simulate
+644	Ask me to play them
+645	Give Lessons
+646	Play Live
+647	Rapid
+648	Titled players only
+649	Stream
+650	Join Pawnder
+651	Play chess online
+652	FIDE Unrated
+653	FIDE: Unrated
+654	Unrated
+655	Still unrated
+656	Local Club Open
+657	National Youth Championship
+658	Regional Open
+659	National Championship
+660	International Open
+661	Super Grandmaster Invitational
+662	Candidates Tournament
+663	Grandmaster
+664	International Master
+665	FIDE Master
+666	Candidate Master
+667	Woman Grandmaster
+668	Woman International Master
+669	Woman FIDE Master
+670	Woman Candidate Master
+671	Final Round
+672	Your rating
+673	Opponent
+674	Play the game
+675	Simulate it
+676	Prize
+677	Norm
+678	Champion!
+679	New Title!
+680	Awesome
+681	Titles are for life.
+682	World Championship Match
+683	You won the Candidates! You've earned the right to challenge the World Champion in a 14-game match.
+684	Play the match
+685	I declined my World Championship match. People think I'm crazy.
+686	World Champion!
+687	So close
+688	You are the new World Chess Champion!
+689	The champion kept the crown.
+690	Final score
+691	Burned out
+692	You've already studied a lot this year.
+693	Study session
+694	I studied endgames.
+695	I solved tactics puzzles.
+696	I went over grandmaster games.
+697	I worked on my openings.
+698	I analyzed my losses.
+699	I practiced calculation.
+700	You studied endgames. Your chess is improving.
+701	You solved tactics puzzles. Your chess is improving.
+702	You went over grandmaster games. Your chess is improving.
+703	You worked on your openings. Your chess is improving.
+704	You analyzed your losses. Your chess is improving.
+705	You practiced calculation. Your chess is improving.
+706	Hire a Coach
+707	A good coach makes you improve much faster. Paid every year.
+708	I stopped working with my chess coach.
+709	I couldn't afford my chess coach anymore.
+710	You need at least an 1800 rating to give chess lessons.
+711	Booked
+712	You already have your students for this year.
+713	Parents won't hire a kid as a chess coach.
+714	Chess lessons
+715	You're too young to make an account.
+716	I made an account on Pawnder.
+717	Welcome to Pawnder! Your ratings start at 800 and move fast at first.
+718	You've played enough online this year.
+719	Only titled players can play Titled Tuesdays.
+720	11 rounds of 5-minute blitz against the best titled players online.
+721	Nobody watches a stream from an unknown player. Get to 1800 online or earn a title first.
+722	You've already done your streaming for this year.
+723	Pawnder stream
+724	Pawnder · Rapid 5+3
+725	I played live rapid games on Pawnder.
+726	I spent some time solving chess puzzles.
+727	Too many tournaments
+728	Opponent is thinking…
+729	Check! Your move.
+730	Your move.
+731	Correct! Keep going.
+732	Solved (with a hint).
+733	Solved!
+734	Next puzzle
+735	Promote to
+736	Hint
+737	Resign?
+738	This counts as a loss.
+739	You resigned.
+740	Keep playing
+741	Offer draw
+742	You just offered a draw. Wait a few moves.
+743	Your opponent accepted the draw.
+744	Your opponent declined the draw.
+745	Simulate
+746	You have the white pieces. Your move.
+747	You have the black pieces.
+748	You won!
+749	You lost
+750	Checkmate!
+751	You got checkmated.
+752	You ran out of time.
+753	Draw by stalemate.
+754	Draw by insufficient material.
+755	Draw by 50-move rule.
+756	Draw by threefold repetition.
+757	White to move. Checkmate in 1.
+758	White to move. Checkmate in 2.
+759	White to move. Find the best move.
+760	Black to move. Checkmate in 1.
+761	Black to move. Checkmate in 2.
+762	Black to move. Find the best move.
+763	The chess board is still loading. Try again in a second.
+764	No puzzles available.
+765	Resign game
+766	It's a draw
+767	Score
+768	Result
+769	Match score
+770	Games played
+771	Simulate this game
+772	Simulate the rest
+773	You have the white pieces.
+774	My chess league team released me.
+775	english
+776	Rating
+777	Followers
+778	Online rating
+779	Banned
+780	Sponsor
+781	League contract
+782	Chess Life
+783	years
+784	per year
+785	Account closed
+786	Ended
+787	Shady Offer
+788	A shady guy offers you a tiny earpiece connected to a chess engine for your next tournament.
+789	Use it
+790	Nobody noticed. You crushed the field, but you know the truth.
+791	I cheated with an engine in a tournament and got away with it.
+792	The arbiter found the earpiece. FIDE banned you and everyone knows.
+793	I got caught cheating with an engine and FIDE banned me.
+794	You told him to get lost. You'd rather lose honestly.
+795	I turned down an offer to cheat at chess.
+796	Report him
+797	The federation thanked you. Your name came up in the news as the honest one.
+798	I reported a guy who was selling chess cheating devices.
+799	Cheating Accusation
+800	After a great result, a well-known player publicly accuses you of cheating. You didn't.
+801	Sue him
+802	You won the lawsuit. He had to pay and apologize publicly.
+803	I sued a player who falsely accused me of cheating and won.
+804	The judge threw out the case. Your lawyer still sent you the bill.
+805	I lost a lawsuit against a player who accused me of cheating.
+806	It died down after a few weeks, but some people still whisper.
+807	I ignored a cheating accusation against me.
+808	Make a video about it
+809	Your response video blew up. Drama is good for views.
+810	I made a viral video answering a cheating accusation.
+811	A Rivalry Is Born
+812	You keep getting paired against the same player at every tournament. People are calling it a rivalry.
+813	Trash talk him online
+814	The beef got you fired up. You've never studied harder.
+815	I started a public rivalry with another chess player.
+816	He crushed you in your next game and the internet roasted you.
+817	I trash talked a rival and then lost to him.
+818	Show respect
+819	You shook hands and grabbed a coffee. Turns out he's pretty cool.
+820	I made peace with my chess rival.
+821	Study his games
+822	You found the holes in his repertoire. Next time you'll be ready.
+823	I studied every game of my chess rival.
+824	Time Trouble
+825	You're winning, but you only have 10 seconds left on your clock.
+826	Play fast and go for mate
+827	Checkmate with one second left! The crowd went wild.
+828	I checkmated my opponent with one second left on my clock.
+829	Your flag fell. You lost a completely winning game.
+830	I lost a winning chess game on time.
+831	Trade pieces and play safe
+832	You simplified into an easy endgame and won it slowly.
+833	I won a tense chess game by playing it safe.
+834	Offer a draw
+835	Your opponent accepted instantly. You'll never know if you would've won.
+836	I offered a draw in a winning position.
+837	Quick Draw?
+838	In the last round, a draw qualifies both you and your opponent. He whispers an offer to agree to a draw before the game.
+839	Agree to the draw
+840	Ten moves and a handshake. You both qualified.
+841	I agreed to a quick draw to qualify for the next event.
+842	The arbiter noticed. Both of you were fined and disqualified.
+843	I got disqualified for arranging a draw.
+844	Play to win
+845	You won the game and the tournament. Fortune favors the bold.
+846	I refused a draw and won the tournament.
+847	You pushed too hard and lost. Now neither of you is happy.
+848	I refused a draw offer and lost the game.
+849	Tell the arbiter
+850	He got a warning. Half the players think you're a snitch, the other half respect you.
+851	I reported an illegal draw offer to the arbiter.
+852	Prep Leak
+853	Your secret opening preparation leaked online right before a big tournament.
+854	Change your whole repertoire
+855	You spent weeks learning new lines. Exhausting, but nobody saw it coming.
+856	I rebuilt my whole opening repertoire after a leak.
+857	Play it anyway
+858	Your opponents prepared for the leak, but you had a twist ready. It worked.
+859	I used my leaked preparation anyway and it worked.
+860	Everyone knew your moves. It was a disaster.
+861	My leaked preparation got punished at the board.
+862	Find who leaked it
+863	It was your own second. You fired him.
+864	I fired my chess second for leaking my preparation.
+865	Sponsorship Offer
+866	A brand wants to sponsor you and put their logo on your stream and your tournament jacket.
+867	Sign the deal
+868	You're officially a sponsored player. Money every year!
+869	I signed a sponsorship deal for my chess career.
+870	You didn't like the brand. You'd rather stay independent.
+871	I turned down a chess sponsorship.
+872	Sponsor Pulled Out
+873	Your sponsor pulled out after a scandal at their own company.
+874	Look for a new sponsor
+875	You found a smaller sponsor. It's something.
+876	I found a new chess sponsor.
+877	Nobody bit. You're on your own for now.
+878	I lost my chess sponsor.
+879	Cut your expenses
+880	No more business class flights. You'll survive.
+881	I lost my chess sponsor and cut my expenses.
+882	The Student Wins
+883	One of your teenage students just beat you in a blitz game, and he's grinning.
+884	Congratulate him
+885	Nothing makes a coach prouder. His parents doubled your fee.
+886	One of my chess students beat me and I was proud.
+887	Challenge him to a rematch
+888	You won the rematch 5-0. Lesson learned, kid.
+889	I beat my chess student in a rematch.
+890	He won again. Maybe he should be teaching you.
+891	My chess student beat me twice.
+892	Send him to a stronger coach
+893	You lost a student, but gained a lot of respect.
+894	I sent my best student to a stronger coach.
+895	Chess Dad
+896	Your dad wants to quit his job to become your full-time chess manager.
+897	Let him
+898	He drives you everywhere and books every tournament. You're improving fast, but it's a lot of pressure.
+899	My dad quit his job to manage my chess career.
+900	Tell him no

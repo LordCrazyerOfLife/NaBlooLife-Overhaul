@@ -1,0 +1,400 @@
+2001	Pieter van Hollis
+2002	diamond
+2003	item
+2004	painting
+2005	{1}-Carat {2} Diamond
+2006	The {1} Collection
+2007	A billionaire's private museum, packed with priceless pieces.
+2008	{1} Museum of Fine Art
+2009	A busy museum with whole wings full of old masters.
+2010	The {1} Gallery
+2011	A small private gallery tucked away in the arts district.
+2012	You imagine your name in tomorrow's headlines. Is a painting worth your freedom?
+2013	Your hands are shaking. You haven't even reached the parking lot yet.
+2014	A security guard waves at you on his smoke break. He looks like he has kids.
+2015	You remember your mother dragging you to this museum as a kid.
+2016	The getaway driver texts: "u sure about this?"
+2017	A street magician outside says "the eye sees everything." Creepy.
+2018	Your horoscope this morning said "avoid risky ventures."
+2019	You realize you never practiced rolling under a laser.
+2020	You see a poster for the museum's new "Security Upgrades" exhibit. Hmm.
+2021	A pigeon stares at you like it knows exactly what you're planning.
+2022	You spent a week pretending to sketch in the gallery, memorizing the guards' rounds.
+2023	You bought a museum membership just to learn the floor plan.
+2024	A janitor told you the lasers switch on in a pattern. You wrote it down.
+2025	You found the blueprints on a forum for "urban explorers."
+2026	The news is calling it "the heist of the decade."
+2027	Police are baffled. The only clue is a single glove.
+2028	The museum director cried on live TV.
+2029	Online sleuths are already arguing about who did it.
+2030	You bought a postcard of the painting instead. Much cheaper.
+2031	You bought a tote bag that says "I ❤ Art." No felonies today.
+2032	You bought a tiny replica statue and felt weirdly proud.
+2033	You're too young to pull off an art heist.
+2034	A masterpiece. A life-changing choice.
+2035	Heists pulled
+2036	Paintings in your stash
+2037	Earned on the black market
+2038	FBI Most Wanted
+2039	Case a museum
+2040	Your stolen art ({1})
+2041	Your wanted poster
+2042	Every museum in town is on high alert after your heists. Try again next year.
+2043	Choose a Target
+2044	Which collection catches your eye this year?
+2045	Paintings on display
+2046	Estimated haul
+2047	Star piece
+2048	Time inside
+2049	No time limit
+2050	Potential consequence
+2051	Criminal charges
+2052	See the collection
+2053	visible
+2054	overflow
+2055	auto
+2056	important
+2057	Break in tonight
+2058	A Second Thought
+2059	Take the risk
+2060	Visit the gift shop instead
+2061	It cost {1}.
+2062	I thought about robbing {1}, but I left the art where it belonged.
+2063	A Change of Heart
+2064	You left the art where it belonged and went home.
+2065	Artwork taken
+2066	Money lost
+2067	down
+2068	right
+2069	left
+2070	sweep
+2071	Manager's Office
+2072	lobby
+2073	hall
+2074	restroom
+2075	vents
+2076	Act natural. Slip into the restroom on the left.
+2077	No clock here, so take your time.
+2078	Grab what you can in {1} seconds.
+2079	Sneak behind walls and stay out of the cameras and guards!
+2080	dark
+2081	Abort the heist
+2082	warn
+2083	sounds/a16_snd{1}.wav
+2084	caught
+2085	A guard saw you!
+2086	A camera spotted you!
+2087	The police are on their way and they're coming in!
+2088	Police are coming in the front AND the back exit. Dodge them!
+2089	Police are storming the front door. Find another way out!
+2090	There's a back exit in here!
+2091	The vault! Stand in front of it to drill it open.
+2092	Lock yourself in a stall.
+2093	STAFF ONLY. The door is locked. Try the restroom...
+2094	outside
+2095	escaped
+2096	empty
+2097	The police are coming through the front! Find the back exit!
+2098	You dropped out of the ceiling. Find the vault room without being seen.
+2099	Light below... a grate over the {1}.
+2100	Occupied! They didn't notice you. Try another stall.
+2101	Someone is in there! They're screaming for security!
+2102	You locked the stall. Drilling through the ceiling vent...
+2103	You grabbed "{1}" ({2})!
+2104	round
+2105	canvas
+2106	inner
+2107	lighter
+2108	TEST: alarm on, police coming in, gas flooding the store.
+2109	TEST: alarm on, police coming in.
+2110	GHOST MODE: security can't see or catch you (the gas can still hurt you).
+2111	Ghost mode off.
+2112	.esc-pad img
+2113	Drop everything and run for it?
+2114	fled
+2115	time
+2116	vault
+2117	The vault is open! Grab the diamonds and get out before the police get here!
+2118	The vault is open! Security gas floods the building in {1} seconds. Grab what you can!
+2119	You're in the air ducts. Crawl to a grate and drop into the back rooms.
+2120	You were spotted! The gas is off, but the police are on their way!
+2121	Security gas! Everyone else got out. You have about {1} seconds!
+2122	smoke
+2123	privacy
+2124	A worker saw you and screamed! The guards are coming!
+2125	tick
+2126	I collapsed in the security gas inside {1}.
+2127	smoke inhalation during a jewel heist
+2128	I barged into an occupied bathroom stall at {1}. Security threw me out and called the police.
+2129	{1} banned me for life.
+2130	Kicked Out!
+2131	You yanked open a bathroom stall at {1}, and someone was in there. They screamed the place down, security dragged you out by your collar, and the police were waiting outside.
+2132	You're being charged with privacy violations, and {1} has banned you for life.
+2133	Diamonds stolen
+2134	Privacy violations
+2135	Banned from
+2136	Case status
+2137	Going to court
+2138	Security footage from {1} moved me up to #{2} on the FBI's Ten Most Wanted list.
+2139	Security footage from {1} put me on the FBI's Ten Most Wanted list at #{2}.
+2140	The FBI added me to its Ten Most Wanted list at #{1}.
+2141	I cracked the vault at {1} and escaped with {2} {3} worth {4}.
+2142	I broke into {1} and stole {2} painting{3} worth an estimated {4}.
+2143	The theft of "{1}" became world news.
+2144	The Score of the Century
+2145	The Vault Job
+2146	The Heist of the Century
+2147	A Daring Heist
+2148	A Stolen Masterpiece
+2149	The "{1}" alone is worth {2}. Every news channel is calling it the biggest jewel heist in history.
+2150	The store won't even know the vault is empty until morning.
+2151	Stealing "{1}" made headlines around the world, and every news channel is talking about the missing masterpiece.
+2152	You tripped the alarm, so the police are looking hard for whoever did this.
+2153	View your diamonds
+2154	View your stolen art
+2155	{1} {2} {3} now in your possession. {4}{5}
+2156	Estimated value:
+2157	Hidden in your stash
+2158	moved you up to #{1} on
+2159	added you to
+2160	Security cameras at {1} caught your face during the heist. The FBI pulled the footage, released a sketch of you and {2} its Ten Most Wanted list.
+2161	You've stolen {1} paintings, and security cameras caught your face. The FBI has released a sketch of you and added you to its Ten Most Wanted list.
+2162	Armed robbery: {1}, {2} diamond{3}
+2163	Grand theft of fine art: {1} paintings
+2164	Wanted for
+2165	Diamonds taken
+2166	Security camera footage
+2167	Paintings stolen
+2168	Seen on camera
+2169	You're on the FBI's Most Wanted List!
+2170	FBI Ten Most Wanted
+2171	Your sketch is on the FBI's website, in post offices and on the evening news.
+2172	I was arrested robbing {1}.
+2173	I was caught trying to steal art from {1}.
+2174	diamonds
+2175	You walked out of {1} straight into a wall of police cars. Officers had every exit covered and were waiting for you.
+2176	You took too long inside {1}. The police stormed the building and dragged you out with the {2} still in your hands.
+2177	The police cornered you inside {1}. You have been arrested on suspicion of {2}.
+2178	{1} has banned you for life. You'll never get through their door again.
+2179	Out of Time!
+2180	Caught in the Act!
+2181	Diamonds recovered
+2182	Artwork recovered
+2183	Nothing taken
+2184	Jewel heist
+2185	Art theft
+2186	robbing {1} of {2} in diamonds
+2187	attempting to rob {1}
+2188	stealing art worth {1}
+2189	attempted art theft
+2190	and possessing {1}
+2191	The police raided my home and seized {1} worth {2}.
+2192	The police raided my home but found nothing else.
+2193	them
+2194	They found {1} hidden in your home and confiscated all of {2}. That's going on your charges too.
+2195	They searched every room but didn't find anything else.
+2196	Recovered at the scene
+2197	Paintings confiscated ({1})
+2198	Diamonds confiscated ({1})
+2199	Your Home Was Raided
+2200	Total value:
+2201	Possible sentence:
+2202	Officers kicked in your front door at dawn with a search warrant.
+2203	A SWAT team swarmed your home while the neighbors watched from their lawns.
+2204	Detectives tore your place apart looking for more stolen art.
+2205	Police dogs sniffed out a hidden room behind your closet.
+2206	I bailed on robbing {1} and ran.
+2207	You slipped back out of {1} without grabbing a single {2}.
+2208	You dropped everything and slipped out of {1} before anyone saw you.
+2209	Your Stolen Art
+2210	No stolen art
+2211	Pull off a heist to fill your stash
+2212	Fences pay more once a painting cools off
+2213	Heat drops every year you keep it hidden
+2214	Your {1} stolen diamond{2} in Assets
+2215	Sell {1} on the dark web from there
+2216	Estimated value
+2217	Stolen from
+2218	Sell on the dark web
+2219	Sell on the black market
+2220	Keep it hidden
+2221	This {1} is still hot. Every cop in the country is looking for it.
+2222	Who will you sell "{1}" to?{2}
+2223	count
+2224	counts
+2225	{1} {2} of trafficking stolen diamonds
+2226	{1} {2} of trafficking stolen art
+2227	I was arrested trying to sell a stolen {1}, "{2}". The police found {3} stolen {4} in my home.
+2228	Sting Operation!
+2229	{1} stolen diamond{2}
+2230	{1} stolen painting{2}
+2231	The police searched your home and found {1}{2}{3}. Every one is another count.
+2232	I was ripped off trying to sell a stolen {1}, "{2}".
+2233	"{1}" is gone and you got nothing.
+2234	on the dark web
+2235	on the black market
+2236	{1} paid {2} for "{3}".
+2237	Viktor the Fence
+2238	An old-school fence. Pays little, never asks questions.
+2239	An anonymous online buyer
+2240	Pays well in crypto. Could be anyone. Could be the FBI.
+2241	A reclusive billionaire collector
+2242	Pays a fortune for important pieces, but only meets in person.
+2243	A darknet diamond broker
+2244	Buys loose stones for Monero, no questions asked. Lowballs everyone.
+2245	An anonymous crypto buyer
+2246	Pays well in Bitcoin. Could be anyone. Could be the FBI.
+2247	A cartel-backed jeweler
+2248	Recuts stones so nobody can trace them, and pays a fortune for it.
+2249	The "buyer" flashed a badge. It was an FBI sting.
+2250	Interpol agents stormed the warehouse the second you unwrapped the canvas.
+2251	The collector's butler was an undercover detective.
+2252	The "buyer" on the dark web was an FBI agent the whole time.
+2253	The drop point was surrounded by undercover cops before you even parked.
+2254	The crypto wallet you were paid into belonged to the Secret Service.
+2255	The buyer took the painting at gunpoint and drove off.
+2256	The crypto payment never arrived, and neither did the painting.
+2257	You were handed a suitcase full of newspaper.
+2258	The buyer took the diamond at gunpoint and vanished.
+2259	The crypto payment never arrived, and neither did your diamond.
+2260	The "escrow" site went offline the second you shipped it.
+2261	trafficking stolen art
+2262	trafficking stolen diamonds
+2263	You're too young to pull off a jewel heist.
+2264	{1} & Sons Jewelers
+2265	{1} Diamond Exchange
+2266	The {1} Diamond Vault
+2267	Every jewelry store in town has your photo behind the counter. You're banned from all of them.
+2268	Walk in like a customer, lock yourself in a restroom stall and drill up into the air ducts. Find your way to the vault without the guards seeing you.
+2269	Five seconds after the vault opens, security gas floods the building and you have only seconds to get out. Get spotted and it's the police instead.
+2270	Which store will you hit?
+2271	Way in
+2272	Restroom ceiling vent
+2273	{1}s after the vault opens
+2274	Vault haul
+2275	Caught on camera
+2276	FBI Most Wanted if you get out
+2277	{1} banned you after you got caught there. Security would recognize you the second you walked in.
+2278	gray
+2279	null
+2280	logo
+2281	tabs
+2282	card
+2283	.ag-go, .ag-alt
+2284	ground
+2285	transparent
+2286	.ag-head img
+2287	load
+2288	freelife/sounds/login-music.wav
+2289	number
+2290	object
+2291	symbol
+2292	date
+2293	lives
+2294	spun
+2295	gone
+2296	How are you playing?
+2297	Play on PC
+2298	Play on Mobile
+2299	asking
+2300	button
+2301	Are you sure you want to play this mode?
+2302	The PC UI is still buggy and being worked on. You may often find bugs that make the game harder to play.
+2303	Loading your data...
+2304	You need an account to play Your Life.
+2305	Log in to load your lives and keep playing.
+2306	3-20 letters, numbers or underscores
+2307	At least 8 characters
+2308	Type the letters you see
+2309	© 2026 Free Life. All rights reserved.
+2310	Effective October 25, 2026
+2311	light
+2312	freelife/sounds/ui-exit.mp3
+2313	form
+2314	.ag-cap img
+2315	Couldn't load the captcha. Tap ↻ to try again.
+2316	.ag-cap button
+2317	Usernames are 3-20 letters, numbers or underscores.
+2318	Passwords must be at least 8 characters.
+2319	Enter your username and password.
+2320	Account created! Log in to start playing.
+2321	freelife/sounds/login.mp3
+2322	Cannot reach account server. Try again later.
+2323	The captcha is still loading. Tap ↻ if it doesn’t show up.
+2324	Type the letters from the picture.
+2325	input
+2326	1. Acceptance of Terms
+2327	These Terms of Service ("Terms") govern your access to and use of the YourLife game and website (the "Service"), operated by YourLife ("YourLife," "we," "us" or "our"). By creating an account, logging in or otherwise using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.
+2328	2. License to Use
+2329	Subject to these Terms, YourLife grants you a limited, personal, non-exclusive, non-transferable, revocable license to access and play the Service through a web browser for your own non-commercial entertainment. All rights not expressly granted to you are reserved.
+2330	3. Ownership and Copyright
+2331	The Service, including its original source code, software, design, text, graphics, user interface and other original content, is owned by Free Life and is protected by copyright and other intellectual property laws. © 2026 Free Life. All rights reserved.
+2332	YourLife is an independent project inspired by BitLife. It is not affiliated with, endorsed by or sponsored by Candywriter, LLC or BitLife. All third-party names and trademarks are the property of their respective owners and are used for identification only.
+2333	4. Prohibited Conduct
+2334	You agree not to, and not to help or allow anyone else to:
+2335	(e) interfere with, overload or disrupt the Service or its servers, or attempt to gain unauthorized access to any account or system.
+2336	You are responsible for keeping your username and password secure and for all activity under your account. YourLife may suspend or delete accounts that violate these Terms.
+2337	YourLife may suspend or end your access to the Service at any time, with or without notice, if you violate these Terms. Sections 3, 4, 7 and 8 survive termination.
+2338	7. Disclaimer of Warranties
+2339	8. Limitation of Liability
+2340	To the fullest extent permitted by law, YourLife will not be liable for any indirect, incidental, special or consequential damages, or for any loss of data or game progress, arising from your use of the Service.
+2341	Your use of the Service is also governed by the YourLife Privacy Policy.
+2342	10. Changes to These Terms
+2343	We may update these Terms from time to time. Changes take effect when posted, and the effective date above will be updated accordingly. Continued use of the Service after changes are posted constitutes acceptance of the revised Terms.
+2344	YourLife supports privacy over profit and fun over profit.
+2345	This Privacy Policy describes how YourLife ("YourLife," "we," "us" or "our") handles information in connection with your use of the YourLife game and website (the "Service"). By creating an account or using the Service, you acknowledge the practices described below.
+2346	2. Information We Collect
+2347	To create an account, YourLife collects only a username of your choosing and a password. Passwords are never stored in readable form; they are protected with Argon2id, a one-way cryptographic hash, and cannot be viewed by anyone, including us. Game progress you save to your account is stored with that account.
+2348	3. Information We Do Not Collect
+2349	YourLife does not log, record or store Internet Protocol ("IP") addresses. An IP address may be held briefly in temporary memory solely to limit abuse, such as repeated failed log-in attempts, and is never written to any log, database or disk.
+2350	YourLife does not collect, request or store email addresses, and does not log browser or device identifiers.
+2351	4. No Sale of Personal Information
+2352	YourLife does not and will never sell, rent, trade or otherwise disclose your personal information to any third party for money or any other valuable consideration.
+2353	The Service uses a single session cookie for the sole purpose of keeping you logged in. YourLife does not use advertising cookies, analytics trackers or third-party tracking technologies.
+2354	6. Third-Party Links
+2355	The Service may link to third-party communities such as Discord and Reddit. Those services are governed by their own privacy policies, and YourLife is not responsible for their practices.
+2356	7. Changes to This Policy
+2357	We may update this Privacy Policy from time to time. Changes take effect when posted, and the effective date above will be updated accordingly. Continued use of the Service after changes are posted constitutes acceptance of the revised policy.
+2358	Back to Game
+2359	Saving your data...
+2360	Couldn't save your data to your account, so you weren't logged out. Try again.
+2361	splash
+2362	penguin
+2363	BitLife Basketball Association
+2364	Los Angeles Lickers
+2365	Golden State Fighters
+2366	Los Angeles Snippers
+2367	New Orleans Pelicons
+2368	New York Knickers
+2369	Oklahoma City Thunderclaps
+2370	San Antonio Spurts
+2371	a sprained ankle
+2372	a jammed finger
+2373	a strained hamstring
+2374	a bruised knee
+2375	a stress fracture
+2376	a dislocated shoulder
+2377	a herniated disc
+2378	a torn Achilles tendon
+2379	basketball
+2380	scenario
+2381	tight
+2382	green
+2383	dismiss
+2384	team
+2385	span
+2386	The coach of the {1} team at your {2} has asked you to become captain of the team.
+2387	Agree to become captain
+2388	I became captain of the {1} at my {2}.
+2389	You are now the captain of the {1}!
+2390	I turned down the chance to be captain of the {1}.
+2391	Years on Team
+2392	Practice harder
+2393	I practiced harder with the {1}.
+2394	Running on empty
+2395	You began practicing harder with the {1}.
+2396	You practiced again, but you're already exhausted.
+2397	Quit the team
+2398	Are you sure you want to quit the {1}?
+2399	I quit the {1}.
+2400	A university scout is in the stands at tonight's {1} game.

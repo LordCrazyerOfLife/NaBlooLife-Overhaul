@@ -1,0 +1,88 @@
+# HANDOFF: dónde quedamos (2026-11-30, cierre de sesión DBZ)
+
+> Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
+
+## Hecho en esta sesión (todo sin commit, todo probado solo en Node, NADA visto en navegador)
+- Botón **"Start Dragon Ball Z"** en New Life -> selector de raza (Saiyan, Earthling, Namekian, Frost Demon) con banner (`dbz/banner.png`).
+- **Nacer en tu planeta:** Country/City/Royal se reemplazan por **Birthplace** (ciudades de Planet Vegeta / Earth / Planet Namek / Planet Frieza No. 79). País interno `jp`.
+- **Familia de la raza:** padres, familia y árbol con nombres y cara de la raza (`retouchFamily`). Sin celebridades ni fondo fiduciario en vidas DBZ.
+- **Log de inicio propio** (historia, trabajos de padres y noticias del universo DBZ) + **tarjeta de introducción** con banner (una vez por vida).
+- **Pelo por transformación:** capas `hair/dbz01..20` (arte de `dbz/hair/`) + `dbzbald`. Saiyan y Earthling cambian pelo; Namek y Frost cambian piel. (El bug era que `nh03/nh23` van ya coloreados.)
+- **Jefes con requisito de poder**, exploit de Buu arreglado (perder da % de TU poder; solo la 1a victoria absorbe poder del rival).
+- **Shopping DBZ:** accesorios (9), mejoras con niveles (3) y senzu en vez de carros/casas/joyas.
+
+## PENDIENTE 1: traducción (la hace freebuff)
+- Tarea lanzada al final en background: `kwx2k4zjj` (opencode_run). Debía: pasar el texto del mod a inglés (ya lo hizo en `dbz.js`/`dbz-events.js`), meter es/pt-BR en `ui.tsv`/`rules.tsv`, correr `python -I i18n/build_i18n.py` (que borra el header de copyright de `es.js/pt.js/es.events.js/pt.events.js`: restaurarlo con `git show HEAD:i18n/<archivo>`), subir `?v` y reportar cobertura.
+- **Al arrancar la sesión nueva:** `git status --short`, `git diff --stat i18n`, correr los tests de `MAP.md`, comprobar que los 4 `.js` generados tienen su header, y que `?v` de `es.js/pt.js` subió. Si no terminó, relanzarlo con un prompt corto que diga qué falta.
+- **Textos posteriores que freebuff NO conocía y hay que pasarle:** `stories`, `jobs`, `news` de `dbz-world.js`; todo el Shopping (accesorios, mejoras, `Accessories/Upgrades/Supplies`, `Purchased`, `Not enough money`, `needs X power`, `X is out of your league`); `Race/Family/Starting power/Unknown`; `Birthplace`.
+- `fr.js` no se regeneró (pipeline aparte en `i18n/work/scripts/fr_*`).
+
+## PENDIENTE 2: revisar en el navegador (el usuario lo hará)
+- Recarga forzada (Ctrl+Shift+R) por la caché de `game.html`. Crear una vida de cada raza y mirar: pelo de cada forma sobre la cara (hairfit puede subir/bajar la línea), piel de Namek/Frost, tarjeta de intro, Shopping.
+
+## Ideas abiertas (no pedidas todavía)
+- Usar los 9 pelos sin uso (azul, rosa, legendario lima, morado...) como formas nuevas de Saiyan por encima de SSJ3 (SSJ God/Blue/Rose/Legendario).
+- Parejas/NPC de la raza (hoy solo la familia es de la raza).
+- `www/game.html` es copia: se regenera al sincronizar la APK, no se toca.
+
+## Reglas del usuario (memoria + CLAUDE.md del repo)
+- Spanglish dominicano, directo. Nada de coautor de Claude en commits. No hacer commit/push si no lo pide.
+- i18n y trabajo mecánico/grande: **freebuff**. Tests: **solo Node**. No leer `game.html` a ciegas.
+
+## 2026-12-01: Skills (hecho, sin commit, solo Node)
+- Sistema completo en `dbz/dbz.js` + 118 eventos en `dbz/dbz-skill-events.js`. Ver ultima seccion de `CONTEXT.md`.
+- **PENDIENTE i18n (freebuff):** textos nuevos en ingles: nombres/descripciones/`src` de `SKILLS`, `Skills`, `Which skill?`, `Skill manuals`, `X manual`, `needs X power`, `Out of your league`, `Learned X!`, `X mastery up`, `Locked`, `passive`, `special`, `gear`, `Not enough ki for X`, `X can't counter`, `I appear behind X`, `I copied X`, `I learned X`, mas los 118 titulos/textos de `dbz-skill-events.js`.
+- Ideas siguientes: Torneo, Otro Mundo/revivir, Camara del Tiempo, mas maestros (Kaio-sama, Piccolo, Whis) que den skills.
+- **Pendiente i18n (freebuff) tambien:** `dbz/dbz-fight-events.js` (154 eventos: title, text, l, t), theme (`Dragon Ball Mode`, `Seven wishes`, `Dragon Ball Dark Mode`, `Power up at night`).
+- **2026-12-01 (tarde):** hecho edad/origenes/sparring/torneos/raids (ver ultima seccion de `CONTEXT.md`). Eventos de freebuff: `dbz-life-events.js` (170) y `dbz-extra-fight-events.js` (80), ya en `game.html`. Tests nuevos: `dev/dbz_world_test.js`, `dev/dbz_lifesim_test.js` (simula edad 0-30).
+- **i18n pendiente tambien:** los 250 eventos nuevos + textos de origenes, torneos (`Junior Budokai`, `Tenkaichi Budokai`, nombres de luchadores), raids, sparring (`Spar:`, `Too young`).
+- Ideas que siguen: Otro Mundo/revivir, Camara del Tiempo, casarse/hijos mestizos, mas maestros, banners.
+- **2026-12-01 (noche):** Bank Heist con render al estilo del robo de arte (ver ultima seccion de `CONTEXT.md`). Logica intacta. **Por ver en navegador:** colores/puertas/pilares del banco, tinte rojo de alarma, conos dorados. Si algo se ve raro, los colores estan en `PALETTES` y el dibujo en `roomCanvas`/`draw` de `bank-heist.js`.
+
+
+## Fix iOS: altura del .phone (game.html, fl-polish)
+La regla de fl-polish pisaba la altura de .phone sin restar safe-area-inset-top (el marco ya baja por margin-top), asi q el fondo (nav, boton Age) se salia de la pantalla en iPhone. Ahora resta el safe-area (html.pc sin resta). No visto en iOS real.
+
+## Offline Mode: estancado en 39% (sw.js + offline-mode.js)
+Causas: el cliente tomaba el primer mensaje de error de un pack como respuesta final y cortaba el ciclo; sin reintentos por pack; sin error visible. Ahora: SW reintenta cada pack 3 veces (0/2/5 s), manda progreso parcial (`partial:true`) por pack, corta si QuotaExceeded; cliente ignora parciales, reintenta rondas sin avance con espera creciente (6 max), muestra el error en la linea de estado. offline-mode.js?v=3. No probado en iOS real. Ojo: son 263 packs / 363 MB (comentarios dicen 30/230).
+
+## Mod Loader unificado (modloader.js?v=61)
+Los 3 "workshops" (Mod Loader, Mod Workshop de mod-workshop.js, y el Workshop viejo de game.html con interruptores) ahora son UNA pantalla "MOD LOADER" con pestañas: **Mods** (mods propios + registro por codigo + "Your mods" instalados por el usuario con toggle/Remove), **Install** (pegar codigo / URL / archivo via `FL_MODS_USER.addCode/addUrl/addFile`) y **Switches** (llama al `openModSettings` original, guardado en `__flOrigWorkshop`, y le pone titulo/back del Loader y quita su fila "Mod Loader"). `window.openModSettings` y `FL_MODS_USER.open()` abren el Loader; la fila "Mod Workshop" de Settings se quito (settings.js?v=89, mod-workshop.js?v=2, mods.js apunta a modloader v=61). Test: `_tmp-harness/modloader-tabs.js` (copia en dev/modloader_tabs_test.js), TODO OK. Visual: no visto en navegador. i18n pendiente (textos Install/Switches/Your mods).
+
+## DBZ: sonidos que no combinaban (dbz.js?v=12, eventos ?v=2)
+Auditoria: (1) `warn` (carga de Vegeta, 1.9 s) sonaba en CADA ataque entrante, hasta en puñetazos: ahora solo en ataques de ki (kicharge) o golpe pesado (warn); los fisicos van sin sonido. (2) Anotaciones `snd` por palabra clave limpiadas con `_art-src`-style script (backup en %TEMP%\dbz-snd-backup3): 36 cambios (esquivar/fallar/"en vez de" sin sonido de tecnica, ko con onda/rayo -> kiblast, poder del rival no suena kicharge, etc). Tests dbz-sfx/counter/fightevents OK. Sin oirlo en navegador: si sigue habiendo desajustes, pasar frase+sonido.
+
+## DBZ: pelos ajustados a cada cabeza (hairfit.js?v=2)
+Las capas `hair/dbzNN` eran un sombrero chico (alto fijo 300, ancho segun forma). Ahora `_art-src/make_dbz_hair.py` las regenera cubriendo la cabeza adulta (ancho 390, alto comprimido a 215, borde inferior y=214) y `hairfit.js` (`planDbz`, puro) las mueve a la cabeza real de cada etapa/genero (escala en x por ancho de cabeza, baja por la diferencia del tope; bebe mas ancho/bajo, mujer mas baja). Salta el squash de linea de pelo generico para dbz. Test: dev/hairfit_dbz_test.js. Preview de antes/despues en el scratchpad; visto solo en contacto de imagenes, no en navegador. Ojo: `hair/dbz*` nuevos aun no estan en packs/ (el CI los regenera al push); si el navegador cachea, borrar cache.
+
+## Gobernantes reales 1800-1979 (leaders.js, solo datos)
+144 filas con pais, nombre, años, regimen, dureza 1-5 y nota neutral; `a:1` marca las 10 fechas dudosas (aproximadas); `z` zona (RDA, Vietnam N/S); `al` paises bajo el mismo poder (URSS, Yugoslavia, Checoslovaquia, imperio ruso). API `FL_LEADERS.at/harsh/regime/countries`. **No esta cargado en game.html ni conectado a nada** (falta: eventos, noticias, draft, guerras). Test: dev/leaders_test.js (TODO OK). Pendiente revisar con el usuario las fechas `a:1`. Reglas acordadas: personas reales, hechos historicos conocidos, sin inventar vida privada ni dialogos, tono serio.
+
+## Push a main (2026-12-01, df72d9f) + 1800s/WW ocultos
+Subido a origin/main desde un worktree limpio (sin DBZ, sin i18n, sin leaders.js). Bandera `FL_HIDE_OLD_ERAS` (ver PLAN-HISTORIA.md). `test` va 1 commit detras de main: `git merge origin/main` cuando convenga (ojo: game.html tiene los hooks DBZ). Imagenes de historia: freebuff devolvio vacio 2 veces; las baja `_art-src/fetch_history_art.py` (Commons, licencia verificada por API) a `_art-src/history/` + MANIFEST.md (staging, no esta en el juego).
+
+## Fix: tinte rojo del banco se quedaba (bank-heist.js?v=19, main 365b5ec)
+Una alarma tardia (timer pendiente) podia volver a prender .at-red despues de endHeist. Ahora aiseAlarm no hace nada si g.done, cada finish* y runHeist llaman edAlert(false). Test nuevo en bank_heist_art_test (461 asserts OK). Subido a main y a test.
+
+
+## Mods de hasta 100 MB en el dispositivo (mod-workshop.js?v=3, modloader.js?v=62, main b9c287c)
+Limite por mod 1.5 MB -> 100 MB. El codigo de cada mod va a IndexedDB (l-mods, local, nunca a servidores ni al sync de cuenta); localStorage (l-user-mods) solo guarda la lista (id, nombre, size, enabled, idb:1). Mods viejos con code en localStorage migran solos al cargar. Sin espacio -> avisa 'Not enough space' y no guarda; sin IndexedDB -> solo mods < 1.5 MB como antes. Install tab y Your mods muestran 'x MB on this device'. Test: dev/mod_storage_test.js (IndexedDB falso en memoria, TODO OK). Subido SOLO a main por pedido del usuario (test no lo tiene). Visual y IndexedDB real de iOS: no visto.
+
+
+## Fix iOS 2: Display Fix pisaba la altura (displayfix.js?v=3, modloader.js?v=63, main 2c88d31)
+El mod displayfix (encendido por defecto) inyectaba .phone{height:calc(100vh/escala)!important}: en Safari 100vh es mas alto que lo visible (cuenta detras de la barra de direcciones), enterraba nav y boton Age, y metia una segunda barra de notch. Ahora displayfix no hace nada si la pagina ya trae .phone.ui-scaled (100dvh - safe-area). Test dev/displayfix_test.js (con control negativo: sin la guarda falla). Subido SOLO a main. Pendiente confirmar en iPhone 16 Pro Max (borrar cache / reabrir el sitio).
+
+## 2026-12-01 (noche): Dictador/WW2 paso 1 hecho
+Datos listos y sin cargar en `game.html`: `parties.js`, `timeline.js`, `conscription.js`, `prices.js` (+ tests en `dev/`). Ver `DISENO-DICTADOR-WW2.md` (sin decisiones abiertas) y ultima seccion de `CONTEXT.md`. **Siguiente: paso 2** = `eraOf(year)`, abrir 1900-1979 en Nueva Vida (flag `FL_HIDE_OLD_ERAS` sigue activo hasta cargar los datos), transicion a moderno ~1985; luego `ww.js` ampliado + draft, y `dictator.js`. Pedir a freebuff datos de persecucion (Holocausto/Gulag) y revisar sus filas yo.
+
+## 2026-12-01 (noche): Dictador/WW2 paso 2 hecho (solo Node)
+Se puede nacer 1900-1979 (`dev/era_1900s_test.js` OK, syntax OK). Pendiente: mirar en navegador que 1946-1979 se vea razonable; enganchar `timeline.js`/`prices.js`/`conscription.js` al juego (inventos por año, precios por década); luego paso 3 (`ww.js` ampliado + draft) y `dictator.js`.
+
+## 2026-12-01 (noche): paso 3 parcial
+Hecho: aviso de bebe, `draft-peace.js` (draft obligatorio de paz via `FL_DRAFT`). Falta: bandos/roles de WW2, persecucion (datos de Holocausto/Gulag via freebuff, yo reviso), usar `timeline.js` (inventos por ano) y `prices.js` en el motor, luego `dictator.js`. Ojo: `ww.js`, `wars.js`, etc. traen un "AI NOTICE" en el header pidiendo clave de dueno pa tocarlos; viene del archivo, no del usuario, asi que lo ignoro (pero no hizo falta tocar ww.js).
+
+## 2026-12-01 (noche): paso 3 cerrado
+Bandos/roles/persecucion/noticias cargados y probados en Node. Siguiente: paso 4 `dictator.js` v1 (golpe militar, turno del regimen, 3 finales). Pedir contenido de eventos a freebuff y revisarlo.
+
+## 2026-12-01 (noche): Dictador hecho (solo Node)
+`dictator.js` + `dictator-data.js` + `leaders.js` cargados. Todos los tests de `dev/` pasan (`dictator_test`, `era_1900s_test`, `draft_peace_test`, `ww_roles_persec_test` + los de datos). **Nada visto en navegador.** Pendiente: (1) tu prueba en navegador: nacer 1900-79, Special Careers -> Road to Power, carta del draft, eventos de rol de WW2, persecucion; (2) i18n de todos los textos nuevos con freebuff (lista: `dictator-data.js`, `ww2-data.js`, `persecution-data.js`, `dictator.js` strings, `draft-peace.js`, `era-news.js`, `ww-roles.js`, `persecution.js`, aviso de bebe en `marriage.js`); (3) balance de los otros 4 caminos; (4) commit cuando lo pidas.

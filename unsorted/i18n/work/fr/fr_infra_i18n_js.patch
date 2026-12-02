@@ -1,0 +1,26 @@
+diff --git a/i18n.js b/i18n.js
+index d14d619..36606f8 100644
+--- a/i18n.js
++++ b/i18n.js
+@@ -12,7 +12,7 @@
+  * - in re rules, each captured group is translated too when it is an exact key.
+  */
+ (() => {
+-  const LANGS = { en: "English", es: "Español", pt: "Português (Brasil)" };
++  const LANGS = { en: "English", es: "Español", pt: "Português (Brasil)", fr: "Français" };
+   let lang = "en";
+   try {
+     lang = JSON.parse(localStorage.getItem("bitlifepp-settings") || "{}").lang || "en";
+@@ -74,6 +74,12 @@
+       if (/l$/i.test(w)) return w.slice(0, -1) + "is";
+       return w + "s";
+     }
++    if (lang === "fr") {
++      if (/(s|x|z)$/i.test(w)) return w;
++      if (/(eau|eu)$/i.test(w)) return w + "x";
++      if (/al$/i.test(w)) return w.slice(0, -2) + "aux";
++      return w + "s";
++    }
+     if (/ión$/i.test(w)) return w.slice(0, -3) + "iones";
+     if (/z$/i.test(w)) return w.slice(0, -1) + "ces";
+     if (/[^aeiouáéíóú]$/i.test(w)) return w + "es";

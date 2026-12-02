@@ -1,0 +1,585 @@
+use strict
+Event title: choice
+re\b/gi, "I
+ve\b/gi, "I
+ll\b/gi, "I
+Premier League
+Champions League
+Manchester City
+Aston Villa
+Crystal Palace
+Nottingham Forest
+Leeds United
+Hull City
+Coventry City
+Birmingham City
+Blackburn Rovers
+Sheffield United
+Norwich City
+West Bromwich Albion
+Stoke City
+Swansea City
+Preston North End
+Bristol City
+Real Zaragoza
+Sporting Gijón
+Racing Santander
+Deportivo La Coruña
+Real Oviedo
+UD Las Palmas
+Granada CF
+Cádiz CF
+Levante UD
+Hamburger SV
+Schalke 04
+Hertha BSC
+Werder Bremen
+1. FC Köln
+Fortuna Düsseldorf
+Hannover 96
+Karlsruher SC
+Greuther Fürth
+Czech Republic
+United States
+Costa Rica
+El Salvador
+Unknown FC
+The rabona does not come off, but the coach likes that you tried. 'Keep that bravery, fix the timing,' he says.
+Your speech is not your best, but the room respects that you stood up. It gets better next time.
+The exercises do not help much this time. Progress is slow, but the physio adjusts your plan.
+The keeper reads it and takes the ball off your toe. It was a bold try.
+You take the first and miss. The team loses the shootout, and your teammates hug you anyway.
+Not this time
+Elite academy
+Foreign elite academy
+Trial failed
+Chance you had
+Your name is on every academy list. The big clubs want to sign you before someone else does. This is the meeting that decides your life.
+Your name is on the academy lists. A club wants to sign you before someone else does. This is the meeting that decides your life.
+European Championship
+Copa América
+Gold Cup
+Erling Haaland
+Phil Foden
+Bernardo Silva
+Rúben Dias
+Joško Gvardiol
+Bruno Fernandes
+Kobbie Mainoo
+Lisandro Martínez
+André Onana
+Rasmus Højlund
+Mason Mount
+Mohamed Salah
+Virgil van Dijk
+Dominik Szoboszlai
+Alexis Mac Allister
+Luis Díaz
+Bukayo Saka
+Martin Ødegaard
+Declan Rice
+William Saliba
+Gabriel Magalhães
+Kai Havertz
+Cole Palmer
+Enzo Fernández
+Moisés Caicedo
+Reece James
+Nicolas Jackson
+Marc Cucurella
+Kylian Mbappé
+Vinícius Júnior
+Jude Bellingham
+Thibaut Courtois
+Federico Valverde
+Lamine Yamal
+Robert Lewandowski
+Marc-André ter Stegen
+Antoine Griezmann
+Julián Álvarez
+Jan Oblak
+Samuel Lino
+José María Giménez
+Harry Kane
+Jamal Musiala
+Joshua Kimmich
+Manuel Neuer
+Leroy Sané
+Alphonso Davies
+Julian Brandt
+Karim Adeyemi
+Gregor Kobel
+Serhou Guirassy
+Nico Schlotterbeck
+Marcel Sabitzer
+Ousmane Dembélé
+Gianluigi Donnarumma
+Achraf Hakimi
+Khvicha Kvaratskhelia
+Lautaro Martínez
+Nicolò Barella
+Alessandro Bastoni
+Yann Sommer
+Marcus Thuram
+Hakan Çalhanoğlu
+Rafael Leão
+Mike Maignan
+Theo Hernández
+Christian Pulisic
+Tijjani Reijnders
+Fikayo Tomori
+Dušan Vlahović
+Kenan Yıldız
+Gleison Bremer
+Michele Di Gregorio
+Manuel Locatelli
+Andrea Cambiaso
+Romelu Lukaku
+Giovanni Di Lorenzo
+Alex Meret
+André-Frank Zambo Anguissa
+Alessandro Buongiorno
+Matteo Politano
+Ángel Di María
+Nicolás Otamendi
+Anatoliy Trubin
+Fredrik Aursnes
+Vangelis Pavlidis
+Viktor Gyökeres
+Pedro Gonçalves
+Morten Hjulmand
+Gonçalo Inácio
+Rui Silva
+Jordan Henderson
+Kenneth Taylor
+Jorrel Hato
+Remko Pasveer
+Bertrand Traoré
+Kopa Trophy
+Yashin Trophy
+Rival FC
+[futbol] step
+He trusts you
+On thin ice
+Frozen out
+They want you
+They want you gone
+.fb-tabs button
+10px 14px
+I was cut from my school football team and gave up on it for now.
+Cut from the team
+The coach reads the list out loud and your name is not on it. 'Not ready yet,' he says. 'Work on it.'
+Second tryout, same result. The coach shakes his head and points at the door.
+Your skill
+Train hard and try again
+Give up for now
+[futbol] special menu
+[futbol] resume
+[futbol] yearTick
+reduce motion
+.notice-wrap, .jcw, .bj-result, #ev, .jm
+.notice, .jcw, .bj-result
+color .2s
+Man claims to have found the world's largest potato, refuses to share
+Town votes to rename itself after a beloved goat
+Viral video of a dog driving a golf cart breaks the internet
+Scientists confirm: pigeons are not on strike
+Restaurant serves a 4 kg burrito, nobody finishes it
+Heatwave leaves millions asking: who turned the sun up?
+A giant inflatable duck escapes from a harbor
+Study finds people still do not read terms and conditions
+Global shortage of socks reported, cause unknown
+Local cat elected honorary mayor for the third time
+Mysterious 'Wednesday' meme takes over social media
+Weather forecasters apologize for the fourth time this week
+New phone sells out in 12 minutes
+App that turns your photos into oil paintings tops the charts
+Airline cancels hundreds of flights after software glitch
+Electric car maker announces a car that is 'definitely not a toaster'
+Streaming service raises prices again, subscribers sigh
+Robot vacuum company recalls vacuum that learned to flee
+Storm hits the coast, thousands told to stay home
+Two countries sign a new trade deal after a very long dinner
+Heavy rains break a decade-old record
+Rare comet visible to the naked eye this weekend
+City opens the world's tallest slide
+Airports brace for the busiest holiday weekend in years
+Marathon runner finishes while dressed as a banana, sets record
+.phone > .profile
+World news
+What is happening out there. None of it is about you, probably.
+Did you eat today? I made too much food again.
+I saw something online and thought of you. Call me when you can.
+Your dad says hi. He will not say it to you himself.
+Are you wearing a jacket? It is cold where I am.
+I am so proud of you. That is all. Bye.
+Car is making that noise again. Anyway, how are you?
+Saw your name somewhere. Proud of you, kid.
+Remember the fishing trip? I found the photos.
+Mom told me something about you. I need the full story.
+I just beat you at that old game. Rematch?
+Can you lend me some money? Kidding. Mostly.
+Remember when we hid from dad in the garage? I miss that.
+Hey. I know I should not text. How have you been?
+I just saw our song. Thought about you. Sorry.
+Do you still have my hoodie?
+I heard you are doing well. I am happy for you. Really.
+Dinner tonight? I will cook. You do not have to do anything.
+Thinking about you. That is the whole message.
+Do not forget we have that thing on Saturday.
+Just wanted to say thanks for being you.
+Dude, you will not believe what happened to me today.
+We should hang out. It has been forever.
+Remember that old inside joke? It is still the funniest thing ever.
+Are you free this weekend? I have a bad idea.
+Got a call about you. Interesting people. Call me.
+Sponsors are asking about you. Keep playing like that.
+Do not post anything dumb this week. I mean it.
+A club's scouts were asking about you. Quietly. Keep it between us.
+Your agent
+Reply politely
+Reply warmly
+Leave it on read
+Block them
+Make plans
+[juice-plus] loaded
+Fennec Fox
+Bengal Tiger
+Panda Bear
+Grizzly Bear
+Black Panther
+Komodo Dragon
+A Disgraced Name
+Your family's name carries a scandal you didn't choose. People assume the worst of you before you've said a word.
+People Are Scared of You
+Word's gotten around about what you're capable of, and you're not hiding it well. The police have started actively hunting you down.
+A Ghost in the Dark
+Something changed in me this year. I'm not entirely human anymore.
+your latest crime
+Keep a low profile, or don't
+Disgraced Name
+[melon] crime screen
+[melon] loaded
+Effexor XR
+Wellbutrin XL
+crime screen
+[mental-health] loaded
+.jm-x, #jmX, #jcX, .ev .jm-x, [data-close]
+#sBack, .circ
+.ev, .jm
+[mobile-fix] loaded
+Game-style Bars and Font
+Draws the bars of the new mods (zoo, NBA, football job, mental health) like the game's own stat bars, and uses the game's font for the ticker, messages and tooltips.
+Event Juice
+NBA Career
+Crime Extras
+Turns on the Crime rows the game never finished: Train Robbery (cargo, approach, crew, scouting, the feds), Street Racing (needs a car, four tiers, crashes and police chases), Illegal Betting (fights, dice, poker, bookie, loan shark) and Trespassing (urban exploring, rooftops, the zoo after hours, a military base).
+Family Genetics
+Skin tones stay coherent in a family: parents, siblings, grandparents, aunts and cousins get a tone next to yours, and your own children can no longer come out a color that neither you nor your partner could pass on.
+Stat Sound Fix
+Fixes the stat-up and stat-down sounds playing the wrong way: a good result that also costs a little Health or Looks no longer plays the bad sound. The sound now follows Happiness first.
+Fame Bar
+Adds a Fame bar under Looks on the main screen. It follows the highest fame of any of your careers (football, NBA, zoo...) and stays out of the way when the game already shows its own Fame bar.
+Mobile Fixes
+Juice Plus
+Vibration on arrests, big wins and death (Android/APK), money that rolls up or down with a coin sound, confetti on jackpots, titles and weddings, a world-news ticker under the top bar (tap it to read the headlines), and text messages from your mom, your ex, your partner, friends, siblings or your agent between years.
+Easier Life
+Happiness, Health and mental-health stress recover a little every birthday so you are not fighting the bars forever. Works with the Mental Health mod, which is also gentler now.
+A zoo career from volunteer to director: care for named animals, run shows, breed viral babies, and handle escapes, bites, a child in the gorilla enclosure, activists and inspections. Dark side: animal trafficking, a private big-cat collection and budget cuts. Also exotic pets at home, plus your own zoo: Assets, Zoo. Buy every species (with its art), build enclosures, set staff and tickets, breed viral babies. The career is in Occupation, Special Careers.
+[modloader] failed to load
+Mod Loader Enable or disable installed mods
+[modloader] menu
+Point Guard
+Shooting Guard
+Small Forward
+Power Forward
+Apex Kicks
+Volt Athletics
+Hardwood Co.
+a sprained ankle
+a jammed finger
+a bruised knee
+a strained hamstring
+a concussion
+a broken hand
+a stress fracture
+a dislocated shoulder
+a torn meniscus
+a torn ACL
+a torn Achilles
+North Carolina
+Michigan State
+Two-way Player
+NBA Player
+You cannot start from prison.
+It is too late to start a playing career.
+Pick your position. From here it is high school, college, the draft and, if you are good enough, the league.
+I decided to chase an NBA career.
+Varsity tryouts
+College offers
+Several programs have been watching you all season.
+A couple of schools want you.
+Not many scouts came to your games. A community college is your only offer.
+Your pull
+Summer league
+No college, no draft. You pay your own way to a summer league tryout. A few teams are watching.
+Your overall
+Go for it
+Two-way deal
+Two-way contract
+No offers
+Nobody called. The dream ends here, for now.
+I went undrafted in the NBA draft.
+Draft night
+Sixty names are called and yours is not one of them. Your phone is still quiet.
+Sign a two-way deal after the draft
+No team picked up your contract. It is over.
+Play overseas (retire from the NBA dream)
+Rookie scale
+Second-round deal
+McDonald's All-American
+State champions
+NCAA champions
+Draft hype
+Declare for the draft?
+Stay in school
+All-Star MVP
+All-NBA First Team
+All-NBA Second Team
+All-NBA Third Team
+Defensive Player of the Year
+All-Defensive Team
+Scoring Champion
+Rookie of the Year
+Sixth Man of the Year
+NBA Champion
+Finals MVP
+The team missed the playoffs.
+Sneaker deal
+Your contract expires and nobody calls. The league has moved on.
+My NBA career ended when no team offered me a contract.
+Free agency
+Free agent deal
+Demand to stay (risky)
+The front office backs down. You stay.
+Traded anyway
+They did it anyway, and word got around that you are difficult.
+Hall of Fame
+A legendary career. Your jersey goes to the rafters and your bust to Springfield.
+The game gave you a lot. Time for what comes next.
+Career points per game
+Legacy score
+TV offer
+A network offers you a seat on the studio panel.
+Sports Analyst
+Sports Network
+The end of the road
+You walk away from the league. You cannot come back.
+a teammate
+a bad injury
+Your agent calls
+Your agent says another agency wants to sign you and promises bigger deals.
+Switch agents
+The new agent finds you a few small deals.
+Stay loyal
+You stay put. The old agent works harder for you.
+Words with the coach
+You clear the air. He respects it.
+He takes it as an attack.
+Say it to the media
+The fans take your side.
+The coach is livid and so is the front office.
+Swallow it
+You keep it inside.
+Trash talk
+Answer on the court
+He torches you and you hear about it.
+You stay quiet.
+Charity game
+A kids' hospital asks you to host a charity game.
+Host it and donate
+The kids remember it forever, and so do you.
+Send a signed jersey
+A nice gesture, nothing more.
+Dunk contest
+A perfect fifty. The arena erupts.
+You bang it off the rim and hurt your wrist.
+You rest.
+A wild night
+Teammates invite you out the night before a big game.
+A great night and no consequences.
+You sleep early and feel it.
+Buzzer beater
+Bang! The crowd goes wild.
+It rattles out. You are crushed.
+Pass to the open man
+The pass works. Everyone shares the win.
+He misses. You take the blame anyway.
+A rough tweet from your past surfaces and it is trending.
+Apologize publicly
+People forgive you.
+The apology makes things worse.
+Say nothing
+It blows over.
+It lingers all week.
+A veteran takes you under his wing
+Listen and learn
+Everything you pick up is worth it.
+Do it your way
+You do alright.
+A bad call
+A terrible foul call gives the other team the win.
+Scream at the ref
+He ignores you.
+You cool off in the tunnel.
+Signature shoe
+A brand wants to design a signature shoe with you.
+Co-design it
+The shoe sells out in a weekend.
+You say no.
+You bring home the gold.
+A hard bronze and a sore back.
+Rest your body
+A quiet summer.
+A shooting slump
+Extra gym hours
+It pays off. The shot comes back.
+You burn yourself out.
+See the team psychologist
+You talk, you breathe, you move on.
+A fan at the airport
+A kid runs up in the airport, almost crying, and asks for a photo.
+Stop and chat
+You make his year.
+Keep walking
+A phone catches it.
+Summer workouts
+A famous trainer opens a spot for you at his camp.
+Pay for the camp
+You come back sharper.
+A decent camp, nothing special.
+Work out at home
+A solid summer.
+The press room
+A reporter asks about your team's playoff chances.
+Be honest
+A mature answer.
+Your honesty hurts feelings in the locker room.
+Stay on script
+Nobody remembers it.
+Family needs help
+A relative asks you for money to cover an emergency.
+Help out
+Family is family.
+It gets awkward.
+Late-night session
+Shoot until dawn
+The reps pay off.
+You take care of yourself.
+Teammates organize a poker night
+The stakes are higher than you thought.
+You clean the table.
+You lose a lot of money.
+You stay out of it.
+A scout is watching
+A scout from the league is in the stands tonight.
+Go for the highlights
+You throw down a poster dunk.
+A clean, smart game.
+Recruiting letters
+Letters from big programs fill your mailbox.
+Answer all of them
+Coaches start calling your parents.
+Focus on school
+Your grades stay safe.
+NIL deal
+A local company offers you money to be their ambassador.
+Easy money.
+You keep your head on the court.
+Tempers flare
+A scuffle breaks out on the court and you are right in the middle of it.
+Step in to calm it
+You break it up.
+Throw a punch
+Nobody sees it.
+Suspended for two games and fined.
+Contract extension
+Extend (+2 yrs)
+Wait for free agency
+You bet on yourself.
+No improved offer later.
+It did not go your way.
+: n.stage === "college" ?
+Coach trust
+Team roster
+League standings
+Wins, conference and your seed
+Contract and money
+Trophy case
+Hang it up
+Your last career
+Start an NBA career
+A career worth remembering.
+Rest and recovery
+No sessions left
+A full week of recovery.
+No seasons yet.
+Nothing yet.
+[nba] loaded
+Tiger King
+Grizzly bear
+Kodiak bear
+Cinnamon bear
+Russet bear
+American bear
+Banana ball python
+Black rat snake
+Blue krait
+Forest cobra
+Green snake
+Milk snake
+Wild Acres
+Normal staff
+Cheap tickets
+Normal tickets
+Premium tickets
+Go in yourself
+You did it
+It bit you
+Inspection passed
+Inspection failed
+A sponsor calls
+Decline, keep it wild
+Activists at the gate
+A group is protesting the animals in captivity. The cameras are already there.
+Invite them in for a tour
+Zoo closed
+Open your own zoo
+Buy the land, build enclosures and fill them with animals. Staff, ticket prices, shows and breeding decide if it prints money or bleeds it.
+Cost (land + savanna enclosure)
+I opened my own zoo.
+The gates open next season. Buy some animals first.
+Buy animals
+Your animals
+Running the zoo
+Ticket price
+Vet clinic
+Built · animals recover faster
+Rename the zoo
+Sell the zoo
+Name your zoo
+Sell the zoo?
+I sold my zoo.
+Enclosure full
+No animals yet. Buy some.
+Already today
+Quality time
+Breeding program running
+The program costs more than you have.
+Needs a second adult for breeding
+Your own zoo
+Purchase a zoo
+[zoo] loaded
+higher is better
+"Avenir Next","Mulish","Nunito",system-ui,sans-serif
+[ui-bars] loaded

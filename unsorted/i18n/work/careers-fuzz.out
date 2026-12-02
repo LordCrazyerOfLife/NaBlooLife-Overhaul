@@ -1,0 +1,30 @@
+Careers monkey test: 10 lives x 25 years each (random clicks + age ups)
+
+career        loaded  entered  clean-lives  with-errors  distinct-errors
+actor         yes       100%         20%         80%           3
+cartel        yes       100%        100%          0%           0
+fighter       yes       100%        100%          0%           0
+mafia         yes       100%        100%          0%           0
+musician      yes       100%        100%          0%           0
+politician    yes       100%        100%          0%           0
+futbol        yes       100%        100%          0%           0
+nba           yes       100%        100%          0%           0
+gang          yes       100%        100%          0%           0
+chess         yes       100%        100%          0%           0
+drift         yes       100%        100%          0%           0
+director      yes       100%        100%          0%           0
+zoo           yes       100%        100%          0%           0
+business      yes       100%        100%          0%           0
+racer         yes       100%        100%          0%           0
+judge         yes       100%        100%          0%           0
+artist        yes       100%        100%          0%           0
+
+stubbed globals (provided by game.html in the real game, invented by the harness): CARD_X, CHARGES, LAST, MB_DO, MB_LIST, SND, X_RED, ageBtnEl, any, barCol, ev, evWrap, localPrice, randomLook, socSelCard, uname
+
+== actor
+      4x in 4 lives  NaN/Infinity in state.acting.films.0.boxS
+            at runCareer (\i18n\work\scripts\careers-fuzz.js:227:91) |     at Object.<anonymous> (\i18n\work\scripts\careers-fuzz.js:243:13)
+      3x in 3 lives  NaN/Infinity in state.acting.films.0.boxS, state.acting.films.0.boxOffice
+            at runCareer (\i18n\work\scripts\careers-fuzz.js:227:91) |     at Object.<anonymous> (\i18n\work\scripts\careers-fuzz.js:243:13)
+      1x in 1 lives  NaN/Infinity in state.acting.films.0.boxS, state.acting.films.0.boxOffice, state.acting.films.1.boxS
+            at runCareer (\i18n\work\scripts\careers-fuzz.js:227:91) |     at Object.<anonymous> (\i18n\work\scripts\careers-fuzz.js:243:13)

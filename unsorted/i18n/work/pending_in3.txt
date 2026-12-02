@@ -1,0 +1,100 @@
+Antique Peddler
+Old things with a story. Some of it is true.
+Arms Dealer
+Blades and pieces, no questions and no receipts.
+Art Thief
+Museum pieces that were never supposed to leave.
+Jewel Fencer
+Watches, chains and bags with a very flexible past.
+Black Lacquer Katana
+Oni Samurai Mask
+Knight's Helmet
+Marble Roman Bust
+Gilded Dragon Pistol
+Dragon Nunchucks
+Gold Dragon Katana
+Galaxy Karambit
+Diamond Pistol
+Royal Crown
+Pharaoh's Death Mask
+Diamond Crown
+Golden Dragon Statue
+Rolex Submariner, Black Dial
+Rolex Submariner, Steel
+Royal Oak, Diamond Set
+Royal Oak, Steel
+Patek Philippe Nautilus, Gold
+Scorpion Signet Ring
+Louis Vuitton Duffel, Monogram
+Louis Vuitton Duffel, Eclipse
+Black Market
+Nothing left Come back next year.
+Deal done
+It changes hands in a parking garage. Nobody says a word.
+He gives in
+The dealer grumbles, then knocks something off the price.
+The dealer takes the piece back. It is not for sale to you anymore.
+No discount
+He does not like being pushed. The price stays.
+The dealer swears it is the real thing. He would say that either way.
+Nothing yet Buy something from a dealer.
+An appraiser told me my black market purchase was a fake.
+It is a fake
+The expert smiles politely. It is a convincing copy, and worth almost nothing.
+It is real
+The appraiser confirms the real thing. Keep it somewhere safe.
+The fence's offer
+He looks it over twice and names a number.
+He laughs, then names a number. It is lower than you hoped.
+You paid
+Illegal to own, and you know it.
+Stolen, smuggled or both. You know it.
+Not appraised
+The police raided my house and took everything I bought on the black market.
+possession of stolen property
+Officers show up with a warrant. They have been told what you keep in the house.
+Items at risk
+Bribe the officers
+They look away
+The officers find nothing worth writing down.
+Wrong cop
+One of them was not for sale. They take it all.
+Thrown out
+Your lawyer finds a hole in the warrant. The case dies in court.
+It sticks
+The warrant holds. They take everything.
+[blackmarket] loaded
+Dealers
+You
+Your collection
+For sale
+Price
+Attitude
+Bank
+Status
+Worth
+Unknown
+Fake
+Authentic
+Friendly
+Neutral
+Cold
+Hostile
+Buy it
+Haggle
+Walk away
+Get it appraised
+Sell to a fence
+Take the money
+Keep it
+Back
+Offer
+Value
+Bribe
+Lawyer
+Police raid
+Call your lawyer
+Hand it over
+Nothing left
+Nothing yet
+Insulted

@@ -1,0 +1,400 @@
+42801	Just push through it
+42802	Go for a walk and write in my journal
+42803	Will you keep taking your medication at home?
+42804	Yes, every day
+42805	No, I don't need it
+42806	Who can you reach out to for support?
+42807	My family and my doctor
+42808	No one
+42809	A friend, maybe
+42810	Do you ever hear or see things other people don't?
+42811	Not anymore
+42812	Sometimes, but I know they're not real
+42813	All the time, and they're real
+42814	How do you get along with the other patients?
+42815	Pretty well, I made a friend
+42816	I keep to myself
+42817	I can't stand any of them
+42818	What's your plan for continuing treatment outside?
+42819	Weekly therapy and a check-in with my doctor
+42820	I'll figure it out
+42821	Maybe therapy once in a while
+42822	If someone upsets you, what do you do?
+42823	Take a breath and walk away
+42824	Yell until they stop
+42825	Stew on it for a while
+42826	Do you feel safe going home?
+42827	Yes, I do
+42828	What have you learned about yourself here?
+42829	That asking for help isn't weakness
+42830	That I'm stronger than I thought
+42831	What would you tell a new patient on their first day?
+42832	Question {1} of 5
+42833	Your year is up. Before they can release you, the review board needs to evaluate you.
+42834	You asked for an evaluation. Dr.
+42835	and two staff members sit across from you.
+42836	They cleared me to go home.
+42837	They said I wasn't ready yet.
+42838	I had a psychiatric evaluation at {1}. {2}
+42839	The review board cleared you for discharge.
+42840	Your year is over.
+42841	You're going home after {1} weeks.
+42842	Cleared for release
+42843	Not ready yet
+42844	The review board decided you need more time. Your stay was extended by 10 weeks.
+42845	You said all the right things, but Dr. {1} said your symptoms are still too severe. You can ask again in about 10 weeks.
+42846	Dr. {1} said you're making progress, but you're not ready. You can ask again in about 10 weeks.
+42847	I escaped from {1} after {2} weeks.
+42848	Honestly, the place made things worse.
+42849	You leave in a much better place than when you came in.
+42850	You're not sure if it helped, but you got through it.
+42851	Europe, Africa and the Pacific
+42852	the Axis powers
+42853	The largest war in history. Entire countries are mobilized, cities are bombed, and millions of soldiers are fighting on fronts across Europe, North Africa and the Pacific.
+42854	Infantry in a frontline division
+42855	UN forces and South Korea
+42856	North Korean and Chinese forces
+42857	North Korea invaded the South, and a UN coalition is pushing back up the peninsula through brutal winters and mountain fighting.
+42858	Infantry with a UN command unit
+42859	the Viet Cong and the North Vietnamese Army
+42860	Jungle patrols, helicopter assaults and ambushes. The war is getting more unpopular at home every year.
+42861	Rifleman on search-and-destroy patrols
+42862	Street patrols, checkpoints and the constant threat of bombs and snipers during the Troubles.
+42863	Patrolling city streets
+42864	The Soviet Army is fighting guerrillas in the mountains of Afghanistan. Convoys get ambushed in narrow passes almost every week.
+42865	Motorized rifle troops
+42866	the Iran-Iraq border
+42867	the Iraqi army
+42868	the Iranian army
+42869	Trench warfare, human-wave attacks and chemical weapons along the border. It has dragged on for years.
+42870	Frontline infantry
+42871	the Falkland Islands
+42872	Argentine forces
+42873	British forces
+42874	A short, fierce war over a group of cold, windswept islands in the South Atlantic.
+42875	Infantry landing on the islands
+42876	Invasion of Grenada
+42877	Operation Urgent Fury
+42878	Grenadian and Cuban forces
+42879	A fast invasion of a small Caribbean island after a coup.
+42880	Airborne infantry
+42881	Invasion of Panama
+42882	Operation Just Cause
+42883	Noriega's Panama Defense Forces
+42884	A night invasion to remove dictator Manuel Noriega.
+42885	Infantry in Panama City
+42886	Kuwait and Iraq
+42887	Opération Daguet
+42888	Saddam Hussein's Iraqi army
+42889	Iraq invaded Kuwait. A huge coalition is massing in the Saudi desert for an air campaign and a lightning ground war.
+42890	Armored infantry in the desert
+42891	Somalia intervention
+42892	Operation Restore Hope
+42893	Famine relief turned into street fighting with militias in Mogadishu.
+42894	Escorting food convoys through Mogadishu
+42895	Bosnia peacekeeping
+42896	Bosnia and Herzegovina
+42897	Operation Joint Endeavor
+42898	tensions between armed factions
+42899	NATO peacekeepers enforce the Dayton peace deal. Minefields are everywhere and the ceasefire is fragile.
+42900	Peacekeeping patrols
+42901	First Chechen War
+42902	Chechen separatists
+42903	Brutal urban fighting in the ruins of Grozny.
+42904	Second Chechen War
+42905	Chechen insurgents
+42906	Counter-insurgency in the mountains and villages of Chechnya.
+42907	Pakistani forces
+42908	the Indian Army
+42909	Fighting for mountain peaks at freezing altitudes along the Line of Control.
+42910	After the 1999 NATO air campaign, KFOR peacekeepers keep the peace between communities in Kosovo.
+42911	War in Afghanistan
+42912	Opération Pamir
+42913	the Taliban and al-Qaeda
+42914	After 9/11, coalition forces are fighting the Taliban across Afghanistan. Roadside bombs (IEDs) are the biggest killer.
+42915	Patrolling from a forward operating base
+42916	The combat mission is over. You train and advise Afghan forces, but insider attacks and Taliban offensives are still a danger.
+42917	Training and advising Afghan forces
+42918	Multi-National Force – Iraq
+42919	insurgents and militias
+42920	Saddam Hussein is gone, but a violent insurgency has taken over. Convoys, checkpoints and house-to-house raids in cities like Fallujah and Baghdad.
+42921	Convoy security and urban patrols
+42922	the Russian army
+42923	the Georgian army
+42924	A five-day war over South Ossetia.
+42925	Mechanized infantry
+42926	A 34-day war against Hezbollah fighters dug into villages in southern Lebanon.
+42927	Infantry in southern Lebanon
+42928	the Gaza Strip
+42929	Operation Cast Lead
+42930	A ground operation into Gaza.
+42931	Operation Protective Edge
+42932	A seven-week war in Gaza, with fighting around Hamas tunnels.
+42933	Operation Swords of Iron
+42934	After the October 7 attack, Israel launched a long ground war in Gaza.
+42935	Libya intervention
+42936	Operation Odyssey Dawn
+42937	Opération Harmattan
+42938	Operation Unified Protector
+42939	Gaddafi's forces
+42940	A NATO air and naval campaign to protect civilians during the Libyan civil war.
+42941	Air and naval support crew
+42942	Mali and the Sahel
+42943	Opération Barkhane
+42944	Desert patrols across the Sahel hunting jihadist groups.
+42945	Desert patrols
+42946	War against ISIS
+42947	Iraq and Syria
+42948	Opération Chammal
+42949	The coalition is fighting ISIS with airstrikes and supporting Iraqi and Kurdish forces retaking cities like Mosul and Raqqa.
+42950	Advising and supporting local forces
+42951	Yemen intervention
+42952	A Saudi-led coalition fighting the Houthi movement.
+42953	Border and ground operations
+42954	Syria intervention
+42955	Russia is backing the Syrian government with airstrikes and advisers.
+42956	Air base security and advisers
+42957	War in Donbas
+42958	Ukrainian forces
+42959	Trench lines and artillery duels along the front in Donetsk and Luhansk.
+42960	Frontline trenches
+42961	"Special Military Operation"
+42962	the Ukrainian army
+42963	The largest war in Europe since World War II. Drones, artillery and trench warfare along a front hundreds of miles long.
+42964	International Legion of Ukraine
+42965	International Legion volunteer
+42966	Your country isn't at war, but you can take leave and volunteer with the International Legion fighting for Ukraine.
+42967	Foreign volunteer
+42968	Red Sea crisis
+42969	the Red Sea
+42970	Operation Prosperity Guardian
+42971	Houthi missiles and drones
+42972	Protecting shipping from Houthi missile and drone attacks off Yemen.
+42973	Naval and air defense crew
+42974	Philippine insurgency
+42975	Operation Enduring Freedom – Philippines
+42976	Counter-terrorism operations on the southern islands.
+42977	Battle of Marawi
+42978	Marawi, Philippines
+42979	Five months of street fighting to retake the city of Marawi.
+42980	Urban combat
+42981	Colombian conflict
+42982	Jungle operations against FARC guerrillas.
+42983	Jungle patrols
+42984	Mexican drug war
+42985	The army is deployed against heavily armed cartels.
+42986	Tigray, Ethiopia
+42987	Tigrayan forces
+42988	A brutal civil war in northern Ethiopia.
+42989	Kurdish conflict
+42990	southeastern Turkey and northern Iraq
+42991	Mountain operations against PKK militants.
+42992	Mountain commando operations
+42993	flare-ups along the border
+42994	Blue helmets monitor the border between Israel and Lebanon. Mostly quiet patrols, sometimes rocket fire.
+42995	armed groups in the east
+42996	Protecting civilians from armed groups in eastern Congo.
+42997	role
+42998	Skip one week
+42999	End of the year
+43000	That was the last week of the year. Press Age to start the next one.
+43001	Another week behind bars.
+43002	Another week went by. Your weekly paycheck came in.
+43003	Another week went by.
+43004	None (in prison)
+43005	During a dead shift, {first} launches a handful of fries at your head. The kitchen erupts into a full-on food fight.
+43006	Grab the ketchup and fight back
+43007	I won an epic food fight against {first} at {emp}.
+43008	The manager walked in on our food fight. We both got written up.
+43009	Start cleaning it up
+43010	I cleaned up the food fight mess at {emp}.
+43011	Report {him} to the manager
+43012	I reported {first} for starting a food fight.
+43013	Hot oil from the fryer splashes onto your arm.
+43014	Run it under cold water
+43015	I burned my arm on the fryer but treated it right away.
+43016	Tough it out and keep working
+43017	I burned my arm on the fryer and kept working.
+43018	I went home early after burning my arm on the fryer.
+43019	A customer storms in demanding a refund for a burger that is already three-quarters eaten.
+43020	Give the refund
+43021	I refunded a customer for a burger they mostly ate.
+43022	Politely refuse
+43023	I politely refused a ridiculous refund demand.
+43024	The customer threw their soda at me when I refused a refund.
+43025	I got into a shouting match with a customer at {emp}.
+43026	Broken Ice Cream Machine
+43027	The ice cream machine is broken again and the drive-thru line is furious.
+43028	Try to fix it myself
+43029	I fixed the ice cream machine at {emp}!
+43030	I tried to fix the ice cream machine and got a nasty shock.
+43031	Tell everyone it's broken
+43032	I told a hundred customers the ice cream machine was broken.
+43033	Blame corporate
+43034	I blamed corporate for the broken ice cream machine.
+43035	A customer orders a bizarre "secret menu" creation they saw online.
+43036	Make it for them
+43037	I made a customer a wild secret menu burger.
+43038	Say it doesn't exist
+43039	I told a customer the secret menu isn't real.
+43040	A car full of teens orders 50 nuggets, then speeds off without paying.
+43041	Some teens pranked the drive-thru. I laughed it off.
+43042	Chase the car
+43043	I chased a car of pranksters out of the drive-thru.
+43044	Write down the license plate
+43045	I reported a drive-thru prank to my manager.
+43046	At closing, the manager says the crew can eat whatever is left.
+43047	I ate a mountain of leftover fast food after closing.
+43048	Take a bag home
+43049	I took a bag of leftovers home from {emp}.
+43050	I passed on the closing leftovers.
+43051	A health inspector just walked through the door unannounced.
+43052	Scramble to clean everything
+43053	I helped {emp} pass a surprise health inspection.
+43054	We failed a surprise health inspection.
+43055	Hide the expired lettuce
+43056	I hid the expired lettuce from the health inspector.
+43057	The inspector found the lettuce I hid. I was fired.
+43058	Be totally honest
+43059	I was honest with the health inspector.
+43060	Fry Station Flirt
+43061	{first} keeps flirting with you at the fry station.
+43062	Flirt back
+43063	I flirted with {first} at work.
+43064	I told {first} to stop flirting with me.
+43065	Your manager begs you to cover a double shift.
+43066	I worked a double shift at {emp} and earned $150.
+43067	I turned down a double shift.
+43068	A famous actor just pulled up to the drive-thru window.
+43069	Ask for a selfie
+43070	I got a selfie with a celebrity at the drive-thru!
+43071	Act totally normal
+43072	I served a celebrity like a normal customer.
+43073	Give them free food
+43074	I gave a celebrity free food.
+43075	Dine and Dash
+43076	A customer grabs their tray and bolts out the door without paying.
+43077	I chased down a dine-and-dasher and got the money back!
+43078	I chased a dine-and-dasher and got shoved into the parking lot.
+43079	I let a dine-and-dasher get away.
+43080	A pan of grease on the grill bursts into flames!
+43081	I put out a grease fire at {emp}. My manager called me a hero.
+43082	I threw water on a grease fire. It exploded and burned me.
+43083	Run outside
+43084	I ran out during a grease fire.
+43085	Employee of the Month
+43086	Voting for Employee of the Month starts today.
+43087	I won Employee of the Month at {emp}!
+43088	I campaigned for Employee of the Month and lost.
+43089	Vote for a coworker
+43090	I voted for a coworker for Employee of the Month.
+43091	You trip and dump a full tray of drinks on a customer.
+43092	Apologize and comp the meal
+43093	I spilled drinks on a customer and comped their meal.
+43094	I laughed after spilling drinks on a customer.
+43095	Blame the floor
+43096	I blamed the wet floor for spilling drinks.
+43097	Corporate sent out new uniforms with the ugliest hats you have ever seen.
+43098	I wore the ugly new uniform hat proudly.
+43099	Customize it
+43100	I customized my uniform hat.
+43101	I got written up for customizing my uniform.
+43102	The restaurant bathroom is flooding and you've been assigned to fix it.
+43103	Grab the plunger
+43104	I fixed a disgusting bathroom disaster at {emp}.
+43105	I pretended not to hear about the bathroom flood.
+43106	Thirty cars are wrapped around the building for the lunch rush.
+43107	Hustle like crazy
+43108	I crushed the lunch rush at {emp}.
+43109	Move at my own pace
+43110	I took it easy during the lunch rush.
+43111	You see {first} sneaking cash out of the register.
+43112	I reported {first} for stealing from the register.
+43113	Ask for a cut
+43114	{first} gave me $100 to keep quiet.
+43115	We both got caught stealing from the register. I was fired.
+43116	Mind my business
+43117	I ignored {first} stealing from the register.
+43118	Play Area Party
+43119	A kid at a birthday party in the play area throws up all over you.
+43120	Clean it up
+43121	A kid threw up on me at {emp}. I cleaned it up.
+43122	Gag and run
+43123	I ran away gagging after a kid threw up on me.
+43124	You're asked to train the new hire, {first}.
+43125	Be patient and helpful
+43126	I trained the new hire, {first}.
+43127	I hazed the new hire, {first}.
+43128	Your shift manager screams at you in front of the whole crew.
+43129	I apologized after my manager yelled at me.
+43130	I yelled back at my manager.
+43131	I yelled at my manager and got fired on the spot.
+43132	Cry in the walk-in freezer
+43133	I cried in the walk-in freezer after getting yelled at.
+43134	{first} left their soda unattended. The salt shaker is right there...
+43135	Salt the soda
+43136	I put salt in {first}'s soda. {He} was furious.
+43137	{first} caught me salting {his} soda and shoved me.
+43138	I resisted pranking {first}.
+43139	A raccoon is living in the dumpster out back and hisses at you.
+43140	I chased a raccoon out of the dumpster.
+43141	A raccoon scratched me behind {emp}.
+43142	Call animal control
+43143	I called animal control on the dumpster raccoon.
+43144	Feed it fries
+43145	I fed fries to the dumpster raccoon. We're friends now.
+43146	{first} wants to film a viral dance in the kitchen.
+43147	Join the dance
+43148	I danced in a TikTok with {first}. It got thousands of views.
+43149	Our manager caught us filming a TikTok in the kitchen.
+43150	I refused to dance in {first}'s TikTok.
+43151	A customer posted online that you were the best cashier they've ever had.
+43152	Show my manager
+43153	A customer left me a glowing review online.
+43154	Keep it to myself
+43155	Something about this customer seems off... they're taking a lot of notes.
+43156	Be extra friendly
+43157	I aced a visit from a corporate mystery shopper.
+43158	Rush them along
+43159	I rushed a mystery shopper and got a bad report.
+43160	The doors open for Black Friday and a stampede charges toward the TVs.
+43161	Guard the TV display
+43162	I survived guarding the TVs on Black Friday.
+43163	I got trampled guarding the TVs on Black Friday.
+43164	I hid in the stockroom on Black Friday.
+43165	Grab a TV for myself
+43166	I snagged a Black Friday TV deal.
+43167	A customer on a motorized cart crashes into a giant soda display.
+43168	Help clean it up
+43169	I cleaned up after a scooter crashed into a soda display.
+43170	I laughed when a scooter crashed into a soda display.
+43171	A customer needs a price check on an item with no tag, and the line is backing up.
+43172	Go find the price
+43173	I tracked down a price check on a busy day.
+43174	Make up a price
+43175	I made up a price for an item.
+43176	I got in trouble for making up a price.
+43177	You spot someone stuffing electronics into their jacket.
+43178	I caught a shoplifter at Walmart!
+43179	A shoplifter punched me when I tried to stop {him}.
+43180	Alert security
+43181	I alerted security about a shoplifter.
+43182	I let a shoplifter walk out.
+43183	A crying little kid is wandering alone in the toy aisle.
+43184	Help find their parents
+43185	I helped a lost kid find their parents.
+43186	Announce it on the intercom
+43187	I announced a lost child over the intercom.
+43188	It's pouring rain and the parking lot is full of carts.
+43189	Brave the storm
+43190	I wrangled carts in a thunderstorm.
+43191	Wait it out inside
+43192	I waited out the storm instead of getting carts.
+43193	Your manager offers you an extra overnight stocking shift.
+43194	Take the shift
+43195	I worked an overnight stocking shift and earned $200.
+43196	I turned down an overnight shift.
+43197	A customer insists Walmart sells an item you're pretty sure doesn't exist.
+43198	Search the whole store
+43199	Tell them we don't carry it
+43200	I told a customer we don't carry their mystery item.

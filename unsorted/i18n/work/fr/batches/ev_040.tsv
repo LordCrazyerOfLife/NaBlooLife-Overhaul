@@ -1,0 +1,400 @@
+15601	Sell drugs on the black market
+15602	Rob a train
+15603	Not available
+15604	{1} isn't available in the 1800s.
+15605	You're too young to {1}.
+15606	I tried to commit {1}, but I got caught.
+15607	set {v} on fire
+15608	Push Down Stairs
+15609	pushed {v} down the stairs
+15610	caught {v} in a bear trap
+15611	Run Them Over
+15612	ran over {v} with a car
+15613	Hit Them With a Bat
+15614	beat {v} with a baseball bat
+15615	Mr. Smith
+15616	La Femme Nikita
+15617	a bow & arrow
+15618	a sniper rifle
+15619	a poison dart
+15620	a car bomb
+15621	a frying pan
+15622	a nail gun
+15623	a garden hoe
+15624	a golf club
+15625	You're thinking about hiring a hitman to take care of someone.
+15626	Pick your victim:
+15627	Look for a hitman
+15628	I contacted a hitman named {1} to explore the possibility of whacking out {2}, {3}. {4} quoted me {5} to get the job done.
+15629	You found a hitman going by the name of {1} who is willing to pull off the hit on {2}, {3}.
+15630	I decided not to hire {1}.
+15631	I couldn't afford to hire {1}.
+15632	You don't have enough money to hire {1}.
+15633	I agreed to go through with it.
+15634	{1} pulled off the hit on {2} using {3}!
+15635	arranging a contract killing
+15636	Job done
+15637	Your hitman, {1}, pulled off the hit on {2} using {3}!
+15638	{1} ran off with my money!
+15639	Call the cops!
+15640	Your hitman, {1}, ran off with your money without pulling off the hit on {2}!
+15641	{1} turned out to be an undercover cop!
+15642	Killer cop
+15643	Your hitman, {1}, turned out to be an undercover cop!
+15644	Tell {1} a deal is a deal
+15645	I told {1} a deal is a deal. {2} threat was a bluff.
+15646	{1} backed down and pulled off the hit on {2}!
+15647	{1} attacked me with {2}!
+15648	{1} attacked you with {2}! You barely escaped with your life.
+15649	I called the police on my hitman, {1}.
+15650	The police arrested {1}… and questioned you about the hit.
+15651	Run for my life
+15652	I ran for my life from my hitman, {1}.
+15653	You ran for your life and {1} lost track of you. {2} also kept your money.
+15654	Pay {1} the extra {2}
+15655	You can't afford to pay {1} {2}!
+15656	I paid {1} another {2}. {3} pulled off the hit using {4}!
+15657	a baseball bat
+15658	a kitchen knife
+15659	a broken bottle
+15660	a fire poker
+15661	their bare hands
+15662	a tire iron
+15663	injuries from being attacked by {1}, {2}, with {3}
+15664	{1} attacked me with {2}.
+15665	{1} attacked me with {2}! I was seriously injured.
+15666	{1}, {2}, survived your attack and is coming after you with {3}!
+15667	Try to run
+15668	Beg for mercy
+15669	You're really feeling like you shouldn't be doing this.
+15670	Commit the murder
+15671	Don't tell a soul
+15672	I tried to murder {1}, {2}, but {3} survived.
+15673	You {1}, but {2} survived!
+15674	I tried to murder {1}, {2}.
+15675	Eastern State Penitentiary
+15676	Sing Sing Prison
+15677	Auburn State Prison
+15678	San Quentin State Prison
+15679	Yuma Territorial Prison
+15680	Huntsville State Penitentiary
+15681	Newgate State Prison
+15682	Wright & Associates
+15683	Phelps & Associates
+15684	Lukes & Williamson
+15685	Ito & Matsuda
+15686	Castillo Law Group
+15687	Hammond & Pierce
+15688	brick
+15689	I was arrested for {1}!
+15690	constable
+15691	{1} police officers{2}and the chief of police are all on the scene.
+15692	{1} police officers{2} are all on the scene.
+15693	The {1} levels a revolver at you and tells you to raise your hands.
+15694	The {1} clamps a pair of iron shackles on your wrists.
+15695	jailhouse
+15696	lockup
+15697	Two deputies drag you toward the {1}.
+15698	A crowd gathers to watch the {1} haul you off.
+15699	An officer tells you to put your hands behind your back.
+15700	An officer slaps a pair of handcuffs on your wrists.
+15701	Two officers pin you against the squad car.
+15702	You are being arrested by the {1}!
+15703	How will you behave?
+15704	You are being arrested by the police!
+15705	Cooperate with them
+15706	I cooperated with the police during my arrest.
+15707	Flirt with them
+15708	I flirted with the arresting officer, who let me go!
+15709	Smooth criminal
+15710	You flirted with the arresting officer, who decided to let you go!
+15711	I flirted with the police during my arrest. It did not work.
+15712	Not amused
+15713	The officers were not amused by your flirting.
+15714	I ran from the police and got away!
+15715	Got away!
+15716	You outran the police and got away!
+15717	I tried to run from the police, but they tackled me.
+15718	You tried to run, but the officers tackled you to the ground. Resisting arrest won't look good in court.
+15719	Try to bribe them
+15720	Disregard with royal power
+15721	I used my royal power to get out of being arrested for {1}.
+15722	The story of my royal get-out-of-jail card leaked to the press.
+15723	Royal privilege
+15724	Your highness
+15725	Word of it leaked to the press, and people are not impressed.
+15726	"{1}," the officer says, stepping back. The police recognized the {2} and let you go.{3}
+15727	How much will you offer the police as a bribe to let you go?
+15728	Offer the bribe
+15729	I tried to bribe the police with money I didn't have.
+15730	You don't have that kind of money. The officers laughed at you.
+15731	I bribed the police {1} to let me go.
+15732	Money talks
+15733	You bribed the police {1}. They let you go!
+15734	I tried to bribe the police {1}, but they arrested me anyway.
+15735	Now they wanna be righteous
+15736	You tried to bribe the police {1}!
+15737	They arrested you anyway!
+15738	Squire {1}, Country Lawyer
+15739	{1} & {2}, Trial Lawyers
+15740	I was charged with {1}!
+15741	The police identified me as an escaped convict from {1}.
+15742	could
+15743	face a firing squad
+15744	hang for it
+15745	a reform school
+15746	are facing up to {1} of hard labor in {2}
+15747	are facing the death penalty
+15748	are facing up to {1} in {2}
+15749	You still have a death sentence
+15750	You still owe {1}
+15751	The police also identified you as an escaped convict. {1} for {2}, plus extra time for escaping.
+15752	Who will speak for you before the judge and a jury of twelve?
+15753	Which local law firm will you hire to defend you in court?
+15754	You've been charged with {1} and {2}!{3}
+15755	You are broke.
+15756	I hired {1} to represent me in court.
+15757	I decided to defend myself in court.
+15758	The court appointed a lawyer to defend me.
+15759	I hired a public defender to represent me in court.
+15760	The judge has asked you to make a plea surrounding your charge for {1}. If you plead guilty, you may receive a shorter sentence than if you are convicted in a trial.
+15761	How will you plea?
+15762	guilty
+15763	No contest
+15764	I plead guilty.
+15765	I plead no contest.
+15766	I plead not guilty.
+15767	The judge dismissed my {1} case!
+15768	I was found not guilty of {1}!
+15769	The judge threw out your {1} case and dropped all charges!
+15770	You are free to go.
+15771	The jury found you not guilty of {1}!
+15772	{1} House of Refuge
+15773	the County Workhouse
+15774	the {1} County {2}
+15775	{1} Juvenile Detention Facility
+15776	{1} {2} Security Prison
+15777	{1} and escaping prison
+15778	three
+15779	four
+15780	five
+15781	hang by the neck until dead
+15782	death by firing squad
+15783	death by {1}
+15784	{1} year{2} in {3}
+15785	{1} year{2} at a juvenile detention center
+15786	{1} of hard labor at {2}
+15787	{1} in prison
+15788	As an escaped convict, I was sent back to prison to serve {1}.
+15789	I have been convicted of {1} and sentenced to {2}!
+15790	Your death sentence for {1} still stands.
+15791	That includes the {1} you still owed for {2} and {3} for escaping prison.
+15792	The judge threw out your {1} case
+15793	The jury found you not guilty of {1}
+15794	{1}, but you're still an escaped convict from {2}.
+15795	You've been sent back to serve {1}.{2}
+15796	You have been convicted of {1} and sentenced to {2}!{3}
+15797	Back to Prison
+15798	You have been forced to drop out of {1}.
+15799	trapdoor
+15800	A crowd has packed the yard at {1} to watch you hang. Pie sellers shout over the noise, children sit on their fathers' shoulders, and the hangman checks the knot on the noose.
+15801	You climb the thirteen steps to the trapdoor.
+15802	Say your last words
+15803	I said my last words on the gallows at {1} as the crowd jeered.
+15804	hanging
+15805	Pray for forgiveness
+15806	I prayed for forgiveness on the gallows at {1}.
+15807	Curse the crowd
+15808	I cursed the crowd from the gallows at {1}.
+15809	Stand in silence
+15810	I stood in silence on the gallows at {1}.
+15811	Execution at Dawn
+15812	At dawn you are marched into the yard at {1} and tied to a wooden post. Six riflemen stand in a line. One of them has a blank, so none of them will ever know who fired the fatal shot.
+15813	"Ready! Aim!"
+15814	Refuse the blindfold
+15815	I refused the blindfold and faced the firing squad at {1}.
+15816	a firing squad
+15817	Accept the blindfold
+15818	I was blindfolded and shot by a firing squad at {1}.
+15819	Shout your last words
+15820	I shouted my last words at the firing squad at {1}.
+15821	My murder conviction made headlines and I became infamous.
+15822	My latest murder conviction made me even more infamous.
+15823	Your murder conviction made headlines across the country.
+15824	Everyone knows your name now.
+15825	Your latest conviction put your name back in every headline.
+15826	I lost my job as {1} {2}.
+15827	I lost my part-time job as {1} {2}.
+15828	facility
+15829	They sent me to {1}, a {2} security {3}.
+15830	freelife/sounds/jail-bars.wav
+15831	jailed
+15832	I went back to school at {1}.
+15833	You're back in school at {1}.
+15834	Boiler Room Maintenance
+15835	Highway Sign Maker
+15836	License Plate Maker
+15837	Military Shoe Maker
+15838	Military Uniform Maker
+15839	An elite gang
+15840	You must be extremely well-respected to join this gang.
+15841	You must have a proven track record of violence to join this gang.
+15842	A feared gang
+15843	You must be well-respected and feared to join this gang.
+15844	Cash Money Wreckers
+15845	A wealthy gang
+15846	You must be rich to join this gang.
+15847	Blue Ball Bulls
+15848	A vicious gang
+15849	A foreigner gang
+15850	You must be from another country to join this gang.
+15851	An intelligent gang
+15852	You must be smart to join this gang.
+15853	A good-looking gang
+15854	You must be good-looking to join this gang.
+15855	A senior gang
+15856	You must be a senior citizen to join this gang.
+15857	An unfeared gang
+15858	Anyone can join this gang. Nobody wants to.
+15859	Keying a Car
+15860	Breaking and Entering
+15861	Setting Off Fireworks
+15862	Egging a Police Car
+15863	grand theft auto
+15864	kidnapping
+15865	sentence
+15866	Get Out Of Jail Free Card
+15867	Get out of jail whenever you want!
+15868	Appeal your sentence
+15869	bribe
+15870	Bribe the guards
+15871	conjugal
+15872	Arrange a conjugal visit
+15873	Let it all out
+15874	escape
+15875	Attempt to escape
+15876	gangs
+15877	Member of the {1}
+15878	Join a gang
+15879	infirmary
+15880	Seek medical attention
+15881	Send someone a letter
+15882	mind
+15883	Pass some time productively
+15884	jobs
+15885	Get a prison job
+15886	yard
+15887	Start a riot
+15888	Are you sure you want to give up on this life?
+15889	Get Out Of Jail Free
+15890	Use your Get Out Of Jail Free Card to walk out of prison right now?
+15891	I used my Get Out Of Jail Free Card and walked out of prison!
+15892	You've already appealed your sentence this year.
+15893	Which local law firm will you hire to appeal your sentence?
+15894	Sentence commuted
+15895	{1} got your death sentence commuted to {2} in prison!
+15896	My death sentence was commuted on appeal.
+15897	{1} Police Department
+15898	I hired {1} to appeal my sentence, and my conviction was overturned!
+15899	Appeal granted
+15900	{1} appealed your sentence, but the judge denied it.
+15901	I hired {1} to appeal my sentence. It was denied.
+15902	The guards on death row laughed at your bribe.
+15903	I tried to bribe a guard on death row. He laughed at me.
+15904	How much will you offer the guards as a bribe to let you go?
+15905	You don't have that kind of money. The guards laughed at you.
+15906	I tried to bribe a prison guard with money I didn't have.
+15907	I bribed a guard with {1} and walked out of prison!
+15908	You tried to bribe the guards {1}!
+15909	They reported you to the warden!
+15910	I tried to bribe a prison guard with {1}, but I was reported.
+15911	You had a conjugal visit with {1}. You feel a lot better.
+15912	I had a conjugal visit with {1}.
+15913	You've already had a conjugal visit this year.
+15914	You cried yourself to sleep in your cell.
+15915	You sobbed into your pillow. A few inmates heard you.
+15916	You let it all out. You feel a little better.
+15917	I cried in my prison cell.
+15918	You've already tried to escape this year. The guards are watching you closely.
+15919	The prison doctor patched you up. You feel a little better.
+15920	The prison doctor said there is nothing wrong with you and sent you back to your cell.
+15921	I went to the prison infirmary.
+15922	Are you sure you want to try to start a riot?
+15923	The prison is still on lockdown from your last riot.
+15924	The guards are on high alert. There is no way out this year.
+15925	The guard moves twice for every move you make! He will only make moves towards you and will try to walk horizontally first.
+15926	square
+15927	I escaped from {1}! I'm free.
+15928	The guard caught you trying to escape! Your sentence has been extended.
+15929	I tried to escape from prison, but a guard caught me. My sentence was extended.
+15930	You gave up on your escape and went back to your cell.
+15931	I tried to escape from prison, but I gave up.
+15932	Your gang
+15933	You are a member of the {1}.
+15934	Leave the {1}
+15935	I left the {1} prison gang.
+15936	Attempt to join the {1} today!
+15937	Join the {1}
+15938	respected
+15939	impressive
+15940	The {1} rejected you. You aren't {2} enough to join.
+15941	I tried to join the {1} prison gang, but they rejected me.
+15942	You are now a member of the {1}!
+15943	I joined the {1} prison gang.
+15944	Your job ·
+15945	You quit your prison job as {1} {2}.
+15946	I quit my prison job.
+15947	Apply for a job as {1} {2}?
+15948	You aren't smart enough to tutor other inmates.
+15949	You got the job! You are now a prison {1}.
+15950	I got a prison job as {1} {2}.
+15951	The warden rejected your application for the {1} job.
+15952	I applied to be a prison {1}, but I was rejected.
+15953	library
+15954	Read a book
+15955	Lift weights in the yard
+15956	meditate
+15957	Find inner peace
+15958	Talk to a higher power
+15959	You've already done that this year.
+15960	a mystery novel
+15961	a law textbook
+15962	a book about birds
+15963	a self-help book
+15964	You read {1} in the prison library.
+15965	I read a book in the prison library.
+15966	You pumped iron in the prison yard. The other inmates noticed.
+15967	I worked out in the prison yard.
+15968	You meditated in your cell and found a little peace.
+15969	I meditated in my prison cell.
+15970	You prayed in your cell. You feel a little more at peace.
+15971	I prayed in my prison cell.
+15972	You have no one left on the outside.
+15973	You sent a letter from prison to {1}, {2}.
+15974	I sent a letter to {1}, {2}.
+15975	Mess with {1}
+15976	You messed with {1}, who snapped and beat you up!
+15977	I messed with {1} in the prison yard. {2} beat me up.
+15978	stole the pudding off the tray of
+15979	tripped
+15980	spat in the soup of
+15981	hid the slippers of
+15982	You {1} {2}. The other inmates laughed.
+15983	I messed with {1} in the prison yard.
+15984	{1} tattoos are sick
+15985	{1} has a nice smile
+15986	{1} looks strong
+15987	{1} is a great cellmate
+15988	You told {1} that {2}.
+15989	Are you sure you want to attack {1}?
+15990	a sad excuse for a criminal
+15991	a waste of space
+15992	a pathetic loser
+15993	You called {1} {2}.
+15994	They snapped your adam's apple.
+15995	They whacked your ankle.
+15996	They cracked your ribs.
+15997	They broke your nose.
+15998	They stomped on your hand.
+15999	They knocked out two of your teeth.
+16000	They slammed your head into the wall.
