@@ -919,7 +919,7 @@ function renderStats() {
       "beforeend",
       `<div class="stat-l">Fame<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>\n         ${statBar(
         fame,
-        fame > 100 ? "fame mega" : "fame", // (fame is capped at 100 above, so this is always "fame")
+        "fame",
       )}`,
     );
   }

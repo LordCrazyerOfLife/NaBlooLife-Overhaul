@@ -530,7 +530,7 @@ function openChild(index) {
     activities =
       (age < 18
         ? row("abandon", "night/abandon.png", "Abandon", `Abandon ${herHim}`, true) +
-          row("adoptout", "night/adoptout.png", "Adopt Out", `Put ${herHim} up for adoption`, age < 18)
+          row("adoptout", "night/adoptout.png", "Adopt Out", `Put ${herHim} up for adoption`, true)
         : "") +
       row("doctor", "night/doctor.png", "Doctor", `Take ${herHim} to the doctor`, true) +
       (age >= 4
@@ -995,14 +995,14 @@ function askForMoney({ person, role, her, she, profile }) {
     );
     if (profile.money <= 0 || !chance(odds)) {
       if (earlierAsks) person.rel = clamp(person.rel - rint(0, 3));
-      // a random excuse (or none). Note: the "0" a first ask leaves in the list also means no excuse.
+      // a random excuse, or none (the empty string)
       const excuse =
         pickR(
           [
             profile.money < 1e3 && ` ${She} said ${she} can't afford it right now.`,
             state.age >= 18 && ` ${She} told you to go find a job.`,
             person.rel < 30 && ` ${She}'s still upset with you.`,
-            earlierAsks && ` ${She} said ${she} already gave you money recently.`,
+            earlierAsks > 0 && ` ${She} said ${she} already gave you money recently.`,
             "",
           ].filter((reason) => false !== reason),
         ) || "";
