@@ -116,46 +116,52 @@ que el usuario diga "es mio" no cuenta.
     sList.querySelectorAll("[data-cu]").forEach((el) => (el.onclick = () => act(el.dataset.cu, el.dataset.id)));
     screen.classList.add("open");
   }
-  const field = (id, label, extra = "") =>
-    `<div class="row sm" style="display:block;cursor:default"><b style="display:block;margin-bottom:4px">${label}</b><input id="${id}" ${extra} style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #c9d3e0;border-radius:8px;font:inherit;font-size:16px"></div>`;
-  const btn = (act, label, id = "") =>
-    `<div class="row" data-cu="${act}"${id ? ` data-id="${esc(id)}"` : ""}><div class="t"><b>${label}</b></div></div>`;
-
-  // small shared styles for the editors (namespaced with .cu-)
+  // Editors reuse the game's own .row / .sec so every theme (light, dark, gold...) styles them;
+  // only the avatar, buttons and inputs below are custom and they read the theme's own colours.
   function cuStyle() {
     if (document.getElementById("cuCss")) return;
     const st = document.createElement("style");
     st.id = "cuCss";
     st.textContent =
-      ".cu-person{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(128,128,128,.18)}" +
-      ".cu-av{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff}" +
-      ".cu-av.f{background:#e87aa6}.cu-av.m{background:#4a90e2}" +
-      ".cu-info{flex:1;min-width:0}.cu-info b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-      ".cu-info span{display:block;font-size:13px;opacity:.65;margin-top:1px}" +
+      "#sList .row.cu-p{height:auto;min-height:66px;padding-top:8px;padding-bottom:8px;cursor:default}" +
+      ".cu-av{flex:none;width:38px;height:38px;margin-right:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:#fff;background:var(--blue)}" +
       ".cu-acts{display:flex;gap:6px;flex:none}" +
-      ".cu-b{font:inherit;font-size:13px;font-weight:800;padding:7px 11px;border-radius:9px;border:0;background:#e6ecf5;color:#1d3a6b;cursor:pointer}" +
-      ".cu-b.go{background:#33b249;color:#fff}.cu-b.del{background:#fde8e8;color:#c0392b}" +
-      ".cu-form{padding:6px 14px 4px}" +
-      ".cu-form label{display:block;font-size:12px;font-weight:800;opacity:.7;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}" +
-      ".cu-form input,.cu-form select{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid #c9d3e0;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#111}" +
+      ".cu-b{font:inherit;font-size:13px;font-weight:800;padding:8px 12px;border-radius:9px;border:0;background:var(--blue);color:#fff;cursor:pointer}" +
+      ".cu-b.go{background:var(--green)}.cu-b.del{background:var(--red)}" +
+      ".cu-b:active{filter:brightness(.88)}" +
+      "#sList .row.cu-f{display:block;height:auto;cursor:default;padding:10px 14px 12px}" +
+      "#sList .row.cu-f .t{padding-right:0}" +
+      "#sList .row.cu-f .t b{margin-bottom:5px;font-size:14px}" +
+      ".cu-f input,.cu-f select{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font:inherit;font-size:16px;background:rgba(128,128,128,.1);color:#222}" +
+      ".phone.dark .cu-f input,.phone.dark .cu-f select{color:#eceef1;background:#1a1b1e}" +
       ".cu-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
-      ".cu-save{display:block;width:calc(100% - 28px);margin:14px 14px 18px;padding:13px;border:0;border-radius:12px;background:#33b249;color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer}" +
-      ".cu-empty{padding:18px 14px;text-align:center;opacity:.6;font-size:14px}";
+      "#sList .row.cu-save{justify-content:center;height:56px;background:var(--green);border-bottom-color:var(--green-dark)}" +
+      "#sList .row.cu-save .t{flex:none;padding:0;text-align:center}" +
+      "#sList .row.cu-save .t b{color:#fff}" +
+      ".phone.dark #sList .row.cu-save .t b{color:#fff}" +
+      "#sList .row.cu-note{height:auto;min-height:0;padding-top:10px;padding-bottom:10px;cursor:default}" +
+      "#sList .row.cu-note .t span{font-size:13px;font-weight:600;white-space:normal;opacity:.85}";
     document.head.appendChild(st);
   }
+  const frow = (label, control) => `<div class="row cu-f"><div class="t"><b>${label}</b>${control}</div></div>`;
+  const two = (a, b) => `<div class="row cu-f"><div class="cu-two"><div class="t"><b>${a[0]}</b>${a[1]}</div><div class="t"><b>${b[0]}</b>${b[1]}</div></div></div>`;
+  const saveRow = (act, label, id = "") =>
+    `<div class="row cu-save" data-cu="${act}"${id ? ` data-id="${esc(id)}"` : ""}><div class="t"><b>${label}</b></div></div>`;
+  const noteRow = (txt) => `<div class="row dis cu-note"><div class="t"><span>${txt}</span></div></div>`;
+  const emptyRow = (t, sub) => `<div class="row dis"><div class="t"><b>${t}</b><span>${sub}</span></div></div>`;
+  const opts = (arr, sel) => arr.map(([v, l]) => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(l)}</option>`).join("");
 
   function openPeople() {
     cuStyle();
     const list = read(K_PEOPLE, []);
     const roleName = (v) => ROLES.find((r) => r[0] === v)?.[1] || v;
     const live = typeof state !== "undefined" && state && !state.dead;
-    const roles = ROLES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
     const rows = list
       .map((p) => {
-        const inLife = (typeof state !== "undefined" && state && state.customIn || []).includes(p.id);
+        const inLife = ((typeof state !== "undefined" && state && state.customIn) || []).includes(p.id);
         return (
-          `<div class="cu-person"><div class="cu-av ${p.g === "m" ? "m" : "f"}">${esc((p.first || "?").charAt(0).toUpperCase())}</div>` +
-          `<div class="cu-info"><b>${esc(p.first)} ${esc(p.last)}</b><span>${esc(roleName(p.role))} · ${p.age} · ${p.g === "f" ? "Female" : "Male"}${inLife ? " · in your life" : ""}</span></div>` +
+          `<div class="row sm cu-p"><div class="cu-av">${esc((p.first || "?").charAt(0).toUpperCase())}</div>` +
+          `<div class="t"><b>${esc(p.first)} ${esc(p.last)}</b><span>${esc(roleName(p.role))} · ${p.age} · ${p.g === "f" ? "Female" : "Male"}${inLife ? " · in your life" : ""}</span></div>` +
           `<div class="cu-acts">${live && !inLife ? `<button class="cu-b go" data-cu="add-person" data-id="${esc(p.id)}">Add</button>` : ""}<button class="cu-b del" data-cu="del-person" data-id="${esc(p.id)}">Delete</button></div></div>`
         );
       })
@@ -164,79 +170,85 @@ que el usuario diga "es mio" no cuenta.
       "CUSTOM PEOPLE",
       () => openMainMenuSafe(),
       '<div class="sec">Your people</div>' +
-        (rows || '<div class="cu-empty">Nobody yet. Create someone below.</div>') +
+        (rows || emptyRow("Nobody yet", "Create someone below")) +
         '<div class="sec">New person</div>' +
-        '<div class="cu-form">' +
-        '<div class="cu-two"><div><label for="cu-first">First name</label><input id="cu-first" maxlength="24" autocomplete="off"></div>' +
-        '<div><label for="cu-last">Last name</label><input id="cu-last" maxlength="24" autocomplete="off"></div></div>' +
-        '<div class="cu-two"><div><label for="cu-g">Gender</label><select id="cu-g"><option value="f">Female</option><option value="m">Male</option></select></div>' +
-        '<div><label for="cu-age">Age</label><input id="cu-age" type="number" min="0" max="99" value="25" inputmode="numeric"></div></div>' +
-        `<label for="cu-role">Relation</label><select id="cu-role">${roles}</select></div>` +
-        '<button class="cu-save" data-cu="save-person">Save person</button>',
+        two(["First name", '<input id="cu-first" maxlength="24" autocomplete="off">'], ["Last name", '<input id="cu-last" maxlength="24" autocomplete="off">']) +
+        two(
+          ["Gender", `<select id="cu-g">${opts([["f", "Female"], ["m", "Male"]])}</select>`],
+          ["Age", '<input id="cu-age" type="number" min="0" max="99" value="25" inputmode="numeric">'],
+        ) +
+        frow("Relation", `<select id="cu-role">${opts(ROLES)}</select>`) +
+        saveRow("save-person", "Save person"),
     );
   }
 
   function openCities() {
+    cuStyle();
     const list = read(K_CITIES, []);
-    const countries = Object.entries(window.COUNTRIES || {})
+    const countryList = Object.entries(window.COUNTRIES || {})
       .map(([code, v]) => [code, v[0]])
-      .sort((a, b) => a[1].localeCompare(b[1]))
-      .map(([code, name]) => `<option value="${esc(code)}">${esc(name)}</option>`)
-      .join("");
+      .sort((x, y) => x[1].localeCompare(y[1]));
     const rows = list
-      .map((c, i) => `<div class="row sm"><div class="t"><b>${esc(c.name)} <em>(${esc((window.COUNTRIES?.[c.country] || [c.country])[0])})</em></b></div></div>` + btn("del-city", "Delete", String(i)))
+      .map(
+        (c, i) =>
+          `<div class="row sm cu-p"><div class="cu-av">${esc((c.name || "?").charAt(0).toUpperCase())}</div>` +
+          `<div class="t"><b>${esc(c.name)}</b><span>${esc((window.COUNTRIES?.[c.country] || [c.country])[0])}</span></div>` +
+          `<div class="cu-acts"><button class="cu-b del" data-cu="del-city" data-id="${i}">Delete</button></div></div>`,
+      )
       .join("");
     showScreen(
       "CUSTOM CITIES",
       () => openMainMenuSafe(),
       '<div class="sec">Your cities</div>' +
-        (rows || '<div class="row dis"><div class="t"><b>No custom cities</b><span>Add your hometown below</span></div></div>') +
+        (rows || emptyRow("No custom cities", "Add your hometown below")) +
         '<div class="sec">New city</div>' +
-        field("cu-city", "City name", 'maxlength="40"') +
-        `<div class="row sm" style="display:block;cursor:default"><b style="display:block;margin-bottom:4px">Country</b><select id="cu-country" style="width:100%;padding:8px;font:inherit;font-size:16px">${countries}</select></div>` +
-        btn("save-city", "Save city") +
-        '<div class="row dis"><div class="t"><span>Shows up in the New Life city picker for that country.</span></div></div>',
+        frow("City name", '<input id="cu-city" maxlength="40" autocomplete="off">') +
+        frow("Country", `<select id="cu-country">${opts(countryList)}</select>`) +
+        saveRow("save-city", "Save city") +
+        noteRow("Shows up in the New Life city picker for that country."),
     );
   }
 
   function openSports() {
+    cuStyle();
     const leagues = (window.FL_FUTBOL_DATA && window.FL_FUTBOL_DATA.leagues) || [];
     const rows = leagues
       .filter((l) => Array.isArray(l.clubs))
-      .map((l) => `<div class="row" data-cu="league" data-id="${esc(l.id)}"><div class="t"><b>${esc(l.name)}</b><span>${l.clubs.length} clubs</span></div></div>`)
+      .map((l) => `<div class="row" data-cu="league" data-id="${esc(l.id)}"><div class="t"><b>${esc(l.name)}</b><span>${l.clubs.length} clubs</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`)
       .join("");
     showScreen(
       "EDIT SPORTS TEAMS",
       () => openMainMenuSafe(),
       '<div class="sec">Leagues</div>' +
-        (rows || '<div class="row dis"><div class="t"><b>No leagues loaded</b></div></div>') +
-        '<div class="row dis"><div class="t"><span>Changes apply the next time the page loads (reload the game), before a Football Career starts.</span></div></div>',
+        (rows || emptyRow("No leagues loaded", "Football data isn't available")) +
+        noteRow("Changes apply the next time the page loads (reload the game), before a Football Career starts."),
     );
   }
 
   function openLeague(id) {
+    cuStyle();
     const leagues = (window.FL_FUTBOL_DATA && window.FL_FUTBOL_DATA.leagues) || [];
     const l = leagues.find((x) => x.id === id);
     if (!l) return openSports();
     const rows = (l.clubs || [])
-      .map((c) => `<div class="row" data-cu="club" data-id="${esc(c.id)}"><div class="t"><b>${esc(c.name)}</b><span>Strength ${c.rep}</span></div></div>`)
+      .map((c) => `<div class="row" data-cu="club" data-id="${esc(c.id)}"><div class="t"><b>${esc(c.name)}</b><span>Strength ${c.rep}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`)
       .join("");
-    const leagueOpts = leagues.map((x) => `<option value="${esc(x.id)}"${x.id === id ? " selected" : ""}>${esc(x.name)}</option>`).join("");
+    const leagueOpts = opts(leagues.map((x) => [x.id, x.name]), id);
     showScreen(
       l.name.toUpperCase(),
       () => openSports(),
       '<div class="sec">Clubs</div>' +
         rows +
         '<div class="sec">Add a team</div>' +
-        field("cu-tname", "Team name", 'maxlength="40"') +
-        field("cu-trep", "Strength (1-100)", 'type="number" min="1" max="100" value="60"') +
-        `<div class="row sm" style="display:block;cursor:default"><b style="display:block;margin-bottom:4px">League</b><select id="cu-tleague" style="width:100%;padding:8px;font:inherit;font-size:16px">${leagueOpts}</select></div>` +
-        btn("add-team", "Add team") +
+        frow("Team name", '<input id="cu-tname" maxlength="40" autocomplete="off">') +
+        two(["Strength (1-100)", '<input id="cu-trep" type="number" min="1" max="100" value="60" inputmode="numeric">'], ["League", `<select id="cu-tleague">${leagueOpts}</select>`]) +
+        saveRow("add-team", "Add team") +
         `<input type="hidden" id="cu-curleague" value="${esc(id)}">`,
     );
   }
 
   function openClub(clubId) {
+    cuStyle();
     const leagues = (window.FL_FUTBOL_DATA && window.FL_FUTBOL_DATA.leagues) || [];
     let league = null,
       club = null;
@@ -245,15 +257,14 @@ que el usuario diga "es mio" no cuenta.
       if (c) (league = l), (club = c);
     }
     if (!club) return openSports();
-    const leagueOpts = leagues.map((x) => `<option value="${esc(x.id)}"${x.id === league.id ? " selected" : ""}>${esc(x.name)}</option>`).join("");
+    const leagueOpts = opts(leagues.map((x) => [x.id, x.name]), league.id);
     showScreen(
       club.name.toUpperCase(),
       () => openLeague(league.id),
       '<div class="sec">Edit team</div>' +
-        field("cu-cname", "Name", `maxlength="40" value="${esc(club.name)}"`) +
-        field("cu-crep", "Strength (1-100)", `type="number" min="1" max="100" value="${club.rep}"`) +
-        `<div class="row sm" style="display:block;cursor:default"><b style="display:block;margin-bottom:4px">League / level</b><select id="cu-cleague" style="width:100%;padding:8px;font:inherit;font-size:16px">${leagueOpts}</select></div>` +
-        btn("save-club", "Save team", clubId),
+        frow("Name", `<input id="cu-cname" maxlength="40" value="${esc(club.name)}" autocomplete="off">`) +
+        two(["Strength (1-100)", `<input id="cu-crep" type="number" min="1" max="100" value="${club.rep}" inputmode="numeric">`], ["League / level", `<select id="cu-cleague">${leagueOpts}</select>`]) +
+        saveRow("save-club", "Save team", clubId),
     );
   }
 
