@@ -33,8 +33,8 @@
       SCALE +
       "; }" +
       ".phone {" +
-      "zoom: var(--ui-scale) !important;" +
-      "height: calc(100vh / var(--ui-scale)) !important;" +
+      // [no-zoom] "zoom: var(--ui-scale) !important;" +
+      // [no-zoom] "height: calc(100vh / var(--ui-scale)) !important;" +
       "}";
     document.head.appendChild(style);
   }

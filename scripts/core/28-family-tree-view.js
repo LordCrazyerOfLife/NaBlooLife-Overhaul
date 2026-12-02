@@ -739,11 +739,11 @@
       function ftFit() {
         const e = ftTree.clientWidth - 16;
         ftTree.querySelectorAll(".ft-row").forEach((t) => {
-          (t.style.zoom = ""), t.classList.remove("wrap"), (t.style.width = "max-content");
+          /* [no-zoom] (t.style.zoom = ""), */ t.classList.remove("wrap"), (t.style.width = "max-content");
           const a = t.offsetWidth;
           if (((t.style.width = ""), a <= e)) return;
           const o = e / a;
-          o >= 0.66 ? (t.style.zoom = o.toFixed(3)) : (t.classList.add("wrap"), (t.style.zoom = ".8"));
+          // [no-zoom] o >= 0.66 ? (t.style.zoom = o.toFixed(3)) : (t.classList.add("wrap"), (t.style.zoom = ".8"));
         });
       }
       const FT_WEED = (() => {

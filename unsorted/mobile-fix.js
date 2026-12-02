@@ -19,7 +19,7 @@
   const css = `
 /* [mobile-fix] visible viewport, never the full height that hides behind the browser bar */
 .phone{height:100vh;height:100dvh}
-html.pc .phone{height:calc(100vh / var(--pcz,1));height:calc(100dvh / var(--pcz,1))}
+/* [no-zoom] html.pc .phone{height:calc(100vh / var(--pcz,1));height:calc(100dvh / var(--pcz,1))} */
 html,body{overscroll-behavior-y:contain}
 .log,#sList,.ev,.jm,.notice{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 /* popups scroll inside themselves instead of running off the screen */
@@ -32,13 +32,16 @@ html,body{overscroll-behavior-y:contain}
 .jcw img,.ev img,.jm img{max-width:100%}
 /* the Find Heirloom darkness ring is 230% of the scene on purpose: capping it at 100% made the dark patch slide with the flashlight */
 .jm .hl-scene img{max-width:none}
+/* [no-zoom] small-screen rule switched off
 @media (max-height:700px){
   .jcw .lead{font-size:14.5px;line-height:1.3}
   .jcw h4{font-size:20px}
   .notice{padding:22px 18px 24px}
   .notice p{font-size:16px}
 }
+*/
 /* readable text on small phones */
+/* [no-zoom] small-screen rules switched off
 @media (max-width:480px){
   .year p{font-size:15px;line-height:20px}
   .year h3{font-size:15px;line-height:20px}
@@ -48,6 +51,7 @@ html,body{overscroll-behavior-y:contain}
 @media (max-width:360px){
   .year p{font-size:14.5px;line-height:19px}
 }
+*/
 /* the "tap to show title" toast */
 #flTip{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:86vw;background:rgba(20,22,28,.94);color:#fff;
   padding:9px 14px;border-radius:12px;font:800 14px/1.3 "Avenir Next","Mulish","Nunito",system-ui,sans-serif;z-index:2147483000;pointer-events:none;text-align:center}
@@ -61,6 +65,7 @@ html,body{overscroll-behavior-y:contain}
   // The close "X" sits outside the card, so these cards cannot just scroll (it would be clipped): scale them down
   // a little first, and only past 60% let them scroll.
   const fit = (wrap) => {
+    return; // [no-zoom] popups are no longer shrunk to fit the window
     try {
       if (!wrap || !wrap.classList.contains("open")) return;
       const box = wrap.firstElementChild;
