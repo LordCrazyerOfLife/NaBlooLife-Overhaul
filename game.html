@@ -85,14 +85,19 @@
           !0,
         );
       try {
-        if (JSON.parse(localStorage.getItem("bitlifepp-settings") || "{}").pcMode) {
-          const e = document.documentElement;
-          e.classList.add("pc"), (window.PCZ = 1);
+        {
+          /* [mod] wide windows (phone turned sideways, desktop) use the wide PC layout automatically and it follows
+             rotation / resizing live; the pcMode setting still forces it on. */
+          const e = document.documentElement,
+            forced = !!JSON.parse(localStorage.getItem("bitlifepp-settings") || "{}").pcMode;
+          window.PCZ = 1;
           const t = () => {
-            (window.PCZ = +Math.max(1, Math.min(1.6, innerHeight / 760)).toFixed(3)),
-              e.style.setProperty("--pcz", PCZ);
+            const on = forced || (innerWidth >= 600 && innerWidth > innerHeight * 1.15);
+            e.classList.toggle("pc", on);
+            window.PCZ = on ? +Math.max(1, Math.min(1.6, innerHeight / 760)).toFixed(3) : 1;
+            e.style.setProperty("--pcz", PCZ);
           };
-          t(), addEventListener("resize", t);
+          t(), addEventListener("resize", t), addEventListener("orientationchange", () => setTimeout(t, 150));
           const n = Element.prototype.getBoundingClientRect;
           Element.prototype.getBoundingClientRect = function () {
             const e = n.call(this),

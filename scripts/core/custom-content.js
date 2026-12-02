@@ -308,28 +308,11 @@ que el usuario diga "es mio" no cuenta.
 
   // ------------------------------------------------------------ menú principal
   function addMenuRows() {
-    if (document.getElementById("cuSec")) return;
-    const rows = [
-      ["people", "hand-writing", "Custom People", "Make your friends appear in the game!"],
-      ["cities", "cityscape", "Custom Cities", "Add your hometown to the game!"],
-      ["sports", "basketball", "Edit Sports Teams", "Change team names & more!"],
-    ];
-    const html =
-      '<div class="sec" id="cuSec">Custom</div>' +
-      rows
-        .map(
-          ([k, ic, t, s]) =>
-            `<div class="row mm" data-cu-menu="${k}"><img src="menu/${ic}.png" onerror="this.src='ui/gear.png'"><div class="t"><b>${t}</b><span>${s}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`,
-        )
-        .join("");
-    sList.insertAdjacentHTML("beforeend", html);
-    sList.querySelectorAll("[data-cu-menu]").forEach((r) => {
-      r.onclick = () => {
-        const k = r.dataset.cuMenu;
-        if (k === "people") openPeople();
-        else if (k === "cities") openCities();
-        else openSports();
-      };
+    // Rewire the menu's own Custom Cities / Custom People / Edit Sports Teams rows to the editors.
+    const fns = { people: openPeople, cities: openCities, sports: openSports };
+    Object.keys(fns).forEach((k) => {
+      const r = sList.querySelector('[data-mm="' + k + '"]');
+      if (r) r.onclick = () => fns[k]();
     });
   }
 
