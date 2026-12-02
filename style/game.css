@@ -18,7 +18,26 @@
            0.75 = 25% smaller, 1.1 = 10% bigger. Every size in this file is written as
            calc(<size> * var(--ui-size)), so this one number scales them all (no zoom involved).
            Sizes of 2px or less (borders, hairlines) are left as they are. */
-        --ui-size: 0.85;
+        --ui-size: 1; /* overall size is now set by DESIGN_WIDTH in game.html ([zoom-lock]) */
+      }
+      /* [fold-fix] nothing may be wider than the screen: on a narrow screen (a folded Fold's cover screen)
+         anything wider made the browser zoom the whole page out */
+      html,
+      body {
+        overflow-x: hidden;
+        max-width: 100vw;
+      }
+      /* [fold-fix] the game always fills the real visible screen (--app-h is measured in game.html and updated
+         when a foldable is folded/unfolded or the phone rotates); 100dvh is the fallback */
+      /* [zoom-lock] the game is laid out at a fixed width (--app-w) and zoomed (--app-z) to fit the screen;
+         its height is the screen height divided by the zoom, so it fills the screen top to bottom.
+         All three values are set by the [fold-fix] code in game.html. */
+      html body > .phone {
+        width: var(--app-w, 100%) !important;
+        max-width: none !important;
+        flex-shrink: 0;
+        zoom: var(--app-z, 1) !important;
+        height: calc(var(--app-h, 100dvh) / var(--app-z, 1)) !important;
       }
       * {
         box-sizing: border-box;
@@ -109,7 +128,7 @@
       html.pc .tm-wrap > *,
       html.pc .death-wrap > *,
       html.pc .ft-pop > * {
-        max-width: calc(460px * var(--ui-size)) !important;
+        max-width: min(calc(460px * var(--ui-size)), calc(100vw - 16px)) !important;
         margin-left: auto;
         margin-right: auto;
       }
