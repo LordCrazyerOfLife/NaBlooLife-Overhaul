@@ -1,3354 +1,4094 @@
-      function openMainMenu() {
-        syncProfile(),
-          sProfile.replaceChildren(),
-          (sTitle.textContent = "MAIN MENU"),
-          (sSub.style.display = "none"),
-          (sBack.innerHTML = X_ICON),
-          (sBack.onclick = () => screen.classList.remove("open"));
-        const e = (e, t, a, o, n = CHEV, s = "") =>
-            `<div class="row mm ${s}" data-mm="${e}"><img src="${t}"><div class="t"><b>${a}</b>${o ? `<span>${o}</span>` : ""}</div>${n}</div>`,
-          t = (e) => `menu/${e}.png`,
-          a = Object.values(state.acc).filter(Boolean).length;
-        sList.innerHTML =
-          '<div class="sec">Store</div>' +
-          e("market", t("cart"), "BitLife++ Marketplace", "Discover new ways to play!", CHEV, "mm-gold") +
-          '<div class="sec">My Lives</div>' +
-          e("newlife", t("bang"), "New Life", "Save this life and start a new one", DOTS) +
-          e("save", t("floppy-disk"), "Save Life", "Save this life in this browser", DOTS) +
-          e("lives", t("users"), "View Past Lives", "Switch between your saved lives") +
-          '<div class="sec">My Stuff</div>' +
-          e("stuff", t("shopping-bags"), "My Stuff", "Use your account-wide perks", DOTS) +
-          '<div class="sec">Community</div>' +
-          e(
-            "community",
-            "emoji/1f5e3-fe0f.png",
-            "BitLife++ Community",
-            "See what other BitLife players are doing",
-          ) +
-          '<div class="sec">Collectibles</div>' +
-          e("acc", t("hat-womens"), `Accessories <em>(${a})</em>`, "Own them all") +
-          e("ach", t("trophy"), `Achievements <em>(${achSeen.size}/410)</em>`, "Earn them all") +
-          '<div class="sec">Stats</div>' +
-          e("cemetery", t("skull-and-bones"), "Cemetery", "Compare your past lives") +
-          '<div class="sec">Configure</div>' +
-          e("cities", t("cityscape"), "Custom Cities", "Add your hometown to the game!") +
-          e("people", t("hand-writing"), "Custom People", "Make your friends appear in the game!") +
-          e("sports", t("basketball"), "Edit Sports Teams", "Change team names & more!") +
-          e("fav", t("heart-yellow"), "Favorite Activities", "Customize your favorites") +
-          e("help", t("help-center"), "Help", "Seek help and/or contact us", DOTS) +
-          e("jobpacks", t("top-hat"), "Job Packs", "Collect them all", "", "dis") +
-          e("expansion", "emoji/1f4bc.png", "Expansion Packs", "") +
-          e("settings", t("gear"), "Settings", "", CHEV, "") +
-          e("themes", t("moon-crescent"), "Themes", "") +
-          e("redeem", t("star"), "Redeem Code", "Redeem a gift code", DOTS) +
-          '<div class="mm-foot">NaBlooLife v0.2<br>99% bug-free. The other 1% is a feature.<span class="solo">Made by Nan089111 and ItzBloodie.dev</span></div>';
-        const o = document.querySelector(".phone"),
-          n = o.classList.contains("flui") && !o.classList.contains("y2018");
-        if (n) {
-          const e = new Set([
-            "market",
-            "community",
-            "acc",
-            "ach",
-            "cities",
-            "people",
-            "sports",
-            "fav",
-            "help",
-            "jobpacks",
-            "expansion",
-            "redeem",
-          ]);
-          sList.querySelectorAll("[data-mm]").forEach((t) => {
-            e.has(t.dataset.mm) && t.remove();
-          }),
-            sList.querySelectorAll(".sec").forEach((e) => {
-              const t = e.nextElementSibling;
-              (!t || t.classList.contains("sec") || t.classList.contains("mm-foot")) && e.remove();
-            });
-          const t = sList.querySelector('[data-mm="redeem"] .t span');
-          t && (t.textContent = "Redeem a mod code");
-        }
-        const s = {
-          redeem: () => {
-            if (!n || !window.BL_MODS || !BL_MODS.portCard) return comingSoon();
-            play("choice"), BL_MODS.portCard();
-          },
-          community: () => {
-            play("choice"), openCommunity(openMainMenu);
-          },
-          leaders: () => {
-            play("choice"), openLeaderboards();
-          },
-          acc: () => {
-            syncProfile(), openAccessories(), (sBack.onclick = openMainMenu);
-          },
-          settings: () => {
-            syncProfile(), openModSettings(), (sBack.onclick = openMainMenu);
-          },
-          jobpacks: () => notice("Error", "Job Packs are not available right now.", null, !0),
-          themes: openThemes,
-          expansion: comingSoon,
-          lives: openPastLives,
-          account: () => {
-            screen.classList.remove("open"), window.blAccount && window.blAccount.open();
-          },
-          market: () => {
-            play("choice"), slideList(openMarketplace, 1);
-          },
-          save: () =>
-            saveLife().then((e) =>
-              e
-                ? notice("Success", "You've successfully saved this life in this browser!", null, !0)
-                : notice(
-                    "Not Saved",
-                    "This life couldn't be saved. Your browser may be blocking site storage (private mode) or it's full.",
-                    null,
-                    !0,
-                  ),
-            ),
-          newlife: () => {
-            const e = () => {
-              screen.classList.remove("open"), startNewLife();
-            };
-            if (!lifeLive || state.dead) return e();
-            iosConfirm("Confirm", "Do you want to save your current life and start a new life?", e);
-          },
-        };
-        sList.querySelectorAll("[data-mm]").forEach(
-          (e) =>
-            (e.onclick = () => {
-              const t = e.dataset.mm;
-              (s[t] || comingSoon)();
-            }),
-        ),
-          (sList.scrollTop = 0),
-          screen.classList.add("open");
-      }
-      function openCommunity(e) {
-        syncProfile(),
-          sProfile.replaceChildren(),
-          (sTitle.textContent = "BITLIFE COMMUNITY"),
-          (sSub.style.display = "none"),
-          (sBack.innerHTML = e ? BACK_ICON : X_ICON),
-          (sBack.onclick = e || (() => screen.classList.remove("open")));
-        const t = (e, t, a, o) =>
-          `<div class="row cm" data-cm><img src="community/${e}.png"><div class="t"><b>${t}${a ? ` <em>(${a})</em>` : ""}</b><span>${o}</span></div>${DOTS}</div>`;
-        (sList.innerHTML =
-          '<div class="sec">Social Media</div>' +
-          t("social-instagram", "@BitLifeApp", "Instagram", "Enjoy our favorite BitLife memes") +
-          t("social-snapchat", "BitLifeApp", "Snapchat", "Get your BitLife news in a Snap") +
-          t("social-tiktok", "@BitLifeApp", "TikTok", "Follow our official TikTok account") +
-          t("social-twitter", "@BitLifeApp", "Twitter", "Keep up on news from BitLife HQ") +
-          t("social-youtube", "/BitLifeApp", "YouTube", "View our favorite BitLife videos") +
-          t("help-center", "BitLife Support", "", "Visit our help center") +
-          t("help-center", "BitLife Account", "", "Request account deletion") +
-          '<div class="act-surrender cm-tell" data-cm><img src="community/shout.png" alt=""><span>Tell a Friend...</span></div>'),
-          sList.querySelectorAll("[data-cm]").forEach((e) => (e.onclick = () => comingSoon())),
-          (sList.scrollTop = 0),
-          screen.classList.add("open");
-      }
-      heirBtn.addEventListener("click", () => {
-        overlayOpen() ||
-          hlWrap.classList.contains("open") ||
-          heirBtn.classList.contains("hide") ||
-          openHeirloom(!1);
-      }),
-        document.getElementById("ageBtn").addEventListener(
-          "click",
-          (e) => {
-            if (hlWrap.classList.contains("open")) return e.stopImmediatePropagation();
-          },
-          !0,
-        ),
-        syncHeirBtn(),
-        setInterval(syncHeirBtn, 6e4);
-      const LB_SORTS = [
-          ["age", "Age"],
-          ["networth", "Net Worth"],
-          ["children", "Children"],
-          ["lovers", "Lovers"],
-        ],
-        lbEsc = (e) =>
-          String(e).replace(
-            /[&<>"']/g,
-            (e) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[e],
-          ),
-        lbScore = (e, t) =>
-          "age" === t
-            ? `Age ${e.age}`
-            : "networth" === t
-              ? `${e.net_worth < 0 ? "-" : ""}$${Math.abs(e.net_worth).toLocaleString("en-US")}`
-              : "children" === t
-                ? `${e.children} ${1 === e.children ? "Child" : "Children"}`
-                : `${e.lovers} ${1 === e.lovers ? "Lover" : "Lovers"}`,
-        LB_COL = { age: "age", networth: "net_worth", children: "children", lovers: "lovers" };
-      function withLoading(e, t = 700) {
-        const a = document.createElement("div");
-        (a.id = "lbLoad"),
-          (a.innerHTML = '<div><img src="splash/sperm0.png" alt=""><span>loading...</span></div>'),
-          document.querySelector(".phone").append(a);
-        const o = a.querySelector("img");
-        let n = 0;
-        const s = setInterval(() => {
-          (n = (n + 1) % 6), (o.src = `splash/sperm${n}.png`);
-        }, 70);
-        setTimeout(() => {
-          clearInterval(s), a.remove(), e();
-        }, t);
-      }
-      async function openLeaderboards(e = "age", t = !1) {
-        let a = null,
-          o = 0;
-        if (!t) {
-          (a = document.createElement("div")),
-            (a.id = "lbLoad"),
-            (a.innerHTML = '<div><img src="splash/sperm0.png" alt=""><span>loading...</span></div>'),
-            document.querySelector(".phone").append(a);
-          const e = a.querySelector("img");
-          let t = 0;
-          o = setInterval(() => {
-            (t = (t + 1) % 6), (e.src = `splash/sperm${t}.png`);
-          }, 70);
-        }
-        let n = null;
-        try {
-          !t && window.blAccount && window.blAccount.sync && (await window.blAccount.sync(!0));
-          const [a] = await Promise.all([
-            fetch(`/api/leaderboard?sort=${e}`, { credentials: "same-origin" }),
-            new Promise((e) => setTimeout(e, t ? 0 : 700)),
-          ]);
-          a.ok && (n = (await a.json()).rows);
-        } catch {}
-        if ((clearInterval(o), a && a.remove(), !n)) return notice("Error", "Error", null, !0);
-        syncProfile(),
-          sProfile.replaceChildren(),
-          (sTitle.textContent = "TODAY'S LEADERBOARDS"),
-          (sSub.style.display = "none"),
-          screen.classList.add("lb"),
-          (sBack.innerHTML = BACK_ICON),
-          (sBack.onclick = () => {
-            screen.classList.remove("lb"), openMainMenu();
-          });
-        const s = LB_COL[e];
-        (sList.innerHTML =
-          `<div class="lb-sort"><span>Sort by:</span>${LB_SORTS.map(([t, a]) => `<a data-lb="${t}"${t === e ? ' class="on"' : ""}>${a}</a>`).join("")}</div><div class="sec">Version 0.2</div>` +
-          (n.length
-            ? n
-                .map(
-                  (t) =>
-                    `<div class="row lb-row cm"><img src="flags/${lbEsc(t.country)}.png" alt=""><div class="t"><b>${((e) => 1 + n.filter((t) => t[s] > e[s]).length)(t)}. ${lbEsc(t.name)} <em>(${lbScore(t, e)})</em></b><span>Played in ${lbEsc(t.city)}</span></div></div>`,
-                )
-                .join("")
-            : '<div class="lb-empty">No scores in the last 24 hours yet.</div>')),
-          sList.querySelectorAll("[data-lb]").forEach(
-            (t) =>
-              (t.onclick = () => {
-                t.dataset.lb !== e && (play("choice"), openLeaderboards(t.dataset.lb, !0));
-              }),
-          ),
-          (sList.scrollTop = 0),
-          screen.classList.add("open");
-      }
-      new MutationObserver(() => {
-        "TODAY'S LEADERBOARDS" !== sTitle.textContent && screen.classList.remove("lb");
-      }).observe(sTitle, { childList: !0, characterData: !0, subtree: !0 }),
-        (document.getElementById("sHelp").onclick = () =>
-          notice(
-            "Today's Leaderboards",
-            "These are the top scores in the world over the last 24 hours.<br><br>Each new score lasts for one day on the leaderboard before falling off!<br><br>Net Worth scores are recorded for the first life in a legacy only!",
-            null,
-            !0,
-          ));
-      for (const J of ["discordLink"])
-        document.getElementById(J).addEventListener("click", (e) => {
-          overlayOpen() ? e.preventDefault() : play("choice");
-        });
-      function openCustomLife() {
-        play("choice"),
-          (sTitle.textContent = "CUSTOM LIFE"),
-          (sSub.style.display = "none"),
-          (sBack.innerHTML = BACK_ICON),
-          (sBack.onclick = openMainMenu);
-        const e = new Set();
-        (sList.innerHTML =
-          '<div class="sec">Birth Traits</div>' +
-          BIRTH_TRAITS.map(
-            (e) =>
-              `<div class="row cl-row" data-gene="${e.id}"><img src="${btIcon(e.id)}"><div class="t"><b>${e.name}</b><span>${e.desc}</span></div><img class="ck" src="${modBox(!1)}"></div>`,
-          ).join("") +
-          '<div class="cl-go"><span>Tick the traits you want to be born with. Leave them all unticked for none.</span><button id="clStart">Start Life</button></div>'),
-          sList.querySelectorAll("[data-gene]").forEach(
-            (t) =>
-              (t.onclick = () => {
-                const a = t.dataset.gene;
-                e.has(a) ? e.delete(a) : e.add(a), (t.querySelector(".ck").src = modBox(e.has(a)));
-              }),
-          ),
-          (document.getElementById("clStart").onclick = () => {
-            try {
-              localStorage.setItem("bitlifepp-genes", JSON.stringify([...e]));
-            } catch {}
-            startNewLife();
-          }),
-          (sList.scrollTop = 0);
-      }
-      const phoneEl = document.querySelector(".phone"),
-        THEME_KEY = "bitlifepp-theme";
-      try {
-        localStorage.getItem("bitlifepp-dark-default") ||
-          (localStorage.setItem("bitlifepp-dark-default", "1"),
-          "light" === (localStorage.getItem(THEME_KEY) || "light") &&
-            localStorage.setItem(THEME_KEY, "dark"));
-      } catch {}
-      const getTheme = () => {
-          try {
-            return localStorage.getItem(THEME_KEY) || "dark";
-          } catch {
-            return "dark";
-          }
-        },
-        FREE_THEMES = ["light", "dark"],
-        themeOK = (e) => !!mods.allThemes || FREE_THEMES.includes(e),
-        liveTheme = () => {
-          const e = getTheme();
-          return themeOK(e) ? e : /dark/.test(e) ? "dark" : "light";
-        };
-      let applyTheme = (e) => {
-        if (
-          (phoneEl.classList.toggle(
-            "dark",
-            "dark" === e || "halloween-dark" === e || "christmas-dark" === e || "famous-dark" === e,
-          ),
-          phoneEl.classList.toggle("gold", "superstar" === e),
-          phoneEl.classList.toggle("christmas", "christmas" === e || "christmas-dark" === e),
-          phoneEl.classList.toggle("rainbow", "rainbow" === e),
-          phoneEl.classList.toggle("y2018", "2018" === e),
-          phoneEl.classList.toggle("famous-theme", "famous" === e || "famous-dark" === e),
-          phoneEl.classList.toggle("halloween", "halloween" === e || "halloween-dark" === e),
-          "halloween" !== e && "halloween-dark" !== e && state.acc && state.acc.mask)
-        ) {
-          state.acc.mask = null;
-          try {
-            renderAvatar();
-          } catch {}
-        }
-      };
-      const OLD_EMOJI = new Set(window.EMOJI_2018 || []),
-        JOB2018 = {};
-      Object.values(JOB_DATA)
-        .flat()
-        .forEach((e) =>
-          (e.items || [e]).forEach((e) => {
-            e.s && e.e && !JOB2018[e.s] && (JOB2018[e.s] = e.e);
-          }),
-        );
-      const swapIcon = (e) => {
-          const t = phoneEl.classList.contains("y2018"),
-            a = e.getAttribute("src") || "";
-          if (t) {
-            const t = a.match(/^([a-z0-9-]+\/[\w-]+)\.png$/);
-            let o = t && (window.ICON_2018 || {})[t[1]];
-            if (!o && t) {
-              const [e, a] = t[1].split("/");
-              if ("pets" !== e || a.startsWith("ui-"))
-                if ("houses" === e)
-                  o = /house(1|2|4|5|6|7|12|13|15|16|17|20|26)\b|garden/.test(a) ? "1f3e1" : "1f3e0";
-                else if ("cars" !== e || a.startsWith("ui-")) {
-                  if ("job-emoji" === e) {
-                    const e = JOB2018[a];
-                    e && (o = e);
-                  }
-                } else o = "1f698";
-              else o = (window.PET_2018 || {})[a.replace(/[a-z]$/, "")];
-            }
-            if (
-              (o &&
-                !OLD_EMOJI.has(o) &&
-                OLD_EMOJI.has(o.replace(/-fe0f/g, "")) &&
-                (o = o.replace(/-fe0f/g, "")),
-              o && !OLD_EMOJI.has(o) && (o = null),
-              o)
-            )
-              return (e.dataset.newSrc = a), void e.setAttribute("src", `2018/emoji/${o}.png`);
-            const n = a.match(/^emoji\/([0-9a-f-]+)\.png$/);
-            if (!n) return;
-            const s = OLD_EMOJI.has(n[1])
-              ? n[1]
-              : OLD_EMOJI.has(n[1].replace(/-fe0f/g, ""))
-                ? n[1].replace(/-fe0f/g, "")
-                : null;
-            s && ((e.dataset.newSrc = a), e.setAttribute("src", `2018/emoji/${s}.png`));
-          } else e.dataset.newSrc && (e.setAttribute("src", e.dataset.newSrc), delete e.dataset.newSrc);
-        },
-        swapAllIcons = (e) =>
-          (e.matches && e.matches("img")
-            ? [e]
-            : [...(e.querySelectorAll ? e.querySelectorAll("img") : [])]
-          ).forEach(swapIcon);
-      new MutationObserver((e) => {
-        phoneEl.classList.contains("y2018") &&
-          e.forEach((e) =>
-            "attributes" === e.type
-              ? swapIcon(e.target)
-              : e.addedNodes.forEach((e) => 1 === e.nodeType && swapAllIcons(e)),
-          );
-      }).observe(phoneEl, { childList: !0, subtree: !0, attributes: !0, attributeFilter: ["src"] });
-      const _applyTheme = applyTheme;
-      function styleRows(e, t) {
-        const a = window.SETTINGS_UI;
-        if (!a) return "";
-        const o = !!a.settings.bitlifeMode,
-          n = (a, o, n, s, r) =>
-            `<div class="row th" data-style="${a}"><img src="${o}"><div class="t"><b>${n}</b><span>${s}</span></div>${((a) => ("superstar" === e ? `<img class="ck" src="gold/tableCheckbox${a ? "Checked" : "Unchecked"}.png">` : `<img class="ck" src="menu/Checkbox${a ? "Checked" : "Unchecked"}${t}.png">`))(r)}</div>`,
-          s = "dark" === e;
-        return (
-          '<div class="sec">Style</div>' +
-          n(
-            "freelife",
-            "freelife/penguin1.png",
-            "NaBlooLife Mode",
-            "Snowy blue look and the penguin loading screen",
-            !o && !s,
-          ) +
-          n(
-            "freelife-dark",
-            "freelife/penguin1.png",
-            "NaBlooLife Dark Mode",
-            "The snowy blue look on a dark background",
-            !o && s,
-          ) +
-          n(
-            "bitlife",
-            "splash/sperm0.png",
-            "BitLife Mode",
-            "The classic red BitLife++ look and loading screen",
-            o,
-          )
-        );
-      }
-      function openThemes() {
-        play("choice"),
-          (sTitle.textContent = "THEMES"),
-          (sSub.style.display = "none"),
-          (sBack.innerHTML = BACK_ICON),
-          (sBack.onclick = openMainMenu);
-        const e = liveTheme(),
-          t = /dark/.test(e) ? "-dm" : "",
-          a = (e, t, a, o, n) =>
-            `<div class="row th${themeOK(e) ? "" : " locked"}" data-th="${e}"><img src="menu/${t}.png"><div class="t"><b>${a}</b><span>${themeOK(e) ? o : "Locked: needs the Unlock All Themes mod"}</span></div>${n}</div>`,
-          o = (a) =>
-            "superstar" === e
-              ? `<img class="ck" src="gold/tableCheckbox${e === a ? "Checked" : "Unchecked"}.png">`
-              : `<img class="ck" src="menu/Checkbox${e === a ? "Checked" : "Unchecked"}${t}.png">`;
-        (sList.innerHTML =
-          a("dark", "moon-crescent", "Dark Mode", "Go dark", o("dark")) +
-          a("light", "sun", "Light Mode", "Go light", o("light")) +
-          a("superstar", "star-glowing", "Superstar Mode", "Go superstar", o("superstar")) +
-          a("halloween", "ghost", "Halloween Mode", "Go spooky", o("halloween")) +
-          a("halloween-dark", "bat", "Halloween Dark Mode", "Go extra spooky", o("halloween-dark")) +
-          a("christmas", "xmas-tree", "Christmas Mode", "Go festive", o("christmas")) +
-          a("christmas-dark", "snowflake", "Christmas Dark Mode", "Go frosty", o("christmas-dark")) +
-          a("famous", "star-plain", "Famous Mode", "Live like a star", o("famous")) +
-          a("famous-dark", "star-plain", "Famous Dark Mode", "Star of the night", o("famous-dark")) +
-          a("rainbow", "../emoji/1f308", "Rainbow Mode", "Go RGB", o("rainbow")) +
-          a("2018", "../2018/sperm1", "2018 BitLife", "Go back to where it all began", o("2018")) +
-          styleRows(e, t)),
-          sList.querySelectorAll("[data-style]").forEach(
-            (e) =>
-              (e.onclick = () => {
-                const t = e.dataset.style;
-                play("choice"), SETTINGS_UI.set("bitlifeMode", "bitlife" === t);
-                const a =
-                  "freelife-dark" === t
-                    ? "dark"
-                    : "freelife" === t && "dark" === liveTheme()
-                      ? "light"
-                      : null;
-                if (a) {
-                  try {
-                    localStorage.setItem(THEME_KEY, a);
-                  } catch {}
-                  applyTheme(a), syncProfile(), sProfile.replaceChildren();
-                }
-                openThemes();
-              }),
-          ),
-          sList.querySelectorAll("[data-th]").forEach(
-            (e) =>
-              (e.onclick = () => {
-                const t = e.dataset.th;
-                if (!themeOK(t))
-                  return show(
-                    "Theme Locked",
-                    "Turn on Unlock All Themes in Settings → Mod Workshop to use this theme.",
-                  );
-                try {
-                  localStorage.setItem(THEME_KEY, t);
-                } catch {}
-                applyTheme(t), syncProfile(), sProfile.replaceChildren(), openThemes();
-              }),
-          ),
-          (sList.scrollTop = 0);
-      }
-      (applyTheme = (e) => {
-        if ((_applyTheme(e), swapAllIcons(phoneEl), "function" == typeof renderAvatar))
-          try {
-            renderAvatar();
-          } catch {}
-      }),
-        applyTheme(liveTheme()),
-        document.querySelector(".menu-btn").addEventListener("click", () => {
-          state.dead || (play("menu"), openMainMenu());
-        });
-      const modBox = (e) =>
-        phoneEl.classList.contains("gold")
-          ? `gold/tableCheckbox${e ? "Checked" : "Unchecked"}.png`
-          : `menu/Checkbox${e ? "Checked" : "Unchecked"}${phoneEl.classList.contains("dark") ? "-dm" : ""}.png`;
-      function openExpansions() {
-        play("choice"),
-          (sTitle.textContent = "EXPANSION PACKS"),
-          (sSub.style.display = "none"),
-          (sBack.innerHTML = BACK_ICON),
-          (sBack.onclick = openMainMenu);
-        var e;
-        (sList.innerHTML =
-          '<div class="sec">Family</div>' +
-          `<div class="row" data-mod="${(e = "extFamily")}"><img src="${"emoji/1f46a.png"}"><div class="t"><b>${"Extended Family"}</b><span>${"Grandparents, aunts, uncles & cousins + 150 family events"}</span></div><img class="ck" src="${modBox(mods[e])}"></div>`),
-          sList.querySelectorAll("[data-mod]").forEach(
-            (e) =>
-              (e.onclick = () => {
-                const t = e.dataset.mod;
-                (mods[t] = !mods[t]), saveMods(), (e.querySelector(".ck").src = modBox(mods[t]));
-              }),
-          ),
-          (sList.scrollTop = 0);
-      }
-      const WS_SHOW_PAPAL = !1,
-        WS_SHOW_SOURCE = !1;
-      function openModSettings() {
-        play("choice"),
-          (sTitle.textContent = "MOD WORKSHOP"),
-          (sSub.style.display = "none"),
-          (sBack.innerHTML = BACK_ICON),
-          (sBack.onclick = () => (window.SETTINGS_UI ? SETTINGS_UI.openSettings() : openActivities()));
-        const e = (e, t, a, o) =>
-          `<div class="row" data-mod="${e}"><img src="${t}"><div class="t"><b>${a}</b><span>${o}</span></div><img class="ck" src="${modBox(mods[e])}"></div>`;
-        (sList.innerHTML =
-          '<div class="sec">Mods</div>' +
-          e(
-            "modLoader",
-            "ui/gear.png",
-            "Verified Mods &amp; Content Packs",
-            "Loads them and adds their screens to the Main Menu. Changing this takes effect after a reload",
-          ) +
-          '<div class="sec">Heirlooms</div>' +
-          e(
-            "keepHeirloom",
-            "heirloom/ui-multiPurposeHeirloomIcon.png",
-            "Keep Heirloom Button",
-            "The Find Heirloom button stays there and never goes away",
-          ) +
-          '<div class="sec">Gambling</div>' +
-          e(
-            "goldenNeko",
-            "casino/neko.png",
-            "Golden Neko Statue",
-            "Luck at gambling: 20% bigger casino and horse race winnings, and luckier blackjack hits",
-          ) +
-          '<div class="sec">Jobs</div>' +
-          e(
-            "expandedJobs",
-            "emoji/1f354.png",
-            "Expanded Job Pack",
-            "Restaurant Jobs & Big Employers in Occupation",
-          ) +
-          e(
-            "painting",
-            "art/ui-palette.png",
-            "Painting",
-            "Paint, exhibit and sell your art from Occupation and School. Win fans and unlock Fame",
-          ) +
-          e(
-            "strictMajors",
-            "edu/university.png",
-            "Strict Majors",
-            "Degree jobs only accept their main major (e.g. Accountant = Accounting), not the alternative majors players have reported",
-          ) +
-          e(
-            "easyJobs",
-            "emoji/1f4bc.png",
-            "Skip Job Requirements",
-            "Apply for any job without the right degree, major, experience or rank (the old behavior)",
-          ) +
-          '<div class="sec">Cars</div>' +
-          e(
-            "accurateCars",
-            "cars/suv-red.png",
-            "Accurate Car Prices",
-            "Real-world prices for every car; worn-out cars sell for less",
-          ) +
-          e(
-            "extendedCars",
-            "cars/tesla-model-s.png",
-            "Extended Cars",
-            "Adds custom cars like the Tesla Model S and Cybertruck to the dealerships",
-          ) +
-          '<div class="sec">Life Story</div>' +
-          e(
-            "showYear",
-            "emoji/1f4c5.png",
-            "Show Year",
-            'Show the calendar year next to your age, e.g. "Age: 5 years (2019)"',
-          ) +
-          '<div class="sec">Family</div>' +
-          e(
-            "extFamily",
-            "emoji/1f46a.png",
-            "Extended Family",
-            "Grandparents, aunts, uncles & cousins + 150 family events",
-          ) +
-          e(
-            "familyTree",
-            "emoji/1f333.png",
-            "Family Tree",
-            "View Family Tree in Assets: your bloodline back 5 generations, with a famous ancestor",
-          ) +
-          e(
-            "lateAncestors",
-            "ui/skull-and-bones.png",
-            "Ancestors",
-            "Show your late great-ancestors from the Family Tree under Late Relationships in Relationships",
-          ) +
-          e(
-            "famousLife",
-            "emoji/1f31f.png",
-            "Be Born Into a Famous Life",
-            "Your parents & relatives can be celebrities (even megastars): their fame fills your Fame bar (up to 100%) and brings you followers every year",
-          ) +
-          e(
-            "birthTraits",
-            "genes/heterochromia.png",
-            "Birth Traits",
-            "Be born with rare genes like heterochromia, werewolf syndrome or two heads. They run in families, and Custom Life lets you pick them",
-          ) +
-          e(
-            "showMoney",
-            "act/lottery.png",
-            "Show Their Money",
-            "Profiles show exactly how much money each person has",
-          ) +
-          e(
-            "unlimitedGive",
-            "rel/givemoney.png",
-            "Unlimited Give Money",
-            "Give Money has no $10,000 cap. Give anyone as much as you have",
-          ) +
-          e(
-            "infiniteLovers",
-            "love/date.png",
-            "Infinite Lovers",
-            "Date as many people as you want at once, with no limit. Your partner never finds out!",
-          ) +
-          '<div class="sec">Military</div>' +
-          e(
-            "militaryExpanded",
-            "mil/x-combat-helmet.png",
-            "Military Expanded",
-            "MOS careers (sniper, medic, pilot…), Special Forces selection, wars, real medals and rank insignia",
-          ) +
-          e(
-            "battleScars",
-            "emoji/1fa79.png",
-            "Battle Scars",
-            "With Military Expanded, some Army & Marines soldiers have scars or an eye patch",
-          ) +
-          e(
-            "warReunion",
-            "mil/medal-military.png",
-            "War Reunions",
-            "Veterans get invited to war reunions decades after they served",
-          ) +
-          e(
-            "showMedals",
-            "mil/medal-first.png",
-            "Medals in Assets",
-            "Show every military medal you have earned in your Assets tab",
-          ) +
-          (WS_SHOW_PAPAL
-            ? '<div class="sec">Religion</div>' +
-              e(
-                "papal",
-                "church/b-church.png",
-                "Papal Career Expansion",
-                "Follow a career in the Catholic Church, rise through the clergy, become a cardinal, participate in papal conclaves, and potentially become Pope.",
-              )
-            : "") +
-          '<div class="sec">Crime</div>' +
-          e("crimeDrugs", "crime/pill.png", "Sell Drugs", "Adds Sell Drugs to Activities → Crime") +
-          e(
-            "infiniteGTA",
-            "crime/car-front.png",
-            "Unlimited Car Theft",
-            "Steal as many cars as you want each year instead of 4. You can still get caught!",
-          ) +
-          e(
-            "neverCaught",
-            "crime/knife.png",
-            "Untouchable",
-            "You never get caught for murder or car theft. The cops never show up.",
-          ) +
-          e(
-            "alwaysWinCourt",
-            "prison/gavel.png",
-            "Always Win in Court",
-            "Every court case ends in Not Guilty, no matter your lawyer or your plea.",
-          ) +
-          e(
-            "infamousKillers",
-            "emoji/1f4f0.png",
-            "Infamous Killers",
-            "Going to prison for murder makes you famous. More kills means more fame: a huge count stays at 100% for years, then slowly fades but never fully goes away",
-          ) +
-          '<div class="sec">Mental Health</div>' +
-          e(
-            "noMentalHealth",
-            "emoji/1f9e0.png",
-            "Disable Mental Health & Insanity",
-            "Turns off the Mental Health and Insanity bars, therapy, conditions, trauma, the psych ward and every Mental Health expansion",
-          ) +
-          '<div class="sec">Pets</div>' +
-          e(
-            "exoticMarket",
-            "pets/ui-exoticpet.png",
-            "Exotic Animal Market",
-            "See every exotic animal at once, with real-world prices (Activities → Pets)",
-          ) +
-          e(
-            "petDiseases",
-            "pets/ui-vet.png",
-            "Expanded Pet Diseases",
-            "Over 100 species-specific illnesses for dogs, cats, small mammals, birds, reptiles, fish, horses and exotics (BitLife's own 6 pet illnesses are always on)",
-          ) +
-          e(
-            "petSymptomPopups",
-            "emoji/1f4cb.png",
-            "Pet Symptom Alerts",
-            "When a pet shows signs of illness, a popup tells you as well as the life story",
-          ) +
-          '<div class="sec">Looks</div>' +
-          e(
-            "modHair",
-            "emoji/1f308.png",
-            "Hair Customization",
-            "Any hairstyle & color, plus rainbow and 100+ hair effects",
-          ) +
-          e(
-            "hairPack",
-            "emoji/1f487.png",
-            "Hair Pack",
-            "61 new hairstyles (hip-hop, long, short, plus afros, twists, locs and braids) in Barber Expanded",
-          ) +
-          e(
-            "gangTats",
-            "tattoo/teardrop.png",
-            "Compton Varrio Locos 38St Gang",
-            "Gang face tattoos: forehead lettering, 38th St & Street Gang cheek pieces and teardrops. Pick them in New Life → Appearance or Salon & Spa",
-          ) +
-          e(
-            "pardinosTats",
-            "tattoo/teardrop.png",
-            "Barrio Los Pardinos 13",
-            "Gang face tattoos: BLP Trece, Barrio Pardinos X3 & Got Barrio P forehead pieces, BLSP cheek pieces and teardrops",
-          ) +
-          e(
-            "bloodelTats",
-            "tattoo/teardrop.png",
-            "Bloodel Street Piru",
-            "Gang face tattoos: Bloodel Street Piru, Everybody Killa Gangstaz, WBLST & SPY BP forehead pieces, BLST Piru & Bloodel Piru cheek pieces and teardrops",
-          ) +
-          e(
-            "modSkin",
-            "emoji/270b.png",
-            "Skin Customization",
-            "Skin & eye color, plus rainbow and other effects",
-          ) +
-          e(
-            "allAccessories",
-            "emoji/1f576-fe0f.png",
-            "Unlock All Hats & Sunglasses",
-            "Wear any hat, crown or pair of glasses",
-          ) +
-          '<div class="sec">Themes</div>' +
-          e(
-            "allThemes",
-            "menu/moon-crescent.png",
-            "Unlock All Themes",
-            "Use every theme in Main Menu → Themes: Superstar, Halloween, Christmas, Famous, Rainbow and 2018 BitLife",
-          ) +
-          (WS_SHOW_SOURCE
-            ? `<div class="sec">Make Your Own</div><a class="row" id="ghMods" href="${GITHUB_URL}" target="_blank" rel="noopener" style="text-decoration:none;height:auto;min-height:76px;padding-top:12px;padding-bottom:12px"><svg viewBox="0 0 16 16" width="38" height="38" style="flex:none;margin:0 4px"><path fill="#181717" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div class="t"><b>Make your own mods</b><span>BitLife++ is a fully recoded version, meaning you can download the source code and put it into any AI code editor and get any option you have ever wanted in BitLife. View my source code here!</span></div>${CHEV}</a>`
-            : "")),
-          sList.querySelectorAll("[data-mod]").forEach(
-            (e) =>
-              (e.onclick = () => {
-                const t = e.dataset.mod;
-                if (
-                  ((mods[t] = !mods[t]),
-                  saveMods(),
-                  (e.querySelector(".ck").src = modBox(mods[t])),
-                  "keepHeirloom" === t && syncHeirBtn(),
-                  "allThemes" === t &&
-                    (applyTheme(liveTheme()),
-                    sList.querySelectorAll("[data-mod]").forEach((e) => {
-                      e.querySelector(".ck").src = modBox(mods[e.dataset.mod]);
-                    })),
-                  "birthTraits" === t)
-                ) {
-                  if (((btShow = mods[t]), btShow)) {
-                    try {
-                      ftInheritAll(ftSetup(), ftCtx());
-                    } catch (e) {}
-                    revealGenes(!1);
-                  }
-                  renderStats(), renderAvatar();
-                }
-                if (
-                  (("accurateCars" !== t && "extendedCars" !== t) || restockCars(),
-                  "papal" === t && window.PAPAL && PAPAL.toggled(mods[t]),
-                  mods[t] ||
-                    "modHair" !== t ||
-                    Object.assign(state.mod, { style: null, xHair: null, effect: "none", color: null }),
-                  mods[t] ||
-                    "modSkin" !== t ||
-                    Object.assign(state.mod, {
-                      eyeColor: null,
-                      skinColor: null,
-                      eyeFx: "none",
-                      skinFx: "none",
-                    }),
-                  !mods[t] && "allAccessories" === t)
-                )
-                  for (const e in FREE_ACC) {
-                    const t = state.acc[e] && ACCESSORIES[e].find((t) => t.id === state.acc[e]);
-                    t && !accUnlocked(e, t) && (state.acc[e] = null);
-                  }
-                /^(modHair|hairPack|gangTats|pardinosTats|bloodelTats|modSkin|allAccessories|militaryExpanded|battleScars)$/.test(
-                  t,
-                ) && renderAvatar();
-              }),
-          ),
-          (sList.scrollTop = 0);
-      }
-      const ftWrap = document.getElementById("ftWrap"),
-        ftTree = document.getElementById("ftTree"),
-        ftScroll = document.getElementById("ftScroll");
-      function dragScrollX(e) {
-        let t = null,
-          a = !1;
-        e.addEventListener("pointerdown", (o) => {
-          "mouse" === o.pointerType &&
-            0 === o.button &&
-            ((t = { x: o.clientX, left: e.scrollLeft }), (a = !1));
-        }),
-          window.addEventListener("pointermove", (o) => {
-            if (!t) return;
-            const n = o.clientX - t.x;
-            Math.abs(n) > 5 && ((a = !0), e.classList.add("dragging")), a && (e.scrollLeft = t.left - n);
-          }),
-          window.addEventListener("pointerup", () => {
-            (t = null), setTimeout(() => e.classList.remove("dragging"), 0);
-          }),
-          e.addEventListener(
-            "click",
-            (e) => {
-              a && (e.stopPropagation(), e.preventDefault(), (a = !1));
-            },
-            !0,
-          ),
-          e.addEventListener(
-            "wheel",
-            (t) => {
-              e.scrollWidth <= e.clientWidth ||
-                !t.deltaY ||
-                t.deltaX ||
-                ((e.scrollLeft += t.deltaY), t.preventDefault());
-            },
-            { passive: !1 },
-          );
-      }
-      dragScrollX(document.getElementById("ftTraits"));
-      const ftPop = document.getElementById("ftPop"),
-        ftDlg = document.getElementById("ftDlg");
-      (document.getElementById("ftBack").innerHTML = BACK_ICON),
-        (document.getElementById("ftBack").onclick = () => {
-          play("choice"),
-            ftPop.classList.remove("open"),
-            ftWrap.classList.remove("open"),
-            document.getElementById("glWrap").classList.remove("open");
-        }),
-        (ftPop.onclick = (e) => {
-          e.target === ftPop && ftPop.classList.remove("open");
-        });
-      const FT_OLD_NAMES = {
-          m: [
-            "Ezekiel",
-            "Bartholomew",
-            "Cornelius",
-            "Silas",
-            "Ambrose",
-            "Thaddeus",
-            "Horace",
-            "Elijah",
-            "Josiah",
-            "Augustus",
-            "Clarence",
-            "Mortimer",
-            "Archibald",
-            "Wilbur",
-            "Otis",
-            "Virgil",
-            "Jedediah",
-            "Leopold",
-            "Rufus",
-            "Edmund",
-            "Harold",
-            "Walter",
-            "Chester",
-            "Ernest",
-          ],
-          f: [
-            "Mildred",
-            "Agnes",
-            "Gertrude",
-            "Beatrice",
-            "Eleanor",
-            "Florence",
-            "Harriet",
-            "Josephine",
-            "Clementine",
-            "Edith",
-            "Mabel",
-            "Ida",
-            "Opal",
-            "Winifred",
-            "Cordelia",
-            "Prudence",
-            "Henrietta",
-            "Louisa",
-            "Matilda",
-            "Dorothy",
-            "Violet",
-            "Hazel",
-            "Ethel",
-            "Rosalind",
-          ],
-        },
-        ftNow = () => state.birthYear + state.age,
-        ftName = (e, t) => (t < 1935 && chance(0.65) ? any(FT_OLD_NAMES[e]) : uname(e)),
-        ftAn = (e) => (/^[aeiou]/i.test(e) ? "an " : "a ") + e,
-        ftCountryName = (e) => (COUNTRIES[e] || [e])[0];
-      function ftAnc(e, t, a, o, n) {
-        const s = ftNow();
-        let r = Math.max(rint(46, 97), n - a + rint(1, 30));
-        return (
-          a + r > s && s - a > 96 && (r = Math.max(n - a + 1, s - a - rint(1, 25))),
-          {
-            anc: !0,
-            g: e,
-            first: ftName(e, a),
-            last: t,
-            born: a,
-            life: r,
-            country: o,
-            look: randomLook(e, 70),
-          }
-        );
-      }
-      function ftLine(e, t, a, o, n) {
-        const s = [];
-        for (let r = 0; r < o; r++) {
-          const o = t - rint(22, 38),
-            r = Math.min(t - 17, o + rint(-7, 3)),
-            i = chance(0.2) ? any(Object.keys(COUNTRIES).filter((e) => e !== a)) : null,
-            l = i || a,
-            c = n ? SURNAME : ulast(),
-            d = ftAnc("m", c, o, l, t),
-            u = ftAnc("f", c, r, l, t);
-          (u.maiden = ulast()),
-            (d.spouseOf = u),
-            (u.spouseOf = d),
-            i && (d.movedTo = u.movedTo = a),
-            !n && e.anc && (e.maiden = c),
-            s.push([d, u]),
-            (e = n ? d : u),
-            (t = n ? o : r),
-            (a = l);
-        }
-        return s;
-      }
-      const ftBornOf = (e) =>
-        e.anc
-          ? e.born
-          : null != e.ageAtBirth
-            ? state.birthYear - e.ageAtBirth
-            : state.birthYear - e.ageOffset;
-      function ftExtend(e) {
-        e.cave ??= ftCaveClan();
-        for (
-          ;
-          e.p.length < 7 &&
-          Math.max(...[e.p, e.m].map((e) => Math.min(...e[e.length - 1].map((e) => e.born)))) >= 1800;
+// Main menu, community, leaderboards, themes, mod settings, the family tree setup, saving lives,
+// switching to another person, the new-life menu and the marketplace boosts.
+//
+// HOW IT FITS IN: a plain <script> loaded with the other core files, in order. Top-level names are
+// used by other files, so they are not renamed. Player text is kept exactly as written (translations).
+//
+// CONTENTS
+//  1. MAIN MENU (line 27)
+//  2. COMMUNITY AND LEADERBOARDS (line 180)
+//  3. CUSTOM LIFE (line 361)
+//  4. THEMES AND THE PHONE LOOK (line 399)
+//  5. 2018 ICON SWAP (line 464)
+//  6. THEMES SCREEN (line 542)
+//  7. MOD SETTINGS (line 667)
+//  8. FAMILY TREE SCREEN (line 1028)
+//  9. FAMILY TREE NAMES AND ANCESTORS (line 1158)
+//  10. ROYAL FAMILIES (line 1231)
+//  11. CAVE ANCESTORS (line 1465)
+//  12. FAMILY TREE PACKS AND PREPARATION (line 1615)
+//  13. SAVING LIVES (line 1874)
+//  14. SWITCHING TO ANOTHER PERSON (line 2074)
+//  15. PAST LIVES AND THE HEIR (line 2802)
+//  16. NEW LIFE MENU (line 2882)
+//  17. MARKETPLACE AND STAT BOOSTS (line 3797)
 
-        ) {
-          const t = e.p[e.p.length - 1],
-            a = e.m[e.m.length - 1];
-          e.p.push(...ftLine(t[0], t[0].born, t[0].country, 1, !0)),
-            e.m.push(...ftLine(a[1], a[1].born, a[1].country, 1, !1));
-        }
+// =================================================================================================
+// 1. MAIN MENU
+// =================================================================================================
+function openMainMenu() {
+  syncProfile();
+  sProfile.replaceChildren();
+  sTitle.textContent = "MAIN MENU";
+  sSub.style.display = "none";
+  sBack.innerHTML = X_ICON;
+  sBack.onclick = () => screen.classList.remove("open");
+  const row = (id, img, label, note, arrow = CHEV, extra = "") =>
+    `<div class="row mm ${extra}" data-mm="${id}"><img src="${img}"><div class="t"><b>${label}</b>${note ? `<span>${note}</span>` : ""}</div>${arrow}</div>`;
+  const menuIcon = (name) => `menu/${name}.png`;
+  const accCount = Object.values(state.acc).filter(Boolean).length;
+  sList.innerHTML =
+    '<div class="sec">Store</div>' +
+    row("market", menuIcon("cart"), "BitLife++ Marketplace", "Discover new ways to play!", CHEV, "mm-gold") +
+    '<div class="sec">My Lives</div>' +
+    row("newlife", menuIcon("bang"), "New Life", "Save this life and start a new one", DOTS) +
+    row("save", menuIcon("floppy-disk"), "Save Life", "Save this life in this browser", DOTS) +
+    row("lives", menuIcon("users"), "View Past Lives", "Switch between your saved lives") +
+    '<div class="sec">My Stuff</div>' +
+    row("stuff", menuIcon("shopping-bags"), "My Stuff", "Use your account-wide perks", DOTS) +
+    '<div class="sec">Community</div>' +
+    row(
+      "community",
+      "emoji/1f5e3-fe0f.png",
+      "BitLife++ Community",
+      "See what other BitLife players are doing",
+    ) +
+    '<div class="sec">Collectibles</div>' +
+    row("acc", menuIcon("hat-womens"), `Accessories <em>(${accCount})</em>`, "Own them all") +
+    row("ach", menuIcon("trophy"), `Achievements <em>(${achSeen.size}/410)</em>`, "Earn them all") +
+    '<div class="sec">Stats</div>' +
+    row("cemetery", menuIcon("skull-and-bones"), "Cemetery", "Compare your past lives") +
+    '<div class="sec">Configure</div>' +
+    row("cities", menuIcon("cityscape"), "Custom Cities", "Add your hometown to the game!") +
+    row("people", menuIcon("hand-writing"), "Custom People", "Make your friends appear in the game!") +
+    row("sports", menuIcon("basketball"), "Edit Sports Teams", "Change team names & more!") +
+    row("fav", menuIcon("heart-yellow"), "Favorite Activities", "Customize your favorites") +
+    row("help", menuIcon("help-center"), "Help", "Seek help and/or contact us", DOTS) +
+    row("jobpacks", menuIcon("top-hat"), "Job Packs", "Collect them all", "", "dis") +
+    row("expansion", "emoji/1f4bc.png", "Expansion Packs", "") +
+    row("settings", menuIcon("gear"), "Settings", "", CHEV, "") +
+    row("themes", menuIcon("moon-crescent"), "Themes", "") +
+    row("redeem", menuIcon("star"), "Redeem Code", "Redeem a gift code", DOTS) +
+    '<div class="mm-foot">NaBlooLife v0.2<br>99% bug-free. The other 1% is a feature.<span class="solo">Made by Nan089111 and ItzBloodie.dev</span></div>';
+  const phone = document.querySelector(".phone");
+  const flat = phone.classList.contains("flui") && !phone.classList.contains("y2018");
+  if (flat) {
+    const hidden = new Set([
+      "market",
+      "community",
+      "acc",
+      "ach",
+      "cities",
+      "people",
+      "sports",
+      "fav",
+      "help",
+      "jobpacks",
+      "expansion",
+      "redeem",
+    ]);
+    sList.querySelectorAll("[data-mm]").forEach((el) => {
+      if (hidden.has(el.dataset.mm)) {
+        el.remove();
       }
-      function ftRoyalDynasty(e) {
-        const t = state.royal;
-        if (!t || !e.p.length) return;
-        if (e.royalDone) {
-          for (const t of [...e.p.flat(), ...e.gp])
-            t &&
-              t.royal &&
-              null == t.royal.worth &&
-              (t.royal.worth = 1e5 * Math.round((ROY_RANKS[t.royal.rank].pay * rint(18, 90)) / 1e5));
-          return ftRoyalSync(e);
-        }
-        e.royalDone = !0;
-        const a = "prince" === t.rank || "monarch" === t.rank ? "monarch" : t.rank,
-          o = (COUNTRIES[state.country] || [""])[0],
-          n =
-            "monarch" === a
-              ? "gb" === state.country
-                ? "England"
-                : /^(United|Netherlands)/.test(o)
-                  ? `the ${o}`
-                  : o
-              : t.place,
-          s = rint(Math.min(1, e.p.length - 1), Math.min(4, e.p.length - 1)),
-          r = (e) =>
-            e + (e % 100 >= 11 && e % 100 <= 13 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[e % 10] || "th"),
-          i = () => 1e5 * Math.round((ROY_RANKS[a].pay * rint(18, 90)) / 1e5),
-          l = (e, t, o, s, l) => {
-            if (
-              e &&
-              ((e.royal = {
-                rank: a,
-                nth: o,
-                consort: !!s,
-                founder: !!l,
-                place: n,
-                worth: i(),
-                title: s ? `${royWord(a, t)} of ${n} (consort)` : `${r(o)} ${royWord(a, t)} of ${n}`,
-              }),
-              e.look && (e.look.crown = royCrown(a, t)),
-              !e.anc)
-            ) {
-              const t = profileOf(e, ftYears(e)[1] - ftYears(e)[0]);
-              (t.money = Math.max(t.money, e.royal.worth)), (t.job = "Royalty");
-            }
-          };
-        for (let t = s, a = 1; t >= 0; t--, a++) {
-          const [o, n] = e.p[t];
-          l(o, "m", a, !1, t === s), l(n, "f", a, !0);
-        }
-        (e.p[s][0].royal.founded = e.p[s][0].born + rint(22, 40)),
-          l(e.gp[0], "m", s + 2),
-          l(e.gp[1], "f", s + 2, !0);
-        const c = state.parents.find((e) => "Father" === e.role),
-          d = state.parents.find((e) => "Mother" === e.role);
-        c &&
-          c.royal &&
-          Object.assign(
-            c.royal,
-            { nth: s + 3, place: n },
-            c.royal.rank === a ? { title: `${r(s + 3)} ${royWord(a, "m")} of ${n}` } : {},
-          ),
-          d && d.royal && Object.assign(d.royal, { nth: s + 3, consort: !0, place: n });
-        for (const e of [c, d])
-          if (e && e.royal) {
-            e.royal.worth = i();
-            const t = profileOf(e, e.ageAtBirth + state.age);
-            t.money = Math.max(t.money, e.royal.worth);
-          }
-        (t.dynasty = { nth: s + 4, rank: a, place: n }), ftRoyalSync(e);
+    });
+    sList.querySelectorAll(".sec").forEach((el) => {
+      const next = el.nextElementSibling;
+      if (!next || next.classList.contains("sec") || next.classList.contains("mm-foot")) {
+        el.remove();
       }
-      function ftRoyalSync(e) {
-        const t = state.parents.find((e) => "Father" === e.role),
-          a = state.parents.find((e) => "Mother" === e.role),
-          o = state.family.filter((e) => "sibling" === e.kind && e.royal),
-          n = [[e.gp[0], e.gp[1]], [e.gp[2], e.gp[3]], [t, a], ...e.p, ...e.m],
-          s = (e) => {
-            for (const [t, a] of n) {
-              if (t === e) return a;
-              if (a === e) return t;
-            }
-            return e.spouseOf || null;
-          };
-        for (const n of [...e.p.flat(), ...e.m.flat(), ...e.gp, t, a, ...o]) {
-          if (!n || !n.royal) continue;
-          const e = n.g || n.gender || "m",
-            t = n.royal,
-            [a, o] = ftYears(n);
-          if (
-            (null == t.worth && (t.worth = 1e5 * Math.round((ROY_RANKS[t.rank].pay * rint(18, 90)) / 1e5)),
-            !n.anc)
-          ) {
-            const e = profileOf(n, o - a);
-            (e.money = Math.max(e.money, t.worth)), (e.job = "Royalty");
-            const r = s(n);
-            r &&
-              r.royal &&
-              (e.marital = r.dead
-                ? "Widowed"
-                : `Married to ${royWord(r.royal.rank, r.g || r.gender)} ${r.first}`);
-          }
-          if (!n.famous) {
-            const s = royWord(t.rank, e),
-              r = t.consort ? `${"monarch" === t.rank ? "Queen" : s} consort of ${t.place}` : t.title,
-              i = Math.min(o - 1, a + (t.consort ? rint(20, 30) : rint(24, 44))),
-              l = {
-                He: "f" === e ? "She" : "He",
-                his: "f" === e ? "her" : "his",
-                him: "f" === e ? "her" : "him",
-              };
-            n.famous = {
-              t: t.consort ? `${"monarch" === t.rank ? "Queen" : s} Consort` : s,
-              ico: "1f451",
-              year: i,
-              royal: !0,
-              stars: "monarch" === t.rank ? 5 : "prince" === t.rank || "duke" === t.rank ? 4 : 3,
-              hl: t.founder
-                ? `Founded the royal line as the ${t.title}`
-                : t.consort
-                  ? `Married into the royal family and became ${r}`
-                  : `Reigned as the ${t.title}`,
-              story: [
-                t.founder
-                  ? `In ${i}, ${n.first} became the very first ${s} of ${t.place}, founding the dynasty every ${SURNAME} royal descends from.`
-                  : t.consort
-                    ? `${n.first} married into the royal family and from ${i} reigned beside ${l.his} spouse as ${r}.`
-                    : `${n.first} inherited the title in ${i} and reigned as the ${t.title}.`,
-                `${l.He} was one of the most recognized people in ${"monarch" === t.rank ? t.place : "the kingdom"}, with ${l.his} portrait on ${"monarch" === t.rank ? "coins, stamps and banknotes" : "the walls of every grand house"}.`,
-              ],
-              feats: [
-                t.consort
-                  ? "Royal wedding watched by " + ("monarch" === t.rank ? "the whole nation" : "thousands")
-                  : `Crowned in ${i}`,
-                `A fortune of ${usd(t.worth)}`,
-                "monarch" === t.rank ? "Head of state" : "Member of the nobility",
-              ],
-              legacy: `${l.His} ${t.consort ? "tiara" : "crown"} is still kept in the family vault.`,
-            };
-          }
-        }
+    });
+    const redeemText = sList.querySelector('[data-mm="redeem"] .t span');
+    if (redeemText) {
+      redeemText.textContent = "Redeem a mod code";
+    }
+  }
+  const actions = {
+    redeem: () => {
+      if (!flat || !window.BL_MODS || !BL_MODS.portCard) {
+        return comingSoon();
       }
-      function ftSetup() {
-        if (state.ft) return ftExtend(state.ft), ftRoyalDynasty(state.ft), state.ft;
-        const e = state.family.filter((e) => "grandparent" === e.kind),
-          t = state.parents.find((e) => "Father" === e.role),
-          a = state.parents.find((e) => "Mother" === e.role),
-          o = (e[2] || e[3] || {}).last || ulast(),
-          n = [0, 1, 2, 3].map((n) => {
-            if (e[n]) return e[n];
-            const s = n % 2 ? "f" : "m",
-              r = ftBornOf(n < 2 ? t : a),
-              i = r - rint(22, 36),
-              l = ftAnc(s, n < 2 ? SURNAME : o, i, state.country, r);
-            return (l.life = Math.max(r - i + 5, state.birthYear - i - rint(1, 12))), l;
-          }),
-          s = ftLine(n[0], ftBornOf(n[0]), state.country, 3, !0),
-          r = ftLine(n[3], ftBornOf(n[3]), state.country, 3, !1);
-        (state.ft = { gp: n, p: s, m: r, matLast: o }), ftExtend(state.ft), ftRoyalDynasty(state.ft);
-        const i = [...s.flat(), ...r.flat()];
-        for (let e = 0; e < 20; e++) {
-          const e = any(i),
-            t = ftFame(e);
-          if (t) {
-            e.famous = t;
-            break;
-          }
-        }
-        return state.ft;
+      play("choice");
+      BL_MODS.portCard();
+    },
+    community: () => {
+      play("choice");
+      openCommunity(openMainMenu);
+    },
+    leaders: () => {
+      play("choice");
+      openLeaderboards();
+    },
+    acc: () => {
+      syncProfile();
+      openAccessories();
+      sBack.onclick = openMainMenu;
+    },
+    settings: () => {
+      syncProfile();
+      openModSettings();
+      sBack.onclick = openMainMenu;
+    },
+    jobpacks: () => notice("Error", "Job Packs are not available right now.", null, true),
+    themes: openThemes,
+    expansion: comingSoon,
+    lives: openPastLives,
+    account: () => {
+      screen.classList.remove("open");
+      if (window.blAccount) {
+        window.blAccount.open();
       }
-      const FT_CAVE_NAMES = {
-          m: [
-            "Ugo",
-            "Tor",
-            "Grak",
-            "Bru",
-            "Kael",
-            "Rok",
-            "Dag",
-            "Thog",
-            "Oro",
-            "Brak",
-            "Hun",
-            "Zug",
-            "Arn",
-            "Gor",
-          ],
-          f: [
-            "Ayla",
-            "Eki",
-            "Nara",
-            "Sora",
-            "Mira",
-            "Una",
-            "Lia",
-            "Tala",
-            "Ena",
-            "Iska",
-            "Reva",
-            "Oma",
-            "Kira",
-            "Vesa",
-          ],
-        },
-        FT_CAVE_PLACES = [
-          "the Dordogne Valley (France)",
-          "the Swabian Jura (Germany)",
-          "the Altai Mountains (Siberia)",
-          "the Zagros Mountains (Iran)",
-          "the Great Rift Valley (East Africa)",
-          "the Cantabrian coast (Spain)",
-          "the Carpathian Mountains (Romania)",
-        ];
-      function ftCaveCause(e, t) {
-        return any(
-          e < 3
-            ? [
-                "a fever in the first winter",
-                "an infection",
-                "the bitter cold of an Ice Age winter",
-                "hunger, in a winter when the reindeer herds never came",
-              ]
-            : e < 14
-              ? [
-                  "a wolf attack while gathering berries",
-                  "falling from the rocks above the cave",
-                  "drowning while fishing in the river",
-                  "a fever no herb could cure",
-                  "eating poisonous mushrooms",
-                  "a viper bite",
-                  "a hyena attack near the camp",
-                ]
-              : e < 40
-                ? [
-                    "being trampled by a woolly mammoth during a hunt",
-                    "a cave bear attack",
-                    "a saber-toothed cat ambush",
-                    "an infected spear wound",
-                    "a fight with a rival clan",
-                    "falling through thin ice on the river",
-                    "freezing in a blizzard while tracking reindeer",
-                    "a rockfall inside the cave",
-                    "an infected tooth",
-                    "starvation during a harsh winter",
-                    "being gored by a woolly rhinoceros",
-                    ...("f" === t ? ["complications in childbirth", "complications in childbirth"] : []),
-                  ]
-                : [
-                    "old age (rare for the Stone Age!)",
-                    "pneumonia in a long Ice Age winter",
-                    "a broken hip that never healed",
-                    "a fever in the cold season",
-                  ],
-        );
-      }
-      function ftCaveClan() {
-        const e =
-            any([
-              "Bear",
-              "River",
-              "Wolf",
-              "Mammoth",
-              "Elk",
-              "Raven",
-              "Flint",
-              "Fire",
-              "Cave Lion",
-              "Reindeer",
-            ]) + " Clan",
-          t = any(FT_CAVE_PLACES),
-          a = new Set(),
-          o = (e) => {
-            let t;
-            do {
-              t = any(FT_CAVE_NAMES[e]);
-            } while (a.has(t));
-            return a.add(t), t;
-          },
-          n = (a, n, s) => ({
-            anc: !0,
-            cave: !0,
-            g: a,
-            first: o(a),
-            last: "",
-            clan: e,
-            where: t,
-            born: n,
-            life: s,
-          }),
-          s = n(any(["m", "f"]), -rint(39e3, 43e3), rint(44, 62)),
-          r = n("m", s.born + rint(16, 24), 0),
-          i = n("f", r.born + rint(-4, 3), 0),
-          l = [],
-          c = rint(3, 5);
-        let d = i.born + rint(15, 19);
-        for (let e = 0; e < c; e++) {
-          const e = any(["m", "f"]),
-            t = Math.random();
-          l.push(
-            n(e, d, t < 0.35 ? rint(0, 2) : t < 0.6 ? rint(3, 13) : t < 0.9 ? rint(14, 34) : rint(35, 52)),
-          ),
-            (d += rint(2, 4));
-        }
-        const u = l.find((e) => e.life >= 18) || l[0];
-        u.life < 18 && (u.life = rint(18, 36)), (u.heir = !0);
-        const h = l[l.length - 1].born;
-        (r.life = Math.max(h - r.born + 1, chance(0.55) ? rint(24, 39) : rint(40, 56))),
-          (i.life = chance(0.3)
-            ? h - i.born
-            : Math.max(h - i.born + 1, chance(0.6) ? rint(24, 39) : rint(40, 52)));
-        for (const e of [s, r, ...l]) e.cause = ftCaveCause(e.life, e.g);
-        (i.cause =
-          i.born + i.life === h
-            ? `complications giving birth to ${l[l.length - 1].first}`
-            : ftCaveCause(i.life, "f")),
-          (r.spouseOf = i),
-          (i.spouseOf = r),
-          (r.kidsCount = i.kidsCount = l.length),
-          (s.kidsCount = rint(3, 7));
-        for (const e of l) e.kidsCount = e.heir ? rint(2, 5) : e.life >= 20 ? rint(0, 3) : 0;
-        return { clan: e, where: t, elder: s, dad: r, mom: i, kids: l };
-      }
-      const ftY = (e) => (e < 0 ? `${(-e).toLocaleString("en-US")} BC` : `${e}`),
-        FT_PACK = {
-          us: ["united_states"],
-          gb: ["england", "scotland"],
-          ie: ["ireland"],
-          fr: ["france"],
-          de: ["germany"],
-          it: ["italy"],
-          es: ["spain"],
-          pt: ["portugal"],
-          nl: ["netherlands"],
-          se: ["sweden"],
-          pl: ["poland"],
-          ru: ["russia"],
-          gr: ["greece"],
-          tr: ["turkiye"],
-          in: ["india_north", "india_south"],
-          cn: ["china"],
-          jp: ["japan"],
-          kr: ["korea"],
-          vn: ["vietnam"],
-          ph: ["philippines"],
-          ir: ["iran"],
-          eg: ["egypt"],
-          ma: ["morocco"],
-          ng: ["nigeria_yoruba"],
-          et: ["ethiopia"],
-          br: ["brazil"],
-          mx: ["mexico"],
-          ar: ["argentina"],
-          ht: ["haiti"],
-          cu: ["cuba"],
-          id: ["indonesia"],
-        },
-        FT_PACK_CODE = Object.fromEntries(Object.entries(FT_PACK).flatMap(([e, t]) => t.map((t) => [t, e]))),
-        FT_PACK_SLUGS = Object.keys(FT_PACK_CODE),
-        FT_FAME_LVL = {
-          "town-famous": "Town-famous",
-          "regionally famous": "Regionally famous",
-          "nationally recognized": "Nationally recognized",
-          "internationally known": "Internationally known",
-        },
-        FT_FAME_ICO = {
-          healthcare: "1f489",
-          medicine: "1f489",
-          commerce: "1f4b0",
-          journalism: "1f4f0",
-          "food craft": "1f36a",
-          agriculture: "1f333",
-          horticulture: "1f333",
-          "maritime craft": "26f5",
-          law: "2696-fe0f",
-          education: "1f4d6",
-          theater: "1f3ad",
-          literature: "1f4d6",
-          "public service": "1f3db-fe0f",
-          technology: "1f4a1",
-          architecture: "1f3db-fe0f",
-          exploration: "1f5fa-fe0f",
-          music: "1f3bb",
-          publishing: "1f4f0",
-          science: "1f52c",
-          "visual arts": "1f3a8",
-          craftsmanship: "1f528",
-          scholarship: "1f393",
-          engineering: "2699-fe0f",
-        },
-        ftCap = (e) => (e ? e[0].toUpperCase() + e.slice(1) : e),
-        ftPackP = {},
-        ftPackLoad = (e) =>
-          Promise.all(
-            e.map((e) =>
-              (window.FT1800 || {})[e]
-                ? null
-                : (ftPackP[e] ||= new Promise((t) => {
-                    const a = document.createElement("script");
-                    (a.src = `family1800s/${e}.js`),
-                      (a.charset = "utf-8"),
-                      (a.onload = a.onerror = () => t()),
-                      document.head.append(a);
-                  })),
+    },
+    market: () => {
+      play("choice");
+      slideList(openMarketplace, 1);
+    },
+    save: () =>
+      saveLife().then((success) =>
+        success
+          ? notice("Success", "You've successfully saved this life in this browser!", null, true)
+          : notice(
+              "Not Saved",
+              "This life couldn't be saved. Your browser may be blocking site storage (private mode) or it's full.",
+              null,
+              true,
             ),
+      ),
+    newlife: () => {
+      const done = () => {
+        screen.classList.remove("open");
+        startNewLife();
+      };
+      if (!lifeLive || state.dead) {
+        return done();
+      }
+      iosConfirm("Confirm", "Do you want to save your current life and start a new life?", done);
+    },
+  };
+  sList.querySelectorAll("[data-mm]").forEach(
+    (openBtn) =>
+      (openBtn.onclick = () => {
+        const key = openBtn.dataset.mm;
+        (actions[key] || comingSoon)();
+      }),
+  );
+  sList.scrollTop = 0;
+  screen.classList.add("open");
+}
+
+// =================================================================================================
+// 2. COMMUNITY AND LEADERBOARDS
+// =================================================================================================
+/** Community screen: social links, plus the leaderboard entry. */
+function openCommunity(back) {
+  syncProfile();
+  sProfile.replaceChildren();
+  sTitle.textContent = "BITLIFE COMMUNITY";
+  sSub.style.display = "none";
+  sBack.innerHTML = back ? BACK_ICON : X_ICON;
+  sBack.onclick = back || (() => screen.classList.remove("open"));
+  const socialRow = (icon, handle, count, label) =>
+    `<div class="row cm" data-cm><img src="community/${icon}.png"><div class="t"><b>${handle}${count ? ` <em>(${count})</em>` : ""}</b><span>${label}</span></div>${DOTS}</div>`;
+  sList.innerHTML =
+    '<div class="sec">Social Media</div>' +
+    socialRow("social-instagram", "@BitLifeApp", "Instagram", "Enjoy our favorite BitLife memes") +
+    socialRow("social-snapchat", "BitLifeApp", "Snapchat", "Get your BitLife news in a Snap") +
+    socialRow("social-tiktok", "@BitLifeApp", "TikTok", "Follow our official TikTok account") +
+    socialRow("social-twitter", "@BitLifeApp", "Twitter", "Keep up on news from BitLife HQ") +
+    socialRow("social-youtube", "/BitLifeApp", "YouTube", "View our favorite BitLife videos") +
+    socialRow("help-center", "BitLife Support", "", "Visit our help center") +
+    socialRow("help-center", "BitLife Account", "", "Request account deletion") +
+    '<div class="act-surrender cm-tell" data-cm><img src="community/shout.png" alt=""><span>Tell a Friend...</span></div>';
+  sList.querySelectorAll("[data-cm]").forEach((row) => (row.onclick = () => comingSoon()));
+  sList.scrollTop = 0;
+  screen.classList.add("open");
+}
+heirBtn.addEventListener("click", () => {
+  if (!overlayOpen() && !hlWrap.classList.contains("open") && !heirBtn.classList.contains("hide")) {
+    openHeirloom(false);
+  }
+});
+document.getElementById("ageBtn").addEventListener(
+  "click",
+  (event) => {
+    if (hlWrap.classList.contains("open")) {
+      return event.stopImmediatePropagation();
+    }
+  },
+  true,
+);
+syncHeirBtn();
+setInterval(syncHeirBtn, 60000);
+const LB_SORTS = [
+  ["age", "Age"],
+  ["networth", "Net Worth"],
+  ["children", "Children"],
+  ["lovers", "Lovers"],
+];
+const lbEsc = (str) =>
+  String(str).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[char],
+  );
+const lbScore = (person, col) =>
+  col === "age"
+    ? `Age ${person.age}`
+    : col === "networth"
+      ? `${person.net_worth < 0 ? "-" : ""}$${Math.abs(person.net_worth).toLocaleString("en-US")}`
+      : col === "children"
+        ? `${person.children} ${person.children === 1 ? "Child" : "Children"}`
+        : `${person.lovers} ${person.lovers === 1 ? "Lover" : "Lovers"}`;
+/** Leaderboard column for each sort key. */
+const LB_COL = {
+  age: "age",
+  networth: "net_worth",
+  children: "children",
+  lovers: "lovers",
+};
+function withLoading(task, delay = 700) {
+  const splash = document.createElement("div");
+  splash.id = "lbLoad";
+  splash.innerHTML = '<div><img src="splash/sperm0.png" alt=""><span>loading...</span></div>';
+  document.querySelector(".phone").append(splash);
+  const img = splash.querySelector("img");
+  let frame = 0;
+  const timer = setInterval(() => {
+    frame = (frame + 1) % 6;
+    img.src = `splash/sperm${frame}.png`;
+  }, 70);
+  setTimeout(() => {
+    clearInterval(timer);
+    splash.remove();
+    task();
+  }, delay);
+}
+/** Leaderboards for one sort (age, net worth, children, lovers). Shows a loading splash first. */
+async function openLeaderboards(sort = "age", silent = false) {
+  let loader = null;
+  let spin = 0;
+  if (!silent) {
+    loader = document.createElement("div");
+    loader.id = "lbLoad";
+    loader.innerHTML = '<div><img src="splash/sperm0.png" alt=""><span>loading...</span></div>';
+    document.querySelector(".phone").append(loader);
+    const img = loader.querySelector("img");
+    let frame = 0;
+    spin = setInterval(() => {
+      frame = (frame + 1) % 6;
+      img.src = `splash/sperm${frame}.png`;
+    }, 70);
+  }
+  let data = null;
+  try {
+    if (!silent && window.blAccount && window.blAccount.sync) {
+      await window.blAccount.sync(true);
+    }
+    const [results] = await Promise.all([
+      fetch(`/api/leaderboard?sort=${sort}`, {
+        credentials: "same-origin",
+      }),
+      new Promise((done) => setTimeout(done, silent ? 0 : 700)),
+    ]);
+    if (results.ok) {
+      data = (await results.json()).rows;
+    }
+  } catch {}
+  clearInterval(spin);
+  if (loader) {
+    loader.remove();
+  }
+  if (!data) {
+    return notice("Error", "Error", null, true);
+  }
+  syncProfile();
+  sProfile.replaceChildren();
+  sTitle.textContent = "TODAY'S LEADERBOARDS";
+  sSub.style.display = "none";
+  screen.classList.add("lb");
+  sBack.innerHTML = BACK_ICON;
+  sBack.onclick = () => {
+    screen.classList.remove("lb");
+    openMainMenu();
+  };
+  const key = LB_COL[sort];
+  sList.innerHTML = `<div class="lb-sort"><span>Sort by:</span>${LB_SORTS.map(([lbKey, label]) => `<a data-lb="${lbKey}"${lbKey === sort ? ' class="on"' : ""}>${label}</a>`).join("")}</div><div class="sec">Version 0.2</div>${data.length ? data.map((entry) => `<div class="row lb-row cm"><img src="flags/${lbEsc(entry.country)}.png" alt=""><div class="t"><b>${((row) => 1 + data.filter((item) => item[key] > row[key]).length)(entry)}. ${lbEsc(entry.name)} <em>(${lbScore(entry, sort)})</em></b><span>Played in ${lbEsc(entry.city)}</span></div></div>`).join("") : '<div class="lb-empty">No scores in the last 24 hours yet.</div>'}`;
+  sList.querySelectorAll("[data-lb]").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        if (btn.dataset.lb !== sort) {
+          play("choice");
+          openLeaderboards(btn.dataset.lb, true);
+        }
+      }),
+  );
+  sList.scrollTop = 0;
+  screen.classList.add("open");
+}
+new MutationObserver(() => {
+  if (sTitle.textContent !== "TODAY'S LEADERBOARDS") {
+    screen.classList.remove("lb");
+  }
+}).observe(sTitle, {
+  childList: true,
+  characterData: true,
+  subtree: true,
+});
+document.getElementById("sHelp").onclick = () =>
+  notice(
+    "Today's Leaderboards",
+    "These are the top scores in the world over the last 24 hours.<br><br>Each new score lasts for one day on the leaderboard before falling off!<br><br>Net Worth scores are recorded for the first life in a legacy only!",
+    null,
+    true,
+  );
+for (const J of ["discordLink"]) {
+  document.getElementById(J).addEventListener("click", (clickEv) => {
+    if (overlayOpen()) {
+      clickEv.preventDefault();
+    } else {
+      play("choice");
+    }
+  });
+}
+
+// =================================================================================================
+// 3. CUSTOM LIFE
+// =================================================================================================
+function openCustomLife() {
+  play("choice");
+  sTitle.textContent = "CUSTOM LIFE";
+  sSub.style.display = "none";
+  sBack.innerHTML = BACK_ICON;
+  sBack.onclick = openMainMenu;
+  const chosen = new Set();
+  sList.innerHTML =
+    '<div class="sec">Birth Traits</div>' +
+    BIRTH_TRAITS.map(
+      (gene) =>
+        `<div class="row cl-row" data-gene="${gene.id}"><img src="${btIcon(gene.id)}"><div class="t"><b>${gene.name}</b><span>${gene.desc}</span></div><img class="ck" src="${modBox(false)}"></div>`,
+    ).join("") +
+    '<div class="cl-go"><span>Tick the traits you want to be born with. Leave them all unticked for none.</span><button id="clStart">Start Life</button></div>';
+  sList.querySelectorAll("[data-gene]").forEach(
+    (card) =>
+      (card.onclick = () => {
+        const geneId = card.dataset.gene;
+        if (chosen.has(geneId)) {
+          chosen.delete(geneId);
+        } else {
+          chosen.add(geneId);
+        }
+        card.querySelector(".ck").src = modBox(chosen.has(geneId));
+      }),
+  );
+  document.getElementById("clStart").onclick = () => {
+    try {
+      localStorage.setItem("bitlifepp-genes", JSON.stringify([...chosen]));
+    } catch {}
+    startNewLife();
+  };
+  sList.scrollTop = 0;
+}
+
+// =================================================================================================
+// 4. THEMES AND THE PHONE LOOK
+// =================================================================================================
+const phoneEl = document.querySelector(".phone");
+const THEME_KEY = "bitlifepp-theme";
+try {
+  if (!localStorage.getItem("bitlifepp-dark-default")) {
+    localStorage.setItem("bitlifepp-dark-default", "1");
+    if ((localStorage.getItem(THEME_KEY) || "light") === "light") {
+      localStorage.setItem(THEME_KEY, "dark");
+    }
+  }
+} catch {}
+/** Saved theme name (stored in localStorage), used on load. */
+const getTheme = () => {
+  try {
+    return localStorage.getItem(THEME_KEY) || "dark";
+  } catch {
+    return "dark";
+  }
+};
+/** Themes that everyone can use; others need the all-themes mod. */
+const FREE_THEMES = ["light", "dark"];
+const themeOK = (theme) => !!mods.allThemes || FREE_THEMES.includes(theme);
+const liveTheme = () => {
+  const cur = getTheme();
+  if (themeOK(cur)) {
+    return cur;
+  } else if (/dark/.test(cur)) {
+    return "dark";
+  } else {
+    return "light";
+  }
+};
+let applyTheme = (theme) => {
+  phoneEl.classList.toggle(
+    "dark",
+    theme === "dark" || theme === "halloween-dark" || theme === "christmas-dark" || theme === "famous-dark",
+  );
+  phoneEl.classList.toggle("gold", theme === "superstar");
+  phoneEl.classList.toggle("christmas", theme === "christmas" || theme === "christmas-dark");
+  phoneEl.classList.toggle("rainbow", theme === "rainbow");
+  phoneEl.classList.toggle("y2018", theme === "2018");
+  phoneEl.classList.toggle("famous-theme", theme === "famous" || theme === "famous-dark");
+  phoneEl.classList.toggle("halloween", theme === "halloween" || theme === "halloween-dark");
+  if (theme !== "halloween" && theme !== "halloween-dark" && state.acc && state.acc.mask) {
+    state.acc.mask = null;
+    try {
+      renderAvatar();
+    } catch {}
+  }
+};
+/** Icons from the 2018 look: swapped in when the phone is set to y2018. */
+const OLD_EMOJI = new Set(window.EMOJI_2018 || []);
+const JOB2018 = {};
+Object.values(JOB_DATA)
+  .flat()
+  .forEach((group) =>
+    (group.items || [group]).forEach((item) => {
+      if (item.s && item.e && !JOB2018[item.s]) {
+        JOB2018[item.s] = item.e;
+      }
+    }),
+  );
+
+// =================================================================================================
+// 5. 2018 ICON SWAP
+// =================================================================================================
+const swapIcon = (el) => {
+  const isOld = phoneEl.classList.contains("y2018");
+  const src = el.getAttribute("src") || "";
+  if (isOld) {
+    const match = src.match(/^([a-z0-9-]+\/[\w-]+)\.png$/);
+    let iconKey = match && (window.ICON_2018 || {})[match[1]];
+    if (!iconKey && match) {
+      const [parts, pieces] = match[1].split("/");
+      if (parts !== "pets" || pieces.startsWith("ui-")) {
+        if (parts === "houses") {
+          iconKey = /house(1|2|4|5|6|7|12|13|15|16|17|20|26)\b|garden/.test(pieces) ? "1f3e1" : "1f3e0";
+        } else if (parts !== "cars" || pieces.startsWith("ui-")) {
+          if (parts === "job-emoji") {
+            const oldJob = JOB2018[pieces];
+            if (oldJob) {
+              iconKey = oldJob;
+            }
+          }
+        } else {
+          iconKey = "1f698";
+        }
+      } else {
+        iconKey = (window.PET_2018 || {})[pieces.replace(/[a-z]$/, "")];
+      }
+    }
+    if (iconKey && !OLD_EMOJI.has(iconKey) && OLD_EMOJI.has(iconKey.replace(/-fe0f/g, ""))) {
+      iconKey = iconKey.replace(/-fe0f/g, "");
+    }
+    if (iconKey && !OLD_EMOJI.has(iconKey)) {
+      iconKey = null;
+    }
+    if (iconKey) {
+      el.dataset.newSrc = src;
+      el.setAttribute("src", `2018/emoji/${iconKey}.png`);
+      return;
+    }
+    const emojiMatch = src.match(/^emoji\/([0-9a-f-]+)\.png$/);
+    if (!emojiMatch) {
+      return;
+    }
+    const code = OLD_EMOJI.has(emojiMatch[1])
+      ? emojiMatch[1]
+      : OLD_EMOJI.has(emojiMatch[1].replace(/-fe0f/g, ""))
+        ? emojiMatch[1].replace(/-fe0f/g, "")
+        : null;
+    if (code) {
+      el.dataset.newSrc = src;
+      el.setAttribute("src", `2018/emoji/${code}.png`);
+    }
+  } else if (el.dataset.newSrc) {
+    el.setAttribute("src", el.dataset.newSrc);
+    delete el.dataset.newSrc;
+  }
+};
+const swapAllIcons = (root) =>
+  (root.matches && root.matches("img")
+    ? [root]
+    : [...(root.querySelectorAll ? root.querySelectorAll("img") : [])]
+  ).forEach(swapIcon);
+new MutationObserver((mutations) => {
+  if (phoneEl.classList.contains("y2018")) {
+    mutations.forEach((mutation) =>
+      mutation.type === "attributes"
+        ? swapIcon(mutation.target)
+        : mutation.addedNodes.forEach((node) => node.nodeType === 1 && swapAllIcons(node)),
+    );
+  }
+}).observe(phoneEl, {
+  childList: true,
+  subtree: true,
+  attributes: true,
+  attributeFilter: ["src"],
+});
+const _applyTheme = applyTheme;
+
+// =================================================================================================
+// 6. THEMES SCREEN
+// =================================================================================================
+function styleRows(style, mark) {
+  const settingsUi = window.SETTINGS_UI;
+  if (!settingsUi) {
+    return "";
+  }
+  const bitlifeMode = !!settingsUi.settings.bitlifeMode;
+  const themeRow = (styleKey, iconSrc, titleText, sub, locked) =>
+    `<div class="row th" data-style="${styleKey}"><img src="${iconSrc}"><div class="t"><b>${titleText}</b><span>${sub}</span></div>${((checked) => (style === "superstar" ? `<img class="ck" src="gold/tableCheckbox${checked ? "Checked" : "Unchecked"}.png">` : `<img class="ck" src="menu/Checkbox${checked ? "Checked" : "Unchecked"}${mark}.png">`))(locked)}</div>`;
+  const dark = style === "dark";
+  return (
+    '<div class="sec">Style</div>' +
+    themeRow(
+      "freelife",
+      "freelife/penguin1.png",
+      "NaBlooLife Mode",
+      "Snowy blue look and the penguin loading screen",
+      !bitlifeMode && !dark,
+    ) +
+    themeRow(
+      "freelife-dark",
+      "freelife/penguin1.png",
+      "NaBlooLife Dark Mode",
+      "The snowy blue look on a dark background",
+      !bitlifeMode && dark,
+    ) +
+    themeRow(
+      "bitlife",
+      "splash/sperm0.png",
+      "BitLife Mode",
+      "The classic red BitLife++ look and loading screen",
+      bitlifeMode,
+    )
+  );
+}
+function openThemes() {
+  play("choice");
+  sTitle.textContent = "THEMES";
+  sSub.style.display = "none";
+  sBack.innerHTML = BACK_ICON;
+  sBack.onclick = openMainMenu;
+  const activeTheme = liveTheme();
+  const suffix = /dark/.test(activeTheme) ? "-dm" : "";
+  const themeRowB = (themeKey, themeIcon, themeName, lockedNote, badge) =>
+    `<div class="row th${themeOK(themeKey) ? "" : " locked"}" data-th="${themeKey}"><img src="menu/${themeIcon}.png"><div class="t"><b>${themeName}</b><span>${themeOK(themeKey) ? lockedNote : "Locked: needs the Unlock All Themes mod"}</span></div>${badge}</div>`;
+  const checkbox = (isCurrent) =>
+    activeTheme === "superstar"
+      ? `<img class="ck" src="gold/tableCheckbox${activeTheme === isCurrent ? "Checked" : "Unchecked"}.png">`
+      : `<img class="ck" src="menu/Checkbox${activeTheme === isCurrent ? "Checked" : "Unchecked"}${suffix}.png">`;
+  sList.innerHTML =
+    themeRowB("dark", "moon-crescent", "Dark Mode", "Go dark", checkbox("dark")) +
+    themeRowB("light", "sun", "Light Mode", "Go light", checkbox("light")) +
+    themeRowB("superstar", "star-glowing", "Superstar Mode", "Go superstar", checkbox("superstar")) +
+    themeRowB("halloween", "ghost", "Halloween Mode", "Go spooky", checkbox("halloween")) +
+    themeRowB("halloween-dark", "bat", "Halloween Dark Mode", "Go extra spooky", checkbox("halloween-dark")) +
+    themeRowB("christmas", "xmas-tree", "Christmas Mode", "Go festive", checkbox("christmas")) +
+    themeRowB("christmas-dark", "snowflake", "Christmas Dark Mode", "Go frosty", checkbox("christmas-dark")) +
+    themeRowB("famous", "star-plain", "Famous Mode", "Live like a star", checkbox("famous")) +
+    themeRowB("famous-dark", "star-plain", "Famous Dark Mode", "Star of the night", checkbox("famous-dark")) +
+    themeRowB("rainbow", "../emoji/1f308", "Rainbow Mode", "Go RGB", checkbox("rainbow")) +
+    themeRowB("2018", "../2018/sperm1", "2018 BitLife", "Go back to where it all began", checkbox("2018")) +
+    styleRows(activeTheme, suffix);
+  sList.querySelectorAll("[data-style]").forEach(
+    (row) =>
+      (row.onclick = () => {
+        const picked = row.dataset.style;
+        play("choice");
+        SETTINGS_UI.set("bitlifeMode", picked === "bitlife");
+        const mode =
+          picked === "freelife-dark"
+            ? "dark"
+            : picked === "freelife" && liveTheme() === "dark"
+              ? "light"
+              : null;
+        if (mode) {
+          try {
+            localStorage.setItem(THEME_KEY, mode);
+          } catch {}
+          applyTheme(mode);
+          syncProfile();
+          sProfile.replaceChildren();
+        }
+        openThemes();
+      }),
+  );
+  sList.querySelectorAll("[data-th]").forEach(
+    (row) =>
+      (row.onclick = () => {
+        const pickedTheme = row.dataset.th;
+        if (!themeOK(pickedTheme)) {
+          return show(
+            "Theme Locked",
+            "Turn on Unlock All Themes in Settings → Mod Workshop to use this theme.",
           );
-      function ftPackText(e, t) {
-        const a = e.pack;
-        return a && t
-          ? ((t = t.split(`${a[1]} ${a[2]}`).join(`${e.first} ${e.last}`)),
-            "m" === e.g && e.last !== a[2] && (t = t.split(a[2]).join(e.last)),
-            t.replace(/\b([Aa]) (?=[aeioAEIO])/g, "$1n "))
-          : t;
-      }
-      function ftPackSlots(e) {
-        const t = [];
-        return (
-          e.gp.forEach((a, o) => {
-            a.anc && t.push([a, o < 2 ? e.parentsSrc?.[0] : e.parentsSrc?.[1], null, o < 2 ? "P" : "M"]);
-          }),
-          [
-            [e.p, 0, "P"],
-            [e.m, 1, "M"],
-          ].forEach(([a, o, n]) =>
-            a.forEach((s, r) => {
-              const i = r ? a[r - 1][o] : e.gp[o ? 3 : 0],
-                l = a[r + 1] || null;
-              s.forEach((e) => t.push([e, i, e === s[o] ? l : null, n, s]));
-            }),
-          ),
-          t.filter(([e]) => e.born >= 1800 && e.born <= 1899 && !e.famous)
-        );
-      }
-      function ftPrepare() {
-        const e = ftSetup();
-        e.parentsSrc = [
-          state.parents.find((e) => "Father" === e.role),
-          state.parents.find((e) => "Mother" === e.role),
-        ];
-        const t = ftPackSlots(e).filter(([e]) => !e.pack && !e.packTried);
-        return t.length
-          ? ((e.packLine ||= {}),
-            t.forEach(([t, , , a, o]) => {
-              const n = o ? o[0] : t;
-              (n.packSlug ??= FT_PACK[n.country]
-                ? any(FT_PACK[n.country])
-                : (e.packLine[a] ||= any(FT_PACK_SLUGS))),
-                (t.packSlug ??= n.packSlug);
-            }),
-            ftPackLoad([...new Set(t.map(([e]) => e.packSlug))]).then(() => {
-              const a = new Set(
-                ftPackSlots(e)
-                  .filter(([e]) => e.pack)
-                  .map(([e]) => e.pack[0]),
-              );
-              for (const [e, o, n, s, r] of t) {
-                e.packTried = !0;
-                const t = o ? ftBornOf(o) : e.born + 30,
-                  i = (o, n) =>
-                    o[3] === e.g &&
-                    !a.has(o[0]) &&
-                    Math.abs(o[4] - e.born) <= n &&
-                    t - o[4] >= 16 &&
-                    t - o[4] <= 48 &&
-                    o[5] > t;
-                let l = (window.FT1800 || {})[e.packSlug] || [],
-                  c = l.filter((e) => i(e, 4));
-                if ((c.length || (c = l.filter((e) => i(e, 10))), !c.length)) continue;
-                const d = any(c);
-                a.add(d[0]),
-                  (e.pack = d),
-                  (e.first = d[1]),
-                  (e.born = d[4]),
-                  (e.life = d[5] - d[4]),
-                  (e.city = d[6]),
-                  (e.job = ftCap(d[7])),
-                  (e.country = FT_PACK_CODE[e.packSlug] || e.country),
-                  delete e.ftInfo,
-                  n &&
-                    n.forEach((t) => {
-                      t.anc && (t.life = Math.max(t.life, e.born - t.born + 1));
-                    }),
-                  "f" === e.g && (e.maiden = d[2]),
-                  "M" === s &&
-                    "m" === e.g &&
-                    r &&
-                    (r.forEach((e) => {
-                      e.last = d[2];
-                    }),
-                    o && o.anc && "f" === o.g && (o.maiden = d[2]));
-                const u = o && o.anc ? o.country : state.country;
-                e.country !== u ? (e.movedTo = u) : delete e.movedTo,
-                  e.milRolled &&
-                    (delete e.milRolled,
-                    delete e.mil,
-                    e.famous && e.famous.milHero && delete e.famous,
-                    e.look && (delete e.look.milHat, delete e.look.milScar));
-                const h = d[9];
-                "nationally recognized" === h || "internationally known" === h
-                  ? (e.famous = ftPackFame(e, d))
-                  : (e.localFame = { level: h, reason: d[11], year: d[10], cat: d[8] });
-              }
-              return e;
-            }))
-          : Promise.resolve(e);
-      }
-      function ftPackFame(e, t) {
-        const a = (t) => ftPackText(e, t);
-        return {
-          t: ftCap(t[7]),
-          ico: FT_FAME_ICO[t[8]] || "2b50",
-          year: t[10],
-          stars: "internationally known" === t[9] ? 5 : 4,
-          pack: !0,
-          hl: `${FT_FAME_LVL[t[9]]}: ${ftCap(t[11])}`,
-          story: [a(t[16]), a(t[17]), a(t[18])],
-          feats: [`${ftCap(t[11])} (${t[10]})`, `${FT_FAME_LVL[t[9]]} in ${t[8]}`, `Left behind ${t[12]}`],
-          legacy: a(t[19]),
-        };
-      }
-      setTimeout(() => {
-        mods.familyTree &&
-          ftPrepare().finally(() => {
+        }
+        try {
+          localStorage.setItem(THEME_KEY, pickedTheme);
+        } catch {}
+        applyTheme(pickedTheme);
+        syncProfile();
+        sProfile.replaceChildren();
+        openThemes();
+      }),
+  );
+  sList.scrollTop = 0;
+}
+applyTheme = (themeArg) => {
+  _applyTheme(themeArg);
+  swapAllIcons(phoneEl);
+  if (typeof renderAvatar == "function") {
+    try {
+      renderAvatar();
+    } catch {}
+  }
+};
+applyTheme(liveTheme());
+document.querySelector(".menu-btn").addEventListener("click", () => {
+  if (!state.dead) {
+    play("menu");
+    openMainMenu();
+  }
+});
+
+// =================================================================================================
+// 7. MOD SETTINGS
+// =================================================================================================
+const modBox = (isOn) =>
+  phoneEl.classList.contains("gold")
+    ? `gold/tableCheckbox${isOn ? "Checked" : "Unchecked"}.png`
+    : `menu/Checkbox${isOn ? "Checked" : "Unchecked"}${phoneEl.classList.contains("dark") ? "-dm" : ""}.png`;
+function openExpansions() {
+  play("choice");
+  sTitle.textContent = "EXPANSION PACKS";
+  sSub.style.display = "none";
+  sBack.innerHTML = BACK_ICON;
+  sBack.onclick = openMainMenu;
+  var modKey;
+  sList.innerHTML = `<div class="sec">Family</div><div class="row" data-mod="${(modKey = "extFamily")}"><img src="${"emoji/1f46a.png"}"><div class="t"><b>${"Extended Family"}</b><span>${"Grandparents, aunts, uncles & cousins + 150 family events"}</span></div><img class="ck" src="${modBox(mods[modKey])}"></div>`;
+  sList.querySelectorAll("[data-mod]").forEach(
+    (row) =>
+      (row.onclick = () => {
+        const mod = row.dataset.mod;
+        mods[mod] = !mods[mod];
+        saveMods();
+        row.querySelector(".ck").src = modBox(mods[mod]);
+      }),
+  );
+  sList.scrollTop = 0;
+}
+const WS_SHOW_PAPAL = false;
+const WS_SHOW_SOURCE = false;
+function openModSettings() {
+  play("choice");
+  sTitle.textContent = "MOD WORKSHOP";
+  sSub.style.display = "none";
+  sBack.innerHTML = BACK_ICON;
+  sBack.onclick = () => (window.SETTINGS_UI ? SETTINGS_UI.openSettings() : openActivities());
+  const modRow = (modId, modLabel, modIcon, modNote) =>
+    `<div class="row" data-mod="${modId}"><img src="${modLabel}"><div class="t"><b>${modIcon}</b><span>${modNote}</span></div><img class="ck" src="${modBox(mods[modId])}"></div>`;
+  sList.innerHTML =
+    '<div class="sec">Mods</div>' +
+    modRow(
+      "modLoader",
+      "ui/gear.png",
+      "Verified Mods &amp; Content Packs",
+      "Loads them and adds their screens to the Main Menu. Changing this takes effect after a reload",
+    ) +
+    '<div class="sec">Heirlooms</div>' +
+    modRow(
+      "keepHeirloom",
+      "heirloom/ui-multiPurposeHeirloomIcon.png",
+      "Keep Heirloom Button",
+      "The Find Heirloom button stays there and never goes away",
+    ) +
+    '<div class="sec">Gambling</div>' +
+    modRow(
+      "goldenNeko",
+      "casino/neko.png",
+      "Golden Neko Statue",
+      "Luck at gambling: 20% bigger casino and horse race winnings, and luckier blackjack hits",
+    ) +
+    '<div class="sec">Jobs</div>' +
+    modRow(
+      "expandedJobs",
+      "emoji/1f354.png",
+      "Expanded Job Pack",
+      "Restaurant Jobs & Big Employers in Occupation",
+    ) +
+    modRow(
+      "painting",
+      "art/ui-palette.png",
+      "Painting",
+      "Paint, exhibit and sell your art from Occupation and School. Win fans and unlock Fame",
+    ) +
+    modRow(
+      "strictMajors",
+      "edu/university.png",
+      "Strict Majors",
+      "Degree jobs only accept their main major (e.g. Accountant = Accounting), not the alternative majors players have reported",
+    ) +
+    modRow(
+      "easyJobs",
+      "emoji/1f4bc.png",
+      "Skip Job Requirements",
+      "Apply for any job without the right degree, major, experience or rank (the old behavior)",
+    ) +
+    '<div class="sec">Cars</div>' +
+    modRow(
+      "accurateCars",
+      "cars/suv-red.png",
+      "Accurate Car Prices",
+      "Real-world prices for every car; worn-out cars sell for less",
+    ) +
+    modRow(
+      "extendedCars",
+      "cars/tesla-model-s.png",
+      "Extended Cars",
+      "Adds custom cars like the Tesla Model S and Cybertruck to the dealerships",
+    ) +
+    '<div class="sec">Life Story</div>' +
+    modRow(
+      "showYear",
+      "emoji/1f4c5.png",
+      "Show Year",
+      'Show the calendar year next to your age, e.g. "Age: 5 years (2019)"',
+    ) +
+    '<div class="sec">Family</div>' +
+    modRow(
+      "extFamily",
+      "emoji/1f46a.png",
+      "Extended Family",
+      "Grandparents, aunts, uncles & cousins + 150 family events",
+    ) +
+    modRow(
+      "familyTree",
+      "emoji/1f333.png",
+      "Family Tree",
+      "View Family Tree in Assets: your bloodline back 5 generations, with a famous ancestor",
+    ) +
+    modRow(
+      "lateAncestors",
+      "ui/skull-and-bones.png",
+      "Ancestors",
+      "Show your late great-ancestors from the Family Tree under Late Relationships in Relationships",
+    ) +
+    modRow(
+      "famousLife",
+      "emoji/1f31f.png",
+      "Be Born Into a Famous Life",
+      "Your parents & relatives can be celebrities (even megastars): their fame fills your Fame bar (up to 100%) and brings you followers every year",
+    ) +
+    modRow(
+      "birthTraits",
+      "genes/heterochromia.png",
+      "Birth Traits",
+      "Be born with rare genes like heterochromia, werewolf syndrome or two heads. They run in families, and Custom Life lets you pick them",
+    ) +
+    modRow(
+      "showMoney",
+      "act/lottery.png",
+      "Show Their Money",
+      "Profiles show exactly how much money each person has",
+    ) +
+    modRow(
+      "unlimitedGive",
+      "rel/givemoney.png",
+      "Unlimited Give Money",
+      "Give Money has no $10,000 cap. Give anyone as much as you have",
+    ) +
+    modRow(
+      "infiniteLovers",
+      "love/date.png",
+      "Infinite Lovers",
+      "Date as many people as you want at once, with no limit. Your partner never finds out!",
+    ) +
+    '<div class="sec">Military</div>' +
+    modRow(
+      "militaryExpanded",
+      "mil/x-combat-helmet.png",
+      "Military Expanded",
+      "MOS careers (sniper, medic, pilot…), Special Forces selection, wars, real medals and rank insignia",
+    ) +
+    modRow(
+      "battleScars",
+      "emoji/1fa79.png",
+      "Battle Scars",
+      "With Military Expanded, some Army & Marines soldiers have scars or an eye patch",
+    ) +
+    modRow(
+      "warReunion",
+      "mil/medal-military.png",
+      "War Reunions",
+      "Veterans get invited to war reunions decades after they served",
+    ) +
+    modRow(
+      "showMedals",
+      "mil/medal-first.png",
+      "Medals in Assets",
+      "Show every military medal you have earned in your Assets tab",
+    ) +
+    (WS_SHOW_PAPAL
+      ? '<div class="sec">Religion</div>' +
+        modRow(
+          "papal",
+          "church/b-church.png",
+          "Papal Career Expansion",
+          "Follow a career in the Catholic Church, rise through the clergy, become a cardinal, participate in papal conclaves, and potentially become Pope.",
+        )
+      : "") +
+    '<div class="sec">Crime</div>' +
+    modRow("crimeDrugs", "crime/pill.png", "Sell Drugs", "Adds Sell Drugs to Activities → Crime") +
+    modRow(
+      "infiniteGTA",
+      "crime/car-front.png",
+      "Unlimited Car Theft",
+      "Steal as many cars as you want each year instead of 4. You can still get caught!",
+    ) +
+    modRow(
+      "neverCaught",
+      "crime/knife.png",
+      "Untouchable",
+      "You never get caught for murder or car theft. The cops never show up.",
+    ) +
+    modRow(
+      "alwaysWinCourt",
+      "prison/gavel.png",
+      "Always Win in Court",
+      "Every court case ends in Not Guilty, no matter your lawyer or your plea.",
+    ) +
+    modRow(
+      "infamousKillers",
+      "emoji/1f4f0.png",
+      "Infamous Killers",
+      "Going to prison for murder makes you famous. More kills means more fame: a huge count stays at 100% for years, then slowly fades but never fully goes away",
+    ) +
+    '<div class="sec">Mental Health</div>' +
+    modRow(
+      "noMentalHealth",
+      "emoji/1f9e0.png",
+      "Disable Mental Health & Insanity",
+      "Turns off the Mental Health and Insanity bars, therapy, conditions, trauma, the psych ward and every Mental Health expansion",
+    ) +
+    '<div class="sec">Pets</div>' +
+    modRow(
+      "exoticMarket",
+      "pets/ui-exoticpet.png",
+      "Exotic Animal Market",
+      "See every exotic animal at once, with real-world prices (Activities → Pets)",
+    ) +
+    modRow(
+      "petDiseases",
+      "pets/ui-vet.png",
+      "Expanded Pet Diseases",
+      "Over 100 species-specific illnesses for dogs, cats, small mammals, birds, reptiles, fish, horses and exotics (BitLife's own 6 pet illnesses are always on)",
+    ) +
+    modRow(
+      "petSymptomPopups",
+      "emoji/1f4cb.png",
+      "Pet Symptom Alerts",
+      "When a pet shows signs of illness, a popup tells you as well as the life story",
+    ) +
+    '<div class="sec">Looks</div>' +
+    modRow(
+      "modHair",
+      "emoji/1f308.png",
+      "Hair Customization",
+      "Any hairstyle & color, plus rainbow and 100+ hair effects",
+    ) +
+    modRow(
+      "hairPack",
+      "emoji/1f487.png",
+      "Hair Pack",
+      "61 new hairstyles (hip-hop, long, short, plus afros, twists, locs and braids) in Barber Expanded",
+    ) +
+    modRow(
+      "gangTats",
+      "tattoo/teardrop.png",
+      "Compton Varrio Locos 38St Gang",
+      "Gang face tattoos: forehead lettering, 38th St & Street Gang cheek pieces and teardrops. Pick them in New Life → Appearance or Salon & Spa",
+    ) +
+    modRow(
+      "pardinosTats",
+      "tattoo/teardrop.png",
+      "Barrio Los Pardinos 13",
+      "Gang face tattoos: BLP Trece, Barrio Pardinos X3 & Got Barrio P forehead pieces, BLSP cheek pieces and teardrops",
+    ) +
+    modRow(
+      "bloodelTats",
+      "tattoo/teardrop.png",
+      "Bloodel Street Piru",
+      "Gang face tattoos: Bloodel Street Piru, Everybody Killa Gangstaz, WBLST & SPY BP forehead pieces, BLST Piru & Bloodel Piru cheek pieces and teardrops",
+    ) +
+    modRow(
+      "modSkin",
+      "emoji/270b.png",
+      "Skin Customization",
+      "Skin & eye color, plus rainbow and other effects",
+    ) +
+    modRow(
+      "allAccessories",
+      "emoji/1f576-fe0f.png",
+      "Unlock All Hats & Sunglasses",
+      "Wear any hat, crown or pair of glasses",
+    ) +
+    '<div class="sec">Themes</div>' +
+    modRow(
+      "allThemes",
+      "menu/moon-crescent.png",
+      "Unlock All Themes",
+      "Use every theme in Main Menu → Themes: Superstar, Halloween, Christmas, Famous, Rainbow and 2018 BitLife",
+    ) +
+    (WS_SHOW_SOURCE
+      ? `<div class="sec">Make Your Own</div><a class="row" id="ghMods" href="${GITHUB_URL}" target="_blank" rel="noopener" style="text-decoration:none;height:auto;min-height:76px;padding-top:12px;padding-bottom:12px"><svg viewBox="0 0 16 16" width="38" height="38" style="flex:none;margin:0 4px"><path fill="#181717" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div class="t"><b>Make your own mods</b><span>BitLife++ is a fully recoded version, meaning you can download the source code and put it into any AI code editor and get any option you have ever wanted in BitLife. View my source code here!</span></div>${CHEV}</a>`
+      : "");
+  sList.querySelectorAll("[data-mod]").forEach(
+    (row) =>
+      (row.onclick = () => {
+        const modName = row.dataset.mod;
+        mods[modName] = !mods[modName];
+        saveMods();
+        row.querySelector(".ck").src = modBox(mods[modName]);
+        if (modName === "keepHeirloom") {
+          syncHeirBtn();
+        }
+        if (modName === "allThemes") {
+          applyTheme(liveTheme());
+          sList.querySelectorAll("[data-mod]").forEach((input) => {
+            input.querySelector(".ck").src = modBox(mods[input.dataset.mod]);
+          });
+        }
+        if (modName === "birthTraits") {
+          btShow = mods[modName];
+          if (btShow) {
             try {
               ftInheritAll(ftSetup(), ftCtx());
-            } catch (e) {
-              console.warn(e);
+            } catch (acc) {}
+            revealGenes(false);
+          }
+          renderStats();
+          renderAvatar();
+        }
+        if (modName === "accurateCars" || modName === "extendedCars") {
+          restockCars();
+        }
+        if (modName === "papal" && window.PAPAL) {
+          PAPAL.toggled(mods[modName]);
+        }
+        if (!mods[modName] && modName === "modHair") {
+          Object.assign(state.mod, {
+            style: null,
+            xHair: null,
+            effect: "none",
+            color: null,
+          });
+        }
+        if (!mods[modName] && modName === "modSkin") {
+          Object.assign(state.mod, {
+            eyeColor: null,
+            skinColor: null,
+            eyeFx: "none",
+            skinFx: "none",
+          });
+        }
+        if (!mods[modName] && modName === "allAccessories") {
+          for (const accKey in FREE_ACC) {
+            const accItem =
+              state.acc[accKey] && ACCESSORIES[accKey].find((piece) => piece.id === state.acc[accKey]);
+            if (accItem && !accUnlocked(accKey, accItem)) {
+              state.acc[accKey] = null;
+            }
+          }
+        }
+        if (
+          /^(modHair|hairPack|gangTats|pardinosTats|bloodelTats|modSkin|allAccessories|militaryExpanded|battleScars)$/.test(
+            modName,
+          )
+        ) {
+          renderAvatar();
+        }
+      }),
+  );
+  sList.scrollTop = 0;
+}
+
+// =================================================================================================
+// 8. FAMILY TREE SCREEN
+// =================================================================================================
+const ftWrap = document.getElementById("ftWrap");
+const ftTree = document.getElementById("ftTree");
+const ftScroll = document.getElementById("ftScroll");
+function dragScrollX(scroller) {
+  let start = null;
+  let dragging = false;
+  scroller.addEventListener("pointerdown", (downEv) => {
+    if (downEv.pointerType === "mouse" && downEv.button === 0) {
+      start = {
+        x: downEv.clientX,
+        left: scroller.scrollLeft,
+      };
+      dragging = false;
+    }
+  });
+  window.addEventListener("pointermove", (moveEv) => {
+    if (!start) {
+      return;
+    }
+    const shift = moveEv.clientX - start.x;
+    if (Math.abs(shift) > 5) {
+      dragging = true;
+      scroller.classList.add("dragging");
+    }
+    if (dragging) {
+      scroller.scrollLeft = start.left - shift;
+    }
+  });
+  window.addEventListener("pointerup", () => {
+    start = null;
+    setTimeout(() => scroller.classList.remove("dragging"), 0);
+  });
+  scroller.addEventListener(
+    "click",
+    (stopEv) => {
+      if (dragging) {
+        stopEv.stopPropagation();
+        stopEv.preventDefault();
+        dragging = false;
+      }
+    },
+    true,
+  );
+  scroller.addEventListener(
+    "wheel",
+    (wheelEv) => {
+      if (!(scroller.scrollWidth <= scroller.clientWidth) && !!wheelEv.deltaY && !wheelEv.deltaX) {
+        scroller.scrollLeft += wheelEv.deltaY;
+        wheelEv.preventDefault();
+      }
+    },
+    {
+      passive: false,
+    },
+  );
+}
+dragScrollX(document.getElementById("ftTraits"));
+const ftPop = document.getElementById("ftPop");
+const ftDlg = document.getElementById("ftDlg");
+document.getElementById("ftBack").innerHTML = BACK_ICON;
+document.getElementById("ftBack").onclick = () => {
+  play("choice");
+  ftPop.classList.remove("open");
+  ftWrap.classList.remove("open");
+  document.getElementById("glWrap").classList.remove("open");
+};
+ftPop.onclick = (tapEv) => {
+  if (tapEv.target === ftPop) {
+    ftPop.classList.remove("open");
+  }
+};
+/** Old-fashioned first names, used for people born before 1935. */
+const FT_OLD_NAMES = {
+  m: [
+    "Ezekiel",
+    "Bartholomew",
+    "Cornelius",
+    "Silas",
+    "Ambrose",
+    "Thaddeus",
+    "Horace",
+    "Elijah",
+    "Josiah",
+    "Augustus",
+    "Clarence",
+    "Mortimer",
+    "Archibald",
+    "Wilbur",
+    "Otis",
+    "Virgil",
+    "Jedediah",
+    "Leopold",
+    "Rufus",
+    "Edmund",
+    "Harold",
+    "Walter",
+    "Chester",
+    "Ernest",
+  ],
+  f: [
+    "Mildred",
+    "Agnes",
+    "Gertrude",
+    "Beatrice",
+    "Eleanor",
+    "Florence",
+    "Harriet",
+    "Josephine",
+    "Clementine",
+    "Edith",
+    "Mabel",
+    "Ida",
+    "Opal",
+    "Winifred",
+    "Cordelia",
+    "Prudence",
+    "Henrietta",
+    "Louisa",
+    "Matilda",
+    "Dorothy",
+    "Violet",
+    "Hazel",
+    "Ethel",
+    "Rosalind",
+  ],
+};
+
+// =================================================================================================
+// 9. FAMILY TREE NAMES AND ANCESTORS
+// =================================================================================================
+const ftNow = () => state.birthYear + state.age;
+const ftName = (gender, year) => (year < 1935 && chance(0.65) ? any(FT_OLD_NAMES[gender]) : uname(gender));
+const ftAn = (word) => (/^[aeiou]/i.test(word) ? "an " : "a ") + word;
+const ftCountryName = (code) => (COUNTRIES[code] || [code])[0];
+function ftAnc(sex, last, birth, country, end) {
+  const now = ftNow();
+  let life = Math.max(rint(46, 97), end - birth + rint(1, 30));
+  if (birth + life > now && now - birth > 96) {
+    life = Math.max(end - birth + 1, now - birth - rint(1, 25));
+  }
+  return {
+    anc: true,
+    g: sex,
+    first: ftName(sex, birth),
+    last: last,
+    born: birth,
+    life: life,
+    country: country,
+    look: randomLook(sex, 70),
+  };
+}
+function ftLine(anc, parentYear, lastName, limit, hasSurname) {
+  const out = [];
+  for (let step = 0; step < limit; step++) {
+    const early = parentYear - rint(22, 38);
+    const late = Math.min(parentYear - 17, early + rint(-7, 3));
+    const moved = chance(0.2)
+      ? any(Object.keys(COUNTRIES).filter((countryCode) => countryCode !== lastName))
+      : null;
+    const moveTo = moved || lastName;
+    const maidenName = hasSurname ? SURNAME : ulast();
+    const dad = ftAnc("m", maidenName, early, moveTo, parentYear);
+    const mom = ftAnc("f", maidenName, late, moveTo, parentYear);
+    mom.maiden = ulast();
+    dad.spouseOf = mom;
+    mom.spouseOf = dad;
+    if (moved) {
+      dad.movedTo = mom.movedTo = lastName;
+    }
+    if (!hasSurname && anc.anc) {
+      anc.maiden = maidenName;
+    }
+    out.push([dad, mom]);
+    anc = hasSurname ? dad : mom;
+    parentYear = hasSurname ? early : late;
+    lastName = moveTo;
+  }
+  return out;
+}
+const ftBornOf = (person) =>
+  person.anc
+    ? person.born
+    : person.ageAtBirth != null
+      ? state.birthYear - person.ageAtBirth
+      : state.birthYear - person.ageOffset;
+function ftExtend(tree) {
+  tree.cave ??= ftCaveClan();
+  while (
+    tree.p.length < 7 &&
+    Math.max(
+      ...[tree.p, tree.m].map((list) => Math.min(...list[list.length - 1].map((ancestor) => ancestor.born))),
+    ) >= 1800
+  ) {
+    const dadLast = tree.p[tree.p.length - 1];
+    const momLast = tree.m[tree.m.length - 1];
+    tree.p.push(...ftLine(dadLast[0], dadLast[0].born, dadLast[0].country, 1, true));
+    tree.m.push(...ftLine(momLast[1], momLast[1].born, momLast[1].country, 1, false));
+  }
+}
+
+// =================================================================================================
+// 10. ROYAL FAMILIES
+// =================================================================================================
+function ftRoyalDynasty(tree) {
+  const royal = state.royal;
+  if (!royal || !tree.p.length) {
+    return;
+  }
+  if (tree.royalDone) {
+    for (const royInfo of [...tree.p.flat(), ...tree.gp]) {
+      if (royInfo && royInfo.royal && royInfo.royal.worth == null) {
+        royInfo.royal.worth =
+          Math.round((ROY_RANKS[royInfo.royal.rank].pay * rint(18, 90)) / 100000) * 100000;
+      }
+    }
+    return ftRoyalSync(tree);
+  }
+  tree.royalDone = true;
+  const rank = royal.rank === "prince" || royal.rank === "monarch" ? "monarch" : royal.rank;
+  const country = (COUNTRIES[state.country] || [""])[0];
+  const place =
+    rank === "monarch"
+      ? state.country === "gb"
+        ? "England"
+        : /^(United|Netherlands)/.test(country)
+          ? `the ${country}`
+          : country
+      : royal.place;
+  const pick = rint(Math.min(1, tree.p.length - 1), Math.min(4, tree.p.length - 1));
+  const ordinal = (num) =>
+    num +
+    (num % 100 >= 11 && num % 100 <= 13
+      ? "th"
+      : {
+          1: "st",
+          2: "nd",
+          3: "rd",
+        }[num % 10] || "th");
+  const payNow = () => Math.round((ROY_RANKS[rank].pay * rint(18, 90)) / 100000) * 100000;
+  const addRoyal = (anc, sex, nth, isMarried, skip) => {
+    if (
+      anc &&
+      ((anc.royal = {
+        rank: rank,
+        nth: nth,
+        consort: !!isMarried,
+        founder: !!skip,
+        place: place,
+        worth: payNow(),
+        title: isMarried
+          ? `${royWord(rank, sex)} of ${place} (consort)`
+          : `${ordinal(nth)} ${royWord(rank, sex)} of ${place}`,
+      }),
+      anc.look && (anc.look.crown = royCrown(rank, sex)),
+      !anc.anc)
+    ) {
+      const stats = profileOf(anc, ftYears(anc)[1] - ftYears(anc)[0]);
+      stats.money = Math.max(stats.money, anc.royal.worth);
+      stats.job = "Royalty";
+    }
+  };
+  for (let idx = pick, gen = 1; idx >= 0; idx--, gen++) {
+    const [paternal, maternal] = tree.p[idx];
+    addRoyal(paternal, "m", gen, false, idx === pick);
+    addRoyal(maternal, "f", gen, true);
+  }
+  tree.p[pick][0].royal.founded = tree.p[pick][0].born + rint(22, 40);
+  addRoyal(tree.gp[0], "m", pick + 2);
+  addRoyal(tree.gp[1], "f", pick + 2, true);
+  const father = state.parents.find((person) => person.role === "Father");
+  const mother = state.parents.find((person) => person.role === "Mother");
+  if (father && father.royal) {
+    Object.assign(
+      father.royal,
+      {
+        nth: pick + 3,
+        place: place,
+      },
+      father.royal.rank === rank
+        ? {
+            title: `${ordinal(pick + 3)} ${royWord(rank, "m")} of ${place}`,
+          }
+        : {},
+    );
+  }
+  if (mother && mother.royal) {
+    Object.assign(mother.royal, {
+      nth: pick + 3,
+      consort: true,
+      place: place,
+    });
+  }
+  for (const who of [father, mother]) {
+    if (who && who.royal) {
+      who.royal.worth = payNow();
+      const prof = profileOf(who, who.ageAtBirth + state.age);
+      prof.money = Math.max(prof.money, who.royal.worth);
+    }
+  }
+  royal.dynasty = {
+    nth: pick + 4,
+    rank: rank,
+    place: place,
+  };
+  ftRoyalSync(tree);
+}
+function ftRoyalSync(tree) {
+  const fatherR = state.parents.find((isFatherRel) => isFatherRel.role === "Father");
+  const motherR = state.parents.find((isMotherRel) => isMotherRel.role === "Mother");
+  const siblings = state.family.filter((sibling) => sibling.kind === "sibling" && sibling.royal);
+  const pairs = [
+    [tree.gp[0], tree.gp[1]],
+    [tree.gp[2], tree.gp[3]],
+    [fatherR, motherR],
+    ...tree.p,
+    ...tree.m,
+  ];
+  const royalOf = (other) => {
+    for (const [left, right] of pairs) {
+      if (left === other) {
+        return right;
+      }
+      if (right === other) {
+        return left;
+      }
+    }
+    return other.spouseOf || null;
+  };
+  for (const subject of [...tree.p.flat(), ...tree.m.flat(), ...tree.gp, fatherR, motherR, ...siblings]) {
+    if (!subject || !subject.royal) {
+      continue;
+    }
+    const sexOf = subject.g || subject.gender || "m";
+    const roy = subject.royal;
+    const [startYr, endYr] = ftYears(subject);
+    if (roy.worth == null) {
+      roy.worth = Math.round((ROY_RANKS[roy.rank].pay * rint(18, 90)) / 100000) * 100000;
+    }
+    if (!subject.anc) {
+      const profile = profileOf(subject, endYr - startYr);
+      profile.money = Math.max(profile.money, roy.worth);
+      profile.job = "Royalty";
+      const royalRel = royalOf(subject);
+      if (royalRel && royalRel.royal) {
+        profile.marital = royalRel.dead
+          ? "Widowed"
+          : `Married to ${royWord(royalRel.royal.rank, royalRel.g || royalRel.gender)} ${royalRel.first}`;
+      }
+    }
+    if (!subject.famous) {
+      const title = royWord(roy.rank, sexOf);
+      const text = roy.consort
+        ? `${roy.rank === "monarch" ? "Queen" : title} consort of ${roy.place}`
+        : roy.title;
+      const year = Math.min(endYr - 1, startYr + (roy.consort ? rint(20, 30) : rint(24, 44)));
+      const pro = {
+        He: sexOf === "f" ? "She" : "He",
+        his: sexOf === "f" ? "her" : "his",
+        him: sexOf === "f" ? "her" : "him",
+      };
+      subject.famous = {
+        t: roy.consort ? `${roy.rank === "monarch" ? "Queen" : title} Consort` : title,
+        ico: "1f451",
+        year: year,
+        royal: true,
+        stars: roy.rank === "monarch" ? 5 : roy.rank === "prince" || roy.rank === "duke" ? 4 : 3,
+        hl: roy.founder
+          ? `Founded the royal line as the ${roy.title}`
+          : roy.consort
+            ? `Married into the royal family and became ${text}`
+            : `Reigned as the ${roy.title}`,
+        story: [
+          roy.founder
+            ? `In ${year}, ${subject.first} became the very first ${title} of ${roy.place}, founding the dynasty every ${SURNAME} royal descends from.`
+            : roy.consort
+              ? `${subject.first} married into the royal family and from ${year} reigned beside ${pro.his} spouse as ${text}.`
+              : `${subject.first} inherited the title in ${year} and reigned as the ${roy.title}.`,
+          `${pro.He} was one of the most recognized people in ${roy.rank === "monarch" ? roy.place : "the kingdom"}, with ${pro.his} portrait on ${roy.rank === "monarch" ? "coins, stamps and banknotes" : "the walls of every grand house"}.`,
+        ],
+        feats: [
+          roy.consort
+            ? "Royal wedding watched by " + (roy.rank === "monarch" ? "the whole nation" : "thousands")
+            : `Crowned in ${year}`,
+          `A fortune of ${usd(roy.worth)}`,
+          roy.rank === "monarch" ? "Head of state" : "Member of the nobility",
+        ],
+        legacy: `${pro.His} ${roy.consort ? "tiara" : "crown"} is still kept in the family vault.`,
+      };
+    }
+  }
+}
+function ftSetup() {
+  if (state.ft) {
+    ftExtend(state.ft);
+    ftRoyalDynasty(state.ft);
+    return state.ft;
+  }
+  const grands = state.family.filter((rel) => rel.kind === "grandparent");
+  const fatherRel = state.parents.find((isFather) => isFather.role === "Father");
+  const motherRel = state.parents.find((isMother) => isMother.role === "Mother");
+  const matLast = (grands[2] || grands[3] || {}).last || ulast();
+  const slots = [0, 1, 2, 3].map((index) => {
+    if (grands[index]) {
+      return grands[index];
+    }
+    const sexOfKid = index % 2 ? "f" : "m";
+    const birth = ftBornOf(index < 2 ? fatherRel : motherRel);
+    const ageAt = birth - rint(22, 36);
+    const life = ftAnc(sexOfKid, index < 2 ? SURNAME : matLast, ageAt, state.country, birth);
+    life.life = Math.max(birth - ageAt + 5, state.birthYear - ageAt - rint(1, 12));
+    return life;
+  });
+  const paternalLine = ftLine(slots[0], ftBornOf(slots[0]), state.country, 3, true);
+  const maternalLine = ftLine(slots[3], ftBornOf(slots[3]), state.country, 3, false);
+  state.ft = {
+    gp: slots,
+    p: paternalLine,
+    m: maternalLine,
+    matLast: matLast,
+  };
+  ftExtend(state.ft);
+  ftRoyalDynasty(state.ft);
+  const everyone = [...paternalLine.flat(), ...maternalLine.flat()];
+  for (let tries = 0; tries < 20; tries++) {
+    const candidate = any(everyone);
+    const fame = ftFame(candidate);
+    if (fame) {
+      candidate.famous = fame;
+      break;
+    }
+  }
+  return state.ft;
+}
+
+// =================================================================================================
+// 11. CAVE ANCESTORS
+// =================================================================================================
+const FT_CAVE_NAMES = {
+  m: ["Ugo", "Tor", "Grak", "Bru", "Kael", "Rok", "Dag", "Thog", "Oro", "Brak", "Hun", "Zug", "Arn", "Gor"],
+  f: [
+    "Ayla",
+    "Eki",
+    "Nara",
+    "Sora",
+    "Mira",
+    "Una",
+    "Lia",
+    "Tala",
+    "Ena",
+    "Iska",
+    "Reva",
+    "Oma",
+    "Kira",
+    "Vesa",
+  ],
+};
+const FT_CAVE_PLACES = [
+  "the Dordogne Valley (France)",
+  "the Swabian Jura (Germany)",
+  "the Altai Mountains (Siberia)",
+  "the Zagros Mountains (Iran)",
+  "the Great Rift Valley (East Africa)",
+  "the Cantabrian coast (Spain)",
+  "the Carpathian Mountains (Romania)",
+];
+function ftCaveCause(age, sex) {
+  return any(
+    age < 3
+      ? [
+          "a fever in the first winter",
+          "an infection",
+          "the bitter cold of an Ice Age winter",
+          "hunger, in a winter when the reindeer herds never came",
+        ]
+      : age < 14
+        ? [
+            "a wolf attack while gathering berries",
+            "falling from the rocks above the cave",
+            "drowning while fishing in the river",
+            "a fever no herb could cure",
+            "eating poisonous mushrooms",
+            "a viper bite",
+            "a hyena attack near the camp",
+          ]
+        : age < 40
+          ? [
+              "being trampled by a woolly mammoth during a hunt",
+              "a cave bear attack",
+              "a saber-toothed cat ambush",
+              "an infected spear wound",
+              "a fight with a rival clan",
+              "falling through thin ice on the river",
+              "freezing in a blizzard while tracking reindeer",
+              "a rockfall inside the cave",
+              "an infected tooth",
+              "starvation during a harsh winter",
+              "being gored by a woolly rhinoceros",
+              ...(sex === "f" ? ["complications in childbirth", "complications in childbirth"] : []),
+            ]
+          : [
+              "old age (rare for the Stone Age!)",
+              "pneumonia in a long Ice Age winter",
+              "a broken hip that never healed",
+              "a fever in the cold season",
+            ],
+  );
+}
+function ftCaveClan() {
+  const clan =
+    any(["Bear", "River", "Wolf", "Mammoth", "Elk", "Raven", "Flint", "Fire", "Cave Lion", "Reindeer"]) +
+    " Clan";
+  const place = any(FT_CAVE_PLACES);
+  const taken = new Set();
+  const pickPlace = (idx) => {
+    let res;
+    do {
+      res = any(FT_CAVE_NAMES[idx]);
+    } while (taken.has(res));
+    taken.add(res);
+    return res;
+  };
+  const mkCave = (gender, born, years) => ({
+    anc: true,
+    cave: true,
+    g: gender,
+    first: pickPlace(gender),
+    last: "",
+    clan: clan,
+    where: place,
+    born: born,
+    life: years,
+  });
+  const elder = mkCave(any(["m", "f"]), -rint(39000, 43000), rint(44, 62));
+  const dad = mkCave("m", elder.born + rint(16, 24), 0);
+  const mom = mkCave("f", dad.born + rint(-4, 3), 0);
+  const kids = [];
+  const kidCount = rint(3, 5);
+  let kidBorn = mom.born + rint(15, 19);
+  for (let kid = 0; kid < kidCount; kid++) {
+    const kidSex = any(["m", "f"]);
+    const roll = Math.random();
+    kids.push(
+      mkCave(
+        kidSex,
+        kidBorn,
+        roll < 0.35 ? rint(0, 2) : roll < 0.6 ? rint(3, 13) : roll < 0.9 ? rint(14, 34) : rint(35, 52),
+      ),
+    );
+    kidBorn += rint(2, 4);
+  }
+  const heir = kids.find((adult) => adult.life >= 18) || kids[0];
+  if (heir.life < 18) {
+    heir.life = rint(18, 36);
+  }
+  heir.heir = true;
+  const lastBorn = kids[kids.length - 1].born;
+  dad.life = Math.max(lastBorn - dad.born + 1, chance(0.55) ? rint(24, 39) : rint(40, 56));
+  mom.life = chance(0.3)
+    ? lastBorn - mom.born
+    : Math.max(lastBorn - mom.born + 1, chance(0.6) ? rint(24, 39) : rint(40, 52));
+  for (const member of [elder, dad, ...kids]) {
+    member.cause = ftCaveCause(member.life, member.g);
+  }
+  mom.cause =
+    mom.born + mom.life === lastBorn
+      ? `complications giving birth to ${kids[kids.length - 1].first}`
+      : ftCaveCause(mom.life, "f");
+  dad.spouseOf = mom;
+  mom.spouseOf = dad;
+  dad.kidsCount = mom.kidsCount = kids.length;
+  elder.kidsCount = rint(3, 7);
+  for (const leader of kids) {
+    leader.kidsCount = leader.heir ? rint(2, 5) : leader.life >= 20 ? rint(0, 3) : 0;
+  }
+  return {
+    clan: clan,
+    where: place,
+    elder: elder,
+    dad: dad,
+    mom: mom,
+    kids: kids,
+  };
+}
+
+// =================================================================================================
+// 12. FAMILY TREE PACKS AND PREPARATION
+// =================================================================================================
+const ftY = (yearNum) => (yearNum < 0 ? `${(-yearNum).toLocaleString("en-US")} BC` : `${yearNum}`);
+const FT_PACK = {
+  us: ["united_states"],
+  gb: ["england", "scotland"],
+  ie: ["ireland"],
+  fr: ["france"],
+  de: ["germany"],
+  it: ["italy"],
+  es: ["spain"],
+  pt: ["portugal"],
+  nl: ["netherlands"],
+  se: ["sweden"],
+  pl: ["poland"],
+  ru: ["russia"],
+  gr: ["greece"],
+  tr: ["turkiye"],
+  in: ["india_north", "india_south"],
+  cn: ["china"],
+  jp: ["japan"],
+  kr: ["korea"],
+  vn: ["vietnam"],
+  ph: ["philippines"],
+  ir: ["iran"],
+  eg: ["egypt"],
+  ma: ["morocco"],
+  ng: ["nigeria_yoruba"],
+  et: ["ethiopia"],
+  br: ["brazil"],
+  mx: ["mexico"],
+  ar: ["argentina"],
+  ht: ["haiti"],
+  cu: ["cuba"],
+  id: ["indonesia"],
+};
+const FT_PACK_CODE = Object.fromEntries(
+  Object.entries(FT_PACK).flatMap(([pair, part]) => part.map((piece) => [piece, pair])),
+);
+const FT_PACK_SLUGS = Object.keys(FT_PACK_CODE);
+const FT_FAME_LVL = {
+  "town-famous": "Town-famous",
+  "regionally famous": "Regionally famous",
+  "nationally recognized": "Nationally recognized",
+  "internationally known": "Internationally known",
+};
+const FT_FAME_ICO = {
+  healthcare: "1f489",
+  medicine: "1f489",
+  commerce: "1f4b0",
+  journalism: "1f4f0",
+  "food craft": "1f36a",
+  agriculture: "1f333",
+  horticulture: "1f333",
+  "maritime craft": "26f5",
+  law: "2696-fe0f",
+  education: "1f4d6",
+  theater: "1f3ad",
+  literature: "1f4d6",
+  "public service": "1f3db-fe0f",
+  technology: "1f4a1",
+  architecture: "1f3db-fe0f",
+  exploration: "1f5fa-fe0f",
+  music: "1f3bb",
+  publishing: "1f4f0",
+  science: "1f52c",
+  "visual arts": "1f3a8",
+  craftsmanship: "1f528",
+  scholarship: "1f393",
+  engineering: "2699-fe0f",
+};
+const ftCap = (word) => (word ? word[0].toUpperCase() + word.slice(1) : word);
+const ftPackP = {};
+const ftPackLoad = (packs) =>
+  Promise.all(
+    packs.map((pack) =>
+      (window.FT1800 || {})[pack]
+        ? null
+        : (ftPackP[pack] ||= new Promise((done) => {
+            const tag = document.createElement("script");
+            tag.src = `family1800s/${pack}.js`;
+            tag.charset = "utf-8";
+            tag.onload = tag.onerror = () => done();
+            document.head.append(tag);
+          })),
+    ),
+  );
+function ftPackText(person, txt) {
+  const info = person.pack;
+  if (info && txt) {
+    txt = txt.split(`${info[1]} ${info[2]}`).join(`${person.first} ${person.last}`);
+    if (person.g === "m" && person.last !== info[2]) {
+      txt = txt.split(info[2]).join(person.last);
+    }
+    return txt.replace(/\b([Aa]) (?=[aeioAEIO])/g, "$1n ");
+  } else {
+    return txt;
+  }
+}
+function ftPackSlots(tree) {
+  const slotList = [];
+  tree.gp.forEach((ancestor, which) => {
+    if (ancestor.anc) {
+      slotList.push([
+        ancestor,
+        which < 2 ? tree.parentsSrc?.[0] : tree.parentsSrc?.[1],
+        null,
+        which < 2 ? "P" : "M",
+      ]);
+    }
+  });
+  [
+    [tree.p, 0, "P"],
+    [tree.m, 1, "M"],
+  ].forEach(([gens, hitSide, slot]) =>
+    gens.forEach((sides, gap) => {
+      const above = gap ? gens[gap - 1][hitSide] : tree.gp[hitSide ? 3 : 0];
+      const down = gens[gap + 1] || null;
+      sides.forEach((member) =>
+        slotList.push([member, above, member === sides[hitSide] ? down : null, slot, sides]),
+      );
+    }),
+  );
+  return slotList.filter(([option]) => option.born >= 1800 && option.born <= 1899 && !option.famous);
+}
+function ftPrepare() {
+  const ancTree = ftSetup();
+  ancTree.parentsSrc = [
+    state.parents.find((isFatherSlot) => isFatherSlot.role === "Father"),
+    state.parents.find((isMotherSlot) => isMotherSlot.role === "Mother"),
+  ];
+  const todo = ftPackSlots(ancTree).filter(([entry]) => !entry.pack && !entry.packTried);
+  if (todo.length) {
+    ancTree.packLine ||= {};
+    todo.forEach(([slug, , , which, hit]) => {
+      const packKey = hit ? hit[0] : slug;
+      packKey.packSlug ??= FT_PACK[packKey.country]
+        ? any(FT_PACK[packKey.country])
+        : (ancTree.packLine[which] ||= any(FT_PACK_SLUGS));
+      slug.packSlug ??= packKey.packSlug;
+    });
+    return ftPackLoad([...new Set(todo.map(([slotOwner]) => slotOwner.packSlug))]).then(() => {
+      const ids = new Set(
+        ftPackSlots(ancTree)
+          .filter(([slotItem]) => slotItem.pack)
+          .map(([slotRow]) => slotRow.pack[0]),
+      );
+      for (const [prep, ancient, extra, sexM, okSex] of todo) {
+        prep.packTried = true;
+        const bornAge = ancient ? ftBornOf(ancient) : prep.born + 30;
+        const sameLine = (row, gap) =>
+          row[3] === prep.g &&
+          !ids.has(row[0]) &&
+          Math.abs(row[4] - prep.born) <= gap &&
+          bornAge - row[4] >= 16 &&
+          bornAge - row[4] <= 48 &&
+          row[5] > bornAge;
+        let pool = (window.FT1800 || {})[prep.packSlug] || [];
+        let fits = pool.filter((packEntry) => sameLine(packEntry, 4));
+        if (!fits.length) {
+          fits = pool.filter((packEntry2) => sameLine(packEntry2, 10));
+        }
+        if (!fits.length) {
+          continue;
+        }
+        const packPick = any(fits);
+        ids.add(packPick[0]);
+        prep.pack = packPick;
+        prep.first = packPick[1];
+        prep.born = packPick[4];
+        prep.life = packPick[5] - packPick[4];
+        prep.city = packPick[6];
+        prep.job = ftCap(packPick[7]);
+        prep.country = FT_PACK_CODE[prep.packSlug] || prep.country;
+        delete prep.ftInfo;
+        if (extra) {
+          extra.forEach((kid) => {
+            if (kid.anc) {
+              kid.life = Math.max(kid.life, prep.born - kid.born + 1);
             }
           });
-      }, 600);
-      const LIVES_INDEX = "bitlifepp-lives-index",
-        ACTIVE_KEY = "bitlifepp-active";
-      let lifeLive = !!PICK;
-      if (PICK) {
-        state.lifeId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-        try {
-          localStorage.setItem(ACTIVE_KEY, state.lifeId);
-        } catch {}
-      }
-      const livesDb = () =>
-          (livesDb.p ||= new Promise((e, t) => {
-            // [fix] a hung or blocked IndexedDB open used to leave the game hidden forever: give up after 5 s
-            const to = setTimeout(() => {
-              livesDb.p = null;
-              t(new Error("IndexedDB timeout"));
-            }, 5000);
-            let a;
-            try {
-              a = indexedDB.open("bitlifepp", 1);
-            } catch (err) {
-              clearTimeout(to);
-              livesDb.p = null;
-              return t(err);
-            }
-            (a.onupgradeneeded = () => a.result.createObjectStore("lives", { keyPath: "id" })),
-              (a.onsuccess = () => (clearTimeout(to), e(a.result))),
-              (a.onblocked = () => (clearTimeout(to), (livesDb.p = null), t(new Error("IndexedDB blocked")))),
-              (a.onerror = () => (clearTimeout(to), (livesDb.p = null), t(a.error)));
-          })),
-        dbDo = (e, t) =>
-          livesDb().then(
-            (a) =>
-              new Promise((o, n) => {
-                const s = a.transaction("lives", e),
-                  r = t(s.objectStore("lives"));
-                (s.oncomplete = () => o(r && r.result)), (s.onerror = s.onabort = () => n(s.error));
-              }),
-          ),
-        livesIndex = () => {
-          try {
-            return JSON.parse(localStorage.getItem(LIVES_INDEX) || "[]");
-          } catch {
-            return [];
+        }
+        if (prep.g === "f") {
+          prep.maiden = packPick[2];
+        }
+        if (sexM === "M" && prep.g === "m" && okSex) {
+          okSex.forEach((sibling) => {
+            sibling.last = packPick[2];
+          });
+          if (ancient && ancient.anc && ancient.g === "f") {
+            ancient.maiden = packPick[2];
           }
-        },
-        setLivesIndex = (e) => {
-          try {
-            localStorage.setItem(LIVES_INDEX, JSON.stringify(e));
-          } catch {}
-        };
-      function lifeCopy(e) {
-        const t = new Map(),
-          a = { __isState: 1 },
-          o = (n) => {
-            if (n === state && n !== e) return a;
-            if (!n || "object" != typeof n) return "function" == typeof n ? void 0 : n;
-            if (n instanceof Node) return;
-            if (t.has(n)) return t.get(n);
-            if (n instanceof Date) return new Date(n);
-            if (n instanceof Set) {
-              const e = new Set();
-              return t.set(n, e), n.forEach((t) => e.add(o(t))), e;
-            }
-            if (n instanceof Map) {
-              const e = new Map();
-              return t.set(n, e), n.forEach((t, a) => e.set(o(a), o(t))), e;
-            }
-            const s = Array.isArray(n) ? [] : {};
-            t.set(n, s);
-            for (const e of Object.keys(n)) {
-              const t = o(n[e]);
-              (void 0 !== t || Array.isArray(n)) && (s[e] = t);
-            }
-            return s;
+        }
+        const movedTo = ancient && ancient.anc ? ancient.country : state.country;
+        if (prep.country !== movedTo) {
+          prep.movedTo = movedTo;
+        } else {
+          delete prep.movedTo;
+        }
+        if (prep.milRolled) {
+          delete prep.milRolled;
+          delete prep.mil;
+          if (prep.famous && prep.famous.milHero) {
+            delete prep.famous;
+          }
+          if (prep.look) {
+            delete prep.look.milHat;
+            delete prep.look.milScar;
+          }
+        }
+        const fameText = packPick[9];
+        if (fameText === "nationally recognized" || fameText === "internationally known") {
+          prep.famous = ftPackFame(prep, packPick);
+        } else {
+          prep.localFame = {
+            level: fameText,
+            reason: packPick[11],
+            year: packPick[10],
+            cat: packPick[8],
           };
-        return o(e);
+        }
       }
-      const lifeSummary = () => ({
-        id: state.lifeId,
+      return ancTree;
+    });
+  } else {
+    return Promise.resolve(ancTree);
+  }
+}
+function ftPackFame(owner, fameRow) {
+  const textOf = (txt) => ftPackText(owner, txt);
+  return {
+    t: ftCap(fameRow[7]),
+    ico: FT_FAME_ICO[fameRow[8]] || "2b50",
+    year: fameRow[10],
+    stars: fameRow[9] === "internationally known" ? 5 : 4,
+    pack: true,
+    hl: `${FT_FAME_LVL[fameRow[9]]}: ${ftCap(fameRow[11])}`,
+    story: [textOf(fameRow[16]), textOf(fameRow[17]), textOf(fameRow[18])],
+    feats: [
+      `${ftCap(fameRow[11])} (${fameRow[10]})`,
+      `${FT_FAME_LVL[fameRow[9]]} in ${fameRow[8]}`,
+      `Left behind ${fameRow[12]}`,
+    ],
+    legacy: textOf(fameRow[19]),
+  };
+}
+setTimeout(() => {
+  if (mods.familyTree) {
+    ftPrepare().finally(() => {
+      try {
+        ftInheritAll(ftSetup(), ftCtx());
+      } catch (err) {
+        console.warn(err);
+      }
+    });
+  }
+}, 600);
+
+// =================================================================================================
+// 13. SAVING LIVES
+// =================================================================================================
+const LIVES_INDEX = "bitlifepp-lives-index";
+const ACTIVE_KEY = "bitlifepp-active";
+let lifeLive = !!PICK;
+if (PICK) {
+  state.lifeId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  try {
+    localStorage.setItem(ACTIVE_KEY, state.lifeId);
+  } catch {}
+}
+const livesDb = () =>
+  (livesDb.p ||= new Promise((resolve, fail) => {
+    // [fix] a hung or blocked IndexedDB open used to leave the game hidden forever: give up after 5 s
+    const timeout = setTimeout(() => {
+      livesDb.p = null;
+      fail(new Error("IndexedDB timeout"));
+    }, 5000);
+    let req;
+    try {
+      req = indexedDB.open("bitlifepp", 1);
+    } catch (err) {
+      clearTimeout(timeout);
+      livesDb.p = null;
+      return fail(err);
+    }
+    req.onupgradeneeded = () =>
+      req.result.createObjectStore("lives", {
+        keyPath: "id",
+      });
+    req.onsuccess = () => {
+      clearTimeout(timeout);
+      return resolve(req.result);
+    };
+    req.onblocked = () => {
+      clearTimeout(timeout);
+      livesDb.p = null;
+      return fail(new Error("IndexedDB blocked"));
+    };
+    req.onerror = () => {
+      clearTimeout(timeout);
+      livesDb.p = null;
+      return fail(req.error);
+    };
+  }));
+const dbDo = (txn, getStore) =>
+  livesDb().then(
+    (open) =>
+      new Promise((onOk, onErr) => {
+        const trx = open.transaction("lives", txn);
+        const request = getStore(trx.objectStore("lives"));
+        trx.oncomplete = () => onOk(request && request.result);
+        trx.onerror = trx.onabort = () => onErr(trx.error);
+      }),
+  );
+const livesIndex = () => {
+  try {
+    return JSON.parse(localStorage.getItem(LIVES_INDEX) || "[]");
+  } catch {
+    return [];
+  }
+};
+const setLivesIndex = (list) => {
+  try {
+    localStorage.setItem(LIVES_INDEX, JSON.stringify(list));
+  } catch {}
+};
+function lifeCopy(src) {
+  const seen = new Map();
+  const copy = {
+    __isState: 1,
+  };
+  const walk = (node) => {
+    if (node === state && node !== src) {
+      return copy;
+    }
+    if (!node || typeof node != "object") {
+      if (typeof node == "function") {
+        return undefined;
+      } else {
+        return node;
+      }
+    }
+    if (node instanceof Node) {
+      return;
+    }
+    if (seen.has(node)) {
+      return seen.get(node);
+    }
+    if (node instanceof Date) {
+      return new Date(node);
+    }
+    if (node instanceof Set) {
+      const setOut = new Set();
+      seen.set(node, setOut);
+      node.forEach((item) => setOut.add(walk(item)));
+      return setOut;
+    }
+    if (node instanceof Map) {
+      const mapOut = new Map();
+      seen.set(node, mapOut);
+      node.forEach((key, value) => mapOut.set(walk(value), walk(key)));
+      return mapOut;
+    }
+    const clone = Array.isArray(node) ? [] : {};
+    seen.set(node, clone);
+    for (const prop of Object.keys(node)) {
+      const copied = walk(node[prop]);
+      if (copied !== undefined || Array.isArray(node)) {
+        clone[prop] = copied;
+      }
+    }
+    return clone;
+  };
+  return walk(src);
+}
+const lifeSummary = () => ({
+  id: state.lifeId,
+  first: state.first,
+  last: SURNAME,
+  g: PG(),
+  age: state.age,
+  country: state.country,
+  look: {
+    skin: state.look.skin,
+    eyes: state.look.eyes,
+    hair: state.look.hair,
+    seed: state.look.seed,
+    beard: state.look.beard || 0,
+  },
+  dead: !!state.dead,
+  born: state.birthYear,
+  money: state.money,
+  savedAt: Date.now(),
+});
+let saving = null;
+const lifeSig = () => {
+  const html = log.innerHTML;
+  let hash = 0;
+  for (let start = Math.max(0, html.length - 4000); start < html.length; start++) {
+    hash = (hash * 31 + html.charCodeAt(start)) | 0;
+  }
+  return [
+    state.lifeId,
+    html.length,
+    hash,
+    state.age,
+    state.money,
+    state.dead,
+    JSON.stringify(state.stats),
+    state.job && state.job.t,
+    (state.family || []).length,
+    (state.props || []).length,
+    (state.lovers || []).length,
+    (state.metals || []).length,
+    state.first,
+    state.country,
+  ].join("|");
+};
+const lastSig = {};
+function saveLife() {
+  if (!lifeLive || !state.lifeId || window.blTabInactive || (window.blAccount && window.blAccount.locked)) {
+    return Promise.resolve(false);
+  } else {
+    return (saving = (saving || Promise.resolve())
+      .then(() => {
+        const sig = lifeSig();
+        const saved = livesIndex().find((x) => x.id === state.lifeId);
+        const summary = lifeSummary();
+        if (lastSig[state.lifeId] === sig && saved && saved.savedAt) {
+          summary.savedAt = saved.savedAt;
+        }
+        lastSig[state.lifeId] = sig;
+        const entry = {
+          id: state.lifeId,
+          state: lifeCopy(state),
+          log: log.innerHTML,
+          mods: {
+            ...mods,
+          },
+          modsV: 4,
+          ach: [...achSeen],
+          surname: SURNAME,
+          summary: summary,
+        };
+        return dbDo("readwrite", (database) => database.put(entry)).then(() => {
+          const others = livesIndex().filter((rowItem) => rowItem.id !== entry.id);
+          others.unshift(entry.summary);
+          setLivesIndex(others);
+          return true;
+        });
+      })
+      .catch((err) => {
+        console.warn("Could not save this life", err);
+        return false;
+      }));
+  }
+}
+
+// =================================================================================================
+// 14. SWITCHING TO ANOTHER PERSON
+// =================================================================================================
+function startNewLife() {
+  openNewLifeMenu({
+    closable: lifeLive && !state.dead,
+  });
+}
+window.blSaveLife = saveLife;
+window.blLifeStats = () => {
+  if (!lifeLive || !state.lifeId || !COUNTRIES[state.country]) {
+    return null;
+  }
+  const [countryName, countryInfo] = COUNTRIES[state.country];
+  return {
+    life_id: state.lifeId,
+    name: `${state.first} ${SURNAME}`,
+    country: state.country,
+    city: `${state.city || countryInfo}, ${countryName}`,
+    age: state.age,
+    net_worth: Math.round(netWorth()) || 0,
+    children: (state.family || []).filter((kind) => kind.kind === "child").length,
+    lovers: (state.lovers || []).length + (state.exes || []).length,
+  };
+};
+const lookOf = (look) =>
+  look
+    ? {
+        ...look,
+      }
+    : null;
+function relationOf(kind) {
+  if (state.parents.includes(kind)) {
+    return "parent";
+  } else if (kind.kind === "child") {
+    return "child";
+  } else if (kind.kind === "sibling") {
+    return "sibling";
+  } else if ((state.lovers || []).includes(kind) || kind === state.spouse) {
+    return "partner";
+  } else {
+    return "other";
+  }
+}
+function switchToPerson(rel, age, { died: dead = false } = {}) {
+  const ageNow = state.age;
+  const kin = relationOf(rel);
+  const otherParent = `${state.first} ${SURNAME}`;
+  const gender = PG();
+  const look = lookOf(state.look);
+  const genderLabel = String(
+    rel.g ||
+      rel.gender ||
+      rel.gLabel ||
+      (/Mother|Daughter|Sister|Wife|Grandmother|Aunt/.test(rel.role || "") ? "f" : "m"),
+  ).toLowerCase();
+  const female = /^(f|female|girl|woman|transgender female)$/.test(genderLabel) ? "f" : "m";
+  const last = rel.last || SURNAME;
+  const full = `${rel.first} ${last}`;
+  const relatives = {
+    age: age,
+    birthYear: state.birthYear + ageNow - age,
+    parents: null,
+    sibs: null,
+    spouse: null,
+    kids: null,
+    money: 0,
+    intro: [],
+    notice: null,
+    smarts: rel.smarts,
+    looks: rel.looks,
+  };
+  const mkPerson = (src, surname) => ({
+    g: src.g,
+    first: src.first,
+    last: src.last || surname,
+    off: relAge(src) - age,
+    look: src.look,
+    rel: rint(50, 85),
+    job: src.job || (src.prof && src.prof.job),
+    edu: src.edu,
+    prof: src.prof
+      ? {
+          ...src.prof,
+        }
+      : null,
+  });
+  const isMatch = (name) =>
+    [state.spouse, ...(state.lovers || []), ...(state.exes || [])].find(
+      (who) => who && `${who.first} ${who.last}` === name,
+    );
+  const myJob = () =>
+    state.job ? state.job.t : state.age >= 65 ? "Retired" : state.age >= 18 ? "Unemployed" : "Student";
+  const myProf = () => ({
+    job: myJob(),
+    money: state.money,
+    edu: state.edu,
+    marital: state.spouse ? "Married" : "Single",
+  });
+  if (age >= 18) {
+    relatives.friends = Array.from(
+      {
+        length: rint(3, 6),
+      },
+      () => {
+        const newGender = chance(0.5) ? "m" : "f";
+        const newAge = Math.max(18, age + rint(-5, 5));
+        return {
+          first: uname(newGender),
+          last: ulast(),
+          g: newGender,
+          age: newAge,
+          look: randomLook(newGender, newAge),
+          rel: rint(55, 90),
+        };
+      },
+    );
+  }
+  if (kin === "child") {
+    const lover = isMatch(rel.otherParent);
+    const loverSex = lover ? lover.g : gender === "f" ? "m" : "f";
+    const [loverFirst, ...loverLast] = String(rel.otherParent || `${uname(loverSex)} ${ulast()}`).split(" ");
+    let ageGap = null;
+    try {
+      if (lover && ((state.lovers || []).includes(lover) || lover === state.spouse)) {
+        ageGap = loverAge(lover);
+      }
+    } catch {}
+    relatives.parents = [
+      {
         first: state.first,
         last: SURNAME,
-        g: PG(),
-        age: state.age,
-        country: state.country,
-        look: {
-          skin: state.look.skin,
-          eyes: state.look.eyes,
-          hair: state.look.hair,
-          seed: state.look.seed,
-          beard: state.look.beard || 0,
-        },
-        dead: !!state.dead,
-        born: state.birthYear,
-        money: state.money,
-        savedAt: Date.now(),
-      });
-      let saving = null;
-      const lifeSig = () => {
-          const e = log.innerHTML;
-          let t = 0;
-          for (let a = Math.max(0, e.length - 4e3); a < e.length; a++) t = (31 * t + e.charCodeAt(a)) | 0;
-          return [
-            state.lifeId,
-            e.length,
-            t,
-            state.age,
-            state.money,
-            state.dead,
-            JSON.stringify(state.stats),
-            state.job && state.job.t,
-            (state.family || []).length,
-            (state.props || []).length,
-            (state.lovers || []).length,
-            (state.metals || []).length,
-            state.first,
-            state.country,
-          ].join("|");
-        },
-        lastSig = {};
-      function saveLife() {
-        return !lifeLive ||
-          !state.lifeId ||
-          window.blTabInactive ||
-          (window.blAccount && window.blAccount.locked)
-          ? Promise.resolve(!1)
-          : (saving = (saving || Promise.resolve())
-              .then(() => {
-                const e = lifeSig(),
-                  t = livesIndex().find((e) => e.id === state.lifeId),
-                  a = lifeSummary();
-                lastSig[state.lifeId] === e && t && t.savedAt && (a.savedAt = t.savedAt),
-                  (lastSig[state.lifeId] = e);
-                const o = {
-                  id: state.lifeId,
-                  state: lifeCopy(state),
-                  log: log.innerHTML,
-                  mods: { ...mods },
-                  modsV: 4,
-                  ach: [...achSeen],
-                  surname: SURNAME,
-                  summary: a,
-                };
-                return dbDo("readwrite", (e) => e.put(o)).then(() => {
-                  const e = livesIndex().filter((e) => e.id !== o.id);
-                  return e.unshift(o.summary), setLivesIndex(e), !0;
-                });
-              })
-              .catch((e) => (console.warn("Could not save this life", e), !1)));
-      }
-      function startNewLife() {
-        openNewLifeMenu({ closable: lifeLive && !state.dead });
-      }
-      (window.blSaveLife = saveLife),
-        (window.blLifeStats = () => {
-          if (!lifeLive || !state.lifeId || !COUNTRIES[state.country]) return null;
-          const [e, t] = COUNTRIES[state.country];
-          return {
-            life_id: state.lifeId,
-            name: `${state.first} ${SURNAME}`,
-            country: state.country,
-            city: `${state.city || t}, ${e}`,
-            age: state.age,
-            net_worth: Math.round(netWorth()) || 0,
-            children: (state.family || []).filter((e) => "child" === e.kind).length,
-            lovers: (state.lovers || []).length + (state.exes || []).length,
-          };
-        });
-      const lookOf = (e) => (e ? { ...e } : null);
-      function relationOf(e) {
-        return state.parents.includes(e)
-          ? "parent"
-          : "child" === e.kind
-            ? "child"
-            : "sibling" === e.kind
-              ? "sibling"
-              : (state.lovers || []).includes(e) || e === state.spouse
-                ? "partner"
-                : "other";
-      }
-      function switchToPerson(e, t, { died: a = !1 } = {}) {
-        const o = state.age,
-          n = relationOf(e),
-          s = `${state.first} ${SURNAME}`,
-          r = PG(),
-          i = lookOf(state.look),
-          l = String(
-            e.g ||
-              e.gender ||
-              e.gLabel ||
-              (/Mother|Daughter|Sister|Wife|Grandmother|Aunt/.test(e.role || "") ? "f" : "m"),
-          ).toLowerCase(),
-          c = /^(f|female|girl|woman|transgender female)$/.test(l) ? "f" : "m",
-          d = e.last || SURNAME,
-          u = `${e.first} ${d}`,
-          h = {
-            age: t,
-            birthYear: state.birthYear + o - t,
-            parents: null,
-            sibs: null,
-            spouse: null,
-            kids: null,
-            money: 0,
-            intro: [],
-            notice: null,
-            smarts: e.smarts,
-            looks: e.looks,
-          },
-          p = (e, a) => ({
-            g: e.g,
-            first: e.first,
-            last: e.last || a,
-            off: relAge(e) - t,
-            look: e.look,
-            rel: rint(50, 85),
-            job: e.job || (e.prof && e.prof.job),
-            edu: e.edu,
-            prof: e.prof ? { ...e.prof } : null,
-          }),
-          m = (e) =>
-            [state.spouse, ...(state.lovers || []), ...(state.exes || [])].find(
-              (t) => t && `${t.first} ${t.last}` === e,
-            ),
-          myJob = () =>
-            state.job
-              ? state.job.t
-              : state.age >= 65
-                ? "Retired"
-                : state.age >= 18
-                  ? "Unemployed"
-                  : "Student",
-          myProf = () => ({
-            job: myJob(),
-            money: state.money,
-            edu: state.edu,
-            marital: state.spouse ? "Married" : "Single",
-          });
-        t >= 18 &&
-          (h.friends = Array.from({ length: rint(3, 6) }, () => {
-            const e = chance(0.5) ? "m" : "f",
-              a = Math.max(18, t + rint(-5, 5));
-            return {
-              first: uname(e),
-              last: ulast(),
-              g: e,
-              age: a,
-              look: randomLook(e, a),
-              rel: rint(55, 90),
-            };
-          }));
-        if ("child" === n) {
-          const n = m(e.otherParent),
-            s = n ? n.g : "f" === r ? "m" : "f",
-            [l, ...c] = String(e.otherParent || `${uname(s)} ${ulast()}`).split(" ");
-          let d = null;
-          try {
-            n && ((state.lovers || []).includes(n) || n === state.spouse) && (d = loverAge(n));
-          } catch {}
-          (h.parents = [
-            {
-              first: state.first,
-              last: SURNAME,
-              g: r,
-              look: i,
-              ageAtBirth: o - t,
-              rel: e.rel ?? 80,
-              dead: a,
-              job: state.job ? state.job.t : null,
-              prof: state.job
-                ? {
-                    job: state.job.t,
-                    money: state.money,
-                    edu: state.edu,
-                    marital: state.spouse ? "Married" : "Single",
-                  }
-                : null,
-            },
-            {
-              first: l,
-              last: c.join(" "),
-              g: s,
-              look: lookOf(n && n.look),
-              ageAtBirth: null != d ? Math.max(16, d - t) : o - t,
-              rel: rint(60, 90),
-              dead: !(!n || !n.dead),
-              job: n && (n.job || (n.prof && n.prof.job)),
-              prof: n && n.prof ? { ...n.prof } : null,
-            },
-          ]),
-            (h.sibs = state.family
-              .filter((t) => "child" === t.kind && !t.dead && t !== e)
-              .map((e) => p(e, SURNAME))),
-            (h.parents[0].past = pastLifeOf(a)),
-            (h.parents[0].job = h.parents[0].past.job),
-            (h.grand = state.parents.map((e) => ({
-              first: e.first,
-              last: SURNAME,
-              g: e.gender,
-              look: lookOf(e.look),
-              age: e.ageAtBirth + o,
-              rel: e.rel ?? 60,
-              dead: !!e.dead,
-              diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-              job: e.job || (e.prof && e.prof.job),
-              edu: e.edu,
-              prof: e.prof ? { ...e.prof } : null,
-            }))),
-            (h.aunts = state.family
-              .filter((e) => "sibling" === e.kind)
-              .map((e) => ({
-                first: e.first,
-                last: e.last || SURNAME,
-                g: e.g,
-                look: lookOf(e.look),
-                age: relAge(e),
-                rel: rint(40, 75),
-                dead: !!e.dead,
-                diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              }))),
-            (h.cousins = state.family
-              .filter((e) => ["cousin", "cousinkid", "nibling"].includes(e.kind))
-              .map((e) => ({
-                first: e.first,
-                last: e.last || SURNAME,
-                g: e.g || e.gender,
-                look: lookOf(e.look),
-                age: relAge(e),
-                rel: e.rel ?? 50,
-                dead: !!e.dead,
-                diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              })));
-        } else if ("sibling" === n)
-          (h.parents = state.parents.map((e) => ({
-            first: e.first,
-            last: SURNAME,
-            g: e.gender,
-            look: lookOf(e.look),
-            ageAtBirth: e.ageAtBirth + o - t,
-            rel: e.rel,
-            dead: !!e.dead,
-            diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-            job: e.job || (e.prof && e.prof.job),
-            edu: e.edu,
-            prof: e.prof ? { ...e.prof } : null,
-          }))),
-            (h.sibs = [
-              {
-                g: r,
-                first: state.first,
-                last: SURNAME,
-                off: o - t,
-                look: i,
-                rel: e.rel ?? 60,
-                job: myJob(),
-              },
-              ...state.family
-                .filter((t) => "sibling" === t.kind && !t.dead && t !== e)
-                .map((e) => p(e, SURNAME)),
-            ]),
-            (h.grand = state.family
-              .filter((e) => "grandparent" === e.kind)
-              .map((e) => ({
-                first: e.first,
-                last: e.last || SURNAME,
-                g: e.g || e.gender,
-                look: lookOf(e.look),
-                age: relAge(e),
-                rel: e.rel ?? 55,
-                dead: !!e.dead,
-                diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              }))),
-            (h.aunts = state.family
-              .filter((e) => "auntuncle" === e.kind)
-              .map((e) => ({
-                first: e.first,
-                last: e.last || SURNAME,
-                g: e.g || e.gender,
-                look: lookOf(e.look),
-                age: relAge(e),
-                rel: e.rel ?? 50,
-                dead: !!e.dead,
-                diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              }))),
-            (h.cousins = state.family
-              .filter((e) => ["cousin", "cousinkid"].includes(e.kind))
-              .map((e) => ({
-                first: e.first,
-                last: e.last || SURNAME,
-                g: e.g || e.gender,
-                look: lookOf(e.look),
-                age: relAge(e),
-                rel: e.rel ?? 50,
-                dead: !!e.dead,
-                diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              }))),
-            (h.nibs = state.family
-              .filter((e) => "nibling" === e.kind)
-              .map((e) => ({
-                first: e.first,
-                last: e.last || SURNAME,
-                g: e.g || e.gender,
-                look: lookOf(e.look),
-                age: relAge(e),
-                rel: e.rel ?? 50,
-                dead: !!e.dead,
-                diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              })));
-        else if ("parent" === n) {
-          const a = state.family.filter((e) => "grandparent" === e.kind),
-            n =
-              "Father" === e.role ? a.filter((e) => e.last === SURNAME) : a.filter((e) => e.last !== SURNAME);
-          n.length &&
-            (h.parents = n
-              .slice(0, 2)
-              .map((e) => ({
-                first: e.first,
-                last: e.last,
-                g: e.g,
-                look: lookOf(e.look),
-                ageAtBirth: Math.max(16, relAge(e) - t),
-                rel: e.rel ?? 60,
-                dead: !!e.dead,
-                diedAgo: e.dead ? o - (e.diedAt ?? o) : 0,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              })));
-          const s = state.parents.find((t) => t !== e),
-            l = state.pm && "divorced" === state.pm.status;
-          !s ||
-            s.dead ||
-            l ||
-            (h.spouse = {
-              first: s.first,
-              last: SURNAME,
-              g: s.gender,
-              look: lookOf(s.look),
-              age: s.ageAtBirth + o,
-              rel: rint(55, 90),
-              married: !0,
-              job: s.job || (s.prof && s.prof.job),
-              edu: s.edu,
-              prof: s.prof ? { ...s.prof } : null,
-            });
-          const c = s ? `${s.first} ${SURNAME}` : "";
-          h.kids = [
-            {
-              g: r,
-              first: state.first,
-              last: SURNAME,
-              age: o,
-              look: i,
-              rel: e.rel ?? 70,
-              otherParent: c,
-              job: myJob(),
-            },
-            ...state.family
-              .filter((e) => "sibling" === e.kind && !e.dead)
-              .map((e) => ({
-                g: e.g,
-                first: e.first,
-                last: e.last || SURNAME,
-                age: relAge(e),
-                look: e.look,
-                rel: e.rel ?? 70,
-                otherParent: c,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              })),
-          ],
-            (h.sibs = state.family
-              .filter((e) => "auntuncle" === e.kind && !e.dead)
-              .map((e) => ({
-                g: e.g || e.gender,
-                first: e.first,
-                last: e.last || SURNAME,
-                off: relAge(e) - t,
-                look: e.look,
-                rel: e.rel ?? 50,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              })));
-        } else
-          "partner" === n &&
-            ((h.spouse = {
-              first: state.first,
-              last: SURNAME,
-              g: r,
-              look: i,
-              age: o,
-              rel: e.rel ?? 60,
-              married: !!e.married,
-              job: myJob(),
-              prof: myProf(),
-            }),
-            (h.kids = state.family
-              .filter((e) => "child" === e.kind && !e.dead && e.otherParent === u)
-              .map((e) => ({
-                g: e.g,
-                first: e.first,
-                last: e.last,
-                age: relAge(e),
-                look: e.look,
-                rel: rint(60, 95),
-                otherParent: s,
-                job: e.job || (e.prof && e.prof.job),
-                edu: e.edu,
-                prof: e.prof ? { ...e.prof } : null,
-              }))));
-        if (t >= 18 && !a)
-          try {
-            h.money = Math.max(0, Math.round(profileOf(e, t).money || e.money || 0));
-          } catch {
-            h.money = Math.max(0, e.money || 0);
-          }
-        const f = (e) =>
-            e && e.royal && !e.royal.abdicated && ROY_RANKS[e.royal.rank]
-              ? { rank: e.royal.rank, title: e.royal.title || null }
-              : null,
-          g =
-            state.royal && !state.royal.abdicated && ROY_RANKS[state.royal.rank]
-              ? { rank: state.royal.rank, title: state.royal.title }
-              : null,
-          y = (e) => (e ? { rank: "monarch" === e.rank ? "prince" : e.rank, title: null } : null),
-          b = (e, t) => (t && e && (e === state.spouse || e.married) ? { rank: t.rank, title: null } : null);
-        if ("child" === n) {
-          const t = m(e.otherParent);
-          (h.parents[0].royal = g),
-            (h.parents[1].royal = f(t) || b(t, g)),
-            h.sibs.forEach((t, a) => {
-              const o = state.family.filter((t) => "child" === t.kind && !t.dead && t !== e)[a];
-              t.royal = f(o) || y(g);
-            }),
-            (h.royal = f(e) || y(g));
-        } else if ("sibling" === n)
-          h.parents.forEach((e, t) => {
-            e.royal = f(state.parents[t]);
-          }),
-            (h.sibs[0].royal = g),
-            h.sibs.slice(1).forEach((t, a) => {
-              t.royal = f(state.family.filter((t) => "sibling" === t.kind && !t.dead && t !== e)[a]);
-            }),
-            (h.royal = f(e) || y(g));
-        else if ("parent" === n) {
-          const t = state.family.filter((e) => "grandparent" === e.kind),
-            a =
-              "Father" === e.role ? t.filter((e) => e.last === SURNAME) : t.filter((e) => e.last !== SURNAME);
-          h.parents &&
-            h.parents.forEach((e, t) => {
-              e.royal = f(a[t]);
-            }),
-            h.spouse && (h.spouse.royal = f(state.parents.find((t) => t !== e))),
-            (h.kids[0].royal = g),
-            h.kids.slice(1).forEach((e, t) => {
-              e.royal = f(state.family.filter((e) => "sibling" === e.kind && !e.dead)[t]);
-            }),
-            (h.royal = f(e));
-        } else
-          "partner" === n
-            ? ((h.spouse.royal = g),
-              h.kids.forEach((e, t) => {
-                e.royal = f(
-                  state.family.filter((e) => "child" === e.kind && !e.dead && e.otherParent === u)[t],
-                );
-              }),
-              (h.royal = f(e) || b(e, g)))
-            : (h.royal = f(e));
-        const v = e.look && e.look.npcAcc;
-        if (
-          (v &&
-            (h.acc = {
-              eyewear: v.eyewear || null,
-              headwear: v.headwear || null,
-              mask: v.mask || null,
-              scar: v.scar || null,
-              patch: v.patch || null,
-            }),
-          e.look && e.look.faceTat && (h.faceTat = e.look.faceTat),
-          e.celeb && (h.celeb = { ...e.celeb }),
-          a)
-        ) {
-          const e = "f" === r ? "mother" : "father",
-            plan = state.willPlan,
-            split = !!plan && "split" === plan.mode,
-            heirIndex = split ? (plan.heirs || []).indexOf(u) : -1,
-            heir = plan
-              ? "split" === plan.mode
-                ? heirIndex >= 0
-                : "one" === plan.mode
-                  ? plan.name === u
-                  : !1
-              : !!state.will && state.will.replace(/ \(.*\)$/, "") === u,
-            inheritsAssets = heir || (!plan && !state.will),
-            propValue = (state.props || []).reduce(
-              (e, t) => e + Math.round(t.price * (0.8 + t.cond / 250)),
-              0,
-            ),
-            splitCount = split ? Math.max(1, (plan.heirs || []).length) : 1,
-            share = split
-              ? Math.round(Math.max(0, netWorth() - propValue) / splitCount)
-              : Math.max(0, Math.round(netWorth()));
-          (h.money = heir ? share : 0),
-            (h.grief = !0),
-            addictions().includes("alcohol") && (h.alcParent = state.first);
-          const a = ((state.mine || {}).caves || []).filter((e) => e.claim);
-          inheritsAssets && (state.ore || []).length && (h.ore = state.ore),
-            inheritsAssets && a.length && (h.claims = a.map((e) => ({ ...e, workers: 0 }))),
-            inheritsAssets && state.farm && (h.farm = { ...state.farm, hands: 0 }),
-            inheritsAssets && (state.metals || []).length && (h.metals = state.metals),
-            inheritsAssets &&
-              (state.biz || []).length &&
-              (h.biz = state.biz.map((e) => ({ ...e, over: null }))),
-            inheritsAssets &&
-              ((state.invent || {}).patents || []).length &&
-              (h.patents = state.invent.patents);
-          const o = (state.props || []).filter((e) => e.old && !e.royal);
-          o.length && inheritsAssets &&
-            ((h.homes = (split ? o.filter((e, t) => t % splitCount === heirIndex) : o).map((e) => ({
-              ...e,
-              forSale: null,
-            }))),
-            (split || !heir) ||
-              (h.money = Math.max(
-                0,
-                h.money - o.reduce((e, t) => e + Math.round(t.price * (0.8 + t.cond / 250)), 0),
-              ))),
-            (h.intro = [
-              `My ${e}, ${s}, passed away. I'm carrying on the family story.`,
-              h.money
-                ? `I inherited ${usd(h.money)} from my ${e}'s will.`
-                : plan
-                  ? `My ${e}'s will left everything to ${plan.label}.`
-                  : state.will
-                    ? `My ${e}'s will left me nothing.`
-                    : `My ${e} never wrote a will, so I didn't inherit any${h.ore || h.claims || h.homes || h.farm || h.metals || h.biz || h.patents ? " money" : "thing"}.`,
-              ...(h.ore || h.claims
-                ? [
-                    `The family's ${[h.ore ? "ore and minerals" : "", h.claims ? "mining claim" + (h.claims.length > 1 ? "s" : "") : ""].filter(Boolean).join(" and ")} passed down to me.`,
-                  ]
-                : []),
-              ...(h.farm ? [`I inherited the family farm, ${h.farm.name}.`] : []),
-              ...(h.metals ? ["I inherited the family's gold and silver."] : []),
-              ...(h.biz
-                ? [
-                    `I inherited the family business${h.biz.length > 1 ? "es" : ""}: ${h.biz.map((e) => e.name).join(", ")}.`,
-                  ]
-                : []),
-              ...(h.patents
-                ? [
-                    `I inherited the family's patent${h.patents.length > 1 ? "s" : ""} and the royalties that come with ${h.patents.length > 1 ? "them" : "it"}.`,
-                  ]
-                : []),
-              ...(h.homes
-                ? [
-                    `I inherited the family ${h.homes.length > 1 ? `homes: ${h.homes.map((e) => `the ${e.name.toLowerCase()}`).join(", ")}` : `${h.homes[0].name.toLowerCase()} at ${h.homes[0].addr}`}.`,
-                  ]
-                : []),
-            ]),
-            (h.notice = [
-              "A new chapter",
-              `You are now ${u}, the ${"f" === c ? "daughter" : "son"} of ${s}.<br><br>` +
-                (h.money
-                  ? `Your ${e} left you ${usd(h.money)} in the will!`
-                  : plan
-                    ? `Your ${e}'s will left everything to ${plan.label}.`
-                    : state.will
-                      ? `Your ${e}'s will left you nothing.`
-                      : `Your ${e} didn't write a will, so you didn't inherit anything.`),
-            ]);
-        } else {
-          const t = {
-            parent: "f" === c ? "mother" : "father",
-            child: "f" === c ? "daughter" : "son",
-            sibling: "f" === c ? "sister" : "brother",
-            partner: e.married ? ("f" === c ? "wife" : "husband") : "partner",
-          }[n];
-          (h.intro = [
-            t
-              ? `I switched lives from ${s}, my ${{ parent: "f" === c ? "daughter" : "son", child: "f" === r ? "mother" : "father", sibling: "f" === r ? "sister" : "brother", partner: e.married ? ("f" === r ? "wife" : "husband") : "partner" }[n]}.`
-              : "I'm living a brand new life.",
-          ]),
-            (h.notice = [
-              "Switched lives",
-              `You are now ${u}${t ? `, ${s}'s ${t}` : ""}.<br><br>${s}'s life was saved. You can switch back any time from My Lives.`,
-            ]);
-        }
-        const w = {
-          g: c,
-          first: e.first,
-          last: d,
-          look: lookOf(e.look),
-          genes: Array.isArray(state.genes) ? state.genes.slice() : null,
-          genesNone: Array.isArray(state.genes) && !state.genes.length,
-          species: state.species,
-          birthYear: state.birthYear + o - t,
-          stats: { Smarts: e.smarts, Looks: e.looks },
-          country: state.country,
-          city: state.city,
-          heir: h,
-          era: isOldEra() && h.birthYear < 1900 ? "1800s" : null,
-          sexuality:
-            { Gay: "Gay", Lesbian: "Gay", Bisexual: "Bisexual", Pansexual: "Bisexual", Queer: "Bisexual" }[
-              e.sexuality
-            ] || "Straight",
-        };
-        try {
-          localStorage.setItem("bitlifepp-pick", JSON.stringify(w)), localStorage.removeItem(ACTIVE_KEY);
-        } catch {}
-        lifeLoading(() => saveLife().then(blReload, blReload));
-      }
-      function pastLifeOf(e) {
-        const t = state.age,
-          a = PG(),
-          o = state.first,
-          n = "f" === a ? "her" : "his",
-          s = "f" === a ? "her" : "him",
-          r = "f" === a ? "she" : "he",
-          i = [...log.querySelectorAll(".year > p")]
-            .map((e) => e.textContent.trim())
-            .filter((e) => /^I\b/.test(e)),
-          l =
-            /\b(graduated|got (a|my) (job|degree|diploma)|was hired|got hired|promoted|got married|married|divorced|had a (baby|son|daughter)|gave birth|became a (father|mother|grand)|bought (a|my) (house|home|car|mansion)|won |became famous|famous|was arrested|was sentenced|got out of prison|released from prison|retired|enlisted|joined the|started (a|my) (business|company)|moved to|inherited|was cast|award|elected|adopted|founded)\b/i,
-          c = i.filter((e) => l.test(e) && e.length < 160),
-          d = c.length <= 6 ? c : [...c.slice(0, 3), ...c.slice(-3)],
-          u = [...i]
-            .reverse()
-            .map((e) =>
-              e.match(
-                /\b(?:got a job as|was hired as|started working as|became) (?:an? )?([A-Z][^.,!]{2,40})/,
-              ),
-            )
-            .find(Boolean),
-          h = state.job ? state.job.t : u ? u[1] : t >= 65 ? "Retired" : t >= 18 ? "Unemployed" : "Student";
-        let p = 0;
-        try {
-          p = Math.round(netWorth());
-        } catch {
-          p = state.money || 0;
-        }
-        return {
-          born: state.birthYear,
-          died: e ? state.birthYear + t : null,
-          age: t,
-          city: state.city || (COUNTRIES[state.country] || [, ""])[1],
-          country: state.country,
-          job: h,
-          cause: (e && state.deathCause) || null,
-          kids: state.family.filter((e) => "child" === e.kind).length,
-          spouse: state.spouse ? `${state.spouse.first} ${state.spouse.last}` : null,
-          worth: p,
-          famous: !!(state.art && state.art.fameOn && state.art.fame >= 30),
-          record: state.record || 0,
-          story: d.map((e) =>
-            e
-              .replace(/^I\b/, o)
-              .replace(/\bI'm\b/g, `${r}'s`)
-              .replace(/\bI\b/g, r)
-              .replace(/\bmyself\b/gi, `${s}self`)
-              .replace(/\bmy\b/gi, n)
-              .replace(/\bme\b/g, s)
-              .replace(/\bmine\b/gi, `${n}s`),
-          ),
-        };
-      }
-      const continueAsHeir = (e) => switchToPerson(e, Math.max(0, relAge(e)), { died: !0 }),
-        confirmSwitch = (e, t) =>
-          iosConfirm(
-            "Switch Lives",
-            `Leave this life and play as ${e.first} ${e.last || SURNAME} (age ${t})? This life is saved first.`,
-            () => {
-              evWrap.classList.remove("open"), screen.classList.remove("open"), switchToPerson(e, t);
-            },
-          ),
-        switchRow = (e) =>
-          `<div class="row sm" data-a="switch"><img src="night/switch.png"><div class="t"><b>Switch Lives</b><span>Play as ${e}</span></div>${DOTS}</div>`,
-        NL_COLS = ["green", "yellow", "orange", "red", "purple", "blue"],
-        NL_SLIDE = 450,
-        NL_SKIN = [
-          "#fde3cc",
-          "#ffdad5",
-          "#efcfb8",
-          "#e9cba9",
-          "#f0c895",
-          "#f0c189",
-          "#e7bc91",
-          "#edbf84",
-          "#d09e7e",
-          "#cc9764",
-          "#ab8b65",
-          "#b86c4e",
-          "#9c6941",
-          "#8f5c37",
-          "#874f2e",
-          "#7e4a21",
-          "#6c401a",
-          "#5f4028",
-          "#463221",
-        ],
-        NL_EYES = [
-          "#7397a1",
-          "#487ca1",
-          "#1f6fa1",
-          "#0000e3",
-          "#80a286",
-          "#64a16f",
-          "#498e56",
-          "#05a200",
-          "#916844",
-          "#885c35",
-          "#744a25",
-          "#d40101",
-          "#a801ab",
-          "#ffa501",
-          "#808080",
-          "#1c0101",
-        ],
-        NL_HAIR = [
-          "#1c1a1a",
-          "#2a201b",
-          "#3b2416",
-          "#5b3a22",
-          "#6b4226",
-          "#8a5a2c",
-          "#a8471f",
-          "#c4602a",
-          "#d99a6c",
-          "#d8b26a",
-          "#e2c27a",
-          "#ece4cf",
-          "#9a9a9a",
-          "#f2f2f2",
-        ],
-        NL_ATTRS = [
-          "Discipline",
-          "Fertility",
-          "Happiness",
-          "Health",
-          "Mental Health",
-          "Insanity",
-          "Karma",
-          "Looks",
-          "Sexuality",
-          "Smarts",
-          "Willpower",
-        ],
-        sexualityOf = (e) => (e <= 33 ? "Straight" : e <= 66 ? "Bisexual" : "Gay");
-      function openNewLifeMenu({ closable: e = !0, edit: t = null } = {}) {
-        document.getElementById("nlm")?.remove();
-        const a = document.querySelector(".phone"),
-          o = document.createElement("div");
-        (o.id = "nlm"),
-          a.append(o),
-          (o.style.opacity = 0),
-          o.offsetWidth,
-          (o.style.transition = "opacity .25s"),
-          (o.style.opacity = 1);
-        const n = () => {
-            if (t) return o.remove();
-            (o.style.opacity = 0), setTimeout(() => o.remove(), 250);
-          },
-          s = (e) => {
-            const t = randomLook(e, 25);
-            return (t.beard = 0), (t.accRoll = t.hatRoll = 1), t;
-          },
-          r = chance(0.5) ? "m" : "f",
-          i = (e) => {
-            const t = (window.CITIES && CITIES[e]) || [COUNTRIES[e][1]];
-            return t[Math.floor(Math.random() * t.length)];
-          },
-          l = (() => {
-            try {
-              return localStorage.getItem("bitlifepp-spawn");
-            } catch {
-              return null;
+        g: gender,
+        look: look,
+        ageAtBirth: ageNow - age,
+        rel: rel.rel ?? 80,
+        dead: dead,
+        job: state.job ? state.job.t : null,
+        prof: state.job
+          ? {
+              job: state.job.t,
+              money: state.money,
+              edu: state.edu,
+              marital: state.spouse ? "Married" : "Single",
             }
-          })(),
-          c =
-            l && COUNTRIES[l]
-              ? l
-              : Object.keys(COUNTRIES)[Math.floor(Math.random() * Object.keys(COUNTRIES).length)],
-          d = {
-            g: r,
-            first: uname(r, c),
-            last: ulast(c),
-            look: s(r),
-            genes: [],
-            species: "human",
-            nkRuling: !1,
-            country: c,
-            city: i(c),
-            talent: null,
-            attrs: null,
-            royal: null,
-          },
-          u = t;
-        u &&
-          (o.classList.add("nl-edit"),
-          Object.assign(d, {
-            g: u.g,
-            first: u.p.first,
-            last: u.last,
-            attrs: { ...u.attrs },
-            look: { ...u.p.look, wantBeard: u.p.look.beard || 0, accRoll: 1, hatRoll: 1 },
-          }));
-        const h = (e) =>
-            String(e || "")
-              .replace(/[<>"&]/g, "")
-              .trim()
-              .slice(0, 24),
-          p = (e) => `<img class="nl-ico" src="${e}" alt="">`,
-          m = (e) => String(e).replace(/&/g, "&amp;").replace(/</g, "&lt;"),
-          f = () => `<button class="nl-back" data-back>${BACK_ICON}</button>`,
-          g = (e, t, a = "emoji/26a1.png") => `<div class="nl-head"><h2>${p(a)}${e}</h2><p>${t}</p></div>`,
-          y = (e, t, a) => `<button class="nl-btn c-${t}" ${e}>${a}</button>`;
-        let b = null;
-        const v = (e, a, s = 0) => {
-            t && s < 0 && (s = 0);
-            const r = document.createElement("div");
-            (r.className = "nl-page"), (r.innerHTML = e);
-            const i = b;
-            if (((b = r), i && s))
-              (r.style.transform = `translateX(${s > 0 ? 100 : -100}%)`),
-                o.append(r),
-                r.offsetWidth,
-                (r.style.transform = ""),
-                (i.style.transform = `translateX(${s > 0 ? -100 : 100}%)`),
-                (i.style.pointerEvents = "none"),
-                setTimeout(() => i.remove(), NL_SLIDE);
-            else {
-              const e = i ? i.scrollTop : 0;
-              i?.remove(), o.append(r), s || (r.scrollTop = e);
-            }
-            const l = r.querySelector("[data-back]");
-            l &&
-              (l.onclick = () => {
-                play("choice"), a(-1);
-              });
-            const c = r.querySelector("[data-close]");
-            return (
-              c &&
-                (c.onclick = () => {
-                  play("dismiss"), n();
-                }),
-              r
-            );
-          },
-          w = (e, t) =>
-            b.querySelectorAll(e).forEach((e) =>
-              e.addEventListener("click", () => {
-                play("choice"), t(e);
-              }),
-            ),
-          k = (e = {}) => {
-            const t = d.attrs,
-              a = d.look,
-              o = {
-                g: d.g,
-                first: d.first,
-                last: d.last,
-                look: {
-                  skin: a.skin,
-                  eyes: a.eyes,
-                  hair: a.hair,
-                  seed: a.seed,
-                  hairCut: a.hairCut,
-                  brow: a.brow,
-                  wantBeard: a.wantBeard,
-                  eye2: a.eye2,
-                  xHair: a.xHair || null,
-                  tats: a.tats || null,
-                  scar: a.scar || 0,
-                  patch: a.patch || 0,
-                },
-                genes: d.genes,
-                genesNone: !!mods.birthTraits && !d.genes.length,
-                country: d.country,
-                city: d.city,
-                talent: d.talent,
-                species: d.species || "human",
-                nkRuling: "kp" === d.country && !!d.nkRuling,
-                birthYear: d.year || null,
-                stats: t
-                  ? { Happiness: t.Happiness, Health: t.Health, Smarts: t.Smarts, Looks: t.Looks }
-                  : null,
-                attrs: t
-                  ? {
-                      Discipline: t.Discipline,
-                      Fertility: t.Fertility,
-                      Karma: t.Karma,
-                      Willpower: t.Willpower,
-                    }
-                  : null,
-                mind:
-                  t && null != t["Mental Health"] ? { mh: t["Mental Health"], ins: t.Insanity ?? 0 } : null,
-                sexuality: t ? sexualityOf(t.Sexuality) : null,
-                royal: ROYAL_LANDS.includes(d.country) ? d.royal : null,
-                era: d.era || null,
-                ...e,
-              };
-            o.lookMods = ["hairPack", ...TAT_GANGS.map((e) => e.mod)].filter((e) => mods[e]);
-            const n = () => {
-              try {
-                localStorage.setItem("bitlifepp-pick", JSON.stringify(o)),
-                  localStorage.removeItem(ACTIVE_KEY);
-              } catch {}
-              blReload();
-            };
-            lifeLoading(() => saveLife().then(n, n));
-          },
-          $ = (e, t, a) =>
-            `<button class="nl-btn ${"f" === d.g ? "c-pink" : "c-blue"} nl-two" data-go="${e}"><b>${t}</b><small>${a}</small></button>`,
-          S = '<img class="nl-god" src="newlife/godmode.png" alt="God Mode">',
-          x = (t = 0) => {
-            if (u)
-              return ((e = 0) => {
-                const t = "f" === u.g ? "her" : "his",
-                  a = u.age,
-                  o = '<img class="nl-ico nl-bolt" src="rel/godmode-bolt.png" alt="">',
-                  s = v(
-                    `<button class="nl-back nl-x" data-close>${X_ICON}</button>\n        ${g("God Mode", `Edit your ${m(u.role.toLowerCase())}, a ${a}-year old ${"f" === u.g ? "female" : "male"}.`)}\n        ${$("name", `<i class="nl-face"></i>${m(d.first)}${d.last ? " " + m(d.last) : ""}`, "Name")}\n        ${y('data-go="look"', "yellow", `${o}Edit ${t} appearance`)}\n        ${y('data-go="attrs"', "yellow", `${o}Edit ${t} attributes`)}\n        ${y('data-go="save"', "green nl-save nl-end", "Save")}`,
-                    null,
-                    e,
-                  ),
-                  { wantBeard: r, accRoll: i, hatRoll: l, ...c } = d.look;
-                s
-                  .querySelector(".nl-face")
-                  .replaceWith(
-                    npcFace(
-                      {
-                        ...c,
-                        accRoll: u.p.look.accRoll ?? 1,
-                        hatRoll: u.p.look.hatRoll ?? 1,
-                        beard: ("m" === u.g && r) || 0,
-                      },
-                      u.g,
-                      a,
-                      moodOf(u.p.rel ?? 100),
-                      "nl-face",
-                    ),
-                  ),
-                  w("[data-go]", (e) => {
-                    const t = e.dataset.go;
-                    if ("save" === t) return u.save(d), n();
-                    ({ name: R, look: E, attrs: H })[t](1);
-                  });
-              })(t);
-            mods.birthTraits || (d.genes = []);
-            const a = d.genes.length
-              ? 1 === d.genes.length
-                ? BT[d.genes[0]].name
-                : `${d.genes.length} traits`
-              : "None";
-            v(
-              `${e ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}\n        <button class="nl-reroll" data-reroll aria-label="Random name"></button>\n        ${g("New Life", "Start a new life!", "splash/seedling.png")}\n        ${y('data-go="start"', "green", `Start ${m(d.first)}'s life!`)}\n        <button class="nl-btn nl-million" data-go="million">Start with $1,000,000!</button>\n        <button class="nl-btn nl-million nl-famous" data-go="famous"><img src="freelife/apple/2b50.png" alt="">Start famous</button>\n        <hr class="nl-line">\n        ${$("name", `${m(d.first)} ${m(d.last)}`, "Name")}\n        ${$("gender", `<span class="nl-sym">${"f" === d.g ? "&#9792;" : "&#9794;"}</span>${"f" === d.g ? "Female" : "Male"}`, "Gender")}\n        ${$("species", d.species && "human" !== d.species ? `${d.species} Hybrid` : "Human", "Species")}\n        ${$("country", `${p(`flags/${d.country}.png`)}${m(COUNTRIES[d.country][0])}`, "Country")}\n        ${$("city", `${p(`flags/${d.country}.png`)}${m(d.city)}`, "City")}\n        ${$("year", `${p(d.year && d.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${d.year || "Random"}`, "Birth Year")}\n        ${ROYAL_LANDS.includes(d.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${p(d.royal ? ROY_RANKS[d.royal].ico : "royal/broom.png")}${d.royal ? royWord(d.royal, d.g) : "Commoner"}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>Royal Status</small></button>` : ""}
-        ${"kp" === d.country ? y('data-go="nkfam"', "purple", d.nkRuling ? "Child of the Leader" : "Ordinary Citizen") : ""}\n        ${mods.birthTraits ? y('data-go="genes"', "yellow", `${p("emoji/1f9e0.png")}Genetic trait: ${m(a)}`) : ""}\n        ${y('data-go="talent"', "orange", d.talent ? `${p(TALENTS[d.talent].ico)}${TALENTS[d.talent].name}` : "Select your special talent")}\n        ${y('data-go="look"', "yellow", `${S}Select your appearance`)}\n        ${y('data-go="attrs"', "yellow", `${S}Select your attributes`)}`,
-              null,
-              t,
-            );
-            const o = {
-              start: () => k(),
-              million: () => k({ money: 1e6 }),
-              famous: () => k({ famous: !0 }),
-              genes: I,
-              country: T,
-              city: (e) => A(d.country, e),
-              talent: L,
-              look: E,
-              attrs: H,
-              name: R,
-              gender: B,
-              species: SP,
-              nkfam: NKFAM,
-              royal: M,
-              year: C,
-            };
-            w("[data-go]", (e) => {
-              const t = e.dataset.go;
-              "start" === t || "million" === t || "famous" === t ? o[t]() : o[t](1);
-            }),
-              w("[data-reroll]", () => {
-                (() => {
-                  const e = Object.keys(COUNTRIES);
-                  (d.g = chance(0.5) ? "m" : "f"),
-                    (d.country = e[Math.floor(Math.random() * e.length)]),
-                    (d.city = i(d.country)),
-                    (d.first = uname(d.g, d.country)),
-                    (d.last = ulast(d.country)),
-                    (d.typed = !1),
-                    (d.look = s(d.g)),
-                    (d.attrs = Object.fromEntries(
-                      NL_ATTRS.map((e) => [
-                        e,
-                        "Sexuality" === e ? rint(0, 33) : "Insanity" === e ? rint(0, 15) : rint(5, 100),
-                      ]),
-                    )),
-                    (d.talent = null),
-                    (d.year = d.era = null),
-                    (d.royal = null);
-                })(),
-                  x();
-              });
-          },
-          C = (e = 0) => {
-            const t = v(
-              `${f()}<div class="nl-panel">${g("Birth Year", "Pick the year you're born (1800-1899 or 1980-2026)!", "emoji/1f4c5.png")}\n        <div class="nl-form"><label>Birth Year</label><input id="nlYear" type="number" inputmode="numeric" min="1800" max="2026" placeholder="Random" value="${d.year || ""}"></div></div>\n        ${y('data-y="save"', "green nl-save", "Save")}${y('data-y="random"', "yellow", `${p("emoji/1f3b2.png")}Random year`)}`,
-              x,
-              e,
-            );
-            w("[data-y]", (e) => {
-              if ("random" === e.dataset.y) return (d.year = d.era = null), x(-1);
-              let a = parseInt(t.querySelector("#nlYear").value, 10);
-              Number.isFinite(a) &&
-                ((a = Math.max(1800, Math.min(2026, a))),
-                a >= 1900 && a < 1980 && (a = a < 1940 ? 1899 : 1980)),
-                (d.year = Number.isFinite(a) ? a : null),
-                (d.era = d.year && d.year < 1900 ? "1800s" : null),
-                x(-1);
-            });
-          },
-          I = (e = 0) => {
-            const t = new Set(d.genes),
-              a = (e) => {
-                v(
-                  `${f()}${g("Genetic Traits", "Pick as many as you want!")}\n        ${y('data-g="random"', "yellow", `${p("stat-emoji/face-smile.png")}None${t.size ? "" : '<img class="nl-ck" src="emoji/2705.png" alt="">'}`)}` +
-                    BIRTH_TRAITS.map((e, a) =>
-                      y(
-                        `data-g="${e.id}"`,
-                        NL_COLS[(a + 1) % NL_COLS.length],
-                        `${p(btIcon(e.id))}${e.name}${t.has(e.id) ? '<img class="nl-ck" src="emoji/2705.png" alt="">' : ""}`,
-                      ),
-                    ).join("") +
-                    y('data-g="save"', "green", "Save"),
-                  x,
-                  e,
-                ),
-                  w("[data-g]", (e) => {
-                    const o = e.dataset.g;
-                    if ("save" === o) return (d.genes = [...t]), x(-1);
-                    "random" === o ? t.clear() : t.has(o) ? t.delete(o) : t.add(o), a(0);
-                  });
-              };
-            a(e);
-          },
-          T = (e = 0) => {
-            const t = Object.keys(COUNTRIES).sort((e, t) => COUNTRIES[e][0].localeCompare(COUNTRIES[t][0]));
-            v(
-              `${f()}${g("Country", "Pick your country!")}` +
-                t
-                  .map((e, t) =>
-                    y(
-                      `data-c="${e}"`,
-                      NL_COLS[t % NL_COLS.length],
-                      `${p(`flags/${e}.png`)}${COUNTRIES[e][0]}`,
-                    ),
-                  )
-                  .join(""),
-              x,
-              e,
-            ),
-              w("[data-c]", (e) => {
-                const t = e.dataset.c;
-                t !== d.country &&
-                  ((d.country = t),
-                  (d.city = i(t)),
-                  ROYAL_LANDS.includes(t) || (d.royal = null),
-                  d.typed || ((d.first = uname(d.g, t)), (d.last = ulast(t)))),
-                  x(-1);
-              });
-          },
-          A = (e, t = 0) => {
-            const a = ((window.CITIES && CITIES[e]) || [COUNTRIES[e][1]])
-              .slice()
-              .sort((e, t) => e.localeCompare(t));
-            v(
-              `${f()}${g("City", "Pick your place or city!")}` +
-                a
-                  .map((t, a) =>
-                    y(`data-i="${a}"`, NL_COLS[a % NL_COLS.length], `${p(`flags/${e}.png`)}${t}`),
-                  )
-                  .join(""),
-              x,
-              t,
-            ),
-              w("[data-i]", (e) => {
-                (d.city = a[+e.dataset.i]), x(-1);
-              });
-          },
-          M = (e = 0) => {
-            v(
-              `${f()}${g("Royal Status", "Pick your royal status!")}\n        ${y('data-r=""', d.royal ? "purple" : "yellow", `${p("royal/broom.png")}Commoner`)}` +
-                ROY_PICKABLE.map((e) =>
-                  y(
-                    `data-r="${e}"`,
-                    d.royal === e ? "yellow" : "purple",
-                    `${p(ROY_RANKS[e].ico)}${royWord(e, d.g)}`,
-                  ),
-                ).join(""),
-              x,
-              e,
-            ),
-              w("[data-r]", (e) => {
-                (d.royal = e.dataset.r || null), x(-1);
-              });
-          },
-          L = (e = 0) => {
-            v(
-              `${f()}${g("Special Talent", "Pick your special talent!")}\n        ${y('data-t=""', "yellow", `${p("talent/none.png")}None`)}` +
-                Object.entries(TALENTS)
-                  .map(([e, t]) => y(`data-t="${e}"`, "orange", `${p(t.ico)}${t.name}`))
-                  .join(""),
-              x,
-              e,
-            ),
-              w("[data-t]", (e) => {
-                (d.talent = e.dataset.t || null), x(-1);
-              });
-          },
-          E = (e = 0) => {
-            const t = { ...d.look },
-              a = d.g,
-              o = u ? stage(u.age) : 3,
-              n = ("f" === a ? FACE_LAYERS_F : FACE_LAYERS)[o],
-              s = u
-                ? [
-                    ["eyes", "Eyes"],
-                    ["skin", "Skin"],
-                    ["brows", "Brows"],
-                    ["hair", "Hair"],
-                    ["xhair", "New Hairstyles"],
-                    ...(n.glasses && n.glasses.length ? [["glasses", "Glasses"]] : []),
-                    ...("m" === a && u.age >= 16 ? [["beard", "Facial Hair"]] : []),
-                    ...(gangTatsOn()
-                      ? [
-                          ["tfh", "Forehead Tattoo"],
-                          ["tcl", "Left Cheek"],
-                          ["tcr", "Right Cheek"],
-                          ["ttd", "Teardrop"],
-                        ]
-                      : []),
-                    ["tft", "Face Tattoo"],
-                  ]
-                : [
-                    ["eyes", "Eyes"],
-                    ["skin", "Skin"],
-                    ["brows", "Brows"],
-                    ["hair", "Hair"],
-                    ["xhair", "New Hairstyles"],
-                    ...("m" === a ? [["beard", "Facial Hair"]] : []),
-                    ["scar", "Scars"],
-                    ["patch", "Eye Patch"],
-                    ...(gangTatsOn()
-                      ? [
-                          ["tfh", "Forehead Tattoo"],
-                          ["tcl", "Left Cheek"],
-                          ["tcr", "Right Cheek"],
-                          ["ttd", "Teardrop"],
-                        ]
-                      : []),
-                    ["tft", "Face Tattoo"],
-                  ],
-              r = {
-                eyes: { cols: [NL_EYES, "eyes"] },
-                skin: { cols: [NL_SKIN, "skin"] },
-                brows: { style: ["brow", n["eyebrows-happy"].length] },
-                hair: { cols: [NL_HAIR, "hair"], style: ["hairCut", n["hair-base"].length] },
-                xhair: { cols: [NL_HAIR, "hair"], style: ["xHair", hairPackList().length + 1] },
-                tfh: { style: ["fh", 1] },
-                tcl: { style: ["cl", 1] },
-                tcr: { style: ["cr", 1] },
-                ttd: { style: ["td", 1] },
-                tft: { style: ["faceTat", FULL_FACE_TATS.length] },
-                beard: { style: ["wantBeard", 14] },
-                glasses: { style: ["glasses", (n.glasses || []).length + 1] },
-                scar: { style: ["scar", ACCESSORIES.scar.length + 1] },
-                patch: { style: ["patch", ACCESSORIES.patch.length + 1] },
-              };
-            let i = "eyes";
-            const l = (e, t) => {
-              if (!/^#[0-9a-f]{6}$/i.test(t || "")) return e[0];
-              const a = (e) =>
-                e
-                  .slice(1)
-                  .match(/../g)
-                  .map((e) => parseInt(e, 16));
-              return e.reduce((e, o) =>
-                a(o).reduce((e, o, n) => e + (o - a(t)[n]) ** 2, 0) <
-                a(e).reduce((e, o, n) => e + (o - a(t)[n]) ** 2, 0)
-                  ? o
-                  : e,
-              );
-            };
-            (t.skin = l(NL_SKIN, t.skin)), (t.eyes = l(NL_EYES, t.eyes)), (t.scar ??= 0), (t.patch ??= 0);
-            const c = (e) =>
-                `<button class="nl-arw" data-step="${e}" aria-label="${e > 0 ? "Next" : "Previous"}"><svg viewBox="0 0 30 64"><polygon points="${e > 0 ? "2,2 28,32 2,62" : "28,2 2,32 28,62"}"/></svg></button>`,
-              h = v(
-                `${f()}${g("Appearance", u ? `Edit your ${m(u.role.toLowerCase())}'s appearance!` : "Select your appearance!")}<div class="nl-dbl"></div>\n        <div class="nl-stage">${c(-1)}<div class="nl-look"><canvas width="250" height="250"></canvas></div>${c(1)}</div>\n        ${y('data-a="save"', "green nl-save", "Save")}\n        <div class="nl-dock"><div class="nl-tabs"></div><div class="nl-sw"></div></div>`,
-                x,
-                e,
-              );
-            h.classList.add("nl-app"),
-              dragScrollX(h.querySelector(".nl-tabs")),
-              dragScrollX(h.querySelector(".nl-sw"));
-            const p = h.querySelector(".nl-look canvas").getContext("2d"),
-              b = () => {
-                const e = ((e) => {
-                    const n = { ...e, beard: ("m" === a && e.wantBeard) || 0, accRoll: 1, hatRoll: 1 };
-                    n.eye2 === n.eyes && delete n.eye2,
-                      u || (geneLook(n, d.genes), n.eye2 ? (t.eye2 = n.eye2) : delete t.eye2);
-                    const s = {
-                      eyewear: null,
-                      headwear: null,
-                      mask: null,
-                      scar: e.scar ? `scar${e.scar}` : null,
-                      patch: e.patch ? "patch" + (e.patch - 1) : null,
-                    };
-                    return composeFace(o, "happy", n, a, s, { genes: !0 });
-                  })(t),
-                  n = JSON.stringify(t);
-                e.then((e) => {
-                  JSON.stringify(t) === n && (p.clearRect(0, 0, 250, 250), p.drawImage(e, 0, 0));
-                });
-              },
-              k = (e) => {
-                const a = r[i].style;
-                if (!a) return;
-                const [o, n] = a;
-                if ("xhair" === i) {
-                  const a = hairPackList(),
-                    o = (((a.findIndex((e) => e[0] === t.xHair) + 1 + e) % n) + n) % n;
-                  o ? (t.xHair = a[o - 1][0]) : delete t.xHair;
-                } else if ("tft" === i) {
-                  const a =
-                    (((Math.max(
-                      0,
-                      FULL_FACE_TATS.findIndex((e) => e[0] === (t.faceTat || null)),
-                    ) +
-                      e) %
-                      n) +
-                      n) %
-                    n;
-                  FULL_FACE_TATS[a][0] ? (t.faceTat = FULL_FACE_TATS[a][0]) : delete t.faceTat;
-                } else if (/^t(fh|cl|cr|td)$/.test(i)) {
-                  const a = (t.tats = { fh: null, cl: null, cr: null, td: 0, ...myTats(t) }),
-                    n = tatOpts(o).map((e) => e[0]),
-                    s = n.length;
-                  a[o] = n[(((Math.max(0, n.indexOf(a[o])) + e) % s) + s) % s];
-                } else
-                  (t[o] = ((((t[o] ?? (e > 0 ? -1 : 0)) + e) % n) + n) % n), "hair" === i && delete t.xHair;
-                play("choice"), b();
-              };
-            h.querySelectorAll("[data-step]").forEach((e) => (e.onclick = () => k(+e.dataset.step)));
-            const $ = h.querySelector(".nl-look");
-            let S = null;
-            $.addEventListener("pointerdown", (e) => {
-              S = e.clientX;
-            }),
-              $.addEventListener("pointerup", (e) => {
-                if (null == S) return;
-                const t = e.clientX - S;
-                (S = null), Math.abs(t) > 30 && k(t < 0 ? 1 : -1);
-              }),
-              $.addEventListener("pointerleave", () => {
-                S = null;
-              });
-            const C = (e) => {
-              const a = r[i];
-              h.querySelector(".nl-stage").classList.toggle("no-arw", !a.style),
-                (h.querySelector(".nl-tabs").innerHTML = s
-                  .map(([e, t]) => `<button data-tab="${e}" class="${e === i ? "on" : ""}">${t}</button>`)
-                  .join("")),
-                h.querySelectorAll("[data-tab]").forEach(
-                  (e) =>
-                    (e.onclick = () => {
-                      play("choice"), (i = e.dataset.tab), C();
-                    }),
-                );
-              const o = h.querySelector(".nl-sw"),
-                n = e ? o.scrollLeft : 0;
-              if (((o.innerHTML = ""), (o.style.display = a.cols ? "" : "none"), a.cols)) {
-                const [e, n] = a.cols;
-                e.forEach((e) => {
-                  const a = document.createElement("button");
-                  (a.className = "nl-swatch" + (t[n] === e ? " on" : "")),
-                    (a.style.background = e),
-                    (a.onclick = () => {
-                      play("choice"), (t[n] = e), b(), C(!0);
-                    }),
-                    o.append(a);
-                });
+          : null,
+      },
+      {
+        first: loverFirst,
+        last: loverLast.join(" "),
+        g: loverSex,
+        look: lookOf(lover && lover.look),
+        ageAtBirth: ageGap != null ? Math.max(16, ageGap - age) : ageNow - age,
+        rel: rint(60, 90),
+        dead: !!lover && !!lover.dead,
+        job: lover && (lover.job || (lover.prof && lover.prof.job)),
+        prof:
+          lover && lover.prof
+            ? {
+                ...lover.prof,
               }
-              (o.scrollLeft = n),
-                e || o.querySelector(".on")?.scrollIntoView({ inline: "center", block: "nearest" });
-            };
-            w("[data-a]", () => {
-              (d.look = { ...t }), x(-1);
-            }),
-              b(),
-              C();
-          },
-          H = (e = 0) => {
-            const t = u ? u.attrList || GOD_ATTRS : NL_ATTRS,
-              a = (e) => ("Sexuality" === e ? rint(0, 33) : "Insanity" === e ? rint(0, 15) : rint(5, 100)),
-              o = { ...Object.fromEntries(NL_ATTRS.map((e) => [e, a(e)])), ...(d.attrs || {}) },
-              n = (e, t) =>
-                "Sexuality" === e ? sexualityOf(t) : "Wealth" === e ? usd(wealthMoney(t)) : t + "%",
-              s = {
-                Craziness: "emoji/1f92a.png",
-                Generosity: "emoji/1f381.png",
-                Wealth: "emoji/1f4b0.png",
-                ...(document.querySelector(".phone").classList.contains("flui")
-                  ? { "Mental Health": "emoji/1f60a.png", Insanity: "emoji/1f92a.png" }
-                  : {
-                      "Mental Health": "stat-emoji/face-slight-smile.png",
-                      Insanity: "stat-emoji/face-silly.png",
-                    }),
-              },
-              r = v(
-                `${f()}<div class="nl-panel">${g("Attributes", u ? `Edit your ${m(u.role.toLowerCase())}'s attributes!` : "Select your attributes!")}` +
-                  t
-                    .map(
-                      (e) =>
-                        `<div class="nl-attr"><label><img src="${s[e] || `newlife/${e.toLowerCase()}.png`}" alt="">${e}<b data-v="${e}">${n(e, o[e])}</b></label><input type="range" min="0" max="100" value="${o[e]}" data-s="${e}"></div>`,
-                    )
-                    .join("") +
-                  `</div>\n        ${y('data-st="save"', "green nl-save", "Save")}`,
-                x,
-                e,
-              );
-            r.querySelectorAll("[data-s]").forEach(
-              (e) =>
-                (e.oninput = () => {
-                  r.querySelector(`[data-v="${e.dataset.s}"]`).textContent = n(e.dataset.s, +e.value);
-                }),
-            ),
-              w("[data-st]", () => {
-                (d.attrs = Object.fromEntries(
-                  [...r.querySelectorAll("[data-s]")].map((e) => [e.dataset.s, +e.value]),
-                )),
-                  x(-1);
-              });
-          },
-          R = (e = 0) => {
-            const t = v(
-              `${f()}<div class="nl-panel">${g("Name", "Select your name!")}\n        <div class="nl-form"><label>First Name</label><input id="nlFirst" maxlength="24" value="${m(d.first)}">\n        <label>Last Name</label><input id="nlLast" maxlength="24" value="${m(d.last)}"></div></div>\n        ${y('data-n="save"', "green nl-save", "Save")}`,
-              x,
-              e,
-            );
-            w("[data-n]", () => {
-              (d.first = h(t.querySelector("#nlFirst").value) || d.first),
-                (d.last = h(t.querySelector("#nlLast").value) || d.last),
-                (d.typed = !0),
-                x(-1);
-            });
-          },
-          B = (e = 0) => {
-            v(
-              `${f()}${g("Gender", "Pick your gender!")}\n        ${y('data-gd="m"', "blue", '<span class="nl-sym">&#9794;</span>Male')}${y('data-gd="f"', "pink", '<span class="nl-sym">&#9792;</span>Female')}`,
-              x,
-              e,
-            ),
-              w("[data-gd]", (e) => {
-                const t = e.dataset.gd;
-                t !== d.g && ((d.g = t), d.typed || (d.first = uname(t, d.country)), (d.look = s(t))), x(-1);
-              });
-          },
-          SP = (e = 0) => {
-            const SPECIES_OPTS = [
-              "human",
-              "Wolf",
-              "Red Fox",
-              "Fennec Fox",
-              "Lion",
-              "Bengal Tiger",
-              "Jaguar",
-              "Leopard",
-              "Cheetah",
-              "Panda Bear",
-              "Grizzly Bear",
-              "Hyena",
-              "Lynx",
-              "Snow Leopard",
-              "Black Panther",
-              "Rabbit",
-              "Deer",
-              "Owl",
-              "Raven",
-              "Otter",
-              "Komodo Dragon",
-            ];
-            v(
-              `${f()}${g("Species", "Pick your species!")}\n        ${SPECIES_OPTS.map((e) => y(`data-sp="${e}"`, "yellow", "human" === e ? "Human" : `${e} Hybrid`)).join("")}`,
-              x,
-              e,
-            ),
-              w("[data-sp]", (e) => {
-                (d.species = e.dataset.sp), x(-1);
-              });
-          },
-          NKFAM = (e = 0) => {
-            v(
-              `${f()}${g("Birth Status", "Were you born into North Korea's ruling family?")}\n        ${y('data-nkf="0"', "blue", "Ordinary Citizen")}${y('data-nkf="1"', "purple", "Child of the Leader")}`,
-              x,
-              e,
-            ),
-              w("[data-nkf]", (e) => {
-                (d.nkRuling = "1" === e.dataset.nkf), x(-1);
-              });
-          };
-        x();
-      }
-      const MKT = [
-          [
-            "Best First Purchase",
-            "#f39a12",
-            "#fdf6dc",
-            [
-              ["boss", "Boss Mode", "Bundle and save! Unlock all 11 Job Packs!", "Best Value"],
-              ["fighter", "Ultimate Fighter Mode", "Get ready to rumble!", "NEW"],
-              ["vampire", "Vampire Mode", "Go for the jugular!", "Popular"],
-              ["director", "Movie Director", "Become a famous movie director!", "NEW"],
-            ],
-          ],
-          [
-            "BitLife Essentials",
-            "#5e2b5e",
-            "#ebe9fb",
-            [
-              ["luxury", "Luxury Lifestyle", "Enjoy the perks of being a VIP", "Popular"],
-              ["outdoor", "Outdoor Lifestyle", "Spend time with Mother Nature"],
-            ],
-          ],
-          [
-            "Expansion Packs",
-            "#203e5e",
-            "#e8f1fc",
-            [
-              [
-                "landlord",
-                "Landlord Expansion Pack",
-                "Manage tenants, unlock exclusive homes, and more!",
-                "Popular",
-              ],
-              ["casino", "Casino Expansion Pack", "Start your own casino!", "Popular"],
-              ["racing", "Racing Expansion Pack", "Compete in street races, F1 races, and more!"],
-              ["agent", "Secret Agent Expansion Pack", "Start a spy agency, take on missions, and more!"],
-              ["blackmarket", "Black Market Expansion Pack", "Open a museum, purchase contraband, and more!"],
-              ["zoo", "Zoo Expansion Pack", "Open your own zoo, collect animals, and more!"],
-            ],
-          ],
-          [
-            "Bundles",
-            "#f39a12",
-            "#fdf6dc",
-            [
-              ["fame", "Fame & Fortune Bundle", "Live a life of pure luxury!", null, "$22.99"],
-              ["crimepays", "Crime Pays Bundle", "Become BitLife's wealthiest crime lord!", null, "$15.99"],
-              ["party", "Party Animal Bundle", "Take a walk on the WILD side of life!", null, "$27.99"],
-            ],
-          ],
-          [
-            "Items",
-            "#8b6a2f",
-            "#f6edd5",
-            [
-              ["resume", "Golden Resume", "Get that dream job!", "Popular"],
-              ["diploma", "Golden Diploma", "Become an overnight expert!", "Popular"],
-              ["pacifier", "Golden Pacifier", "Make your dream babies!"],
-              ["bracelet", "Friendship Bracelet", "Become everyone's favorite person!"],
-              ["blade", "Assassin's Blade", "Get away with murder!"],
-              ["aura", "Aura Ring", "Generate swag without trying!"],
-              ["jailcard", "Get Out Of Jail Free Card", "Get out of jail whenever you want!"],
-              ["pixie", "Dab of Pixie Dust", "Embark on the trip of a lifetime!"],
-              ["neko", "Golden Neko Statue", "Make it rain!"],
-              ["passport", "Golden Passport", "Emigrate to any country of your choice!"],
-              ["piggy", "Golden Piggy Bank", "Get rich quick!"],
-              ["wrench", "Golden Wrench", "Auto-maintain all of your vehicles!"],
-              ["potion", "Promiscuity Potion", "Never catch an STD!"],
-            ],
-          ],
-          [
-            "Miscellaneous",
-            "#8e2c2c",
-            "#fbe6e6",
-            [
-              ["streak", "Streak Savers (x5)", "Keep your streak alive!"],
-              ["vault", "Challenge Vault", "Gain access to past challenges!"],
-              ["superstar", "Superstar", "Unlock an exclusive BitLife theme!"],
-            ],
-          ],
-        ],
-        MKT_OWNED = [
-          ["bitizen", "Bitizenship", "Get rid of ads, play unlimited generations, and more!"],
-          ["godmode", "God Mode", "Customize new lives, start royal lives, and more!"],
-          ["investor", "Investor Expansion Pack", "Invest in stocks, bonds, crypto, and more!"],
-          ["cult", "CULT Expansion Pack", "Start a commune, lead your followers, and more!"],
-          ["hollywood", "Hollywood Star", "Skyrocket your way to stardom!"],
-          ["actor", "Actor", "Become a famous TV or movie star!"],
-          ["astronaut", "Astronaut", "Explore the cosmos!"],
-          ["business", "Business", "Start up, acquire, or lead a company!"],
-          ["dealer", "Dealer", "Join a drug cartel!"],
-          ["mafia", "Mafia", "Join an organized crime syndicate!"],
-          ["model", "Model", "Become a famous supermodel!"],
-          ["producer", "Music Producer", "Become a famous music producer!"],
-          ["musician", "Musician", "Join a band or go for a solo career!"],
-          ["politician", "Politician", "Run for political office!"],
-          ["athlete", "Pro Athlete", "Become a professional athlete!"],
-          ["hustler", "Street Hustler", "Hit the streets and get your hustle on!"],
-          ["timemachine", "Unlimited Time Machine", "Go back in time as much as you want!"],
-        ];
-      SND.boost = new Audio("sounds/a16_sndBoost.wav");
-      const LOOKS_BOOSTS = [
-          [
-            "A friend who is a plastic surgeon offers you a free calf implant procedure, telling you {he} doesn't know anyone who could use them as much as you.<br><br>You've been feeling insecure about your scrawny calves recently.",
-            "Let's do it!",
-            "No, maybe I'll try cycling",
-            "You accepted a plastic surgeon's offer for free calf implants.",
-          ],
-          [
-            "A celebrity makeup artist spots you at the mall and offers you a free makeover, saying you're a \"fixer-upper.\"<br><br>You've been avoiding mirrors lately.",
-            "Make me over!",
-            "No thanks, I like my face",
-            "You let a celebrity makeup artist give you a free makeover.",
-          ],
-          [
-            "Your dentist offers to whiten and straighten your teeth for free if you'll let {him} use your before and after photos in an ad.<br><br>You've been hiding your smile for months.",
-            "Smile for the camera!",
-            "No, I'll keep my teeth",
-            "You let your dentist fix your teeth in exchange for some before and after photos.",
-          ],
-          [
-            "A personal trainer at your gym says {he} can turn your body around in a month, free of charge, if you follow {his} plan.<br><br>You've been feeling out of shape.",
-            "Sign me up!",
-            "No, the couch is calling",
-            "You took a personal trainer up on a free month of workouts.",
-          ],
-          [
-            "A dermatologist friend offers you a free laser treatment for your skin, saying {he} has seen worse but not by much.<br><br>Your skin has been bothering you lately.",
-            "Zap away!",
-            "No, lasers scare me",
-            "You got a free laser skin treatment from a dermatologist friend.",
-          ],
-        ],
-        STAT_BOOSTS = {
-          Looks: {
-            ico: "mkt/fire.png",
-            titles: ["Much sexier", "Glow up", "Looking good"],
-            list: LOOKS_BOOSTS,
-          },
-          Health: {
-            ico: "stat-emoji/heart-red.png",
-            titles: ["Feeling great", "Healthy as a horse", "New lease on life"],
-            list: [
-              [
-                "A friend tells you {his} rowing team needs a replacement for the week.<br><br>You've been looking for a way to tone up a bit.",
-                "Where's my paddle?",
-                "I prefer speedboats",
-                "You filled in on your friend's rowing team for the week.",
-              ],
-              [
-                "A nutritionist at the farmers market offers to plan your meals for a month, free of charge.<br><br>You've been eating nothing but junk food lately.",
-                "Feed me kale!",
-                "Pass the fries",
-                "You let a nutritionist plan your meals for a month.",
-              ],
-              [
-                "A neighbor invites you to join {his} morning running club.<br><br>You get winded walking up the stairs these days.",
-                "Lace up my sneakers!",
-                "I only run late",
-                "You joined your neighbor's morning running club.",
-              ],
-              [
-                "A yoga instructor offers you a free month of classes after seeing you hunched over your phone.<br><br>Your back has been killing you.",
-                "Namaste!",
-                "I'm not that flexible",
-                "You took a free month of yoga classes.",
-              ],
-            ],
-          },
-          Happiness: {
-            ico: "stat-emoji/face-xd.png",
-            titles: ["Good vibes", "Feeling better", "Turned that frown upside down"],
-            list: [
-              [
-                "A friend invites you to spend the afternoon cuddling puppies at an animal shelter.<br><br>You've been feeling down lately.",
-                "Bring on the puppies!",
-                "I'm more of a cat person",
-                "You spent the afternoon cuddling puppies at an animal shelter.",
-              ],
-              [
-                "Your coworker has a spare ticket to a stand-up comedy show tonight.<br><br>You haven't laughed in weeks.",
-                "Make me laugh!",
-                "I'd rather mope",
-                "You went to a stand-up comedy show and laughed until you cried.",
-              ],
-              [
-                "A spa offers you a free day of pampering as their millionth customer.<br><br>You've been so stressed out.",
-                "Treat yourself!",
-                "Spas are overrated",
-                "You spent a free day being pampered at a spa.",
-              ],
-            ],
-          },
-          Smarts: {
-            ico: "stat-emoji/brain.png",
-            titles: ["Big brain", "Smarty pants", "Knowledge is power"],
-            list: [
-              [
-                "A retired professor offers to tutor you for free in exchange for help with {his} garden.<br><br>You've been feeling a little slow lately.",
-                "Teach me everything!",
-                "I hate gardening",
-                "You traded garden work for tutoring from a retired professor.",
-              ],
-              [
-                "Your local library is offering a free speed-reading course.<br><br>You haven't finished a book in years.",
-                "Sign me up!",
-                "Books are boring",
-                "You took a free speed-reading course at the library.",
-              ],
-              [
-                "A chess club invites you to play with them every week.<br><br>You've been looking for a way to sharpen your mind.",
-                "Checkmate!",
-                "Chess is for nerds",
-                "You joined a weekly chess club.",
-              ],
-            ],
-          },
-        };
-      function statBoost(e) {
-        if (((state.boosts ||= {}), state.boosts[e] === state.age || state.dead || !STAT_BOOSTS[e])) return;
-        const t = STAT_BOOSTS[e],
-          a = ((state.boostSeen ||= {})[e] ||= []);
-        let o = t.list.filter((e, t) => !a.includes(t));
-        o.length || ((a.length = 0), (o = t.list));
-        const n = any(o);
-        a.push(t.list.indexOf(n));
-        const [s, r, i, l] = n,
-          c = chance(0.5) ? "m" : "f",
-          d = (e) =>
-            e
-              .replace(/\{he\}/g, "m" === c ? "he" : "she")
-              .replace(/\{him\}/g, "m" === c ? "him" : "her")
-              .replace(/\{his\}/g, "m" === c ? "his" : "her"),
-          u = state.stats[e];
-        play("boost"),
-          jCard({
-            tag: "Boost",
-            iconSrc: t.ico,
-            title: e,
-            lead: `${d(s)}<br><br>What will you do?`,
-            bars: [[`Your ${e}`, u, u < 13 ? "#b3261e" : barCol(u)]],
-            choices: [
-              [
-                r,
-                () => {
-                  (state.boosts[e] = state.age),
-                    (state.stats[e] = clamp(u + rint(10, 25))),
-                    renderStats(),
-                    play("boost"),
-                    say(
-                      d(l)
-                        .replace(/^You /, "I ")
-                        .replace(/\byour\b/g, "my"),
-                    ),
-                    notice(
-                      any(t.titles),
-                      d(l),
-                      null,
-                      !0,
-                      `<div class="ev-bars nb"><b>Old ${e}</b><i><u style="width:${Math.max(u, 2)}%;background:${barCol(u)}"></u></i><b>New ${e}</b><i><u style="width:${state.stats[e]}%;background:${barCol(state.stats[e])}"></u></i></div>`,
-                    );
-                },
-              ],
-              [
-                i,
-                () => {
-                  (state.boosts[e] = state.age),
-                    renderStats(),
-                    say(`I passed on a chance to improve my ${e.toLowerCase()}.`);
-                },
-              ],
-            ],
-          });
-      }
-      stats.addEventListener("click", (e) => {
-        const t = e.target.closest("[data-boost]");
-        t && statBoost(t.dataset.boost);
-      }),
-        new MutationObserver(() => {
-          !screen.classList.contains("open") &&
-            screen.classList.contains("mkt") &&
-            screen.classList.remove("mkt");
-        }).observe(screen, { attributes: !0, attributeFilter: ["class"] });
-      const mktOwned = () => {
-        try {
-          return JSON.parse(localStorage.getItem("bitlifepp-owned") || "[]");
-        } catch {
-          return [];
-        }
+            : null,
+      },
+    ];
+    relatives.sibs = state.family
+      .filter((kid) => kid.kind === "child" && !kid.dead && kid !== rel)
+      .map((withSurname) => mkPerson(withSurname, SURNAME));
+    relatives.parents[0].past = pastLifeOf(dead);
+    relatives.parents[0].job = relatives.parents[0].past.job;
+    relatives.grand = state.parents.map((who) => ({
+      first: who.first,
+      last: SURNAME,
+      g: who.gender,
+      look: lookOf(who.look),
+      age: who.ageAtBirth + ageNow,
+      rel: who.rel ?? 60,
+      dead: !!who.dead,
+      diedAgo: who.dead ? ageNow - (who.diedAt ?? ageNow) : 0,
+      job: who.job || (who.prof && who.prof.job),
+      edu: who.edu,
+      prof: who.prof
+        ? {
+            ...who.prof,
+          }
+        : null,
+    }));
+    relatives.aunts = state.family
+      .filter((who) => who.kind === "sibling")
+      .map((relRow) => ({
+        first: relRow.first,
+        last: relRow.last || SURNAME,
+        g: relRow.g,
+        look: lookOf(relRow.look),
+        age: relAge(relRow),
+        rel: rint(40, 75),
+        dead: !!relRow.dead,
+        diedAgo: relRow.dead ? ageNow - (relRow.diedAt ?? ageNow) : 0,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+    relatives.cousins = state.family
+      .filter((who) => ["cousin", "cousinkid", "nibling"].includes(who.kind))
+      .map((relRow) => ({
+        first: relRow.first,
+        last: relRow.last || SURNAME,
+        g: relRow.g || relRow.gender,
+        look: lookOf(relRow.look),
+        age: relAge(relRow),
+        rel: relRow.rel ?? 50,
+        dead: !!relRow.dead,
+        diedAgo: relRow.dead ? ageNow - (relRow.diedAt ?? ageNow) : 0,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+  } else if (kin === "sibling") {
+    relatives.parents = state.parents.map((parent) => ({
+      first: parent.first,
+      last: SURNAME,
+      g: parent.gender,
+      look: lookOf(parent.look),
+      ageAtBirth: parent.ageAtBirth + ageNow - age,
+      rel: parent.rel,
+      dead: !!parent.dead,
+      diedAgo: parent.dead ? ageNow - (parent.diedAt ?? ageNow) : 0,
+      job: parent.job || (parent.prof && parent.prof.job),
+      edu: parent.edu,
+      prof: parent.prof
+        ? {
+            ...parent.prof,
+          }
+        : null,
+    }));
+    relatives.sibs = [
+      {
+        g: gender,
+        first: state.first,
+        last: SURNAME,
+        off: ageNow - age,
+        look: look,
+        rel: rel.rel ?? 60,
+        job: myJob(),
+      },
+      ...state.family
+        .filter((sib) => sib.kind === "sibling" && !sib.dead && sib !== rel)
+        .map((fullName) => mkPerson(fullName, SURNAME)),
+    ];
+    relatives.grand = state.family
+      .filter((who) => who.kind === "grandparent")
+      .map((relRow) => ({
+        first: relRow.first,
+        last: relRow.last || SURNAME,
+        g: relRow.g || relRow.gender,
+        look: lookOf(relRow.look),
+        age: relAge(relRow),
+        rel: relRow.rel ?? 55,
+        dead: !!relRow.dead,
+        diedAgo: relRow.dead ? ageNow - (relRow.diedAt ?? ageNow) : 0,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+    relatives.aunts = state.family
+      .filter((who) => who.kind === "auntuncle")
+      .map((relRow) => ({
+        first: relRow.first,
+        last: relRow.last || SURNAME,
+        g: relRow.g || relRow.gender,
+        look: lookOf(relRow.look),
+        age: relAge(relRow),
+        rel: relRow.rel ?? 50,
+        dead: !!relRow.dead,
+        diedAgo: relRow.dead ? ageNow - (relRow.diedAt ?? ageNow) : 0,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+    relatives.cousins = state.family
+      .filter((who) => ["cousin", "cousinkid"].includes(who.kind))
+      .map((relRow) => ({
+        first: relRow.first,
+        last: relRow.last || SURNAME,
+        g: relRow.g || relRow.gender,
+        look: lookOf(relRow.look),
+        age: relAge(relRow),
+        rel: relRow.rel ?? 50,
+        dead: !!relRow.dead,
+        diedAgo: relRow.dead ? ageNow - (relRow.diedAt ?? ageNow) : 0,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+    relatives.nibs = state.family
+      .filter((who) => who.kind === "nibling")
+      .map((relRow) => ({
+        first: relRow.first,
+        last: relRow.last || SURNAME,
+        g: relRow.g || relRow.gender,
+        look: lookOf(relRow.look),
+        age: relAge(relRow),
+        rel: relRow.rel ?? 50,
+        dead: !!relRow.dead,
+        diedAgo: relRow.dead ? ageNow - (relRow.diedAt ?? ageNow) : 0,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+  } else if (kin === "parent") {
+    const aunts = state.family.filter((who) => who.kind === "grandparent");
+    const cousins =
+      rel.role === "Father"
+        ? aunts.filter((lastMatch) => lastMatch.last === SURNAME)
+        : aunts.filter((who) => who.last !== SURNAME);
+    if (cousins.length) {
+      relatives.parents = cousins.slice(0, 2).map((relRow) => ({
+        first: relRow.first,
+        last: relRow.last,
+        g: relRow.g,
+        look: lookOf(relRow.look),
+        ageAtBirth: Math.max(16, relAge(relRow) - age),
+        rel: relRow.rel ?? 60,
+        dead: !!relRow.dead,
+        diedAgo: relRow.dead ? ageNow - (relRow.diedAt ?? ageNow) : 0,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+    }
+    const sib = state.parents.find((sibling) => sibling !== rel);
+    const divorced = state.pm && state.pm.status === "divorced";
+    if (!!sib && !sib.dead && !divorced) {
+      relatives.spouse = {
+        first: sib.first,
+        last: SURNAME,
+        g: sib.gender,
+        look: lookOf(sib.look),
+        age: sib.ageAtBirth + ageNow,
+        rel: rint(55, 90),
+        married: true,
+        job: sib.job || (sib.prof && sib.prof.job),
+        edu: sib.edu,
+        prof: sib.prof
+          ? {
+              ...sib.prof,
+            }
+          : null,
       };
+    }
+    const otherName = sib ? `${sib.first} ${SURNAME}` : "";
+    relatives.kids = [
+      {
+        g: gender,
+        first: state.first,
+        last: SURNAME,
+        age: ageNow,
+        look: look,
+        rel: rel.rel ?? 70,
+        otherParent: otherName,
+        job: myJob(),
+      },
+      ...state.family
+        .filter((who) => who.kind === "sibling" && !who.dead)
+        .map((relRow) => ({
+          g: relRow.g,
+          first: relRow.first,
+          last: relRow.last || SURNAME,
+          age: relAge(relRow),
+          look: relRow.look,
+          rel: relRow.rel ?? 70,
+          otherParent: otherName,
+          job: relRow.job || (relRow.prof && relRow.prof.job),
+          edu: relRow.edu,
+          prof: relRow.prof
+            ? {
+                ...relRow.prof,
+              }
+            : null,
+        })),
+    ];
+    relatives.sibs = state.family
+      .filter((who) => who.kind === "auntuncle" && !who.dead)
+      .map((relRow) => ({
+        g: relRow.g || relRow.gender,
+        first: relRow.first,
+        last: relRow.last || SURNAME,
+        off: relAge(relRow) - age,
+        look: relRow.look,
+        rel: relRow.rel ?? 50,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+  } else if (kin === "partner") {
+    relatives.spouse = {
+      first: state.first,
+      last: SURNAME,
+      g: gender,
+      look: look,
+      age: ageNow,
+      rel: rel.rel ?? 60,
+      married: !!rel.married,
+      job: myJob(),
+      prof: myProf(),
+    };
+    relatives.kids = state.family
+      .filter((who) => who.kind === "child" && !who.dead && who.otherParent === full)
+      .map((relRow) => ({
+        g: relRow.g,
+        first: relRow.first,
+        last: relRow.last,
+        age: relAge(relRow),
+        look: relRow.look,
+        rel: rint(60, 95),
+        otherParent: otherParent,
+        job: relRow.job || (relRow.prof && relRow.prof.job),
+        edu: relRow.edu,
+        prof: relRow.prof
+          ? {
+              ...relRow.prof,
+            }
+          : null,
+      }));
+  }
+  if (age >= 18 && !dead) {
+    try {
+      relatives.money = Math.max(0, Math.round(profileOf(rel, age).money || rel.money || 0));
+    } catch {
+      relatives.money = Math.max(0, rel.money || 0);
+    }
+  }
+  const isRoyalOk = (royal) =>
+    royal && royal.royal && !royal.royal.abdicated && ROY_RANKS[royal.royal.rank]
+      ? {
+          rank: royal.royal.rank,
+          title: royal.royal.title || null,
+        }
+      : null;
+  const royalNow =
+    state.royal && !state.royal.abdicated && ROY_RANKS[state.royal.rank]
+      ? {
+          rank: state.royal.rank,
+          title: state.royal.title,
+        }
+      : null;
+  const rankOf = (royalCheck) =>
+    royalCheck
+      ? {
+          rank: royalCheck.rank === "monarch" ? "prince" : royalCheck.rank,
+          title: null,
+        }
+      : null;
+  const royalLink = (royalLinked, rank) =>
+    rank && royalLinked && (royalLinked === state.spouse || royalLinked.married)
+      ? {
+          rank: rank.rank,
+          title: null,
+        }
+      : null;
+  if (kin === "child") {
+    const spouse = isMatch(rel.otherParent);
+    relatives.parents[0].royal = royalNow;
+    relatives.parents[1].royal = isRoyalOk(spouse) || royalLink(spouse, royalNow);
+    relatives.sibs.forEach((royalRel, pick) => {
+      const kidsList = state.family.filter(
+        (kidRel) => kidRel.kind === "child" && !kidRel.dead && kidRel !== rel,
+      )[pick];
+      royalRel.royal = isRoyalOk(kidsList) || rankOf(royalNow);
+    });
+    relatives.royal = isRoyalOk(rel) || rankOf(royalNow);
+  } else if (kin === "sibling") {
+    relatives.parents.forEach((parentEntry, parentIdx) => {
+      parentEntry.royal = isRoyalOk(state.parents[parentIdx]);
+    });
+    relatives.sibs[0].royal = royalNow;
+    relatives.sibs.slice(1).forEach((sib, sibIdx) => {
+      sib.royal = isRoyalOk(
+        state.family.filter((sibRel) => sibRel.kind === "sibling" && !sibRel.dead && sibRel !== rel)[sibIdx],
+      );
+    });
+    relatives.royal = isRoyalOk(rel) || rankOf(royalNow);
+  } else if (kin === "parent") {
+    const grandsList = state.family.filter((who) => who.kind === "grandparent");
+    const pickSet =
+      rel.role === "Father"
+        ? grandsList.filter((who) => who.last === SURNAME)
+        : grandsList.filter((who) => who.last !== SURNAME);
+    if (relatives.parents) {
+      relatives.parents.forEach((parentEntry2, parentIdx2) => {
+        parentEntry2.royal = isRoyalOk(pickSet[parentIdx2]);
+      });
+    }
+    if (relatives.spouse) {
+      relatives.spouse.royal = isRoyalOk(state.parents.find((other) => other !== rel));
+    }
+    relatives.kids[0].royal = royalNow;
+    relatives.kids.slice(1).forEach((kidEntry, kidIdx) => {
+      kidEntry.royal = isRoyalOk(
+        state.family.filter((sibOnly) => sibOnly.kind === "sibling" && !sibOnly.dead)[kidIdx],
+      );
+    });
+    relatives.royal = isRoyalOk(rel);
+  } else if (kin === "partner") {
+    relatives.spouse.royal = royalNow;
+    relatives.kids.forEach((kidEntry2, kids) => {
+      kidEntry2.royal = isRoyalOk(
+        state.family.filter(
+          (kidOnly) => kidOnly.kind === "child" && !kidOnly.dead && kidOnly.otherParent === full,
+        )[kids],
+      );
+    });
+    relatives.royal = isRoyalOk(rel) || royalLink(rel, royalNow);
+  } else {
+    relatives.royal = isRoyalOk(rel);
+  }
+  const npcAcc = rel.look && rel.look.npcAcc;
+  if (npcAcc) {
+    relatives.acc = {
+      eyewear: npcAcc.eyewear || null,
+      headwear: npcAcc.headwear || null,
+      mask: npcAcc.mask || null,
+      scar: npcAcc.scar || null,
+      patch: npcAcc.patch || null,
+    };
+  }
+  if (rel.look && rel.look.faceTat) {
+    relatives.faceTat = rel.look.faceTat;
+  }
+  if (rel.celeb) {
+    relatives.celeb = {
+      ...rel.celeb,
+    };
+  }
+  if (dead) {
+    const parentWord = gender === "f" ? "mother" : "father";
+    const plan = state.willPlan;
+    const split = !!plan && plan.mode === "split";
+    const heirIndex = split ? (plan.heirs || []).indexOf(full) : -1;
+    const heir = plan
+      ? plan.mode === "split"
+        ? heirIndex >= 0
+        : plan.mode === "one"
+          ? plan.name === full
+          : false
+      : !!state.will && state.will.replace(/ \(.*\)$/, "") === full;
+    const inheritsAssets = heir || (!plan && !state.will);
+    const propValue = (state.props || []).reduce(
+      (sum, shop) => sum + Math.round(shop.price * (0.8 + shop.cond / 250)),
+      0,
+    );
+    const splitCount = split ? Math.max(1, (plan.heirs || []).length) : 1;
+    const share = split
+      ? Math.round(Math.max(0, netWorth() - propValue) / splitCount)
+      : Math.max(0, Math.round(netWorth()));
+    relatives.money = heir ? share : 0;
+    relatives.grief = true;
+    if (addictions().includes("alcohol")) {
+      relatives.alcParent = state.first;
+    }
+    const caves = ((state.mine || {}).caves || []).filter((claim) => claim.claim);
+    if (inheritsAssets && (state.ore || []).length) {
+      relatives.ore = state.ore;
+    }
+    if (inheritsAssets && caves.length) {
+      relatives.claims = caves.map((item) => ({
+        ...item,
+        workers: 0,
+      }));
+    }
+    if (inheritsAssets && state.farm) {
+      relatives.farm = {
+        ...state.farm,
+        hands: 0,
+      };
+    }
+    if (inheritsAssets && (state.metals || []).length) {
+      relatives.metals = state.metals;
+    }
+    if (inheritsAssets && (state.biz || []).length) {
+      relatives.biz = state.biz.map((home) => ({
+        ...home,
+        over: null,
+      }));
+    }
+    if (inheritsAssets && ((state.invent || {}).patents || []).length) {
+      relatives.patents = state.invent.patents;
+    }
+    const props = (state.props || []).filter((old) => old.old && !old.royal);
+    if (props.length && inheritsAssets) {
+      relatives.homes = (
+        split ? props.filter((pieces, splitIndex) => splitIndex % splitCount === heirIndex) : props
+      ).map((prop) => ({
+        ...prop,
+        forSale: null,
+      }));
+      if (!split && !!heir) {
+        relatives.money = Math.max(
+          0,
+          relatives.money -
+            props.reduce((total, shop) => total + Math.round(shop.price * (0.8 + shop.cond / 250)), 0),
+        );
+      }
+    }
+    relatives.intro = [
+      `My ${parentWord}, ${otherParent}, passed away. I'm carrying on the family story.`,
+      relatives.money
+        ? `I inherited ${usd(relatives.money)} from my ${parentWord}'s will.`
+        : plan
+          ? `My ${parentWord}'s will left everything to ${plan.label}.`
+          : state.will
+            ? `My ${parentWord}'s will left me nothing.`
+            : `My ${parentWord} never wrote a will, so I didn't inherit any${relatives.ore || relatives.claims || relatives.homes || relatives.farm || relatives.metals || relatives.biz || relatives.patents ? " money" : "thing"}.`,
+      ...(relatives.ore || relatives.claims
+        ? [
+            `The family's ${[relatives.ore ? "ore and minerals" : "", relatives.claims ? "mining claim" + (relatives.claims.length > 1 ? "s" : "") : ""].filter(Boolean).join(" and ")} passed down to me.`,
+          ]
+        : []),
+      ...(relatives.farm ? [`I inherited the family farm, ${relatives.farm.name}.`] : []),
+      ...(relatives.metals ? ["I inherited the family's gold and silver."] : []),
+      ...(relatives.biz
+        ? [
+            `I inherited the family business${relatives.biz.length > 1 ? "es" : ""}: ${relatives.biz.map((houseName) => houseName.name).join(", ")}.`,
+          ]
+        : []),
+      ...(relatives.patents
+        ? [
+            `I inherited the family's patent${relatives.patents.length > 1 ? "s" : ""} and the royalties that come with ${relatives.patents.length > 1 ? "them" : "it"}.`,
+          ]
+        : []),
+      ...(relatives.homes
+        ? [
+            `I inherited the family ${relatives.homes.length > 1 ? `homes: ${relatives.homes.map((homeName) => `the ${homeName.name.toLowerCase()}`).join(", ")}` : `${relatives.homes[0].name.toLowerCase()} at ${relatives.homes[0].addr}`}.`,
+          ]
+        : []),
+    ];
+    relatives.notice = [
+      "A new chapter",
+      `You are now ${full}, the ${female === "f" ? "daughter" : "son"} of ${otherParent}.<br><br>${relatives.money ? `Your ${parentWord} left you ${usd(relatives.money)} in the will!` : plan ? `Your ${parentWord}'s will left everything to ${plan.label}.` : state.will ? `Your ${parentWord}'s will left you nothing.` : `Your ${parentWord} didn't write a will, so you didn't inherit anything.`}`,
+    ];
+  } else {
+    const gendered = {
+      parent: female === "f" ? "mother" : "father",
+      child: female === "f" ? "daughter" : "son",
+      sibling: female === "f" ? "sister" : "brother",
+      partner: rel.married ? (female === "f" ? "wife" : "husband") : "partner",
+    }[kin];
+    relatives.intro = [
+      gendered
+        ? `I switched lives from ${otherParent}, my ${
+            {
+              parent: female === "f" ? "daughter" : "son",
+              child: gender === "f" ? "mother" : "father",
+              sibling: gender === "f" ? "sister" : "brother",
+              partner: rel.married ? (gender === "f" ? "wife" : "husband") : "partner",
+            }[kin]
+          }.`
+        : "I'm living a brand new life.",
+    ];
+    relatives.notice = [
+      "Switched lives",
+      `You are now ${full}${gendered ? `, ${otherParent}'s ${gendered}` : ""}.<br><br>${otherParent}'s life was saved. You can switch back any time from My Lives.`,
+    ];
+  }
+  const savedLife = {
+    g: female,
+    first: rel.first,
+    last: last,
+    look: lookOf(rel.look),
+    genes: Array.isArray(state.genes) ? state.genes.slice() : null,
+    genesNone: Array.isArray(state.genes) && !state.genes.length,
+    species: state.species,
+    birthYear: state.birthYear + ageNow - age,
+    stats: {
+      Smarts: rel.smarts,
+      Looks: rel.looks,
+    },
+    country: state.country,
+    city: state.city,
+    heir: relatives,
+    era: isOldEra() && relatives.birthYear < 1900 ? "1800s" : null,
+    sexuality:
+      {
+        Gay: "Gay",
+        Lesbian: "Gay",
+        Bisexual: "Bisexual",
+        Pansexual: "Bisexual",
+        Queer: "Bisexual",
+      }[rel.sexuality] || "Straight",
+  };
+  try {
+    localStorage.setItem("bitlifepp-pick", JSON.stringify(savedLife));
+    localStorage.removeItem(ACTIVE_KEY);
+  } catch {}
+  lifeLoading(() => saveLife().then(blReload, blReload));
+}
+
+// =================================================================================================
+// 15. PAST LIVES AND THE HEIR
+// =================================================================================================
+function pastLifeOf(diedAt) {
+  const age = state.age;
+  const genderCode = PG();
+  const first = state.first;
+  const possPron = genderCode === "f" ? "her" : "his";
+  const reflPron = genderCode === "f" ? "her" : "him";
+  const subjPron = genderCode === "f" ? "she" : "he";
+  const yearLines = [...log.querySelectorAll(".year > p")]
+    .map((paragraph) => paragraph.textContent.trim())
+    .filter((text) => /^I\b/.test(text));
+  const keepRe =
+    /\b(graduated|got (a|my) (job|degree|diploma)|was hired|got hired|promoted|got married|married|divorced|had a (baby|son|daughter)|gave birth|became a (father|mother|grand)|bought (a|my) (house|home|car|mansion)|won |became famous|famous|was arrested|was sentenced|got out of prison|released from prison|retired|enlisted|joined the|started (a|my) (business|company)|moved to|inherited|was cast|award|elected|adopted|founded)\b/i;
+  const keep = yearLines.filter((line) => keepRe.test(line) && line.length < 160);
+  const shown = keep.length <= 6 ? keep : [...keep.slice(0, 3), ...keep.slice(-3)];
+  const lastMatch = [...yearLines]
+    .reverse()
+    .map((hit) =>
+      hit.match(/\b(?:got a job as|was hired as|started working as|became) (?:an? )?([A-Z][^.,!]{2,40})/),
+    )
+    .find(Boolean);
+  const jobNow = state.job
+    ? state.job.t
+    : lastMatch
+      ? lastMatch[1]
+      : age >= 65
+        ? "Retired"
+        : age >= 18
+          ? "Unemployed"
+          : "Student";
+  let worth = 0;
+  try {
+    worth = Math.round(netWorth());
+  } catch {
+    worth = state.money || 0;
+  }
+  return {
+    born: state.birthYear,
+    died: diedAt ? state.birthYear + age : null,
+    age: age,
+    city: state.city || (COUNTRIES[state.country] || [, ""])[1],
+    country: state.country,
+    job: jobNow,
+    cause: (diedAt && state.deathCause) || null,
+    kids: state.family.filter((child) => child.kind === "child").length,
+    spouse: state.spouse ? `${state.spouse.first} ${state.spouse.last}` : null,
+    worth: worth,
+    famous: !!state.art && !!state.art.fameOn && !!(state.art.fame >= 30),
+    record: state.record || 0,
+    story: shown.map((chunk) =>
+      chunk
+        .replace(/^I\b/, first)
+        .replace(/\bI'm\b/g, `${subjPron}'s`)
+        .replace(/\bI\b/g, subjPron)
+        .replace(/\bmyself\b/gi, `${reflPron}self`)
+        .replace(/\bmy\b/gi, possPron)
+        .replace(/\bme\b/g, reflPron)
+        .replace(/\bmine\b/gi, `${possPron}s`),
+    ),
+  };
+}
+const continueAsHeir = (heir) =>
+  switchToPerson(heir, Math.max(0, relAge(heir)), {
+    died: true,
+  });
+const confirmSwitch = (person, rel) =>
+  iosConfirm(
+    "Switch Lives",
+    `Leave this life and play as ${person.first} ${person.last || SURNAME} (age ${rel})? This life is saved first.`,
+    () => {
+      evWrap.classList.remove("open");
+      screen.classList.remove("open");
+      switchToPerson(person, rel);
+    },
+  );
+const switchRow = (person) =>
+  `<div class="row sm" data-a="switch"><img src="night/switch.png"><div class="t"><b>Switch Lives</b><span>Play as ${person}</span></div>${DOTS}</div>`;
+
+// =================================================================================================
+// 16. NEW LIFE MENU
+// =================================================================================================
+/** Colour choices shown in the new-life appearance menu. */
+const NL_COLS = ["green", "yellow", "orange", "red", "purple", "blue"];
+const NL_SLIDE = 450;
+const NL_SKIN = [
+  "#fde3cc",
+  "#ffdad5",
+  "#efcfb8",
+  "#e9cba9",
+  "#f0c895",
+  "#f0c189",
+  "#e7bc91",
+  "#edbf84",
+  "#d09e7e",
+  "#cc9764",
+  "#ab8b65",
+  "#b86c4e",
+  "#9c6941",
+  "#8f5c37",
+  "#874f2e",
+  "#7e4a21",
+  "#6c401a",
+  "#5f4028",
+  "#463221",
+];
+const NL_EYES = [
+  "#7397a1",
+  "#487ca1",
+  "#1f6fa1",
+  "#0000e3",
+  "#80a286",
+  "#64a16f",
+  "#498e56",
+  "#05a200",
+  "#916844",
+  "#885c35",
+  "#744a25",
+  "#d40101",
+  "#a801ab",
+  "#ffa501",
+  "#808080",
+  "#1c0101",
+];
+const NL_HAIR = [
+  "#1c1a1a",
+  "#2a201b",
+  "#3b2416",
+  "#5b3a22",
+  "#6b4226",
+  "#8a5a2c",
+  "#a8471f",
+  "#c4602a",
+  "#d99a6c",
+  "#d8b26a",
+  "#e2c27a",
+  "#ece4cf",
+  "#9a9a9a",
+  "#f2f2f2",
+];
+const NL_ATTRS = [
+  "Discipline",
+  "Fertility",
+  "Happiness",
+  "Health",
+  "Mental Health",
+  "Insanity",
+  "Karma",
+  "Looks",
+  "Sexuality",
+  "Smarts",
+  "Willpower",
+];
+const sexualityOf = (roll) => (roll <= 33 ? "Straight" : roll <= 66 ? "Bisexual" : "Gay");
+function openNewLifeMenu({ closable = true, edit = null } = {}) {
+  document.getElementById("nlm")?.remove();
+  const phoneBox = document.querySelector(".phone");
+  const overlay = document.createElement("div");
+  overlay.id = "nlm";
+  phoneBox.append(overlay);
+  overlay.style.opacity = 0;
+  overlay.offsetWidth;
+  overlay.style.transition = "opacity .25s";
+  overlay.style.opacity = 1;
+  const closeOverlay = () => {
+    if (edit) {
+      return overlay.remove();
+    }
+    overlay.style.opacity = 0;
+    setTimeout(() => overlay.remove(), 250);
+  };
+  const randomLooks = (genderArg) => {
+    const look = randomLook(genderArg, 25);
+    look.beard = 0;
+    look.accRoll = look.hatRoll = 1;
+    return look;
+  };
+  const randomGender = chance(0.5) ? "m" : "f";
+  const citiesFor = (code) => {
+    const cityList = (window.CITIES && CITIES[code]) || [COUNTRIES[code][1]];
+    return cityList[Math.floor(Math.random() * cityList.length)];
+  };
+  const savedCountry = (() => {
+    try {
+      return localStorage.getItem("bitlifepp-spawn");
+    } catch {
+      return null;
+    }
+  })();
+  const startCountry =
+    savedCountry && COUNTRIES[savedCountry]
+      ? savedCountry
+      : Object.keys(COUNTRIES)[Math.floor(Math.random() * Object.keys(COUNTRIES).length)];
+  const draft = {
+    g: randomGender,
+    first: uname(randomGender, startCountry),
+    last: ulast(startCountry),
+    look: randomLooks(randomGender),
+    genes: [],
+    species: "human",
+    nkRuling: false,
+    country: startCountry,
+    city: citiesFor(startCountry),
+    talent: null,
+    attrs: null,
+    royal: null,
+  };
+  const editing = edit;
+  if (editing) {
+    overlay.classList.add("nl-edit");
+    Object.assign(draft, {
+      g: editing.g,
+      first: editing.p.first,
+      last: editing.last,
+      attrs: {
+        ...editing.attrs,
+      },
+      look: {
+        ...editing.p.look,
+        wantBeard: editing.p.look.beard || 0,
+        accRoll: 1,
+        hatRoll: 1,
+      },
+    });
+  }
+  const clean = (raw) =>
+    String(raw || "")
+      .replace(/[<>"&]/g, "")
+      .trim()
+      .slice(0, 24);
+  const flag = (imgSrc) => `<img class="nl-ico" src="${imgSrc}" alt="">`;
+  const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const backBtn = () => `<button class="nl-back" data-back>${BACK_ICON}</button>`;
+  const header = (title, sub, icon = "emoji/26a1.png") =>
+    `<div class="nl-head"><h2>${flag(icon)}${title}</h2><p>${sub}</p></div>`;
+  const button = (attr, color, label) => `<button class="nl-btn c-${color}" ${attr}>${label}</button>`;
+  let fieldEl = null;
+  const show = (markup, keepScroll, offset = 0) => {
+    if (edit && offset < 0) {
+      offset = 0;
+    }
+    const box = document.createElement("div");
+    box.className = "nl-page";
+    box.innerHTML = markup;
+    const inner = fieldEl;
+    fieldEl = box;
+    if (inner && offset) {
+      box.style.transform = `translateX(${offset > 0 ? 100 : -100}%)`;
+      overlay.append(box);
+      box.offsetWidth;
+      box.style.transform = "";
+      inner.style.transform = `translateX(${offset > 0 ? -100 : 100}%)`;
+      inner.style.pointerEvents = "none";
+      setTimeout(() => inner.remove(), NL_SLIDE);
+    } else {
+      const top = inner ? inner.scrollTop : 0;
+      inner?.remove();
+      overlay.append(box);
+      if (!offset) {
+        box.scrollTop = top;
+      }
+    }
+    const backEl = box.querySelector("[data-back]");
+    if (backEl) {
+      backEl.onclick = () => {
+        play("choice");
+        keepScroll(-1);
+      };
+    }
+    const closeEl = box.querySelector("[data-close]");
+    if (closeEl) {
+      closeEl.onclick = () => {
+        play("dismiss");
+        closeOverlay();
+      };
+    }
+    return box;
+  };
+  const each = (sel, handler) =>
+    fieldEl.querySelectorAll(sel).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        play("choice");
+        handler(btn);
+      }),
+    );
+  const setAttrs = (overrides = {}) => {
+    const attrs = draft.attrs;
+    const lookBase = draft.look;
+    const snapshot = {
+      g: draft.g,
+      first: draft.first,
+      last: draft.last,
+      look: {
+        skin: lookBase.skin,
+        eyes: lookBase.eyes,
+        hair: lookBase.hair,
+        seed: lookBase.seed,
+        hairCut: lookBase.hairCut,
+        brow: lookBase.brow,
+        wantBeard: lookBase.wantBeard,
+        eye2: lookBase.eye2,
+        xHair: lookBase.xHair || null,
+        tats: lookBase.tats || null,
+        scar: lookBase.scar || 0,
+        patch: lookBase.patch || 0,
+      },
+      genes: draft.genes,
+      genesNone: !!mods.birthTraits && !draft.genes.length,
+      country: draft.country,
+      city: draft.city,
+      talent: draft.talent,
+      species: draft.species || "human",
+      nkRuling: draft.country === "kp" && !!draft.nkRuling,
+      birthYear: draft.year || null,
+      stats: attrs
+        ? {
+            Happiness: attrs.Happiness,
+            Health: attrs.Health,
+            Smarts: attrs.Smarts,
+            Looks: attrs.Looks,
+          }
+        : null,
+      attrs: attrs
+        ? {
+            Discipline: attrs.Discipline,
+            Fertility: attrs.Fertility,
+            Karma: attrs.Karma,
+            Willpower: attrs.Willpower,
+          }
+        : null,
+      mind:
+        attrs && attrs["Mental Health"] != null
+          ? {
+              mh: attrs["Mental Health"],
+              ins: attrs.Insanity ?? 0,
+            }
+          : null,
+      sexuality: attrs ? sexualityOf(attrs.Sexuality) : null,
+      royal: ROYAL_LANDS.includes(draft.country) ? draft.royal : null,
+      era: draft.era || null,
+      ...overrides,
+    };
+    snapshot.lookMods = ["hairPack", ...TAT_GANGS.map((entry) => entry.mod)].filter((key) => mods[key]);
+    const persist = () => {
+      try {
+        localStorage.setItem("bitlifepp-pick", JSON.stringify(snapshot));
+        localStorage.removeItem(ACTIVE_KEY);
+      } catch {}
+      blReload();
+    };
+    lifeLoading(() => saveLife().then(persist, persist));
+  };
+  const pill = (dataAttr, cap, iconHtml) =>
+    `<button class="nl-btn ${draft.g === "f" ? "c-pink" : "c-blue"} nl-two" data-go="${dataAttr}"><b>${cap}</b><small>${iconHtml}</small></button>`;
+  const godTag = '<img class="nl-god" src="newlife/godmode.png" alt="God Mode">';
+  const nextStep = (start = 0) => {
+    if (editing) {
+      return ((openNext = 0) => {
+        const possessive = editing.g === "f" ? "her" : "his";
+        const ageLine = editing.age;
+        const boltIcon = '<img class="nl-ico nl-bolt" src="rel/godmode-bolt.png" alt="">';
+        const bar = show(
+          `<button class="nl-back nl-x" data-close>${X_ICON}</button>\n        ${header("God Mode", `Edit your ${esc(editing.role.toLowerCase())}, a ${ageLine}-year old ${editing.g === "f" ? "female" : "male"}.`)}\n        ${pill("name", `<i class="nl-face"></i>${esc(draft.first)}${draft.last ? " " + esc(draft.last) : ""}`, "Name")}\n        ${button('data-go="look"', "yellow", `${boltIcon}Edit ${possessive} appearance`)}\n        ${button('data-go="attrs"', "yellow", `${boltIcon}Edit ${possessive} attributes`)}\n        ${button('data-go="save"', "green nl-save nl-end", "Save")}`,
+          null,
+          openNext,
+        );
+        const { wantBeard: wantBeard, accRoll: accRoll, hatRoll: hatRoll, ...restLook } = draft.look;
+        bar.querySelector(".nl-face").replaceWith(
+          npcFace(
+            {
+              ...restLook,
+              accRoll: editing.p.look.accRoll ?? 1,
+              hatRoll: editing.p.look.hatRoll ?? 1,
+              beard: (editing.g === "m" && wantBeard) || 0,
+            },
+            editing.g,
+            ageLine,
+            moodOf(editing.p.rel ?? 100),
+            "nl-face",
+          ),
+        );
+        each("[data-go]", (btnEl) => {
+          const dest = btnEl.dataset.go;
+          if (dest === "save") {
+            editing.save(draft);
+            return closeOverlay();
+          }
+          ({
+            name: nameStep,
+            look: appearanceStep,
+            attrs: attrStep,
+          })[dest](1);
+        });
+      })(start);
+    }
+    if (!mods.birthTraits) {
+      draft.genes = [];
+    }
+    const geneCount = draft.genes.length
+      ? draft.genes.length === 1
+        ? BT[draft.genes[0]].name
+        : `${draft.genes.length} traits`
+      : "None";
+    show(
+      `${closable ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}\n        <button class="nl-reroll" data-reroll aria-label="Random name"></button>\n        ${header("New Life", "Start a new life!", "splash/seedling.png")}\n        ${button('data-go="start"', "green", `Start ${esc(draft.first)}'s life!`)}\n        <button class="nl-btn nl-million" data-go="million">Start with $1,000,000!</button>\n        <button class="nl-btn nl-million nl-famous" data-go="famous"><img src="freelife/apple/2b50.png" alt="">Start famous</button>\n        <hr class="nl-line">\n        ${pill("name", `${esc(draft.first)} ${esc(draft.last)}`, "Name")}\n        ${pill("gender", `<span class="nl-sym">${draft.g === "f" ? "&#9792;" : "&#9794;"}</span>${draft.g === "f" ? "Female" : "Male"}`, "Gender")}\n        ${pill("species", draft.species && draft.species !== "human" ? `${draft.species} Hybrid` : "Human", "Species")}\n        ${pill("country", `${flag(`flags/${draft.country}.png`)}${esc(COUNTRIES[draft.country][0])}`, "Country")}\n        ${pill("city", `${flag(`flags/${draft.country}.png`)}${esc(draft.city)}`, "City")}\n        ${pill("year", `${flag(draft.year && draft.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${draft.year || "Random"}`, "Birth Year")}\n        ${ROYAL_LANDS.includes(draft.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${flag(draft.royal ? ROY_RANKS[draft.royal].ico : "royal/broom.png")}${draft.royal ? royWord(draft.royal, draft.g) : "Commoner"}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>Royal Status</small></button>` : ""}
+        ${draft.country === "kp" ? button('data-go="nkfam"', "purple", draft.nkRuling ? "Child of the Leader" : "Ordinary Citizen") : ""}\n        ${mods.birthTraits ? button('data-go="genes"', "yellow", `${flag("emoji/1f9e0.png")}Genetic trait: ${esc(geneCount)}`) : ""}\n        ${button('data-go="talent"', "orange", draft.talent ? `${flag(TALENTS[draft.talent].ico)}${TALENTS[draft.talent].name}` : "Select your special talent")}\n        ${button('data-go="look"', "yellow", `${godTag}Select your appearance`)}\n        ${button('data-go="attrs"', "yellow", `${godTag}Select your attributes`)}`,
+      null,
+      start,
+    );
+    const steps = {
+      start: () => setAttrs(),
+      million: () =>
+        setAttrs({
+          money: 1000000,
+        }),
+      famous: () =>
+        setAttrs({
+          famous: true,
+        }),
+      genes: genesStep,
+      country: countryStep,
+      city: (city) => cityStep(draft.country, city),
+      talent: talentStep,
+      look: appearanceStep,
+      attrs: attrStep,
+      name: nameStep,
+      gender: genderStep,
+      species: speciesStep,
+      nkfam: NKFAM,
+      royal: royalStep,
+      year: yearStep,
+    };
+    each("[data-go]", (tap) => {
+      const dest2 = tap.dataset.go;
+      if (dest2 === "start" || dest2 === "million" || dest2 === "famous") {
+        steps[dest2]();
+      } else {
+        steps[dest2](1);
+      }
+    });
+    each("[data-reroll]", () => {
+      (() => {
+        const countryList = Object.keys(COUNTRIES);
+        draft.g = chance(0.5) ? "m" : "f";
+        draft.country = countryList[Math.floor(Math.random() * countryList.length)];
+        draft.city = citiesFor(draft.country);
+        draft.first = uname(draft.g, draft.country);
+        draft.last = ulast(draft.country);
+        draft.typed = false;
+        draft.look = randomLooks(draft.g);
+        draft.attrs = Object.fromEntries(
+          NL_ATTRS.map((attrName) => [
+            attrName,
+            attrName === "Sexuality" ? rint(0, 33) : attrName === "Insanity" ? rint(0, 15) : rint(5, 100),
+          ]),
+        );
+        draft.talent = null;
+        draft.year = draft.era = null;
+        draft.royal = null;
+      })();
+      nextStep();
+    });
+  };
+  const yearStep = (wait = 0) => {
+    const yearPanel = show(
+      `${backBtn()}<div class="nl-panel">${header("Birth Year", "Pick the year you're born (1800-1899 or 1980-2026)!", "emoji/1f4c5.png")}\n        <div class="nl-form"><label>Birth Year</label><input id="nlYear" type="number" inputmode="numeric" min="1800" max="2026" placeholder="Random" value="${draft.year || ""}"></div></div>\n        ${button('data-y="save"', "green nl-save", "Save")}${button('data-y="random"', "yellow", `${flag("emoji/1f3b2.png")}Random year`)}`,
+      nextStep,
+      wait,
+    );
+    each("[data-y]", (el) => {
+      if (el.dataset.y === "random") {
+        draft.year = draft.era = null;
+        return nextStep(-1);
+      }
+      let yearVal = parseInt(yearPanel.querySelector("#nlYear").value, 10);
+      if (Number.isFinite(yearVal)) {
+        yearVal = Math.max(1800, Math.min(2026, yearVal));
+        if (yearVal >= 1900 && yearVal < 1980) {
+          yearVal = yearVal < 1940 ? 1899 : 1980;
+        }
+      }
+      draft.year = Number.isFinite(yearVal) ? yearVal : null;
+      draft.era = draft.year && draft.year < 1900 ? "1800s" : null;
+      nextStep(-1);
+    });
+  };
+  const genesStep = (pickDelay = 0) => {
+    const genesSet = new Set(draft.genes);
+    const genesPanel = (step) => {
+      show(
+        `${backBtn()}${header("Genetic Traits", "Pick as many as you want!")}\n        ${button('data-g="random"', "yellow", `${flag("stat-emoji/face-smile.png")}None${genesSet.size ? "" : '<img class="nl-ck" src="emoji/2705.png" alt="">'}`)}${BIRTH_TRAITS.map((gene, idx) => button(`data-g="${gene.id}"`, NL_COLS[(idx + 1) % NL_COLS.length], `${flag(btIcon(gene.id))}${gene.name}${genesSet.has(gene.id) ? '<img class="nl-ck" src="emoji/2705.png" alt="">' : ""}`)).join("")}${button('data-g="save"', "green", "Save")}`,
+        nextStep,
+        step,
+      );
+      each("[data-g]", (node) => {
+        const mode = node.dataset.g;
+        if (mode === "save") {
+          draft.genes = [...genesSet];
+          return nextStep(-1);
+        }
+        if (mode === "random") {
+          genesSet.clear();
+        } else if (genesSet.has(mode)) {
+          genesSet.delete(mode);
+        } else {
+          genesSet.add(mode);
+        }
+        genesPanel(0);
+      });
+    };
+    genesPanel(pickDelay);
+  };
+  const countryStep = (pickIdx = 0) => {
+    const codes = Object.keys(COUNTRIES).sort((codeA, codeB) =>
+      COUNTRIES[codeA][0].localeCompare(COUNTRIES[codeB][0]),
+    );
+    show(
+      `${backBtn()}${header("Country", "Pick your country!")}${codes.map((code, idx) => button(`data-c="${code}"`, NL_COLS[idx % NL_COLS.length], `${flag(`flags/${code}.png`)}${COUNTRIES[code][0]}`)).join("")}`,
+      nextStep,
+      pickIdx,
+    );
+    each("[data-c]", (node2) => {
+      const code2 = node2.dataset.c;
+      if (code2 !== draft.country) {
+        draft.country = code2;
+        draft.city = citiesFor(code2);
+        if (!ROYAL_LANDS.includes(code2)) {
+          draft.royal = null;
+        }
+        if (!draft.typed) {
+          draft.first = uname(draft.g, code2);
+          draft.last = ulast(code2);
+        }
+      }
+      nextStep(-1);
+    });
+  };
+  const cityStep = (pickCity, wait2 = 0) => {
+    const cities = ((window.CITIES && CITIES[pickCity]) || [COUNTRIES[pickCity][1]])
+      .slice()
+      .sort((x, y) => x.localeCompare(y));
+    show(
+      `${backBtn()}${header("City", "Pick your place or city!")}${cities.map((label, idx2) => button(`data-i="${idx2}"`, NL_COLS[idx2 % NL_COLS.length], `${flag(`flags/${pickCity}.png`)}${label}`)).join("")}`,
+      nextStep,
+      wait2,
+    );
+    each("[data-i]", (node3) => {
+      draft.city = cities[+node3.dataset.i];
+      nextStep(-1);
+    });
+  };
+  const royalStep = (pickRoy = 0) => {
+    show(
+      `${backBtn()}${header("Royal Status", "Pick your royal status!")}\n        ${button('data-r=""', draft.royal ? "purple" : "yellow", `${flag("royal/broom.png")}Commoner`)}${ROY_PICKABLE.map((key) => button(`data-r="${key}"`, draft.royal === key ? "yellow" : "purple", `${flag(ROY_RANKS[key].ico)}${royWord(key, draft.g)}`)).join("")}`,
+      nextStep,
+      pickRoy,
+    );
+    each("[data-r]", (node4) => {
+      draft.royal = node4.dataset.r || null;
+      nextStep(-1);
+    });
+  };
+  const talentStep = (pickTalent = 0) => {
+    show(
+      `${backBtn()}${header("Special Talent", "Pick your special talent!")}\n        ${button('data-t=""', "yellow", `${flag("talent/none.png")}None`)}${Object.entries(
+        TALENTS,
+      )
+        .map(([key2, talent]) => button(`data-t="${key2}"`, "orange", `${flag(talent.ico)}${talent.name}`))
+        .join("")}`,
+      nextStep,
+      pickTalent,
+    );
+    each("[data-t]", (node5) => {
+      draft.talent = node5.dataset.t || null;
+      nextStep(-1);
+    });
+  };
+  const appearanceStep = (pickLook = 0) => {
+    const lookCopy = {
+      ...draft.look,
+    };
+    const gender3b = draft.g;
+    const layers = editing ? stage(editing.age) : 3;
+    const layer = (gender3b === "f" ? FACE_LAYERS_F : FACE_LAYERS)[layers];
+    const parts = editing
+      ? [
+          ["eyes", "Eyes"],
+          ["skin", "Skin"],
+          ["brows", "Brows"],
+          ["hair", "Hair"],
+          ["xhair", "New Hairstyles"],
+          ...(layer.glasses && layer.glasses.length ? [["glasses", "Glasses"]] : []),
+          ...(gender3b === "m" && editing.age >= 16 ? [["beard", "Facial Hair"]] : []),
+          ...(gangTatsOn()
+            ? [
+                ["tfh", "Forehead Tattoo"],
+                ["tcl", "Left Cheek"],
+                ["tcr", "Right Cheek"],
+                ["ttd", "Teardrop"],
+              ]
+            : []),
+          ["tft", "Face Tattoo"],
+        ]
+      : [
+          ["eyes", "Eyes"],
+          ["skin", "Skin"],
+          ["brows", "Brows"],
+          ["hair", "Hair"],
+          ["xhair", "New Hairstyles"],
+          ...(gender3b === "m" ? [["beard", "Facial Hair"]] : []),
+          ["scar", "Scars"],
+          ["patch", "Eye Patch"],
+          ...(gangTatsOn()
+            ? [
+                ["tfh", "Forehead Tattoo"],
+                ["tcl", "Left Cheek"],
+                ["tcr", "Right Cheek"],
+                ["ttd", "Teardrop"],
+              ]
+            : []),
+          ["tft", "Face Tattoo"],
+        ];
+    const tabs = {
+      eyes: {
+        cols: [NL_EYES, "eyes"],
+      },
+      skin: {
+        cols: [NL_SKIN, "skin"],
+      },
+      brows: {
+        style: ["brow", layer["eyebrows-happy"].length],
+      },
+      hair: {
+        cols: [NL_HAIR, "hair"],
+        style: ["hairCut", layer["hair-base"].length],
+      },
+      xhair: {
+        cols: [NL_HAIR, "hair"],
+        style: ["xHair", hairPackList().length + 1],
+      },
+      tfh: {
+        style: ["fh", 1],
+      },
+      tcl: {
+        style: ["cl", 1],
+      },
+      tcr: {
+        style: ["cr", 1],
+      },
+      ttd: {
+        style: ["td", 1],
+      },
+      tft: {
+        style: ["faceTat", FULL_FACE_TATS.length],
+      },
+      beard: {
+        style: ["wantBeard", 14],
+      },
+      glasses: {
+        style: ["glasses", (layer.glasses || []).length + 1],
+      },
+      scar: {
+        style: ["scar", ACCESSORIES.scar.length + 1],
+      },
+      patch: {
+        style: ["patch", ACCESSORIES.patch.length + 1],
+      },
+    };
+    let activeTab = "eyes";
+    const setColor = (list, value) => {
+      if (!/^#[0-9a-f]{6}$/i.test(value || "")) {
+        return list[0];
+      }
+      const hexToRgb = (str) =>
+        str
+          .slice(1)
+          .match(/../g)
+          .map((digits) => parseInt(digits, 16));
+      return list.reduce((acc, cur) =>
+        hexToRgb(cur).reduce((total, comp, idx3) => total + (comp - hexToRgb(value)[idx3]) ** 2, 0) <
+        hexToRgb(acc).reduce((sum, comp2, idx4) => sum + (comp2 - hexToRgb(value)[idx4]) ** 2, 0)
+          ? cur
+          : acc,
+      );
+    };
+    lookCopy.skin = setColor(NL_SKIN, lookCopy.skin);
+    lookCopy.eyes = setColor(NL_EYES, lookCopy.eyes);
+    lookCopy.scar ??= 0;
+    lookCopy.patch ??= 0;
+    const arrow2b = (dir) =>
+      `<button class="nl-arw" data-step="${dir}" aria-label="${dir > 0 ? "Next" : "Previous"}"><svg viewBox="0 0 30 64"><polygon points="${dir > 0 ? "2,2 28,32 2,62" : "28,2 2,32 28,62"}"/></svg></button>`;
+    const panelWrap = show(
+      `${backBtn()}${header("Appearance", editing ? `Edit your ${esc(editing.role.toLowerCase())}'s appearance!` : "Select your appearance!")}<div class="nl-dbl"></div>\n        <div class="nl-stage">${arrow2b(-1)}<div class="nl-look"><canvas width="250" height="250"></canvas></div>${arrow2b(1)}</div>\n        ${button('data-a="save"', "green nl-save", "Save")}\n        <div class="nl-dock"><div class="nl-tabs"></div><div class="nl-sw"></div></div>`,
+      nextStep,
+      pickLook,
+    );
+    panelWrap.classList.add("nl-app");
+    dragScrollX(panelWrap.querySelector(".nl-tabs"));
+    dragScrollX(panelWrap.querySelector(".nl-sw"));
+    const ctx = panelWrap.querySelector(".nl-look canvas").getContext("2d");
+    const paint = () => {
+      const build = ((base) => {
+        const lookNow = {
+          ...base,
+          beard: (gender3b === "m" && base.wantBeard) || 0,
+          accRoll: 1,
+          hatRoll: 1,
+        };
+        if (lookNow.eye2 === lookNow.eyes) {
+          delete lookNow.eye2;
+        }
+        if (!editing) {
+          geneLook(lookNow, draft.genes);
+          if (lookNow.eye2) {
+            lookCopy.eye2 = lookNow.eye2;
+          } else {
+            delete lookCopy.eye2;
+          }
+        }
+        const noAcc = {
+          eyewear: null,
+          headwear: null,
+          mask: null,
+          scar: base.scar ? `scar${base.scar}` : null,
+          patch: base.patch ? "patch" + (base.patch - 1) : null,
+        };
+        return composeFace(layers, "happy", lookNow, gender3b, noAcc, {
+          genes: true,
+        });
+      })(lookCopy);
+      const json = JSON.stringify(lookCopy);
+      build.then((bitmap) => {
+        if (JSON.stringify(lookCopy) === json) {
+          ctx.clearRect(0, 0, 250, 250);
+          ctx.drawImage(bitmap, 0, 0);
+        }
+      });
+    };
+    const cycle = (stepBy) => {
+      const spec = tabs[activeTab].style;
+      if (!spec) {
+        return;
+      }
+      const [tats, tatsList] = spec;
+      if (activeTab === "xhair") {
+        const hairPacks = hairPackList();
+        const nextIdx =
+          (((hairPacks.findIndex((tatEntry) => tatEntry[0] === lookCopy.xHair) + 1 + stepBy) % tatsList) +
+            tatsList) %
+          tatsList;
+        if (nextIdx) {
+          lookCopy.xHair = hairPacks[nextIdx - 1][0];
+        } else {
+          delete lookCopy.xHair;
+        }
+      } else if (activeTab === "tft") {
+        const full =
+          (((Math.max(
+            0,
+            FULL_FACE_TATS.findIndex((tat) => tat[0] === (lookCopy.faceTat || null)),
+          ) +
+            stepBy) %
+            tatsList) +
+            tatsList) %
+          tatsList;
+        if (FULL_FACE_TATS[full][0]) {
+          lookCopy.faceTat = FULL_FACE_TATS[full][0];
+        } else {
+          delete lookCopy.faceTat;
+        }
+      } else if (/^t(fh|cl|cr|td)$/.test(activeTab)) {
+        const tatsNow = (lookCopy.tats = {
+          fh: null,
+          cl: null,
+          cr: null,
+          td: 0,
+          ...myTats(lookCopy),
+        });
+        const names = tatOpts(tats).map((tat2) => tat2[0]);
+        const count = names.length;
+        tatsNow[tats] =
+          names[(((Math.max(0, names.indexOf(tatsNow[tats])) + stepBy) % count) + count) % count];
+      } else {
+        lookCopy[tats] =
+          ((((lookCopy[tats] ?? (stepBy > 0 ? -1 : 0)) + stepBy) % tatsList) + tatsList) % tatsList;
+        if (activeTab === "hair") {
+          delete lookCopy.xHair;
+        }
+      }
+      play("choice");
+      paint();
+    };
+    panelWrap
+      .querySelectorAll("[data-step]")
+      .forEach((node6) => (node6.onclick = () => cycle(+node6.dataset.step)));
+    const wrapEl = panelWrap.querySelector(".nl-look");
+    let dragX = null;
+    wrapEl.addEventListener("pointerdown", (pointerEv) => {
+      dragX = pointerEv.clientX;
+    });
+    wrapEl.addEventListener("pointerup", (upEv) => {
+      if (dragX == null) {
+        return;
+      }
+      const delta = upEv.clientX - dragX;
+      dragX = null;
+      if (Math.abs(delta) > 30) {
+        cycle(delta < 0 ? 1 : -1);
+      }
+    });
+    wrapEl.addEventListener("pointerleave", () => {
+      dragX = null;
+    });
+    const refresh = (keep) => {
+      const rowEl = tabs[activeTab];
+      panelWrap.querySelector(".nl-stage").classList.toggle("no-arw", !rowEl.style);
+      panelWrap.querySelector(".nl-tabs").innerHTML = parts
+        .map(
+          ([tabKey, tabLabel]) =>
+            `<button data-tab="${tabKey}" class="${tabKey === activeTab ? "on" : ""}">${tabLabel}</button>`,
+        )
+        .join("");
+      panelWrap.querySelectorAll("[data-tab]").forEach(
+        (node7) =>
+          (node7.onclick = () => {
+            play("choice");
+            activeTab = node7.dataset.tab;
+            refresh();
+          }),
+      );
+      const swatchRow = panelWrap.querySelector(".nl-sw");
+      const prevScroll = keep ? swatchRow.scrollLeft : 0;
+      swatchRow.innerHTML = "";
+      swatchRow.style.display = rowEl.cols ? "" : "none";
+      if (rowEl.cols) {
+        const [cols, colIdx] = rowEl.cols;
+        cols.forEach((color) => {
+          const swatch = document.createElement("button");
+          swatch.className = "nl-swatch" + (lookCopy[colIdx] === color ? " on" : "");
+          swatch.style.background = color;
+          swatch.onclick = () => {
+            play("choice");
+            lookCopy[colIdx] = color;
+            paint();
+            refresh(true);
+          };
+          swatchRow.append(swatch);
+        });
+      }
+      swatchRow.scrollLeft = prevScroll;
+      if (!keep) {
+        swatchRow.querySelector(".on")?.scrollIntoView({
+          inline: "center",
+          block: "nearest",
+        });
+      }
+    };
+    each("[data-a]", () => {
+      draft.look = {
+        ...lookCopy,
+      };
+      nextStep(-1);
+    });
+    paint();
+    refresh();
+  };
+  const attrStep = (wait3 = 0) => {
+    const attrList = editing ? editing.attrList || GOD_ATTRS : NL_ATTRS;
+    const rnd = (attrRoll) =>
+      attrRoll === "Sexuality" ? rint(0, 33) : attrRoll === "Insanity" ? rint(0, 15) : rint(5, 100);
+    const vals = {
+      ...Object.fromEntries(NL_ATTRS.map((pair) => [pair, rnd(pair)])),
+      ...(draft.attrs || {}),
+    };
+    const valueOf = (attrValue, val) =>
+      attrValue === "Sexuality"
+        ? sexualityOf(val)
+        : attrValue === "Wealth"
+          ? usd(wealthMoney(val))
+          : val + "%";
+    const icons = {
+      Craziness: "emoji/1f92a.png",
+      Generosity: "emoji/1f381.png",
+      Wealth: "emoji/1f4b0.png",
+      ...(document.querySelector(".phone").classList.contains("flui")
+        ? {
+            "Mental Health": "emoji/1f60a.png",
+            Insanity: "emoji/1f92a.png",
+          }
+        : {
+            "Mental Health": "stat-emoji/face-slight-smile.png",
+            Insanity: "stat-emoji/face-silly.png",
+          }),
+    };
+    const panel = show(
+      `${backBtn()}<div class="nl-panel">${header("Attributes", editing ? `Edit your ${esc(editing.role.toLowerCase())}'s attributes!` : "Select your attributes!")}${attrList.map((attrHtml) => `<div class="nl-attr"><label><img src="${icons[attrHtml] || `newlife/${attrHtml.toLowerCase()}.png`}" alt="">${attrHtml}<b data-v="${attrHtml}">${valueOf(attrHtml, vals[attrHtml])}</b></label><input type="range" min="0" max="100" value="${vals[attrHtml]}" data-s="${attrHtml}"></div>`).join("")}</div>\n        ${button('data-st="save"', "green nl-save", "Save")}`,
+      nextStep,
+      wait3,
+    );
+    panel.querySelectorAll("[data-s]").forEach(
+      (node8) =>
+        (node8.oninput = () => {
+          panel.querySelector(`[data-v="${node8.dataset.s}"]`).textContent = valueOf(
+            node8.dataset.s,
+            +node8.value,
+          );
+        }),
+    );
+    each("[data-st]", () => {
+      draft.attrs = Object.fromEntries(
+        [...panel.querySelectorAll("[data-s]")].map((box) => [box.dataset.s, +box.value]),
+      );
+      nextStep(-1);
+    });
+  };
+  const nameStep = (wait4 = 0) => {
+    const panel = show(
+      `${backBtn()}<div class="nl-panel">${header("Name", "Select your name!")}\n        <div class="nl-form"><label>First Name</label><input id="nlFirst" maxlength="24" value="${esc(draft.first)}">\n        <label>Last Name</label><input id="nlLast" maxlength="24" value="${esc(draft.last)}"></div></div>\n        ${button('data-n="save"', "green nl-save", "Save")}`,
+      nextStep,
+      wait4,
+    );
+    each("[data-n]", () => {
+      draft.first = clean(panel.querySelector("#nlFirst").value) || draft.first;
+      draft.last = clean(panel.querySelector("#nlLast").value) || draft.last;
+      draft.typed = true;
+      nextStep(-1);
+    });
+  };
+  const genderStep = (wait5 = 0) => {
+    show(
+      `${backBtn()}${header("Gender", "Pick your gender!")}\n        ${button('data-gd="m"', "blue", '<span class="nl-sym">&#9794;</span>Male')}${button('data-gd="f"', "pink", '<span class="nl-sym">&#9792;</span>Female')}`,
+      nextStep,
+      wait5,
+    );
+    each("[data-gd]", (node9) => {
+      const gender = node9.dataset.gd;
+      if (gender !== draft.g) {
+        draft.g = gender;
+        if (!draft.typed) {
+          draft.first = uname(gender, draft.country);
+        }
+        draft.look = randomLooks(gender);
+      }
+      nextStep(-1);
+    });
+  };
+  const speciesStep = (wait6 = 0) => {
+    const SPECIES_OPTS = [
+      "human",
+      "Wolf",
+      "Red Fox",
+      "Fennec Fox",
+      "Lion",
+      "Bengal Tiger",
+      "Jaguar",
+      "Leopard",
+      "Cheetah",
+      "Panda Bear",
+      "Grizzly Bear",
+      "Hyena",
+      "Lynx",
+      "Snow Leopard",
+      "Black Panther",
+      "Rabbit",
+      "Deer",
+      "Owl",
+      "Raven",
+      "Otter",
+      "Komodo Dragon",
+    ];
+    show(
+      `${backBtn()}${header("Species", "Pick your species!")}\n        ${SPECIES_OPTS.map((species) => button(`data-sp="${species}"`, "yellow", species === "human" ? "Human" : `${species} Hybrid`)).join("")}`,
+      nextStep,
+      wait6,
+    );
+    each("[data-sp]", (node10) => {
+      draft.species = node10.dataset.sp;
+      nextStep(-1);
+    });
+  };
+  const NKFAM = (wait7 = 0) => {
+    show(
+      `${backBtn()}${header("Birth Status", "Were you born into North Korea's ruling family?")}\n        ${button('data-nkf="0"', "blue", "Ordinary Citizen")}${button('data-nkf="1"', "purple", "Child of the Leader")}`,
+      nextStep,
+      wait7,
+    );
+    each("[data-nkf]", (node11) => {
+      draft.nkRuling = node11.dataset.nkf === "1";
+      nextStep(-1);
+    });
+  };
+  nextStep();
+}
+
+// =================================================================================================
+// 17. MARKETPLACE AND STAT BOOSTS
+// =================================================================================================
+const MKT = [
+  [
+    "Best First Purchase",
+    "#f39a12",
+    "#fdf6dc",
+    [
+      ["boss", "Boss Mode", "Bundle and save! Unlock all 11 Job Packs!", "Best Value"],
+      ["fighter", "Ultimate Fighter Mode", "Get ready to rumble!", "NEW"],
+      ["vampire", "Vampire Mode", "Go for the jugular!", "Popular"],
+      ["director", "Movie Director", "Become a famous movie director!", "NEW"],
+    ],
+  ],
+  [
+    "BitLife Essentials",
+    "#5e2b5e",
+    "#ebe9fb",
+    [
+      ["luxury", "Luxury Lifestyle", "Enjoy the perks of being a VIP", "Popular"],
+      ["outdoor", "Outdoor Lifestyle", "Spend time with Mother Nature"],
+    ],
+  ],
+  [
+    "Expansion Packs",
+    "#203e5e",
+    "#e8f1fc",
+    [
+      ["landlord", "Landlord Expansion Pack", "Manage tenants, unlock exclusive homes, and more!", "Popular"],
+      ["casino", "Casino Expansion Pack", "Start your own casino!", "Popular"],
+      ["racing", "Racing Expansion Pack", "Compete in street races, F1 races, and more!"],
+      ["agent", "Secret Agent Expansion Pack", "Start a spy agency, take on missions, and more!"],
+      ["blackmarket", "Black Market Expansion Pack", "Open a museum, purchase contraband, and more!"],
+      ["zoo", "Zoo Expansion Pack", "Open your own zoo, collect animals, and more!"],
+    ],
+  ],
+  [
+    "Bundles",
+    "#f39a12",
+    "#fdf6dc",
+    [
+      ["fame", "Fame & Fortune Bundle", "Live a life of pure luxury!", null, "$22.99"],
+      ["crimepays", "Crime Pays Bundle", "Become BitLife's wealthiest crime lord!", null, "$15.99"],
+      ["party", "Party Animal Bundle", "Take a walk on the WILD side of life!", null, "$27.99"],
+    ],
+  ],
+  [
+    "Items",
+    "#8b6a2f",
+    "#f6edd5",
+    [
+      ["resume", "Golden Resume", "Get that dream job!", "Popular"],
+      ["diploma", "Golden Diploma", "Become an overnight expert!", "Popular"],
+      ["pacifier", "Golden Pacifier", "Make your dream babies!"],
+      ["bracelet", "Friendship Bracelet", "Become everyone's favorite person!"],
+      ["blade", "Assassin's Blade", "Get away with murder!"],
+      ["aura", "Aura Ring", "Generate swag without trying!"],
+      ["jailcard", "Get Out Of Jail Free Card", "Get out of jail whenever you want!"],
+      ["pixie", "Dab of Pixie Dust", "Embark on the trip of a lifetime!"],
+      ["neko", "Golden Neko Statue", "Make it rain!"],
+      ["passport", "Golden Passport", "Emigrate to any country of your choice!"],
+      ["piggy", "Golden Piggy Bank", "Get rich quick!"],
+      ["wrench", "Golden Wrench", "Auto-maintain all of your vehicles!"],
+      ["potion", "Promiscuity Potion", "Never catch an STD!"],
+    ],
+  ],
+  [
+    "Miscellaneous",
+    "#8e2c2c",
+    "#fbe6e6",
+    [
+      ["streak", "Streak Savers (x5)", "Keep your streak alive!"],
+      ["vault", "Challenge Vault", "Gain access to past challenges!"],
+      ["superstar", "Superstar", "Unlock an exclusive BitLife theme!"],
+    ],
+  ],
+];
+const MKT_OWNED = [
+  ["bitizen", "Bitizenship", "Get rid of ads, play unlimited generations, and more!"],
+  ["godmode", "God Mode", "Customize new lives, start royal lives, and more!"],
+  ["investor", "Investor Expansion Pack", "Invest in stocks, bonds, crypto, and more!"],
+  ["cult", "CULT Expansion Pack", "Start a commune, lead your followers, and more!"],
+  ["hollywood", "Hollywood Star", "Skyrocket your way to stardom!"],
+  ["actor", "Actor", "Become a famous TV or movie star!"],
+  ["astronaut", "Astronaut", "Explore the cosmos!"],
+  ["business", "Business", "Start up, acquire, or lead a company!"],
+  ["dealer", "Dealer", "Join a drug cartel!"],
+  ["mafia", "Mafia", "Join an organized crime syndicate!"],
+  ["model", "Model", "Become a famous supermodel!"],
+  ["producer", "Music Producer", "Become a famous music producer!"],
+  ["musician", "Musician", "Join a band or go for a solo career!"],
+  ["politician", "Politician", "Run for political office!"],
+  ["athlete", "Pro Athlete", "Become a professional athlete!"],
+  ["hustler", "Street Hustler", "Hit the streets and get your hustle on!"],
+  ["timemachine", "Unlimited Time Machine", "Go back in time as much as you want!"],
+];
+SND.boost = new Audio("sounds/a16_sndBoost.wav");
+const LOOKS_BOOSTS = [
+  [
+    "A friend who is a plastic surgeon offers you a free calf implant procedure, telling you {he} doesn't know anyone who could use them as much as you.<br><br>You've been feeling insecure about your scrawny calves recently.",
+    "Let's do it!",
+    "No, maybe I'll try cycling",
+    "You accepted a plastic surgeon's offer for free calf implants.",
+  ],
+  [
+    "A celebrity makeup artist spots you at the mall and offers you a free makeover, saying you're a \"fixer-upper.\"<br><br>You've been avoiding mirrors lately.",
+    "Make me over!",
+    "No thanks, I like my face",
+    "You let a celebrity makeup artist give you a free makeover.",
+  ],
+  [
+    "Your dentist offers to whiten and straighten your teeth for free if you'll let {him} use your before and after photos in an ad.<br><br>You've been hiding your smile for months.",
+    "Smile for the camera!",
+    "No, I'll keep my teeth",
+    "You let your dentist fix your teeth in exchange for some before and after photos.",
+  ],
+  [
+    "A personal trainer at your gym says {he} can turn your body around in a month, free of charge, if you follow {his} plan.<br><br>You've been feeling out of shape.",
+    "Sign me up!",
+    "No, the couch is calling",
+    "You took a personal trainer up on a free month of workouts.",
+  ],
+  [
+    "A dermatologist friend offers you a free laser treatment for your skin, saying {he} has seen worse but not by much.<br><br>Your skin has been bothering you lately.",
+    "Zap away!",
+    "No, lasers scare me",
+    "You got a free laser skin treatment from a dermatologist friend.",
+  ],
+];
+/** Stat boosts you can buy; each one lists its own possible effects. */
+const STAT_BOOSTS = {
+  Looks: {
+    ico: "mkt/fire.png",
+    titles: ["Much sexier", "Glow up", "Looking good"],
+    list: LOOKS_BOOSTS,
+  },
+  Health: {
+    ico: "stat-emoji/heart-red.png",
+    titles: ["Feeling great", "Healthy as a horse", "New lease on life"],
+    list: [
+      [
+        "A friend tells you {his} rowing team needs a replacement for the week.<br><br>You've been looking for a way to tone up a bit.",
+        "Where's my paddle?",
+        "I prefer speedboats",
+        "You filled in on your friend's rowing team for the week.",
+      ],
+      [
+        "A nutritionist at the farmers market offers to plan your meals for a month, free of charge.<br><br>You've been eating nothing but junk food lately.",
+        "Feed me kale!",
+        "Pass the fries",
+        "You let a nutritionist plan your meals for a month.",
+      ],
+      [
+        "A neighbor invites you to join {his} morning running club.<br><br>You get winded walking up the stairs these days.",
+        "Lace up my sneakers!",
+        "I only run late",
+        "You joined your neighbor's morning running club.",
+      ],
+      [
+        "A yoga instructor offers you a free month of classes after seeing you hunched over your phone.<br><br>Your back has been killing you.",
+        "Namaste!",
+        "I'm not that flexible",
+        "You took a free month of yoga classes.",
+      ],
+    ],
+  },
+  Happiness: {
+    ico: "stat-emoji/face-xd.png",
+    titles: ["Good vibes", "Feeling better", "Turned that frown upside down"],
+    list: [
+      [
+        "A friend invites you to spend the afternoon cuddling puppies at an animal shelter.<br><br>You've been feeling down lately.",
+        "Bring on the puppies!",
+        "I'm more of a cat person",
+        "You spent the afternoon cuddling puppies at an animal shelter.",
+      ],
+      [
+        "Your coworker has a spare ticket to a stand-up comedy show tonight.<br><br>You haven't laughed in weeks.",
+        "Make me laugh!",
+        "I'd rather mope",
+        "You went to a stand-up comedy show and laughed until you cried.",
+      ],
+      [
+        "A spa offers you a free day of pampering as their millionth customer.<br><br>You've been so stressed out.",
+        "Treat yourself!",
+        "Spas are overrated",
+        "You spent a free day being pampered at a spa.",
+      ],
+    ],
+  },
+  Smarts: {
+    ico: "stat-emoji/brain.png",
+    titles: ["Big brain", "Smarty pants", "Knowledge is power"],
+    list: [
+      [
+        "A retired professor offers to tutor you for free in exchange for help with {his} garden.<br><br>You've been feeling a little slow lately.",
+        "Teach me everything!",
+        "I hate gardening",
+        "You traded garden work for tutoring from a retired professor.",
+      ],
+      [
+        "Your local library is offering a free speed-reading course.<br><br>You haven't finished a book in years.",
+        "Sign me up!",
+        "Books are boring",
+        "You took a free speed-reading course at the library.",
+      ],
+      [
+        "A chess club invites you to play with them every week.<br><br>You've been looking for a way to sharpen your mind.",
+        "Checkmate!",
+        "Chess is for nerds",
+        "You joined a weekly chess club.",
+      ],
+    ],
+  },
+};
+function statBoost(stat) {
+  state.boosts ||= {};
+  if (state.boosts[stat] === state.age || state.dead || !STAT_BOOSTS[stat]) {
+    return;
+  }
+  const boost = STAT_BOOSTS[stat];
+  const seen = ((state.boostSeen ||= {})[stat] ||= []);
+  let pool = boost.list.filter((item, i) => !seen.includes(i));
+  if (!pool.length) {
+    seen.length = 0;
+    pool = boost.list;
+  }
+  const n13b = any(pool);
+  seen.push(boost.list.indexOf(n13b));
+  const [s6b, r4b, i2b, l2b] = n13b;
+  const sex = chance(0.5) ? "m" : "f";
+  const fill = (makeText) =>
+    makeText
+      .replace(/\{he\}/g, sex === "m" ? "he" : "she")
+      .replace(/\{him\}/g, sex === "m" ? "him" : "her")
+      .replace(/\{his\}/g, sex === "m" ? "his" : "her");
+  const val = state.stats[stat];
+  play("boost");
+  jCard({
+    tag: "Boost",
+    iconSrc: boost.ico,
+    title: stat,
+    lead: `${fill(s6b)}<br><br>What will you do?`,
+    bars: [[`Your ${stat}`, val, val < 13 ? "#b3261e" : barCol(val)]],
+    choices: [
+      [
+        r4b,
+        () => {
+          state.boosts[stat] = state.age;
+          state.stats[stat] = clamp(val + rint(10, 25));
+          renderStats();
+          play("boost");
+          say(
+            fill(l2b)
+              .replace(/^You /, "I ")
+              .replace(/\byour\b/g, "my"),
+          );
+          notice(
+            any(boost.titles),
+            fill(l2b),
+            null,
+            true,
+            `<div class="ev-bars nb"><b>Old ${stat}</b><i><u style="width:${Math.max(val, 2)}%;background:${barCol(val)}"></u></i><b>New ${stat}</b><i><u style="width:${state.stats[stat]}%;background:${barCol(state.stats[stat])}"></u></i></div>`,
+          );
+        },
+      ],
+      [
+        i2b,
+        () => {
+          state.boosts[stat] = state.age;
+          renderStats();
+          say(`I passed on a chance to improve my ${stat.toLowerCase()}.`);
+        },
+      ],
+    ],
+  });
+}
+stats.addEventListener("click", (click) => {
+  const target = click.target.closest("[data-boost]");
+  if (target) {
+    statBoost(target.dataset.boost);
+  }
+});
+new MutationObserver(() => {
+  if (!screen.classList.contains("open") && screen.classList.contains("mkt")) {
+    screen.classList.remove("mkt");
+  }
+}).observe(screen, {
+  attributes: true,
+  attributeFilter: ["class"],
+});
+const mktOwned = () => {
+  try {
+    return JSON.parse(localStorage.getItem("bitlifepp-owned") || "[]");
+  } catch {
+    return [];
+  }
+};
