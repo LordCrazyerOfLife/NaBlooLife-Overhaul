@@ -9,8 +9,11 @@ let fails = 0; const ok = (c, m) => { console.log(c ? "ok" : "FAIL", m); if (!c)
 
 // the game's own save code, cut out of the source files so the test can't drift from them
 const menus = fs.readFileSync(path.join(root, "scripts/core/26-menus-and-saves.js"), "utf8");
-const a = menus.indexOf("const livesDb = () =>"), b = menus.indexOf("livesIndex = () =>");
-const gameDb = "const " + menus.slice(a + 6, b).replace(/,\s*$/, "").replace(/^livesDb/, "livesDb") + ";\nwindow.livesDb = livesDb; window.dbDo = dbDo;";   // livesDb + dbDo, exactly as the game defines them
+const a = menus.indexOf("const livesDb = () =>"), b = menus.indexOf("const livesIndex = () =>");
+// livesDb + dbDo, exactly as the game defines them: separate `const`s (readable rewrite) or one `const a = .., b = ..` chain
+const gameDb =
+  (b >= 0 ? menus.slice(a, b) : "const " + menus.slice(a + 6, menus.indexOf("livesIndex = () =>")).replace(/,\s*$/, "") + ";") +
+  "\nwindow.livesDb = livesDb; window.dbDo = dbDo;";   // livesDb + dbDo, exactly as the game defines them
 const auth = fs.readFileSync(path.join(root, "unsorted/auth.js"), "utf8");
 const ax = auth.indexOf("async function x(e, t)"), ay = auth.indexOf("const w = () => Object.keys(localStorage)");
 
