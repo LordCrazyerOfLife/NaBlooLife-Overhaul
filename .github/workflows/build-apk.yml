@@ -111,6 +111,7 @@ jobs:
 
       # public, permanent download link: releases/download/latest/<file> always points at the newest build
       - name: Publish to the "latest" release
+        if: github.ref == 'refs/heads/main'      # a test build from another branch never replaces the stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
