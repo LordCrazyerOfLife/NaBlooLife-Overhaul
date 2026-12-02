@@ -98,9 +98,15 @@
             let redrawTimer = 0;
             // [zoom-lock] The game is always laid out at one fixed size (DESIGN_WIDTH wide, at least
             // DESIGN_MIN_HEIGHT tall) and zoomed to fit the screen, so folded and unfolded show the same layout.
-            // A bigger DESIGN_WIDTH makes everything smaller.
-            const DESIGN_WIDTH = 480;
-            const DESIGN_MIN_HEIGHT = 780;
+            // A bigger DESIGN_WIDTH makes everything smaller. GAME SIZE: run setGameSize(1.1) in the dev console
+            // for 10% bigger (saved on this device), setGameSize(1) to go back to the default.
+            const sizeFactor = Math.max(0.5, Math.min(2, Number(localStorage.getItem("nbl-game-size")) || 1));
+            const DESIGN_WIDTH = Math.round(400 / sizeFactor);
+            const DESIGN_MIN_HEIGHT = Math.round(680 / sizeFactor);
+            window.setGameSize = (factor) => {
+              localStorage.setItem("nbl-game-size", String(factor));
+              location.reload();
+            };
             const fitScreen = () => {
               const vv = window.visualViewport;
               const screenW = vv ? vv.width : window.innerWidth;
