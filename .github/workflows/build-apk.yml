@@ -4,7 +4,7 @@ name: Build APK
 # Download it from the run's "Artifacts" section. It is signed with the permanent key held in repository secrets.
 on:
   push:
-    branches: [main]
+    branches: ["**"] # every branch gets a build: the launcher lets you pick which branch to install
     paths-ignore:
       - "**/*.md"
       - "unsorted/_art-src/**"
@@ -109,7 +109,7 @@ jobs:
           retention-days: 30
           compression-level: 0
 
-      # public, permanent download link: releases/download/latest/<file> always points at the newest build
+      # public, permanent download link: releases/download/latest/<file> always points at the newest build of main
       - name: Publish to the "latest" release
         if: github.ref == 'refs/heads/main'      # a test build from another branch never replaces the stable release
         env:
@@ -119,3 +119,17 @@ jobs:
             --title "Latest build" --notes "Newest automatic build of main." || true
           gh release upload latest dist/NaBlooLife.apk --clobber
           gh release edit latest --notes "Newest automatic build of main (commit ${GITHUB_SHA::7}, run ${{ github.run_number }})."
+
+      # every other branch: its own pre-release "branch-<name>", which the launcher's branch picker installs from
+      # (the name is lowercased and anything but a-z 0-9 . _ - becomes "-"; the launcher uses the same rule)
+      - name: Publish to the branch's own release
+        if: github.ref != 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SAFE=$(printf '%s' "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^-+//; s/-+$//')
+          TAG="branch-$SAFE"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
+            --title "Build of branch $GITHUB_REF_NAME" --notes "Automatic build of branch $GITHUB_REF_NAME." || true
+          gh release upload "$TAG" dist/NaBlooLife.apk --clobber
+          gh release edit "$TAG" --notes "Automatic build of branch $GITHUB_REF_NAME (commit ${GITHUB_SHA::7}, run ${{ github.run_number }})."
