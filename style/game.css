@@ -42,6 +42,13 @@
         position: relative;
         box-shadow: 0 0 24px rgba(0, 0, 0, 0.15);
       }
+      /* [mod] sideways / wide windows: never leave blank bars, even before the script adds the pc class */
+      @media (orientation: landscape) and (min-width: 600px) {
+        .phone {
+          max-width: none;
+          box-shadow: none;
+        }
+      }
       html.pc .phone {
         max-width: none;
         box-shadow: none;
