@@ -88,20 +88,27 @@
         {
           // [zoom] The original zoom is back: the game is designed for a screen 760px tall and zooms to the real
           // height (never below 100%, at most 160%). There is no fixed layout size: the game uses the full width
-          // of the screen. setGameSize(1.1) in the dev console makes it 10% bigger (saved on this device).
+          // of the screen. Narrow and wide screens each get their own size factor (see setGameSize below).
           document.documentElement.classList.add("pc");
           window.PCZ = 1;
           {
             const root = document.documentElement;
-            const sizeFactor = Math.max(0.5, Math.min(2, Number(localStorage.getItem("nbl-game-size")) || 1));
-            window.setGameSize = (factor) => {
-              localStorage.setItem("nbl-game-size", String(factor));
+            // Separate size for narrow screens (a folded phone, under 600px wide) and wide ones (unfolded, tablet).
+            // setGameSize(narrow, wide) in the dev console, e.g. setGameSize(1.5, 0.9); saved on this device.
+            const savedSize = (key, fallback) => Math.max(0.5, Math.min(2.5, Number(localStorage.getItem(key)) || fallback));
+            const NARROW_SIZE = savedSize("nbl-game-size-narrow", 1.35);
+            const WIDE_SIZE = savedSize("nbl-game-size-wide", 0.9);
+            window.setGameSize = (narrow, wide) => {
+              if (narrow) localStorage.setItem("nbl-game-size-narrow", String(narrow));
+              if (wide) localStorage.setItem("nbl-game-size-wide", String(wide));
               location.reload();
             };
             let redrawTimer = 0;
             const fitScreen = () => {
               // the page's real size, not visualViewport (that shrinks while the browser is pinch-zoomed)
               const screenH = window.innerHeight;
+              const screenW = document.documentElement.clientWidth || window.innerWidth;
+              const sizeFactor = screenW < 600 ? NARROW_SIZE : WIDE_SIZE;
               window.PCZ = +(Math.max(1, Math.min(1.6, screenH / 760)) * sizeFactor).toFixed(3);
               root.style.setProperty("--pcz", PCZ);
               root.style.setProperty("--app-h", Math.round(screenH) + "px");
