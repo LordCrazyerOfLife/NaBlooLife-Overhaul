@@ -43,17 +43,19 @@
         box-shadow: 0 0 24px rgba(0, 0, 0, 0.15);
       }
       /* [mod] sideways / wide windows: never leave blank bars, even before the script adds the pc class */
+      /* [no-zoom] window-size rule switched off
       @media (orientation: landscape) and (min-width: 600px) {
         .phone {
           max-width: none;
           box-shadow: none;
         }
       }
+      */
       html.pc .phone {
         max-width: none;
         box-shadow: none;
-        zoom: var(--pcz, 1);
-        height: calc(100vh / var(--pcz, 1));
+        /* [no-zoom] zoom: var(--pcz, 1); */
+        /* [no-zoom] height: calc(100vh / var(--pcz, 1)); */
       }
       html.pc .phone {
         --pccol: max(0px, calc(50% - 470px));
@@ -10904,12 +10906,15 @@
         --safe-top: env(safe-area-inset-top, 0px);
       }
       html:not(.pc) body > .phone {
-        margin-top: calc(var(--safe-top) / var(--ui-scale, 1)) !important;
-        height: calc((100vh - var(--safe-top)) / var(--ui-scale, 1)) !important;
+        /* [no-zoom] margin-top: calc(var(--safe-top) / var(--ui-scale, 1)) !important; */
+        /* [no-zoom] height: calc((100vh - var(--safe-top)) / var(--ui-scale, 1)) !important; */
+        margin-top: var(--safe-top) !important;
+        height: calc(100vh - var(--safe-top)) !important;
       }
       @supports (height: 100dvh) {
         html:not(.pc) body > .phone {
-          height: calc((100dvh - var(--safe-top)) / var(--ui-scale, 1)) !important;
+          /* [no-zoom] height: calc((100dvh - var(--safe-top)) / var(--ui-scale, 1)) !important; */
+          height: calc(100dvh - var(--safe-top)) !important;
         }
       }
       /* the UI-scale mod adds its own spacer bars inside the game: they would double the gap */

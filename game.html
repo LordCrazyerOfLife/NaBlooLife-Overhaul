@@ -86,37 +86,40 @@
         );
       try {
         {
-          /* [mod] wide windows (phone turned sideways, desktop) use the wide PC layout automatically and it follows
-             rotation / resizing live; PC mode is now forced on at all times. */
-          const e = document.documentElement,
-            forced = !0; /* PC mode is always on */
+          // [no-zoom] zoom and window-size scaling switched off. The PC layout stays on, at normal size.
+          document.documentElement.classList.add("pc");
           window.PCZ = 1;
-          const t = () => {
-            const on = forced || (innerWidth >= 600 && innerWidth > innerHeight * 1.15);
-            e.classList.toggle("pc", on);
-            window.PCZ = on ? +Math.max(1, Math.min(1.6, innerHeight / 760)).toFixed(3) : 1;
-            e.style.setProperty("--pcz", PCZ);
-          };
-          t(), addEventListener("resize", t), addEventListener("orientationchange", () => setTimeout(t, 150));
-          const n = Element.prototype.getBoundingClientRect;
-          Element.prototype.getBoundingClientRect = function () {
-            const e = n.call(this),
-              t = PCZ;
-            return 1 === t ? e : new DOMRect(e.x / t, e.y / t, e.width / t, e.height / t);
-          };
-          for (const e of [MouseEvent.prototype, window.Touch && Touch.prototype])
-            if (e)
-              for (const t of ["clientX", "clientY"]) {
-                const n = Object.getOwnPropertyDescriptor(e, t);
-                n &&
-                  n.get &&
-                  Object.defineProperty(e, t, {
-                    ...n,
-                    get() {
-                      return n.get.call(this) / PCZ;
-                    },
-                  });
-              }
+          // /* [mod] wide windows (phone turned sideways, desktop) use the wide PC layout automatically and it follows
+          // rotation / resizing live; PC mode is now forced on at all times. */
+          // const e = document.documentElement,
+          // forced = !0; /* PC mode is always on */
+          // window.PCZ = 1;
+          // const t = () => {
+          // const on = forced || (innerWidth >= 600 && innerWidth > innerHeight * 1.15);
+          // e.classList.toggle("pc", on);
+          // window.PCZ = on ? +Math.max(1, Math.min(1.6, innerHeight / 760)).toFixed(3) : 1;
+          // e.style.setProperty("--pcz", PCZ);
+          // };
+          // t(), addEventListener("resize", t), addEventListener("orientationchange", () => setTimeout(t, 150));
+          // const n = Element.prototype.getBoundingClientRect;
+          // Element.prototype.getBoundingClientRect = function () {
+          // const e = n.call(this),
+          // t = PCZ;
+          // return 1 === t ? e : new DOMRect(e.x / t, e.y / t, e.width / t, e.height / t);
+          // };
+          // for (const e of [MouseEvent.prototype, window.Touch && Touch.prototype])
+          // if (e)
+          // for (const t of ["clientX", "clientY"]) {
+          // const n = Object.getOwnPropertyDescriptor(e, t);
+          // n &&
+          // n.get &&
+          // Object.defineProperty(e, t, {
+          // ...n,
+          // get() {
+          // return n.get.call(this) / PCZ;
+          // },
+          // });
+          // }
         }
       } catch {}
     </script>

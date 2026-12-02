@@ -125,11 +125,11 @@
       d)
     ) {
       const e = ev.querySelector(".jcw");
-      (e.style.zoom = ""),
-        requestAnimationFrame(() => {
-          const t = ev.clientHeight / ev.scrollHeight;
-          t < 1 && (e.style.zoom = Math.max(0.55, t - 0.015).toFixed(3));
-        });
+      // [no-zoom] (e.style.zoom = ""),
+      // [no-zoom]   requestAnimationFrame(() => {
+      // [no-zoom]     const t = ev.clientHeight / ev.scrollHeight;
+      // [no-zoom]     t < 1 && (e.style.zoom = Math.max(0.55, t - 0.015).toFixed(3));
+      // [no-zoom]   });
     }
   }
   const S = (e, t, a) => notice(e, t, a || null, !0),

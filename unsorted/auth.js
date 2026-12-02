@@ -453,7 +453,7 @@
       const e = [t.querySelector(".ag-head"), r.firstElementChild, t.querySelector(".ag-links")];
       if (!e[1] || !t.clientHeight) return;
       e.forEach((e) => {
-        e.style.zoom = 1;
+        // [no-zoom] e.style.zoom = 1;
       }),
         (e[2].style.paddingBottom = "");
       const a = getComputedStyle(r),
@@ -469,7 +469,7 @@
         if (a <= i + 0.5 || o <= 0.4) break;
         (o = Math.max(0.4, (o * i) / a)),
           (t.classList.contains("ag-wide") ? e.slice(0, 2) : e).forEach((e) => {
-            e.style.zoom = o.toFixed(3);
+            // [no-zoom] e.style.zoom = o.toFixed(3);
           }),
           n && !t.classList.contains("ag-wide") && (e[2].style.paddingBottom = n / o + "px");
       }
