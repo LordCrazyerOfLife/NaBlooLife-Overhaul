@@ -121,31 +121,58 @@ que el usuario diga "es mio" no cuenta.
   const btn = (act, label, id = "") =>
     `<div class="row" data-cu="${act}"${id ? ` data-id="${esc(id)}"` : ""}><div class="t"><b>${label}</b></div></div>`;
 
+  // small shared styles for the editors (namespaced with .cu-)
+  function cuStyle() {
+    if (document.getElementById("cuCss")) return;
+    const st = document.createElement("style");
+    st.id = "cuCss";
+    st.textContent =
+      ".cu-person{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(128,128,128,.18)}" +
+      ".cu-av{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff}" +
+      ".cu-av.f{background:#e87aa6}.cu-av.m{background:#4a90e2}" +
+      ".cu-info{flex:1;min-width:0}.cu-info b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      ".cu-info span{display:block;font-size:13px;opacity:.65;margin-top:1px}" +
+      ".cu-acts{display:flex;gap:6px;flex:none}" +
+      ".cu-b{font:inherit;font-size:13px;font-weight:800;padding:7px 11px;border-radius:9px;border:0;background:#e6ecf5;color:#1d3a6b;cursor:pointer}" +
+      ".cu-b.go{background:#33b249;color:#fff}.cu-b.del{background:#fde8e8;color:#c0392b}" +
+      ".cu-form{padding:6px 14px 4px}" +
+      ".cu-form label{display:block;font-size:12px;font-weight:800;opacity:.7;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}" +
+      ".cu-form input,.cu-form select{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid #c9d3e0;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#111}" +
+      ".cu-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+      ".cu-save{display:block;width:calc(100% - 28px);margin:14px 14px 18px;padding:13px;border:0;border-radius:12px;background:#33b249;color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer}" +
+      ".cu-empty{padding:18px 14px;text-align:center;opacity:.6;font-size:14px}";
+    document.head.appendChild(st);
+  }
+
   function openPeople() {
+    cuStyle();
     const list = read(K_PEOPLE, []);
+    const roleName = (v) => ROLES.find((r) => r[0] === v)?.[1] || v;
+    const live = typeof state !== "undefined" && state && !state.dead;
     const roles = ROLES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
     const rows = list
-      .map(
-        (p) =>
-          `<div class="row sm"><div class="t"><b>${esc(p.first)} ${esc(p.last)} <em>(${esc(ROLES.find((r) => r[0] === p.role)?.[1] || p.role)}, ${p.age}, ${p.g === "f" ? "F" : "M"})</em></b></div></div>` +
-          (typeof state !== "undefined" && state && !state.dead && !(state.customIn || []).includes(p.id)
-            ? btn("add-person", "Add to my life", p.id)
-            : "") +
-          btn("del-person", "Delete", p.id),
-      )
+      .map((p) => {
+        const inLife = (typeof state !== "undefined" && state && state.customIn || []).includes(p.id);
+        return (
+          `<div class="cu-person"><div class="cu-av ${p.g === "m" ? "m" : "f"}">${esc((p.first || "?").charAt(0).toUpperCase())}</div>` +
+          `<div class="cu-info"><b>${esc(p.first)} ${esc(p.last)}</b><span>${esc(roleName(p.role))} · ${p.age} · ${p.g === "f" ? "Female" : "Male"}${inLife ? " · in your life" : ""}</span></div>` +
+          `<div class="cu-acts">${live && !inLife ? `<button class="cu-b go" data-cu="add-person" data-id="${esc(p.id)}">Add</button>` : ""}<button class="cu-b del" data-cu="del-person" data-id="${esc(p.id)}">Delete</button></div></div>`
+        );
+      })
       .join("");
     showScreen(
       "CUSTOM PEOPLE",
       () => openMainMenuSafe(),
       '<div class="sec">Your people</div>' +
-        (rows || '<div class="row dis"><div class="t"><b>Nobody yet</b><span>Create someone below</span></div></div>') +
+        (rows || '<div class="cu-empty">Nobody yet. Create someone below.</div>') +
         '<div class="sec">New person</div>' +
-        field("cu-first", "First name", 'maxlength="24"') +
-        field("cu-last", "Last name", 'maxlength="24"') +
-        `<div class="row sm" style="display:block;cursor:default"><b style="display:block;margin-bottom:4px">Gender</b><select id="cu-g" style="width:100%;padding:8px;font:inherit;font-size:16px"><option value="f">Female</option><option value="m">Male</option></select></div>` +
-        field("cu-age", "Age", 'type="number" min="0" max="99" value="25"') +
-        `<div class="row sm" style="display:block;cursor:default"><b style="display:block;margin-bottom:4px">Relation</b><select id="cu-role" style="width:100%;padding:8px;font:inherit;font-size:16px">${roles}</select></div>` +
-        btn("save-person", "Save person"),
+        '<div class="cu-form">' +
+        '<div class="cu-two"><div><label for="cu-first">First name</label><input id="cu-first" maxlength="24" autocomplete="off"></div>' +
+        '<div><label for="cu-last">Last name</label><input id="cu-last" maxlength="24" autocomplete="off"></div></div>' +
+        '<div class="cu-two"><div><label for="cu-g">Gender</label><select id="cu-g"><option value="f">Female</option><option value="m">Male</option></select></div>' +
+        '<div><label for="cu-age">Age</label><input id="cu-age" type="number" min="0" max="99" value="25" inputmode="numeric"></div></div>' +
+        `<label for="cu-role">Relation</label><select id="cu-role">${roles}</select></div>` +
+        '<button class="cu-save" data-cu="save-person">Save person</button>',
     );
   }
 
@@ -251,8 +278,12 @@ que el usuario diga "es mio" no cuenta.
       return openPeople();
     }
     if (a === "del-person") {
-      write(K_PEOPLE, read(K_PEOPLE, []).filter((p) => p.id !== id));
-      return openPeople();
+      const doDel = () => {
+        write(K_PEOPLE, read(K_PEOPLE, []).filter((p) => p.id !== id));
+        openPeople();
+      };
+      const p = read(K_PEOPLE, []).find((x) => x.id === id);
+      return typeof iosConfirm === "function" ? iosConfirm("Delete", `Delete ${p ? p.first : "this person"}?`, doDel) : doDel();
     }
     if (a === "add-person") {
       const p = read(K_PEOPLE, []).find((x) => x.id === id);
