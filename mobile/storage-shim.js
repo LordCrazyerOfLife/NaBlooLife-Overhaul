@@ -4,7 +4,8 @@
  * makes the game use it:
  *   - localStorage            -> one file per key       <folder>/config/<key>.json   (the value, exactly as the game wrote it)
  *   - IndexedDB "bitlifepp"   -> one file per record    <folder>/saves/<id>.json     (lives, graveyard snapshots, ...)
- * The folder is /storage/emulated/0/NaBlooLife when the app has "All files access", so the launcher (or you) can read and edit it.
+ * The folder is the app's own private one (no storage permission needed). The NaBlooLife Launcher can read and edit it through the
+ * game's NblProvider, but only after you allow it in a normal Android prompt.
  * On the web (no NBL) nothing here runs and the game uses the browser's own storage as before.
  *
  * Nothing is ever deleted from the old browser storage: the first run copies it into files, and only adds what is missing.
@@ -222,25 +223,6 @@
     databases: () => Promise.resolve([{ name: DB, version: 1 }]),
   };
   Object.defineProperty(window, "indexedDB", { value: factory, configurable: true });
-
-  // ---- 4. ask once for the shared folder -------------------------------------------------------------------------------
-  // Without "All files access" the files stay private to the app (everything still works, the launcher just can't see them).
-  const cap = window.Capacitor;
-  let asked = false;
-  const ask = () => {
-    if (asked) return;
-    try { if (N.hasSharedAccess() || files.getItem("nbl-ask-dismissed") === "1" || !cap || typeof cap.nativePromise !== "function") return; } catch (e) { return; }
-    asked = true;
-    const bar = document.createElement("div");
-    bar.style.cssText = "position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2147483000;background:#10172e;color:#fff;border:1px solid #2c3a66;border-radius:14px;padding:12px;font:14px system-ui,sans-serif;box-shadow:0 8px 30px #000a";
-    bar.innerHTML = '<div style="margin-bottom:10px;line-height:1.35">Let NaBlooLife keep its saves and settings in a shared folder, so the launcher can manage mods and saves?<br><span style="opacity:.7;font-size:12px">Folder: NaBlooLife on your phone. You can say no and everything still works.</span></div>';
-    const mk = (t, bg, fn) => { const b = document.createElement("button"); b.textContent = t; b.style.cssText = "border:0;border-radius:10px;padding:9px 14px;margin-right:8px;font:700 14px system-ui;color:#fff;background:" + bg; b.onclick = () => { bar.remove(); fn(); }; return b; };
-    bar.appendChild(mk("Allow", "#8a2be2", () => cap.nativePromise("NblStorage", "requestAccess", {}).catch(() => {})));
-    bar.appendChild(mk("Not now", "#2c3a66", () => {}));
-    bar.appendChild(mk("Don't ask again", "#2c3a66", () => files.setItem("nbl-ask-dismissed", "1")));
-    document.body.appendChild(bar);
-  };
-  window.addEventListener("load", () => setTimeout(ask, 2500));
 
   window.NblStorage = { encode, decode, toFile, fromFile, root: () => { try { return N.root(); } catch (e) { return ""; } } };
 })();

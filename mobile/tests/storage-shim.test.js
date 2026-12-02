@@ -113,13 +113,9 @@ const run = (w, code) => w.eval(code);
   const web = await boot({ noBridge: true });
   ok(web.w.eval("typeof NblStorage") === "undefined" && web.w.indexedDB === web.idb && web.w.localStorage.constructor.name === "Storage", "web build (no NBL): the shim does nothing");
 
-  // ---- the permission prompt
+  // ---- no permission prompt any more: the files are private and the launcher asks for access itself
   t = await boot(); t.w.dispatchEvent(new t.w.Event("load")); await wait(2700);
-  ok(/shared folder/.test(t.w.document.body.textContent) && [...t.w.document.querySelectorAll("button")].map((b) => b.textContent).join() === "Allow,Not now,Don't ask again", "prompt: asks once for the shared folder when the app doesn't have it");
-  [...t.w.document.querySelectorAll("button")][0].click(); await wait(10);
-  ok(t.N.calls.includes("NblStorage.requestAccess") && !t.w.document.body.textContent.includes("shared folder"), "prompt: Allow opens the permission screen");
-  t = await boot(); t.N.shared = true; t.w.dispatchEvent(new t.w.Event("load")); await wait(2700); ok(!t.w.document.body.textContent.includes("shared folder"), "prompt: not shown when the app already has access");
-  t = await boot(); t.w.dispatchEvent(new t.w.Event("load")); await wait(2700); [...t.w.document.querySelectorAll("button")][2].click(); ok(t.N.cfg.get("nbl-ask-dismissed") === "1", "prompt: 'Don't ask again' is remembered");
+  ok(t.w.document.querySelectorAll("button").length === 0, "no storage prompt is shown by the game");
 
   console.log(fails ? `\n${fails} FAILED` : "\nall passed"); process.exit(fails ? 1 : 0);
 })();

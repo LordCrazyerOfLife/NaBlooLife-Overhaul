@@ -15,13 +15,34 @@ src = os.path.join(here, "java", "com", "nabloolife", "overhaul")
 for f in os.listdir(src):
     shutil.copy(os.path.join(src, f), pkg)
 
-# 2. manifest: all files access (Android 11+), so the folder can be shared with the launcher
+# 2. manifest: no storage permission. The launcher reaches the files through NblProvider, guarded by PACKAGE.FILES,
+#    a permission you grant to it in a normal Android prompt.
 mp = os.path.join(main, "AndroidManifest.xml")
 m = open(mp, encoding="utf-8").read()
-if "MANAGE_EXTERNAL_STORAGE" not in m:
-    perm = '\n    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />\n'
+if "NblProvider" not in m:
+    perm = """
+    <permission
+        android:name="${applicationId}.FILES"
+        android:protectionLevel="dangerous"
+        android:label="@string/nbl_files_label"
+        android:description="@string/nbl_files_desc" />
+"""
+    prov = """
+        <provider
+            android:name=".NblProvider"
+            android:authorities="${applicationId}.nbl"
+            android:exported="true"
+            android:readPermission="${applicationId}.FILES"
+            android:writePermission="${applicationId}.FILES" />
+"""
     m = m.replace("<application", perm + "\n    <application", 1)
+    m = m.replace("</application>", prov + "    </application>", 1)
 open(mp, "w", encoding="utf-8").write(m)
+open(os.path.join(main, "res", "values", "nbl_strings.xml"), "w", encoding="utf-8").write(
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+    '    <string name="nbl_files_label">manage NaBlooLife saves and settings</string>\n'
+    '    <string name="nbl_files_desc">Lets an app (the NaBlooLife Launcher) read and change your NaBlooLife saves, mods and settings.</string>\n'
+    '</resources>\n')
 
 # 3. the shim: copied into the web files and loaded first in game.html's <head>
 www = os.path.join(mobile, "www")

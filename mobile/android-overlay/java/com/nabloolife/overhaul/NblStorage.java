@@ -31,7 +31,7 @@ public final class NblStorage {
     if (!readme.exists()) {
       try {
         write(readme, ("NaBlooLife keeps its data here.\n\n"
-            + "config/   one file per setting (mods that are on, content packs, options). The NaBlooLife Launcher edits these.\n"
+            + "config/   one file per setting (mods that are on, content packs, options). The NaBlooLife Launcher can edit these.\n"
             + "saves/    one file per saved life. Copy this folder to back everything up.\n\n"
             + "Edit files only while the game is closed.\n").getBytes(StandardCharsets.UTF_8));
       } catch (IOException ignored) {}
@@ -64,6 +64,16 @@ public final class NblStorage {
 
   private File cfg(String key) { return new File(new File(root, "config"), enc(key) + ".json"); }
   private File sav(String id) { return new File(new File(root, "saves"), enc(id) + ".json"); }
+
+  /** The file behind a setting ("config") or a save ("save"). */
+  public synchronized File fileFor(String kind, String name) { return "save".equals(kind) ? sav(name) : cfg(name); }
+
+  /** Replaces a file with a temporary file written elsewhere (used by the provider for streamed writes). */
+  public synchronized void replaceWith(String kind, String name, File tmp) throws IOException {
+    File f = fileFor(kind, name);
+    f.getParentFile().mkdirs();
+    if (!tmp.renameTo(f)) { f.delete(); if (!tmp.renameTo(f)) throw new IOException("could not replace " + f); }
+  }
 
   // ---- files -----------------------------------------------------------------------------------------------------------
   static byte[] read(File f) throws IOException {
