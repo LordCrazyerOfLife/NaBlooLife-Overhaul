@@ -4,7 +4,7 @@
     n = {
       ageDown: !0,
       bigText: !1,
-      pcMode: !1,
+      pcMode: !0,
       boosts: !0,
       npcAcc: !0,
       npcMasks: !0,

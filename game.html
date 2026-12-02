@@ -87,9 +87,9 @@
       try {
         {
           /* [mod] wide windows (phone turned sideways, desktop) use the wide PC layout automatically and it follows
-             rotation / resizing live; the pcMode setting still forces it on. */
+             rotation / resizing live; PC mode is now forced on at all times. */
           const e = document.documentElement,
-            forced = !!JSON.parse(localStorage.getItem("bitlifepp-settings") || "{}").pcMode;
+            forced = !0; /* PC mode is always on */
           window.PCZ = 1;
           const t = () => {
             const on = forced || (innerWidth >= 600 && innerWidth > innerHeight * 1.15);
