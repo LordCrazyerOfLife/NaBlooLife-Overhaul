@@ -88,27 +88,36 @@
         {
           // [zoom] The original zoom is back: the game is designed for a screen 760px tall and zooms to the real
           // height (never below 100%, at most 160%). There is no fixed layout size: the game uses the full width
-          // of the screen. Narrow and wide screens each get their own size factor (see setGameSize below).
+          // of the screen. The size also depends on the screen's shape (see sizeForShape below).
           document.documentElement.classList.add("pc");
           window.PCZ = 1;
           {
             const root = document.documentElement;
-            // Separate size for narrow screens (a folded phone, under 600px wide) and wide ones (unfolded, tablet).
-            // setGameSize(narrow, wide) in the dev console, e.g. setGameSize(1.5, 0.9); saved on this device.
+            // The size depends on the screen's shape (height / width): tall screens like a folded phone (about
+            // 2.3 : 1) get TALL_SIZE, square-ish screens like an unfolded Fold (1 : 1) get SQUARE_SIZE, and shapes
+            // in between get a size in between. setGameSize(tall, square) in the dev console, e.g.
+            // setGameSize(1.5, 0.9); saved on this device.
             const savedSize = (key, fallback) => Math.max(0.5, Math.min(2.5, Number(localStorage.getItem(key)) || fallback));
-            const NARROW_SIZE = savedSize("nbl-game-size-narrow", 1.35);
-            const WIDE_SIZE = savedSize("nbl-game-size-wide", 0.9);
-            window.setGameSize = (narrow, wide) => {
-              if (narrow) localStorage.setItem("nbl-game-size-narrow", String(narrow));
-              if (wide) localStorage.setItem("nbl-game-size-wide", String(wide));
+            const TALL_SIZE = savedSize("nbl-game-size-tall", 1.35);
+            const SQUARE_SIZE = savedSize("nbl-game-size-square", 0.9);
+            const TALL_RATIO = 2.3; // height / width of a tall phone screen
+            const SQUARE_RATIO = 1.0; // height / width of a square screen
+            window.setGameSize = (tall, square) => {
+              if (tall) localStorage.setItem("nbl-game-size-tall", String(tall));
+              if (square) localStorage.setItem("nbl-game-size-square", String(square));
               location.reload();
+            };
+            const sizeForShape = (width, height) => {
+              const ratio = height / Math.max(1, width);
+              const t = Math.max(0, Math.min(1, (ratio - SQUARE_RATIO) / (TALL_RATIO - SQUARE_RATIO)));
+              return SQUARE_SIZE + (TALL_SIZE - SQUARE_SIZE) * t;
             };
             let redrawTimer = 0;
             const fitScreen = () => {
               // the page's real size, not visualViewport (that shrinks while the browser is pinch-zoomed)
               const screenH = window.innerHeight;
               const screenW = document.documentElement.clientWidth || window.innerWidth;
-              const sizeFactor = screenW < 600 ? NARROW_SIZE : WIDE_SIZE;
+              const sizeFactor = sizeForShape(screenW, screenH);
               window.PCZ = +(Math.max(1, Math.min(1.6, screenH / 760)) * sizeFactor).toFixed(3);
               root.style.setProperty("--pcz", PCZ);
               root.style.setProperty("--app-h", Math.round(screenH) + "px");
