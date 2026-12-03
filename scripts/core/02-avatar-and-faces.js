@@ -915,6 +915,11 @@
         (ACC_BOX["helmet-camo"] = [11, 0, 240, 157]),
         ACCESSORIES.headwear.unshift({ id: "helmet-cartel", name: "Cartel Helmet" }),
         (ACC_BOX["helmet-cartel"] = [21, 0, 228, 146]);
+      // ski masks / balaclavas (acc/balaclava1..12.png, eye holes cut out so the eyes show through)
+      ["Black Ski Mask", "Camo Ski Mask", "White Ski Mask", "Monogram Ski Mask", "Swoosh Balaclava", "Spiderweb Balaclava", "Black Cotton Balaclava", "Red Ski Mask", "Flame Ski Mask", "Pony Ski Mask", "Beige Ski Mask", "Bandana Ski Mask"].forEach((n, i) => {
+        ACCESSORIES.headwear.push({ id: `balaclava${i + 1}`, name: n });
+      });
+      Object.assign(ACC_BOX, {"balaclava1": [23, 11, 226, 250], "balaclava2": [20, 12, 227, 250], "balaclava3": [23, 11, 223, 250], "balaclava4": [29, 12, 220, 250], "balaclava5": [28, 12, 222, 250], "balaclava6": [24, 11, 225, 250], "balaclava7": [26, 11, 224, 250], "balaclava8": [20, 11, 224, 250], "balaclava9": [25, 11, 221, 250], "balaclava10": [25, 11, 224, 250], "balaclava11": [24, 11, 221, 250], "balaclava12": [27, 11, 222, 250]});
       const landSoldier = () =>
           !(!mods.militaryExpanded || !state.job || ("Army" !== state.job.c && "Marines" !== state.job.c)),
         inMyUnit = (e) => {
@@ -1946,6 +1951,7 @@
       )
         for (const g in state.stats)
           null != PICK.stats[g] && (state.stats[g] = Math.max(0, Math.min(100, +PICK.stats[g])));
+      PICK && PICK.height && (state.bodyPick = +PICK.height),
       PICK && PICK.attrs && (state.attrs = { ...PICK.attrs }),
         PICK &&
           PICK.mind &&

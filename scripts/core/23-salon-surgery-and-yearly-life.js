@@ -1031,7 +1031,7 @@
         e && (e.onclick = () => openModHair(openAccessories));
       }
       const previewCache = {},
-        FREE_ACC = { headwear: (e) => /^cowboy\d+$/.test(e.id), eyewear: () => !1 },
+        FREE_ACC = { headwear: (e) => /^(cowboy|balaclava)\d+$/.test(e.id), eyewear: () => !1 },
         accUnlocked = (e, t) => mods.allAccessories || !FREE_ACC[e] || FREE_ACC[e](t);
       function accessoryPicker(e) {
         const [t, a, o, , n] = ACC_CATS[e],

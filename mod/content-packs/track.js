@@ -1,0 +1,1085 @@
+/* [mod] Track & Field Career for NaBlooLife (track.js).
+ *
+ * Occupation -> Special Careers -> Pro Athlete -> Track & Field.
+ * Pick up to three of 20 events (sprints, middle distance, distance, hurdles, jumps, throws, decathlon / heptathlon, marathon).
+ * High school (14-17, regionals / state / prep nationals) -> college (18-21, conference / NCAA) -> professional (Diamond League,
+ * National Championships or Olympic Trials, national team selection, World Championships in odd years, Olympic Games every 4 years).
+ * Marks come from a curve anchored on the world record, so the numbers are real: a 9.9 100m is elite, 9.58 is the record.
+ * Personal bests, season bests, national and world records (the world moves too), world rankings, medals, rivals, sponsors,
+ * a pro contract, 10 career ranks (High School Athlete ... Track & Field Legend), retirement and a Hall of Fame vote.
+ *
+ * Mirrors nfl.js / nba.js: state.track (JSON only), state.job.track = true while you are a pro, never blocks Age up.
+ * Data: track-data.js, events: track-events.js, drills: track-mini.js.  API: FL_TRACK.open(), .start(), .state(), .tick(), .ovr(), .api
+ */
+(() => {
+  "use strict";
+  if (window.FL_TRACK) return;
+
+  // ------------------------------------------------------------------ helpers
+  const rnd = Math.random;
+  const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const cl = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+  const ch = (p) => rnd() < p;
+  const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 0.58;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const ifx = () => (typeof window.inflFx === "function" ? window.inflFx() : 1);
+  const money = (n) => {
+    n = Math.round(n);
+    if (n >= 1e6) return (typeof cur === "function" ? cur() : "$") + (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    return typeof usd === "function" ? usd(n) : "$" + n.toLocaleString("en-US");
+  };
+  const chev = () => (typeof CHEV !== "undefined" ? CHEV : "");
+  const snd = (n) => { try { typeof play === "function" && play(n); } catch {} };
+  const warn = (w, e) => console.warn("[track] " + w, e);
+  const sayIt = (s) => { try { typeof say === "function" && say(s); } catch {} };
+  const render = () => { try { renderStats(); } catch {} };
+  const stat = (k, d) => { if (state.stats) state.stats[k] = cl((Number(state.stats[k]) || 0) + d); };
+  const addMoney = (n) => { state.money = Math.max(0, (Number(state.money) || 0) + n); render(); };
+  const yr = () => (Number(state.birthYear) || 2000) + (Number(state.age) || 0);
+  const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  const note = (title, text, cb) => notice(title, text, cb || null, true);
+  const ICON = "emoji/1f3c3.png";
+  const card = (o) => { try { jCard({ tag: "T&F", ...o }); } catch (e) { warn("card", e); } };
+  const DATA = () => window.FL_TRACK_DATA || { events: [], body: {}, peak: {}, ranks: [], miniBy: {}, brands: [], clubs: [], tier1: [] };
+  const MINI = () => window.FL_TRACK_MINI;
+  const EVT = (id) => DATA().events.find((e) => e.id === id);
+  const FIRST = ["Jalen", "Marcus", "Devin", "Tyrese", "Caleb", "Kofi", "Yusuf", "Mateo", "Hiro", "Lars", "Andre", "Tobias", "Amara", "Zoe", "Imani", "Sasha", "Keisha", "Nia", "Elena", "Mia", "Chloe", "Fatou", "Lina", "Aaliyah", "Noor", "Sofia", "Rina", "Tessa", "Jade", "Mara"];
+  const LAST = ["Walker", "Hayes", "Okafor", "Bolt", "Mwangi", "Kebede", "Rojas", "Tanaka", "Lindqvist", "Dubois", "Silva", "Novak", "Adeyemi", "Kipchoge", "Barnes", "Foster", "Grant", "Pierce", "Ibrahim", "Ferrari", "Nasser", "Mendes", "Kovacs", "Holloway", "Banks", "Strickland", "Gaines", "Ito", "Sato", "Park"];
+  const CC = () => (window.COUNTRIES ? Object.keys(window.COUNTRIES) : ["us", "jm", "ke", "et", "gb", "jp", "br", "fr", "de", "au"]);
+  const cName = (c) => (window.COUNTRIES && window.COUNTRIES[c] ? window.COUNTRIES[c][0] : String(c || "").toUpperCase());
+  const aiName = () => pick(FIRST) + " " + pick(LAST);
+
+  // ------------------------------------------------------------------ data model
+  const SK = [["spd", "Speed"], ["acc", "Start and reaction"], ["end", "Endurance"], ["pwr", "Explosive power"], ["tec", "Technique"], ["str", "Strength"], ["men", "Mental toughness"], ["dura", "Durability"]];
+  const SKN = Object.fromEntries(SK);
+  const gOf = (n) => (n && n.g) || (state.gender === "f" ? "w" : "m");
+  const evName = (e, g) => (g === "w" && e.wName ? e.wName : e.name);
+  const STAGE_L = { hs: "h", college: "c", pro: "p" };
+  const availEv = (n, e, stage) => (!e.only || e.only === gOf(n)) && e.stages.includes(STAGE_L[stage || n.stage] || "p") && (!e.minAge || state.age >= e.minAge);
+  const GROUPS = [["sprint", "Sprints"], ["mid", "Middle distance"], ["dist", "Distance"], ["hurdle", "Hurdles"], ["jump", "Jumps"], ["throw", "Throws"], ["multi", "Combined events"], ["road", "Road"]];
+  const INJ = [
+    ["a hamstring strain", 0.1, 0.25, 0, 9], ["shin splints", 0.15, 0.3, 0, 6], ["plantar fasciitis", 0.2, 0.4, 0, 4], ["an ankle sprain", 0.08, 0.2, 0, 7],
+    ["a knee problem", 0.3, 0.6, 1, 3], ["a back and hip strain", 0.2, 0.4, 0, 4], ["a stress fracture", 0.5, 0.85, 1, 2.5], ["a torn Achilles", 1, 1, 2, 0.8], ["a groin strain", 0.1, 0.25, 0, 5],
+  ];
+  const MEETS = {
+    hsReg: { n: "Regional meet", mean: 0.34, sd: 0.07, lvl: "hs" }, hsState: { n: "State Championships", mean: 0.42, sd: 0.08, lvl: "hs" },
+    hsNat: { n: "Prep Nationals", mean: 0.56, sd: 0.07, lvl: "hs" }, colConf: { n: "Conference Championships", mean: 0.5, sd: 0.08, lvl: "col" },
+    ncaaReg: { n: "NCAA Regionals", mean: 0.58, sd: 0.07, lvl: "col" }, ncaa: { n: "NCAA Championships", mean: 0.66, sd: 0.07, lvl: "col" },
+    dl: { n: "Diamond League", mean: 0.8, sd: 0.06, lvl: "pro" }, ct: { n: "Continental Tour", mean: 0.68, sd: 0.07, lvl: "pro" },
+    dlFinal: { n: "Diamond League Final", mean: 0.84, sd: 0.05, lvl: "pro" }, nat: { n: "National Championships", mean: 0.62, sd: 0.09, lvl: "pro" },
+    natT1: { n: "National Championships", mean: 0.76, sd: 0.07, lvl: "pro" }, wc: { n: "World Athletics Championships", mean: 0.87, sd: 0.05, lvl: "pro" },
+    oly: { n: "Olympic Games", mean: 0.89, sd: 0.05, lvl: "pro" },
+  };
+  const PRIZE = {
+    dl: [10000, 6000, 3500, 2500, 2000, 1500, 1200, 1000], dlFinal: [30000, 15000, 10000, 6000, 5000, 4000, 3000, 2000],
+    nat: [10000, 5000, 3000, 2000, 1500, 1000, 800, 600], wc: [70000, 35000, 22000, 16000, 11000, 7000, 5000, 4000], oly: [100000, 50000, 30000, 20000, 15000, 10000, 8000, 6000],
+  };
+  const LEGENDS = { sprint: ["Usain Bolt", "100m / 200m", "9.58 / 19.19"], mid: ["David Rudisha", "800m", "1:40.91"], dist: ["Joshua Cheptegei", "5000m / 10,000m", "12:35 / 26:11"], hurdle: ["Karsten Warholm", "400m hurdles", "45.94"], jump: ["Mondo Duplantis", "Pole vault", "6.30 m"], throw: ["Ryan Crouser", "Shot put", "23.56 m"], multi: ["Kevin Mayer", "Decathlon", "9,126 pts"], road: ["Kelvin Kiptum", "Marathon", "2:00:35"] };
+
+  // ------------------------------------------------------------------ calendar
+  const calendar = (year) => {
+    const oly = year >= 1896 && year % 4 === 0 && ![1916, 1940, 1944].includes(year);
+    return { oly, wc: !oly && year >= 1983 && year % 2 === 1, dl: year >= 2010 };
+  };
+
+  // ------------------------------------------------------------------ state
+  const norm = (n) => {
+    if (!Array.isArray(n.events) || !n.events.length) n.events = [n.main || "100"];
+    if (!n.main) n.main = n.events[0];
+    if (!n.sk || typeof n.sk !== "object") n.sk = {};
+    SK.forEach(([k]) => { if (!(Number(n.sk[k]) > 0)) n.sk[k] = 35; });
+    ["seasons", "awards", "history", "sponsors", "past", "rivals"].forEach((k) => { if (!Array.isArray(n[k])) n[k] = []; });
+    ["pbs", "sb", "wr", "nr", "rank", "exp", "cool", "ach"].forEach((k) => { if (!n[k] || typeof n[k] !== "object") n[k] = {}; });
+    if (!n.medals || typeof n.medals !== "object") n.medals = {};
+    ["hs", "ncaa", "nat", "wc", "oly", "dl"].forEach((k) => { if (!n.medals[k]) n.medals[k] = { g: 0, s: 0, b: 0 }; });
+    if (n.fit == null) n.fit = 70;
+    if (n.trust == null) n.trust = 55;
+    if (n.fame == null) n.fame = 6;
+    if (n.hype == null) n.hype = 0;
+    if (n.pot == null) n.pot = 70;
+    if (!(n.proYears > 0)) n.proYears = 0;
+    return n;
+  };
+  const N = () => {
+    if (!state.track || typeof state.track !== "object") state.track = {};
+    const n = state.track;
+    if (n.active == null) n.active = false;
+    if (n.retired == null) n.retired = false;
+    return norm(n);
+  };
+  const on = () => !!(state.track && state.track.active && !state.track.retired);
+  const bodyOf = () => { const b = state.body; return b && b.ready && b.hp ? { h: b.hp, w: b.wp } : null; };
+
+  // ------------------------------------------------------------------ marks: a curve anchored on the world record
+  const PW = { time: 1.6, dist: 1.4, pts: 1.3 };
+  function coef(e, g) {
+    const wr = e.wr[g], hs = e.hs[g], k = Math.pow(0.7, PW[e.kind]);
+    return e.kind === "time" ? (hs / wr - 1) / k : (1 - hs / wr) / k;
+  }
+  // s = 0.30 is the average high school athlete, 0.80 elite, 1.00 equals the base world record
+  function markFromS(e, g, s) {
+    s = cl(s, 0, 1.1);
+    const d = Math.max(0, 1 - s), over = Math.max(0, s - 1), c = coef(e, g), wr = e.wr[g];
+    if (e.kind === "time") return wr * (1 + c * Math.pow(d, PW.time)) * (1 - over * 0.012);
+    return wr * (1 - c * Math.pow(d, PW[e.kind])) * (1 + over * 0.012);
+  }
+  const better = (e, a, b) => (e.kind === "time" ? a < b : a > b);
+  function fmtMark(e, v) {
+    if (v == null || !isFinite(v)) return "-";
+    if (e.kind === "pts") return Math.round(v).toLocaleString("en-US") + " pts";
+    if (e.kind === "dist") return v.toFixed(2) + " m";
+    if (v < 60) return v.toFixed(2);
+    if (v < 3600) { const m = Math.floor(v / 60), s = v - m * 60; return m + ":" + (s < 10 ? "0" : "") + s.toFixed(2); }
+    const h = Math.floor(v / 3600), m = Math.floor((v - h * 3600) / 60), s = Math.round(v - h * 3600 - m * 60);
+    return h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function bodyEdge(n, e) {
+    const b = bodyOf();
+    if (!b) return 0;
+    const t = DATA().body[e.group] || { bmi: 22, h: 180 };
+    const bmi = b.w / Math.pow(b.h / 100, 2);
+    return Math.round(cl(3 - Math.min(Math.abs(bmi - t.bmi) * 1.3, 9) - Math.min(Math.abs(b.h - t.h) * 0.12, 4), -10, 3));
+  }
+  // learning penalty for an event you have barely trained
+  const learn = (n, e) => { const x = (n.exp[e.id] || 0); const hard = e.group === "jump" || e.group === "throw" || e.group === "hurdle" || e.group === "multi"; return Math.max(0, (hard ? 8 : 4) - x * (hard ? 4 : 2)); };
+  function evScore(n, e) {
+    let s = 0, t = 0;
+    Object.keys(e.w).forEach((k) => { s += (Number(n.sk[k]) || 0) * e.w[k]; t += e.w[k]; });
+    return cl(s / t + bodyEdge(n, e) - learn(n, e), 5, 100) / 100;
+  }
+  const mainEv = (n) => EVT(n.main) || DATA().events[0];
+  const ovr = (n) => Math.round(evScore(n, mainEv(n)) * 100);
+  const nrOf = (n, e) => {
+    if (!n.nr[e.id]) {
+      const t1 = DATA().tier1.includes(state.country);
+      const f = (t1 ? 0.012 + rnd() * 0.01 : 0.04 + rnd() * 0.03);
+      const g = gOf(n);
+      n.nr[e.id] = { mark: e.kind === "time" ? e.wr[g] * (1 + f) : e.wr[g] * (1 - f * 1.3), who: "A national great" };
+    }
+    return n.nr[e.id];
+  };
+  const wrOf = (n, e) => {
+    if (!n.wr[e.id]) n.wr[e.id] = { mark: e.wr[gOf(n)], who: "The world record holder", y: 0 };
+    return n.wr[e.id];
+  };
+  // rank among the competitive field at this level
+  function rankOf(s, level) {
+    const pool = level === "hs" ? 1500 : level === "col" ? 800 : 5000;
+    return Math.max(1, Math.round(pool * Math.pow(cl((1 - s) / 0.8, 0, 2), 2.6)));
+  }
+
+  // ------------------------------------------------------------------ job, contract
+  const LEVEL = (n) => (n.stage === "hs" ? "hs" : n.stage === "college" ? "col" : "pro");
+  function syncJob(n) {
+    if (!n.active || n.stage !== "pro" || !n.contract) return;
+    state.job = { t: "Professional Athlete", c: "Track & Field", emp: n.contract.club, pay: Math.round(n.contract.sal), icon: ICON, track: true, athlete: true, perf: cl(30 + ovr(n) * 0.65, 10, 99), yrs: n.contract.yrs };
+    render();
+  }
+  const clearJob = () => { if (state.job && state.job.track) state.job = null; render(); };
+  function chain(steps) {
+    const list = steps.filter(Boolean);
+    const next = () => { const s = list.shift(); if (s) { try { s(next); } catch (e) { warn("step", e); next(); } } };
+    next();
+  }
+  const info = (title, lead, rows, icon) => (next) => card({ iconSrc: icon || ICON, title, lead, rows: rows || [], ok: next });
+  const hooks = { onRetire: [], onSeasonEnd: [], onStart: [] };
+  const fireHook = (name, ...a) => (hooks[name] || []).forEach((fn) => { try { fn(...a); } catch (e) { warn("hook " + name, e); } });
+  const addHL = (n, h) => { n.history.push({ y: yr(), ...h }); if (n.history.length > 80) n.history.shift(); };
+
+  // ------------------------------------------------------------------ races
+  function mkField(n, e, meet, count) {
+    const field = [];
+    const t1 = DATA().tier1.includes(state.country);
+    let mean = meet.mean, sd = meet.sd;
+    if (meet === MEETS.nat && t1) { mean = MEETS.natT1.mean; sd = MEETS.natT1.sd; }
+    for (let i = 0; i < (count || 7); i++) field.push({ name: aiName(), cc: meet.lvl === "pro" && meet !== MEETS.nat && meet !== MEETS.natT1 ? pick(CC()) : state.country, s: cl(mean + gauss() * sd * 0.8, 0.05, 1.0) });
+    field.sort((a, b) => b.s - a.s);
+    if (field.length) field[0].s = cl(Math.max(field[0].s, mean + 1.9 * sd), 0.05, 1.0);
+    // a rival of yours shows up if they run this event
+    const rv = n.rivals.find((r) => r.ev === e.id);
+    if (rv && ch(0.75) && field.length) { field[field.length - 1] = { name: rv.name, cc: rv.cc, s: cl(rv.s + gauss() * 0.01, 0.05, 1.02), rival: rv }; }
+    return field;
+  }
+  // you in a race. grade: 0-100 from the minigame (50 = neutral)
+  function resolve(n, e, meet, grade, inj) {
+    const g = gOf(n);
+    const field = mkField(n, e, meet, 7);
+    const dura = n.sk.dura;
+    const form = gauss() * (0.022 - n.sk.men * 0.00016) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0006 - (inj || 0) * 0.05;
+    const me = { name: "YOU", cc: state.country, s: evScore(n, e) + form, you: true };
+    const all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + gauss() * 0.008) }));
+    all.sort((a, b) => (better(e, a.mark, b.mark) ? -1 : 1));
+    const place = all.findIndex((a) => a.you) + 1;
+    const mine = all[place - 1];
+    const rv = all.find((a) => a.rival);
+    if (rv) { const r = rv.rival; if (!r.h2h) r.h2h = [0, 0]; if (mine.mark === rv.mark) {} else if (all.indexOf(mine) < all.indexOf(rv)) r.h2h[0]++; else r.h2h[1]++; }
+    return { place, mark: mine.mark, s: mine.s, all, win: place === 1, podium: place <= 3 };
+  }
+  const resRows = (e, r) => r.all.slice(0, 8).map((a, i) => [`${i + 1}. ${a.you ? "YOU" : a.name} (${String(a.cc).toUpperCase()})`, fmtMark(e, a.mark)]);
+  function recordPb(n, e, mark, meetName) {
+    const old = n.pbs[e.id];
+    const isPb = !old || better(e, mark, old.mark);
+    if (isPb) n.pbs[e.id] = { mark, y: yr(), where: meetName };
+    if (!n.sb[e.id] || better(e, mark, n.sb[e.id])) n.sb[e.id] = mark;
+    return isPb && !!old;
+  }
+  // checks national and world records for a mark that is legal (a pro meet or championship)
+  function checkRecords(n, e, mark, meetName, steps) {
+    if (n.stage !== "pro") return;
+    const g = gOf(n);
+    const wr = wrOf(n, e), nr = nrOf(n, e);
+    const nm = evName(e, g);
+    if (better(e, mark, wr.mark)) {
+      n.wr[e.id] = { mark, who: "You", y: yr() };
+      n.ach.wr = true;
+      n.wrCount = (n.wrCount || 0) + 1;
+      n.fame = cl(n.fame + 25);
+      n.hype += 15;
+      stat("Happiness", 15);
+      addHL(n, { type: "wr", text: `World record in the ${nm}: ${fmtMark(e, mark)}` });
+      sayIt(`I broke the ${nm} world record: ${fmtMark(e, mark)}.`);
+      steps.push(info("WORLD RECORD", `${fmtMark(e, mark)} in the ${nm} at the ${meetName}. The stadium comes apart. Nobody has ever done this.`, [["Event", nm], ["New world record", fmtMark(e, mark)], ["Old record", fmtMark(e, wr.mark)]], "emoji/1f3c6.png"));
+    } else if (better(e, mark, nr.mark)) {
+      n.nr[e.id] = { mark, who: "You" };
+      n.fame = cl(n.fame + 6);
+      addHL(n, { type: "nr", text: `National record in the ${nm}: ${fmtMark(e, mark)}` });
+      sayIt(`I broke the national record in the ${nm}.`);
+      steps.push(info("National record", `${fmtMark(e, mark)} in the ${nm}. A national record that stood for years falls.`, [["New", fmtMark(e, mark)], ["Old", fmtMark(e, nr.mark)]], ICON));
+    }
+  }
+  // interactive final for the main event, auto for the rest
+  function playMain(n, e, meet, label, cb, hard) {
+    const mini = DATA().miniBy[e.group] || "sprint";
+    card({
+      iconSrc: ICON, title: label, lead: `${evName(e, gOf(n))}. ${hard ? "This is the one that matters. " : ""}Take your mark.`,
+      rows: [["Event", evName(e, gOf(n))], ["Your PB", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]],
+      choices: [["Race it", () => {
+        const run = (g) => cb(g);
+        MINI().play(mini, { ovr: ovr(n), title: label, hard: !!hard, reps: 1, ev: e.id }, run);
+      }], ["Let the sim decide", () => cb(null)]],
+    });
+  }
+  function medalAdd(n, level, place) { const m = n.medals[level]; if (place === 1) m.g++; else if (place === 2) m.s++; else if (place === 3) m.b++; }
+  const medalWord = (p) => (p === 1 ? "gold" : p === 2 ? "silver" : "bronze");
+  function prizeFor(key, place) { const t = PRIZE[key]; return t && place >= 1 && place <= t.length ? Math.round(t[place - 1] * ifx()) : 0; }
+
+  // ------------------------------------------------------------------ start
+  function startCareer() {
+    const n = N();
+    if (n.active && !n.retired) return openTrack();
+    if (state.prison) return note("Track & Field", "You cannot start from prison.");
+    if (state.age < 14) return note("Track & Field", "You need to be 14 or older to join a team.");
+    if (state.age > 30) return note("Track & Field", "It is too late to start a track career.");
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Pro Athlete")) return;
+    if (state.job && state.job.athlete && !state.job.track) return note("Track & Field", "You are already a pro athlete.");
+    if ((state.nba && state.nba.active && !state.nba.retired) || (state.nfl && state.nfl.active && !state.nfl.retired)) return note("Track & Field", "You are already building another sports career. One sport at a time.");
+    const g = state.gender === "f" ? "w" : "m";
+    const stage = state.age <= 17 ? "hs" : state.age <= 21 ? "college" : "pro";
+    const groups = GROUPS.filter(([k]) => DATA().events.some((e) => e.group === k && (!e.only || e.only === g) && availEv({ g }, e, stage)));
+    card({
+      iconSrc: ICON, title: "Track & Field",
+      lead: `Choose your discipline. You can run up to three events and change them later, but the event you start in becomes your main one. ${bodyOf() ? `At ${bodyOf().h} cm and ${bodyOf().w} kg your body shapes what suits you.` : ""}`,
+      choices: [...groups.map(([k, nm]) => [nm, () => pickEvent(k, g, stage)]), ["Not now", () => {}]],
+    });
+  }
+  function pickEvent(group, g, stage) {
+    const evs = DATA().events.filter((e) => e.group === group && (!e.only || e.only === g) && availEv({ g }, e, stage));
+    card({ iconSrc: ICON, title: "Pick your event", lead: "This is your main event.", choices: [...evs.map((e) => [evName(e, g), () => begin(e.id, g)]), ["Back", startCareer]] });
+  }
+  function begin(evId, g) {
+    const old = state.track && state.track.retired ? state.track.legacy : null;
+    const past = state.track && Array.isArray(state.track.past) ? state.track.past.slice() : [];
+    if (state.track && state.track.retired && state.track.seasons && state.track.seasons.length) past.push({ y: old ? old.y : yr(), ev: state.track.main, seasons: state.track.seasons.length, how: old ? old.how : "retired" });
+    g = g || (state.gender === "f" ? "w" : "m");
+    const stage = state.age <= 17 ? "hs" : state.age <= 21 ? "college" : "pro";
+    state.track = { active: true, retired: false, g, stage, main: evId, events: [evId], sk: {}, pbs: {}, sb: {}, wr: {}, nr: {}, rank: {}, exp: {}, cool: {}, ach: {}, seasons: [], awards: [], history: [], sponsors: [], past, rivals: [], medals: {}, trust: 55, fame: 6, hype: 0, inj: null, trainLeft: 4, intLeft: 2, last: state.age - 1, proYears: 0 };
+    const n = state.track;
+    norm(n);
+    const hl = (Number(state.stats && state.stats.Health) || 55) / 100;
+    const sm = (Number(state.stats && state.stats.Smarts) || 50) / 100;
+    const e = EVT(evId);
+    const base = 22 + (state.age - 14) * 3 + hl * 8 + ri(0, 6);
+    n.pot = cl(Math.round(42 + Math.pow(rnd(), 3.2) * 55 + sm * 5 + gauss() * 2), 45, 99);
+    SK.forEach(([k]) => {
+      let v = base + gauss() * 4;
+      if ((e.w[k] || 0) >= 1.2) v += ri(3, 10);
+      else if (!e.w[k]) v -= ri(0, 4);
+      n.sk[k] = cl(Math.round(v), 15, 85);
+    });
+    n.sk.dura = cl(Math.round(48 + hl * 26 + ri(-8, 8)), 25, 90);
+    n.sk.men = cl(ri(35, 62), 20, 90);
+    n.fit = cl(55 + hl * 35);
+    n.exp[evId] = 2;
+    if (stage === "college") { n.collegeYr = Math.max(1, state.age - 17); }
+    sayIt(`I started a track and field career in the ${evName(e, g)}.`);
+    snd("achievement");
+    fireHook("onStart", n);
+    if (stage === "college") return collegeOffers(() => openTrack());
+    if (stage === "pro") return firstPro(n, () => openTrack());
+    card({ iconSrc: ICON, title: "Making the team", lead: `You make the high school track team in the ${evName(e, g)}. Run well and the college coaches will find you.`, ok: () => openTrack() });
+  }
+
+  // ------------------------------------------------------------------ college and pro entry
+  const COLLEGES = ["Oregon", "Texas A&M", "Florida", "LSU", "Arkansas", "Stanford", "USC", "Georgia", "Kentucky", "Auburn", "Houston", "Virginia Tech", "Michigan", "Ohio State", "Washington", "BYU", "Arizona State", "Villanova", "Penn State", "Iowa State", "Texas Tech", "Alabama", "Tennessee", "Indiana", "Baylor", "Notre Dame"];
+  const presOf = (c) => { const i = COLLEGES.indexOf(c); return i < 0 ? 28 : Math.round(95 - i * 2.4); };
+  function collegeOffers(next) {
+    const n = N();
+    const appeal = ovr(n) + n.hype * 0.4 + n.fame * 0.2;
+    const count = appeal < 40 ? 1 : appeal < 52 ? 2 : appeal < 66 ? 3 : appeal < 80 ? 4 : 5;
+    const ceil = Math.min(99, 22 + (appeal - 28) * 1.5);
+    let pool = COLLEGES.filter((c) => presOf(c) <= ceil && presOf(c) >= ceil - 42);
+    if (pool.length < count) pool = COLLEGES.filter((c) => presOf(c) <= ceil + 12);
+    let opts = pool.sort(() => rnd() - 0.5).slice(0, count).map((c) => ({ c, pres: presOf(c) }));
+    if (appeal < 34 || !opts.length) opts = [{ c: "Metro Community College", pres: 25 }];
+    opts.sort((x, y) => y.pres - x.pres);
+    card({
+      iconSrc: ICON, title: "Scholarship offers",
+      lead: appeal >= 80 ? "Every top program wants you." : appeal >= 60 ? "Several programs have you on their board." : appeal >= 40 ? "A couple of coaches have called." : "Few coaches know your name yet.",
+      rows: [["Your pull", String(Math.round(appeal))], ["Offers", String(opts.length)]],
+      choices: opts.map((o) => [`${o.c} (prestige ${o.pres})`, () => {
+        n.school = o.c; n.pres = o.pres; n.stage = "college"; n.collegeYr = n.collegeYr || 1; n.trust = 55; n.ach.college = true;
+        sayIt(`I signed a track scholarship with ${o.c}.`);
+        next();
+      }]),
+    });
+  }
+  function proContract(n) {
+    const e = mainEv(n);
+    const r = rankOf(evScore(n, e), "pro");
+    const sal = r <= 10 ? 400000 : r <= 50 ? 150000 : r <= 200 ? 60000 : r <= 800 ? 25000 : 9000;
+    const club = pick(DATA().clubs);
+    n.contract = { club, sal: Math.round(sal * ifx()), yrs: ri(2, 4), kind: "Professional contract" };
+    n.stage = "pro";
+    n.ach.pro = true;
+    syncJob(n);
+    return n.contract;
+  }
+  function firstPro(n, cb) {
+    const c = proContract(n);
+    sayIt(`I turned professional with the ${c.club}.`);
+    card({ iconSrc: ICON, title: "Turning professional", lead: `The ${c.club} sign you to a ${c.yrs}-year deal. From now on there is prize money, appearance fees and the real stage.`, rows: [["Club", c.club], ["Salary", money(c.sal) + "/yr"]], ok: cb });
+  }
+
+  // ------------------------------------------------------------------ yearly growth, injuries
+  function growth(n) {
+    const a = state.age;
+    const e = mainEv(n);
+    const [p0, p1] = DATA().peak[e.group] || [24, 30];
+    const o = ovr(n);
+    let g;
+    if (a < p0) g = (n.pot - o) * 0.2 + rnd() * 1.5;
+    else if (a <= p1) g = (n.pot - o) * 0.05 + gauss() * 0.6;
+    else g = -(0.8 + rnd() * 1.6) - (a - p1) * 0.15;
+    if (n.fit < 40) g -= 1;
+    const used = {};
+    n.events.forEach((id) => Object.keys(EVT(id).w).forEach((k) => (used[k] = 1)));
+    SK.forEach(([k]) => {
+      if (k === "dura") return;
+      if (!used[k]) return;
+      let d = g + gauss() * 0.7;
+      if (a > p1 && (k === "spd" || k === "acc" || k === "pwr")) d -= 0.8;
+      if (a > p1 && (k === "end" || k === "men" || k === "tec")) d += 0.5;
+      if (k === "men" && a < 32) d += 0.4;
+      n.sk[k] = cl(Math.round((n.sk[k] || 35) + d), 15, 99);
+    });
+    n.sk.dura = cl(Math.round(n.sk.dura + (a > p1 ? -1.2 : 0.2) + gauss() * 0.4), 15, 99);
+    n.events.forEach((id) => (n.exp[id] = (n.exp[id] || 0) + 1));
+  }
+  function injuryRoll(n) {
+    let frac = 0;
+    if (n.inj) { frac = Math.min(1, n.inj.carry); n.inj.carry -= 1; if (n.inj.carry <= 0.01) n.inj = null; }
+    const e = mainEv(n);
+    const p = cl(0.32 + (60 - n.sk.dura) / 230 + (e.group === "dist" || e.group === "road" ? 0.06 : 0) + (state.age > 32 ? 0.08 : 0), 0.1, 0.7);
+    let got = null;
+    if (!n.inj && frac === 0 && ch(p)) {
+      const i = pick(INJ.flatMap((x) => Array(Math.round(x[4] * 2)).fill(x)));
+      const f = i[1] + rnd() * (i[2] - i[1]);
+      frac = Math.min(1, f);
+      n.fit = cl(n.fit - 10);
+      if (f > 1) n.inj = { name: i[0], carry: f - 1 };
+      if (i[3] >= 2) ["spd", "pwr", "dura"].forEach((k) => (n.sk[k] = cl(n.sk[k] - ri(1, 3), 15, 99)));
+      got = { name: i[0], frac, sev: i[3] };
+    }
+    return { frac, got };
+  }
+  function injuryStep(n, ij, steps) {
+    if (!ij.got) return;
+    steps.push((next) => card({ iconSrc: "emoji/1f3e5.png", title: "Injury", lead: `You pick up ${ij.got.name}. ${ij.frac >= 0.9 ? "It is a season-ending injury and the rehab will be long." : ij.frac >= 0.5 ? "You will miss most of the season." : "You will miss some training and a couple of meets."}`, rows: [["Injury", ij.got.name], ["Season lost", Math.round(ij.frac * 100) + "%"]], ok: next }));
+  }
+
+  // ------------------------------------------------------------------ the yearly tick
+  const evPool = (n, stage) => {
+    n.age = state.age; n.evName = evName(mainEv(n), gOf(n));
+    return (window.FL_TRACK_EV || []).filter((e) => e.st.includes(stage) && (!e.gate || e.gate(n)) && !(n.cool[e.id] && n.cool[e.id] > yr()));
+  };
+  function tick() {
+    if (!on() || state.dead) return hofCheck();
+    const n = N();
+    if (n.last === state.age) return;
+    n.last = state.age;
+    n.trainLeft = 4; n.intLeft = 2;
+    n.sb = {};
+    const steps = [];
+    if (n.stage === "hs" && state.age >= 18) { n.collegeYr = 1; steps.push((next) => collegeOffers(next)); chain(steps); return; }
+    growth(n);
+    n.fit = cl(n.fit + 8 + ((Number(state.stats && state.stats.Health) || 50) - 50) / 6);
+    n.hype = Math.max(0, n.hype - 3);
+    n.seasons.push({ y: yr(), age: state.age, stage: n.stage, ev: n.main, ovr: ovr(n) });
+    if (n.stage === "hs") hsSeason(n, steps);
+    else if (n.stage === "college") collegeSeason(n, steps);
+    else proSeason(n, steps);
+    steps.push((next) => { fireHook("onSeasonEnd", n); next(); });
+    chain(steps);
+  }
+  // runs every event you have in one meet, the main one interactive when asked
+  function runMeet(n, meetKey, label, steps, o) {
+    o = o || {};
+    const meet = MEETS[meetKey];
+    const g = gOf(n);
+    const evs = n.events.map(EVT).filter((e) => availEv(n, e));
+    const results = {};
+    const doEvents = (done) => {
+      const list = evs.slice();
+      const one = () => {
+        const e = list.shift();
+        if (!e) return done();
+        const interactive = o.interactive && e.id === n.main && o.frac < 0.6;
+        const fin = (grade) => {
+          const r = resolve(n, e, meet, grade, o.frac);
+          r.e = e; r.meet = meet;
+          results[e.id] = r;
+          if (o.frac >= 0.85) { r.dns = true; }
+          one();
+        };
+        if (interactive) playMain(n, e, meet, label, fin, o.hard); else fin(null);
+      };
+      one();
+    };
+    steps.push((next) => doEvents(() => {
+      const rows = [];
+      let lead = "";
+      evs.forEach((e) => {
+        const r = results[e.id];
+        if (!r) return;
+        if (o.frac >= 0.85) { rows.push([evName(e, g), "DNS (injured)"]); return; }
+        const isPb = recordPb(n, e, r.mark, label);
+        if (e.id === n.main) {
+          lead = `${ord(r.place)} in the ${evName(e, g)}${r.win ? " (win)" : ""}: ${fmtMark(e, r.mark)}${isPb ? ", a personal best" : ""}.`;
+          r.all.slice(0, 5).forEach((a, i) => rows.push([`${i + 1}. ${a.you ? "YOU" : a.name} (${String(a.cc).toUpperCase()})`, fmtMark(e, a.mark)]));
+          if (r.place > 5) rows.push([`${r.place}. YOU`, fmtMark(e, r.mark)]);
+        } else rows.push([`${evName(e, g)}: ${ord(r.place)}`, fmtMark(e, r.mark) + (isPb ? " PB" : "")]);
+      });
+      if (o.after) o.after(results);
+      const sub = [];
+      evs.forEach((e) => { const r = results[e.id]; if (r && !r.dns) checkRecords(n, e, r.mark, label, sub); });
+      chain([(nx) => card({ iconSrc: o.icon || ICON, title: label, lead: o.frac >= 0.85 ? "You cannot compete this season because of injury." : lead, rows, ok: nx }), ...sub, () => next()]);
+    }));
+    return results;
+  }
+
+  // ------------------------------------------------------------------ high school
+  function hsSeason(n, steps) {
+    const ij = injuryRoll(n);
+    const g = gOf(n);
+    const e = mainEv(n);
+    const res = {};
+    runMeet(n, "hsReg", `${yr()} · Regional meet`, steps, { frac: ij.frac, icon: ICON });
+    runMeet(n, "hsState", `${yr()} · State Championships`, steps, { frac: ij.frac, interactive: true, hard: true, after: (r) => {
+      const rm = r[n.main];
+      if (!rm || rm.dns) return;
+      if (rm.place <= 3) medalAdd(n, "hs", rm.place);
+      if (rm.win) { n.awards.push({ y: yr(), a: `State champion · ${evName(e, g)}`, k: "state" }); n.fame = cl(n.fame + 8); n.hype += 8; stat("Happiness", 6); n.ach.hsTitle = true; addHL(n, { type: "title", text: `State champion in the ${evName(e, g)}` }); sayIt(`I won the state title in the ${evName(e, g)}.`); }
+      else if (rm.place <= 3) n.awards.push({ y: yr(), a: `All-State · ${evName(e, g)}`, k: "allstate" });
+      n.stateWin = rm.win;
+    } });
+    steps.push((next) => {
+      if (n.stateWin || ovr(n) >= 58) {
+        const pre = [];
+        runMeet(n, "hsNat", `${yr()} · Prep Nationals`, pre, { frac: ij.frac, interactive: true, after: (r) => {
+          const rm = r[n.main];
+          if (!rm || rm.dns) return;
+          if (rm.place <= 3) medalAdd(n, "hs", rm.place);
+          if (rm.place <= 8) { n.awards.push({ y: yr(), a: `Prep All-American · ${evName(e, g)}`, k: "prepaa" }); n.hype += 10; }
+          if (rm.win) { n.awards.push({ y: yr(), a: "National Prep Athlete of the Year", k: "prepaoy" }); n.fame = cl(n.fame + 10); n.hype += 12; }
+        } });
+        chain([...pre, () => next()]);
+      } else next();
+    });
+    n.stateWin = false;
+    n.fame = cl(n.fame + (ovr(n) - 38) / 10);
+    n.hype += Math.max(0, (ovr(n) - 45) / 3);
+    n.trust = cl(n.trust + ri(-3, 5));
+    steps.push((next) => {
+      const s = evScore(n, e);
+      const r = rankOf(s, "hs");
+      n.rank[e.id] = { r, lvl: "hs" };
+      card({ iconSrc: ICON, title: `${yr()} · Season wrap`, lead: `You finish the season ranked ${ord(r)} nationally in the ${evName(e, g)} among high schoolers.`, rows: [["Season best", fmtMark(e, n.sb[e.id])], ["Personal best", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]], ok: next });
+    });
+    injuryStep(n, ij, steps);
+    eventsStep(n, steps, "hs");
+    ensureRivals(n);
+    if (state.age >= 17) steps.push((next) => { n.collegeYr = 1; collegeOffers(next); });
+  }
+
+  // ------------------------------------------------------------------ college
+  function collegeSeason(n, steps) {
+    const e = mainEv(n), g = gOf(n);
+    if (n.skipSeason) {
+      n.skipSeason = false;
+      steps.push(info(`${yr()} · ${n.school}`, "Redshirt year. You train with the group, add strength and do not compete.", [["Eligibility", "Preserved"]], ICON));
+      n.pot = Math.min(99, n.pot + 2);
+      eventsStep(n, steps, "college");
+      return;
+    }
+    const ij = injuryRoll(n);
+    runMeet(n, "colConf", `${yr()} · Conference Championships`, steps, { frac: ij.frac, after: (r) => { const rm = r[n.main]; if (rm && rm.win && !rm.dns) { n.awards.push({ y: yr(), a: `Conference champion · ${evName(e, g)}`, k: "conf" }); n.fame = cl(n.fame + 4); } } });
+    steps.push((next) => {
+      const s = evScore(n, e);
+      const rk = rankOf(s, "col");
+      if (ij.frac >= 0.85 || rk > 70) {
+        n.ncaaIn = false;
+        return card({ iconSrc: ICON, title: "NCAA qualification", lead: ij.frac >= 0.85 ? "You are hurt and cannot go to the NCAA Championships." : `You are ranked ${ord(rk)} nationally. Only the top 70 in the country qualify for the NCAA Championships.`, ok: next });
+      }
+      n.ncaaIn = true;
+      const pre = [];
+      runMeet(n, "ncaa", `${yr()} · NCAA Championships`, pre, { frac: ij.frac, interactive: true, hard: true, after: (r) => {
+        const rm = r[n.main];
+        if (!rm || rm.dns) return;
+        if (rm.place <= 3) medalAdd(n, "ncaa", rm.place);
+        if (rm.place <= 8) { n.awards.push({ y: yr(), a: `NCAA All-American · ${evName(e, g)}`, k: "aa" }); n.hype += 12; }
+        if (rm.win) { n.awards.push({ y: yr(), a: `NCAA champion · ${evName(e, g)}`, k: "ncaa" }); n.ach.ncaaChamp = true; n.fame = cl(n.fame + 12); n.hype += 15; stat("Happiness", 8); addHL(n, { type: "title", text: `NCAA champion in the ${evName(e, g)}` }); sayIt(`I won the NCAA title in the ${evName(e, g)}.`); if (ch(0.5)) n.awards.push({ y: yr(), a: "Collegiate Athlete of the Year", k: "caoy" }); }
+      } });
+      pre.push(relayStep(n, "ncaa", `${yr()} NCAA Championships`, "ncaa", ij.frac));
+      chain([...pre, () => next()]);
+    });
+    n.fame = cl(n.fame + (ovr(n) - 42) / 8);
+    n.hype += Math.max(0, (ovr(n) - 50) / 3);
+    injuryStep(n, ij, steps);
+    eventsStep(n, steps, "college");
+    ensureRivals(n);
+    steps.push((next) => {
+      const yrc = n.collegeYr;
+      n.collegeYr++;
+      const r = rankOf(evScore(n, e), "pro");
+      n.rank[e.id] = { r, lvl: "pro" };
+      const go = () => firstPro(n, next);
+      if (yrc >= 4) return go();
+      if (yrc >= 3 && r <= 250) return card({ iconSrc: ICON, title: "Turn pro?", lead: `You are ranked about ${ord(r)} in the world. A shoe company and a pro club want you now instead of a final year of college.`, rows: [["World rank (est.)", String(r)], ["Overall", String(ovr(n))]], choices: [["Turn pro", go], ["Finish college", next]] });
+      next();
+    });
+  }
+
+  // ------------------------------------------------------------------ pro season
+  function proSeason(n, steps) {
+    const e = mainEv(n), g = gOf(n);
+    const cal = calendar(yr());
+    n.proYears++;
+    const ij = injuryRoll(n);
+    // the world moves too
+    DATA().events.forEach((x) => { if (ch(0.04)) { const w = wrOf(n, x); const d = x.kind === "time" ? 1 - (0.001 + rnd() * 0.002) : 1 + (0.001 + rnd() * 0.002); if (w.who !== "You") n.wr[x.id] = { mark: w.mark * d, who: "An elite rival", y: yr() }; } });
+    // Diamond League (or Grand Prix) and fees: auto sim, one summary card
+    steps.push((next) => {
+      const s0 = evScore(n, e);
+      const rk0 = rankOf(s0, "pro");
+      const dlIn = rk0 <= 150;
+      const meet = dlIn ? MEETS.dl : MEETS.ct;
+      const lines = [];
+      let pts = 0, prize = 0;
+      const recSteps = [];
+      const nm = dlIn ? (cal.dl ? "Diamond League" : "Grand Prix") : "Continental Tour";
+      if (ij.frac < 0.85) {
+        for (let i = 0; i < 3; i++) {
+          const r = resolve(n, e, meet, null, ij.frac);
+          recordPb(n, e, r.mark, nm);
+          const p = r.place <= 8 ? 9 - r.place : 0;
+          pts += p;
+          prize += prizeFor("dl", r.place);
+          if (r.win && dlIn) { n.medals.dl.g++; }
+          lines.push([`Meet ${i + 1}`, `${ord(r.place)} · ${fmtMark(e, r.mark)}`]);
+          checkRecords(n, e, r.mark, nm, recSteps);
+        }
+      }
+      const fee = dlIn ? Math.round(Math.max(0, n.fame - 30) * 600 * ifx() * 3) : 0;
+      n.dlPoints = pts;
+      if (prize + fee > 0) addMoney(prize + fee);
+      card({ iconSrc: ICON, title: `${yr()} · ${nm}`, lead: ij.frac >= 0.85 ? `Injured: you cannot race the ${nm} this year.` : dlIn ? `Three meets on the circuit. You score ${pts} points.` : `You are not on the main circuit yet. Three Continental Tour meets for ${pts} points.`, rows: [...lines, ["Prize money", money(prize)], ["Appearance fees", money(fee)]], ok: () => chain([...recSteps, () => next()]) });
+    });
+    // National Championships / Olympic Trials
+    const natLabel = cal.oly ? `${yr()} · Olympic Trials` : `${yr()} · National Championships`;
+    const natRes = {};
+    steps.push((next) => {
+      const sub = [];
+      runMeet(n, "nat", natLabel, sub, { frac: ij.frac, interactive: true, hard: true, icon: ICON, after: (r) => {
+        Object.assign(natRes, r);
+        const rm = r[n.main];
+        if (!rm || rm.dns) return;
+        const pz = prizeFor("nat", rm.place); if (pz) addMoney(pz);
+        if (rm.place <= 3) medalAdd(n, "nat", rm.place);
+        if (rm.win) { n.awards.push({ y: yr(), a: `${cal.oly ? "Olympic Trials" : "National"} champion · ${evName(e, g)}`, k: "natchamp" }); n.ach.natChamp = true; n.fame = cl(n.fame + 8); n.hype += 8; addHL(n, { type: "title", text: `National champion in the ${evName(e, g)}` }); sayIt(`I won the national title in the ${evName(e, g)}.`); }
+      } });
+      chain([...sub, () => next()]);
+    });
+    // national team selection and the big one
+    steps.push((next) => {
+      const big = cal.oly ? "oly" : cal.wc ? "wc" : null;
+      if (!big) return next();
+      const rm = natRes[n.main];
+      const sel = ij.frac < 0.6 && rm && rm.place <= 3 && (evScore(n, e) >= 0.72 || rankOf(evScore(n, e), "pro") <= 120);
+      const label = big === "oly" ? `${yr()} Olympic Games` : `${yr()} World Championships`;
+      if (!sel) {
+        const pool = relayFor(n) && ij.frac < 0.6 && rankOf(evScore(n, e), "pro") <= 220 && ch(0.6);
+        const lead = ij.frac >= 0.6 ? "Injury keeps you off the national team this year." : rm && rm.place <= 3 ? "You finish in the top three, but you do not have the qualifying standard." : "You miss the top three. The team goes without you.";
+        if (pool) return card({ iconSrc: ICON, title: "Relay pool", lead: lead + " But the relay coach names you to the relay pool.", ok: () => { n.ach[big === "oly" ? "olympian" : "worldTeam"] = true; chain([relayStep(n, big, label, big, ij.frac), () => next()]); } });
+        return card({ iconSrc: ICON, title: "National team", lead, ok: next });
+      }
+      n.ach[big === "oly" ? "olympian" : "worldTeam"] = true;
+      card({ iconSrc: ICON, title: "National team selection", lead: `You are on the team for the ${label}. Heats, semifinals and the final are on three different days.`, ok: () => {
+        const sub = [];
+        runMeet(n, big, label, sub, { frac: ij.frac, interactive: true, hard: true, icon: "emoji/1f3c6.png", after: (r) => {
+          const rr = r[n.main];
+          if (!rr || rr.dns) return;
+          const pz = prizeFor(big, rr.place); if (pz) addMoney(pz);
+          if (rr.place <= 3) { medalAdd(n, big, rr.place); n.fame = cl(n.fame + (big === "oly" ? 20 : 14) - (rr.place - 1) * 3); n.hype += 10; n.sponsorBump = true; }
+          if (rr.place <= 8 && big === "oly") n.fame = cl(n.fame + 4);
+          if (big === "oly" && rr.place <= 3) { n.ach.olyMedal = true; addHL(n, { type: "medal", text: `Olympic ${medalWord(rr.place)} in the ${evName(e, g)}` }); sayIt(`I won Olympic ${medalWord(rr.place)} in the ${evName(e, g)}.`); n.awards.push({ y: yr(), a: `Olympic ${medalWord(rr.place)} · ${evName(e, g)}`, k: "oly" + rr.place }); }
+          if (big === "wc" && rr.win) { n.ach.worldChamp = true; addHL(n, { type: "title", text: `World champion in the ${evName(e, g)}` }); sayIt(`I became world champion in the ${evName(e, g)}.`); n.awards.push({ y: yr(), a: `World champion · ${evName(e, g)}`, k: "wc1" }); }
+          else if (big === "wc" && rr.place <= 3) n.awards.push({ y: yr(), a: `World Championships ${medalWord(rr.place)} · ${evName(e, g)}`, k: "wc" + rr.place });
+        } });
+        sub.push(relayStep(n, big, label, big, ij.frac));
+        chain([...sub, () => next()]);
+      } });
+    });
+    // Diamond League final
+    steps.push((next) => {
+      const cal2 = calendar(yr());
+      if (!cal2.dl || (n.dlPoints || 0) < 14 || ij.frac >= 0.6) return next();
+      const sub = [];
+      runMeet(n, "dlFinal", `${yr()} · Diamond League Final`, sub, { frac: ij.frac, after: (r) => {
+        const rm = r[n.main];
+        if (!rm || rm.dns) return;
+        const pz = prizeFor("dlFinal", rm.place); if (pz) addMoney(pz);
+        if (rm.win) { n.awards.push({ y: yr(), a: `Diamond League champion · ${evName(e, g)}`, k: "dlchamp" }); n.medals.dl.g++; n.fame = cl(n.fame + 8); }
+      } });
+      chain([...sub, () => next()]);
+    });
+    // season wrap: rankings, awards, money
+    steps.push((next) => {
+      const sc = evScore(n, e);
+      const rk = rankOf(sc, "pro");
+      n.rank[e.id] = { r: rk, lvl: "pro" };
+      n.events.forEach((id) => { const x = EVT(id); if (id !== e.id) n.rank[id] = { r: rankOf(evScore(n, x), "pro"), lvl: "pro" }; });
+      const aoy = (n.ach.worldChamp || n.ach.olyMedal) && rk <= 3 && ch(0.35) && n.awards.length && (n.awards[n.awards.length - 1].y === yr());
+      if (aoy) { n.awards.push({ y: yr(), a: "World Athlete of the Year", k: "waoy" }); sayIt("I was named World Athlete of the Year."); n.fame = cl(n.fame + 8); }
+      n.fame = cl(n.fame + (ovr(n) - 55) / 12);
+      n.trust = cl(n.trust + ri(-3, 4));
+      const rowsPb = [["Season best", n.sb[e.id] != null ? fmtMark(e, n.sb[e.id]) : "-"], ["Personal best", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["World rank", "#" + rk], ["World record", fmtMark(e, wrOf(n, e).mark)]];
+      let pay = 0;
+      n.sponsors.forEach((sp) => { pay += sp.pay; sp.yrs--; });
+      n.sponsors = n.sponsors.filter((sp) => sp.yrs > 0);
+      if (pay) addMoney(Math.round(pay * ifx()));
+      if (n.contract) { n.contract.yrs--; }
+      card({ iconSrc: ICON, title: `${yr()} · Season wrap`, lead: `You finish the year ranked #${rk} in the world in the ${evName(e, g)}.${aoy ? " You are named World Athlete of the Year." : ""}${pay ? ` Sponsors paid you ${money(pay * ifx())}.` : ""}`, rows: rowsPb, ok: next });
+    });
+    injuryStep(n, ij, steps);
+    steps.push((next) => contractStep(n, next));
+    steps.push((next) => sponsorStep(n, next));
+    eventsStep(n, steps, "pro");
+    ensureRivals(n);
+    steps.push((next) => rivalStep(n, next));
+    steps.push((next) => {
+      if (n.retired || !n.active) return;
+      const [, p1] = DATA().peak[e.group] || [24, 30];
+      const over = state.age - p1;
+      if ((ovr(n) < 38 && state.age >= 26 && n.proYears >= 3) || (over >= 3 && ch(0.15 + 0.1 * (over - 3))) || state.age >= 46) return retireCard(n, true);
+      next();
+    });
+  }
+
+  // ------------------------------------------------------------------ relays (4x100 and 4x400)
+  const EVX = (id) => EVT(id) || (DATA().relays || []).find((r) => r.id === id);
+  const relayFor = (n) => {
+    const R = DATA().relays || [];
+    const sp = n.events.includes("100") || n.events.includes("200"), lp = n.events.includes("400") || n.events.includes("400H");
+    if (n.main === "100" || n.main === "200") return R[0];
+    if (n.main === "400" || n.main === "400H") return R[1];
+    return sp ? R[0] : lp ? R[1] : null;
+  };
+  // you run a leg with three teammates from your country; the baton can drop, and the anchor leg is yours to play
+  function relayStep(n, meetKey, label, medalKey, frac) {
+    return (next) => {
+      const r = relayFor(n);
+      if (!r || (frac || 0) >= 0.6) return next();
+      const g = gOf(n), meet = MEETS[meetKey], t1 = DATA().tier1.includes(state.country);
+      const leg = EVT(r.leg);
+      const run = (grade) => {
+        const mate = cl(meet.mean - (t1 ? 0.02 : 0.1) + gauss() * 0.02, 0.2, 0.98);
+        const mine = (evScore(n, leg) + mate * 3) / 4 + ((grade == null ? 50 : grade) - 50) * 0.0004 + gauss() * 0.012;
+        const drop = ch(cl(0.1 - n.sk.tec * 0.0008, 0.02, 0.1));
+        const teams = [];
+        for (let i = 0; i < 7; i++) teams.push({ cc: pick(CC()), s: cl(meet.mean + 0.02 + gauss() * meet.sd * 0.8, 0.2, 1.0), dq: ch(0.06) });
+        const all = [...teams, { cc: state.country, s: mine, you: true, dq: drop }].map((a) => ({ ...a, mark: a.dq ? Infinity : markFromS(r, g, a.s + gauss() * 0.006) }));
+        all.sort((a, b) => (a.dq ? 1 : 0) - (b.dq ? 1 : 0) || a.mark - b.mark);
+        const place = all.findIndex((a) => a.you) + 1;
+        const me = all[place - 1];
+        const rows = all.slice(0, 5).map((a, i) => [`${i + 1}. ${a.you ? "YOUR TEAM" : "Team"} (${String(a.cc).toUpperCase()})`, a.dq ? "DQ" : fmtMark(r, a.mark)]);
+        if (place > 5) rows.push([`${place}. YOUR TEAM`, me.dq ? "DQ" : fmtMark(r, me.mark)]);
+        let lead;
+        if (me.dq) lead = "The baton drops on the last exchange. Your team is disqualified.";
+        else {
+          recordPb(n, r, me.mark, label);
+          lead = `${ord(place)} in the ${r.name}: ${fmtMark(r, me.mark)}.`;
+          if (place <= 3) {
+            medalAdd(n, medalKey, place);
+            n.awards.push({ y: yr(), a: `${medalKey === "oly" ? "Olympic" : medalKey === "wc" ? "World Championships" : "NCAA"} ${medalWord(place)} · ${r.name}`, k: medalKey + "r" + place });
+            n.fame = cl(n.fame + (medalKey === "oly" ? 8 : medalKey === "wc" ? 6 : 3));
+            if (medalKey === "oly") n.ach.olyMedal = true;
+            if (medalKey === "wc" && place === 1) n.ach.worldChamp = true;
+            addHL(n, { type: "medal", text: `${medalWord(place)} medal in the ${r.name}` });
+            sayIt(`I won ${medalWord(place)} with the ${r.name} team.`);
+            const pz = Math.round(prizeFor(medalKey, place) * 0.5);
+            if (pz) addMoney(pz);
+          }
+        }
+        card({ iconSrc: "emoji/1f3c3.png", title: `${label} · ${r.name}`, lead, rows, ok: next });
+      };
+      card({
+        iconSrc: ICON, title: `${r.name}`, lead: `Your country sends a relay team to the ${label}. You run a leg and the baton exchanges have to be perfect.`,
+        choices: [["Run the anchor leg", () => MINI().play("sprint", { ovr: ovr(n), title: `${r.name} anchor`, hard: true, reps: 1, ev: r.leg }, run)], ["Let the sim decide", () => run(null)]],
+      });
+    };
+  }
+
+  // ------------------------------------------------------------------ contract and sponsors
+  function contractStep(n, next) {
+    if (!n.contract || n.contract.yrs > 0) { syncJob(n); return next(); }
+    const e = mainEv(n);
+    const rk = rankOf(evScore(n, e), "pro");
+    if (rk > 2500 && n.proYears >= 4) return card({ iconSrc: ICON, title: "No contract", lead: "Your club does not renew you. You can still race for prize money, but the paychecks stop.", ok: () => { n.contract = null; clearJob(); next(); } });
+    const old = n.contract;
+    const c = proContract(n);
+    note("Contract", `${c.club} offer a new ${c.yrs}-year deal: ${money(c.sal)} a year.`, next);
+  }
+  function sponsorStep(n, next) {
+    const e = mainEv(n);
+    const rk = rankOf(evScore(n, e), "pro");
+    if (n.sponsors.length >= 3 || rk > 600 || n.fame < 18 || !ch(n.sponsorBump ? 0.9 : 0.4)) { n.sponsorBump = false; return next(); }
+    n.sponsorBump = false;
+    const used = n.sponsors.map((s) => s.brand);
+    const brand = pick(DATA().brands.filter((b) => !used.includes(b)));
+    if (!brand) return next();
+    const pay = Math.round((20000 + n.fame * 2500 + Math.max(0, 300 - rk) * 1200) * (rk <= 5 ? 3 : rk <= 25 ? 1.8 : 1));
+    const yrs = ri(2, 4);
+    card({
+      iconSrc: ICON, title: "Sponsorship offer",
+      lead: `${brand} want to put your name on their kit: ${money(pay * ifx())} a year for ${yrs} years.`,
+      rows: [["World rank", "#" + rk], ["Fame", Math.round(n.fame) + "%"]],
+      choices: [["Sign", () => { n.sponsors.push({ brand, pay, yrs }); sayIt(`I signed a sponsorship with ${brand}.`); next(); }], ["Decline", next]],
+    });
+  }
+
+  // ------------------------------------------------------------------ rivals
+  function ensureRivals(n) {
+    const e = mainEv(n);
+    if (n.rivals.length >= 2 && n.rivals.every((r) => r.ev === e.id)) {
+      // rivals grow along with you, but with their own luck
+      n.rivals.forEach((r) => { r.s = cl(r.s + (evScore(n, e) - r.s) * 0.35 + gauss() * 0.012, 0.15, 1.0); });
+      return;
+    }
+    n.rivals = [];
+    for (let i = 0; i < 2; i++) n.rivals.push({ name: aiName(), cc: i ? pick(CC()) : state.country, ev: e.id, s: cl(evScore(n, e) + (rnd() - 0.4) * 0.06, 0.15, 1.0), h2h: [0, 0] });
+  }
+  function rivalStep(n, next) {
+    const r = n.rivals[0];
+    if (!r || !r.h2h || r.h2h[0] + r.h2h[1] < 3 || n.cool.rival > yr()) return next();
+    n.cool.rival = yr() + 2;
+    const lead = r.h2h[0] >= r.h2h[1] ? `You lead ${r.name} ${r.h2h[0]}-${r.h2h[1]} in their races. The press builds it as a rivalry.` : `${r.name} leads the head-to-head ${r.h2h[1]}-${r.h2h[0]}. The press says you cannot beat them when it matters.`;
+    card({
+      iconSrc: ICON, title: "The rivalry", lead,
+      choices: [["Embrace it", () => { n.fame = cl(n.fame + 5); n.hype += 4; note("Rivalry", "The next meet sells out because of you two.", next); }], ["Keep it respectful", () => { addSk(n, "men", 1); n.trust = cl(n.trust + 2); note("Rivalry", "You shake hands after every race. People respect it.", next); }]],
+    });
+  }
+  const addSk = (n, k, d) => { n.sk[k] = cl(Math.round((Number(n.sk[k]) || 35) + d), 15, 99); };
+
+  // ------------------------------------------------------------------ events
+  function fxApply(n, fx) {
+    if (!fx) return;
+    if (fx.s) Object.keys(fx.s).forEach((k) => addSk(n, k, fx.s[k]));
+    if (fx.sk) SK.forEach(([k]) => { if (k !== "dura") addSk(n, k, fx.sk); });
+    if (fx.pot) n.pot = cl(n.pot + fx.pot, 40, 99);
+    if (fx.fame) n.fame = cl(n.fame + fx.fame);
+    if (fx.trust) n.trust = cl(n.trust + fx.trust);
+    if (fx.hype) n.hype = Math.max(0, n.hype + fx.hype);
+    if (fx.hap) stat("Happiness", fx.hap);
+    if (fx.hea) stat("Health", fx.hea);
+    if (fx.money) addMoney(Math.round(fx.money * ifx()));
+    if (fx.inj) n.inj = { name: "a bad injury", carry: fx.inj };
+  }
+  function runEvent(n, e, next) {
+    const prob = (c) => (typeof c[1] === "function" ? c[1](n) : c[1]);
+    card({
+      iconSrc: ICON, title: e.t, lead: e.d(n), surprise: true,
+      choices: e.c.map((c) => [c[0], () => {
+        const p = prob(c);
+        const win = p == null ? true : ch(p);
+        if (window.FL_SND) try { FL_SND.result(win); } catch {}
+        fxApply(n, win ? c[2] : c[3]);
+        if (e.id) n.cool[e.id] = yr() + 2;
+        const text = win ? c[4] : c[5] || "It did not go your way.";
+        if (c[6] && win) { try { c[6](n, api); } catch (er) { warn("ev fn", er); } }
+        syncJob(n);
+        render();
+        note(e.t, text, next);
+      }]),
+    });
+  }
+  function eventsStep(n, steps, stage) {
+    const cnt = (ch(0.7) ? 1 : 0) + (ch(0.2) ? 1 : 0);
+    for (let i = 0; i < cnt; i++) {
+      const bag = evPool(n, stage).flatMap((e) => Array(e.w).fill(e));
+      if (!bag.length) break;
+      const e = pick(bag);
+      steps.push((next) => runEvent(n, e, next));
+    }
+  }
+  const INTERVIEWS = [
+    { t: "Post-race interview", d: () => "A reporter sticks a microphone in your face right after a hard race.", c: [["Say something honest", 0.65, { fame: 4, hype: 2 }, { fame: 1, trust: -3 }, "It becomes the quote of the week.", "It is taken out of context."], ["Thank the team", null, { trust: 3 }, null, "Safe and classy."]] },
+    { t: "Podcast", d: () => "A popular running podcast wants an hour of your time.", c: [["Do it", 0.7, { fame: 5, hype: 3 }, { fame: 1 }, "People share the clip.", "A joke lands wrong."], ["Skip it", null, { s: { men: 1 } }, null, "You rest instead."]] },
+    { t: "Social media", d: () => "A fan thread says you are overrated.", c: [["Reply with your PB", null, { fame: 4 }, null, "The thread flips on its head."], ["Mute it", null, { s: { men: 1 }, hap: 1 }, null, "You stay out of it."]] },
+  ];
+  function openInterview() {
+    const n = N();
+    if (n.intLeft == null) n.intLeft = 2;
+    if (n.intLeft <= 0) return note("No interviews left", "The media had enough of you for this year. Age up for more.");
+    n.intLeft--;
+    runEvent(n, pick(INTERVIEWS), () => openTrack());
+  }
+
+  // ------------------------------------------------------------------ ranks, legacy, retirement, Hall of Fame
+  function legacy(n) {
+    const m = n.medals;
+    const a = (k) => n.awards.filter((x) => x.k === k).length;
+    return Math.round(m.oly.g * 28 + (m.oly.s + m.oly.b) * 9 + m.wc.g * 14 + (m.wc.s + m.wc.b) * 5 + m.nat.g * 3 + m.ncaa.g * 3 + m.dl.g * 2 + (n.wrCount || 0) * 20 + a("waoy") * 8 + a("natchamp") * 2 + (n.ach.ncaaChamp ? 3 : 0) + Math.min(10, n.proYears * 0.6));
+  }
+  function rankIdx(n) {
+    const a = n.ach;
+    let i = 0;
+    if (a.college) i = 1;
+    if (a.ncaaChamp) i = 2;
+    if (a.pro) i = Math.max(i, 3);
+    if (a.natChamp) i = Math.max(i, 4);
+    if (a.worldChamp) i = Math.max(i, 5);
+    if (a.olympian) i = Math.max(i, 6);
+    if (a.olyMedal) i = Math.max(i, 7);
+    if (a.wr) i = Math.max(i, 8);
+    if (legacy(n) >= 100 && (a.wr || n.medals.oly.g >= 1 || n.medals.wc.g >= 2)) i = 9;
+    return i;
+  }
+  const rankName = (n) => DATA().ranks[rankIdx(n)] || DATA().ranks[0];
+  function endCareer(n, how) {
+    n.retired = true; n.active = false;
+    clearJob();
+    n.legacy = { score: legacy(n), hof: false, how: how || "retired", y: yr(), hofYear: yr() + 5, voted: false };
+  }
+  function retireCard(n, forced) {
+    const go = () => {
+      endCareer(n, "retired");
+      const pro = n.proYears;
+      const e = mainEv(n);
+      sayIt("I retired from track and field.");
+      fireHook("onRetire", n);
+      const m = n.medals;
+      card({ iconSrc: ICON, title: "Retirement", lead: `You retire as a ${rankName(n)}. You are eligible for the Hall of Fame in five years.`, rows: [["Pro seasons", String(pro)], ["Olympic medals", `${m.oly.g}-${m.oly.s}-${m.oly.b}`], ["World medals", `${m.wc.g}-${m.wc.s}-${m.wc.b}`], ["National titles", String(m.nat.g)], ["World records", String(n.wrCount || 0)], ["Legacy score", String(n.legacy.score)]], ok: () => {} });
+    };
+    if (forced) return card({ iconSrc: ICON, title: "The end of the road", lead: "The times are not coming back. It is time to hang up the spikes.", ok: go });
+    card({ iconSrc: ICON, title: "Retire?", lead: "You walk away from competition. You cannot come back.", choices: [["Retire", go], ["Keep competing", () => {}]] });
+  }
+  function hofCheck() {
+    const n = state.track;
+    if (!n || !n.retired || !n.legacy || n.legacy.voted || state.dead) return;
+    if (yr() < (n.legacy.hofYear || 0)) return;
+    n.legacy.voted = true;
+    const sc = legacy(n);
+    n.legacy.score = sc;
+    const hof = sc >= 45 && ch(cl((sc - 35) / 60, 0, 0.97));
+    n.legacy.hof = hof;
+    if (hof) { n.fame = 100; stat("Happiness", 12); sayIt("I was inducted into the Track & Field Hall of Fame."); }
+    card({ iconSrc: hof ? "emoji/1f3c6.png" : ICON, title: hof ? "Hall of Fame" : "Hall of Fame vote", lead: hof ? "The committee votes you in. A plaque, a ceremony and a standing ovation from the sport you gave everything to." : "You fall short of the votes this time. Your name will come up again.", rows: [["Legacy score", String(sc)]], ok: () => {} });
+  }
+
+  // ------------------------------------------------------------------ screens
+  const openScreen = (title, back) => {
+    if (typeof screen === "undefined" || typeof sList === "undefined") return false;
+    sTitle.textContent = title;
+    if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
+    sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
+    sBack.onclick = back;
+    screen.classList.add("open");
+    sList.scrollTop = 0;
+    return true;
+  };
+  const row = (id, ic, t, s) => `<div class="row" data-n="${id}"><img src="${ic}" alt="" style="object-fit:contain"><div class="t"><b>${esc(t)}</b><span>${esc(s)}</span></div>${chev()}</div>`;
+  const plain = (t, s) => `<div class="row"><div class="t"><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`;
+  const wire = (map) => sList.querySelectorAll("[data-n]").forEach((el) => { el.onclick = () => { snd("choice"); const f = map[el.dataset.n]; if (f) f(); }; });
+  const stageName = (n) => (n.stage === "hs" ? "High school" : n.stage === "college" ? n.school || "College" : n.contract ? n.contract.club : "Professional");
+  function openTrack() {
+    const n = N();
+    if (!n.active || n.retired) return openHub0();
+    snd("choice");
+    if (!openScreen("TRACK & FIELD", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
+    const e = mainEv(n), g = gOf(n);
+    const ri_ = rankIdx(n);
+    const next = DATA().ranks[Math.min(9, ri_ + 1)];
+    const rk = n.rank[e.id];
+    let h = `<div class="sec">${esc(stageName(n))}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(rankName(n))}</b><span style="opacity:.75">${esc(evName(e, g))} · overall ${ovr(n)} · fitness ${Math.round(n.fit)}% · fame ${Math.round(n.fame)}%${rk ? " · rank #" + rk.r : ""}</span><span style="opacity:.6;margin-top:4px">Next: ${esc(ri_ >= 9 ? "You are at the top" : next)}</span>${n.inj ? `<span style="color:#e07070;margin-top:4px">Rehabbing ${esc(n.inj.name)}</span>` : ""}</div>`;
+    h += `<div class="sec">Work</div>`;
+    h += row("train", "emoji/1f3cb-fe0f.png", "Training", n.trainLeft > 0 ? `${n.trainLeft} sessions left this year` : "No sessions left this year");
+    h += row("events", ICON, "My events", n.events.map((id) => evName(EVT(id), g)).join(", "));
+    h += row("skills", ICON, "Skills", `Overall ${ovr(n)}`);
+    h += row("pbs", "emoji/1f4ca.png", "Personal bests", `${Object.keys(n.pbs).length} event${Object.keys(n.pbs).length === 1 ? "" : "s"} on record`);
+    h += row("records", "emoji/1f3c6.png", "Records and rankings", "National and world records, your rank");
+    h += row("interview", "emoji/1f3a4.png", "Interview", n.intLeft > 0 ? `Talk to the press · ${n.intLeft} left this year` : "No interviews left this year");
+    h += row("rivals", "emoji/1f525.png", "Rivals", n.rivals.length ? n.rivals.map((r) => r.name).join(" · ") : "None yet");
+    if (n.stage === "pro") h += row("money", "emoji/1f4b0.png", "Contract and sponsors", n.contract ? `${n.contract.club} · ${money(n.contract.sal)}/yr${n.sponsors.length ? " · " + n.sponsors.length + " sponsor(s)" : ""}` : "No contract");
+    h += row("medals", "emoji/1f947.png", "Medals and awards", `Olympic ${medalStr(n.medals.oly)} · Worlds ${medalStr(n.medals.wc)}`);
+    h += row("retire", "emoji/1f6aa.png", "Retire", "Hang up the spikes");
+    sList.innerHTML = h;
+    wire({ train: openTrain, events: openEvents, skills: openSkills, pbs: openPbs, records: openRecords, interview: openInterview, rivals: openRivals, money: openMoney, medals: openMedals, retire: () => retireCard(n, false) });
+  }
+  const medalStr = (m) => `${m.g}-${m.s}-${m.b}`;
+  function openHub0() {
+    const n = N();
+    if (!openScreen("TRACK & FIELD", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
+    let h = `<div class="sec">Track &amp; Field</div>`;
+    if (n.retired && n.legacy) h += row("legacy", n.legacy.hof ? "emoji/1f3c6.png" : ICON, "Your last career", n.legacy.hof ? "Hall of Famer" : `Legacy score ${n.legacy.score}${n.legacy.voted ? "" : " · Hall of Fame vote in " + Math.max(0, (n.legacy.hofYear || 0) - yr()) + " years"}`);
+    h += row("start", ICON, "Start a track and field career", "High school, college, pro and the Olympics (age 14-30)");
+    sList.innerHTML = h;
+    wire({ start: () => startCareer(), legacy: () => note("Track & Field", n.legacy.hof ? "You are in the Hall of Fame." : "A career worth remembering.") });
+  }
+  function openEvents() {
+    const n = N(), g = gOf(n);
+    if (!openScreen("MY EVENTS", () => openTrack())) return;
+    const evs = DATA().events.filter((e) => availEv(n, e));
+    let h = `<div class="sec">Up to three events · tap to change</div>`;
+    h += evs.map((e) => row(e.id, ICON, evName(e, g) + (e.id === n.main ? " · MAIN" : n.events.includes(e.id) ? " · entered" : ""), `${n.pbs[e.id] ? "PB " + fmtMark(e, n.pbs[e.id].mark) : "Not yet run"} · fit ${Math.round(evScore(n, e) * 100)}${learn(n, e) ? " (still learning it)" : ""}`)).join("");
+    sList.innerHTML = h;
+    const map = {};
+    evs.forEach((e) => (map[e.id] = () => {
+      const on_ = n.events.includes(e.id);
+      const ch_ = [];
+      if (e.id !== n.main) ch_.push(["Make it my main event", () => { if (!n.events.includes(e.id)) { if (n.events.length >= 3) n.events = n.events.filter((x) => x !== n.main).slice(0, 2).concat([n.main]); n.events.push(e.id); } n.main = e.id; openEvents(); }]);
+      if (!on_ && n.events.length < 3) ch_.push(["Add it to my events", () => { n.events.push(e.id); openEvents(); }]);
+      if (on_ && e.id !== n.main) ch_.push(["Drop it", () => { n.events = n.events.filter((x) => x !== e.id); openEvents(); }]);
+      ch_.push(["Cancel", () => openEvents()]);
+      card({ iconSrc: ICON, title: evName(e, g), lead: `World record ${fmtMark(e, wrOf(n, e).mark)}. Your main event gets the big-race minigame.`, choices: ch_ });
+    }));
+    wire(map);
+  }
+  function openTrain() {
+    const n = N();
+    if (!openScreen("TRAINING", () => openTrack())) return;
+    const e = mainEv(n);
+    const mini = DATA().miniBy[e.group] || "sprint";
+    let h = `<div class="sec">${n.trainLeft} sessions left</div>`;
+    if (n.inj) h += `<div class="mm-foot" style="padding:8px 14px">You are rehabbing ${esc(n.inj.name)}, so training is lighter.</div>`;
+    h += row("drill", ICON, MINI().names[mini][0], "Event drill: the grade gives skill points");
+    const top = Object.keys(e.w).filter((k) => k !== "dura").sort((a, b) => e.w[b] - e.w[a]).slice(0, 5);
+    h += top.map((k) => row(k, ICON, `Train ${SKN[k].toLowerCase()}`, `${n.sk[k]}`)).join("");
+    h += row("rest", "emoji/1f4a4.png", "Rest and recovery", `Fitness ${Math.round(n.fit)}%`);
+    sList.innerHTML = h;
+    const use = () => { if (n.trainLeft <= 0) { note("No sessions left", "You are done for this year. Age up for more.", () => openTrain()); return false; } n.trainLeft--; return true; };
+    const map = {};
+    map.drill = () => {
+      if (!use()) return;
+      const done = (g) => {
+        const gain = g >= 85 ? ri(2, 3) : g >= 65 ? ri(1, 2) : g >= 40 ? (ch(0.6) ? 1 : 0) : ch(0.2) ? 1 : 0;
+        top.slice(0, 2).forEach((k) => addSk(n, k, gain));
+        n.fit = cl(n.fit + (n.inj ? 0 : ri(0, 2)));
+        render();
+        note("Drill", `Grade ${g}. ${gain ? `Your top skills improve (+${gain}).` : "Nothing sticks today."}`, () => openTrain());
+      };
+      MINI().play(mini, { ovr: ovr(n), ev: e.id }, done);
+    };
+    top.forEach((k) => (map[k] = () => { if (!use()) return; addSk(n, k, ch(0.75) ? ri(1, 2) : 0); n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}.`, () => openTrain()); }));
+    map.rest = () => { if (!use()) return; n.fit = cl(n.fit + 14); note("Rest", "A full week of recovery.", () => openTrain()); };
+    wire(map);
+  }
+  function openSkills() {
+    const n = N();
+    if (!openScreen("SKILLS", () => openTrack())) return;
+    const e = mainEv(n);
+    const rows = SK.filter(([k]) => e.w[k] > 0).map(([k, nm]) => `<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="width:116px">${nm}</span><div style="flex:1;height:8px;border-radius:4px;background:#2a2e38;overflow:hidden"><div style="height:100%;width:${n.sk[k]}%;background:${n.sk[k] >= 80 ? "#1fa34a" : n.sk[k] >= 60 ? "#e0a21b" : "#a33a3a"}"></div></div><b style="width:26px;text-align:right">${n.sk[k]}</b></div>`).join("");
+    const b = bodyOf();
+    sList.innerHTML = `<div class="sec">${esc(evName(e, gOf(n)))} · overall ${ovr(n)}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">${rows}</div>${b ? `<div class="mm-foot" style="padding:10px 14px">Body: ${b.h} cm, ${b.w} kg. Body effect on this event: ${bodyEdge(n, e) >= 0 ? "+" : ""}${bodyEdge(n, e)}.</div>` : ""}`;
+  }
+  function openPbs() {
+    const n = N(), g = gOf(n);
+    if (!openScreen("PERSONAL BESTS", () => openTrack())) return;
+    const rows = n.events.concat(Object.keys(n.pbs).filter((id) => id.startsWith("4x"))).map((id) => { const e = EVX(id); const p = n.pbs[id]; return plain(evName(e, g), p ? `PB ${fmtMark(e, p.mark)} · ${p.y} · ${p.where}${n.sb[id] != null ? " · SB " + fmtMark(e, n.sb[id]) : ""}` : "No mark yet"); }).join("");
+    const hist = n.history.slice().reverse().slice(0, 12).map((x) => plain(String(x.y), x.text)).join("");
+    sList.innerHTML = `<div class="sec">Your events</div>${rows}${hist ? `<div class="sec">Career highlights</div>${hist}` : ""}`;
+  }
+  function openRecords() {
+    const n = N(), g = gOf(n);
+    if (!openScreen("RECORDS AND RANKINGS", () => openTrack())) return;
+    const rows = n.events.map((id) => {
+      const e = EVT(id), w = wrOf(n, e), r = nrOf(n, e), rk = n.rank[id];
+      return `<div class="sec">${esc(evName(e, g))}</div>${plain("World record", `${fmtMark(e, w.mark)} · ${w.who}`)}${plain("National record (" + cName(state.country) + ")", `${fmtMark(e, r.mark)} · ${r.who}`)}${plain("Your world rank", rk ? "#" + rk.r + (rk.lvl === "hs" ? " among high schoolers" : rk.lvl === "col" ? " among college" : "") : "Not ranked yet")}`;
+    }).join("");
+    const lg = LEGENDS[mainEv(n).group];
+    sList.innerHTML = rows + (lg ? `<div class="sec">Legend to chase</div>${plain(lg[0], `${lg[1]} · ${lg[2]}`)}` : "");
+  }
+  function openRivals() {
+    const n = N();
+    if (!openScreen("RIVALS", () => openTrack())) return;
+    sList.innerHTML = `<div class="sec">Rivals in your main event</div>` + (n.rivals.length ? n.rivals.map((r) => plain(`${r.name} (${String(r.cc).toUpperCase()})`, `Head to head: ${r.h2h ? r.h2h[0] : 0} wins, ${r.h2h ? r.h2h[1] : 0} losses · level ${Math.round(r.s * 100)}`)).join("") : `<div class="mm-foot" style="padding:12px 14px">No rivals yet. Race at the bigger meets.</div>`);
+  }
+  function openMoney() {
+    const n = N();
+    if (!openScreen("CONTRACT AND SPONSORS", () => openTrack())) return;
+    const c = n.contract;
+    sList.innerHTML = `<div class="sec">Pro contract</div>` + (c ? plain(c.club, `${money(c.sal)} a year · ${c.yrs} year${c.yrs === 1 ? "" : "s"} left`) : `<div class="mm-foot" style="padding:12px 14px">No contract.</div>`) + `<div class="sec">Sponsors</div>` + (n.sponsors.length ? n.sponsors.map((s) => plain(s.brand, `${money(s.pay * ifx())} a year · ${s.yrs} year${s.yrs === 1 ? "" : "s"} left`)).join("") : `<div class="mm-foot" style="padding:12px 14px">No sponsors yet. Win bigger races and they will call.</div>`);
+  }
+  function openMedals() {
+    const n = N();
+    if (!openScreen("MEDALS AND AWARDS", () => openTrack())) return;
+    const m = n.medals;
+    const line = (t, x) => plain(t, `${x.g} gold · ${x.s} silver · ${x.b} bronze`);
+    const aw = n.awards.slice().reverse().map((a) => plain(a.a, String(a.y))).join("");
+    sList.innerHTML = `<div class="sec">Medal table</div>${line("Olympic Games", m.oly)}${line("World Championships", m.wc)}${line("National Championships", m.nat)}${line("NCAA", m.ncaa)}${line("High school", m.hs)}${line("Diamond League wins", m.dl)}<div class="sec">Awards</div>` + (aw || `<div class="mm-foot" style="padding:12px 14px">Nothing yet.</div>`);
+  }
+
+  // ------------------------------------------------------------------ boot
+  const api = { card, note, N, ovr: (n) => ovr(n || N()), ri, ch, cl, pick, stat, sayIt, addMoney, render, yr, money, snd, gauss, markFromS, fmtMark, better, evScore, evName, EVT, begin, calendar, rankOf, rankIdx, rankName, legacy, hofCheck, relayStep, relayFor, retireCard, retireNow: (n) => setTimeout(() => retireCard(n, false), 50), growth, injuryRoll, resolve, mkField, nrOf, wrOf, MEETS, availEv, bodyEdge, learn, coef };
+  function boot() {
+    if (typeof state === "undefined" || typeof jCard !== "function" || typeof notice !== "function" || typeof sList === "undefined" || typeof openSpecialCareers !== "function" || !document.getElementById("ageBtn") || !window.FL_TRACK_DATA || !window.FL_TRACK_MINI) return setTimeout(boot, 80);
+    const orig = window.openSpecialCareers;
+    window.openSpecialCareers = function () {
+      const out = orig.apply(this, arguments);
+      try {
+        const pack = sList.querySelector('[data-pack="athlete"]');
+        if (pack) {
+          const prev = pack.classList.contains("dis") ? null : pack.onclick;
+          pack.classList.remove("dis");
+          if (!pack.querySelector(".chev") && !pack.querySelector("svg")) pack.insertAdjacentHTML("beforeend", chev());
+          pack.onclick = function () {
+            if (typeof prev !== "function") return openTrack();
+            prev.apply(this, arguments);
+            if (sList.querySelector('[data-n="track"]')) return;
+            const n = N();
+            sList.insertAdjacentHTML("beforeend", row("track", ICON, "Track & Field", on() ? `${rankName(n)} · ${evName(mainEv(n), gOf(n))}` : "Sprints, jumps, throws, distance: from high school to the Olympics"));
+            const el = sList.querySelector('[data-n="track"]');
+            el.onclick = () => (snd("choice"), openTrack());
+          };
+        }
+      } catch (e) { warn("menu", e); }
+      return out;
+    };
+    const origJob = window.openJobScreen;
+    if (typeof origJob === "function") window.openJobScreen = function () { if (state.job && state.job.track) return openTrack(); return origJob.apply(this, arguments); };
+    document.getElementById("ageBtn").addEventListener("click", () => setTimeout(() => { try { tick(); } catch (e) { warn("tick", e); } }, 600));
+    console.log("[track] loaded");
+  }
+  window.FL_TRACK = { open: () => openTrack(), start: startCareer, state: () => N(), on, tick, ovr: () => ovr(N()), eventNow: (id) => { const e = (window.FL_TRACK_EV || []).find((x) => x.id === id); return e ? runEvent(N(), e, () => {}) : null; }, hooks, api };
+  boot();
+})();
