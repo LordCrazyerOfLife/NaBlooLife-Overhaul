@@ -243,7 +243,10 @@
     const R = [];
     for (let i = 0; i < nR; i++) {
       const rs = S.rivals && S.rivals[i] != null ? cl(SK(S.rivals[i]) + (rnd() - 0.5) * 0.03, 0, 1) : cl(s + (rnd() - 0.5) * 0.26 + hard * 0.07, 0, 1);
-      R.push({ x: 0, v: 0, vmax: lerp(cfg.v[0], cfg.v[1], rs), eff: 0.9 + rnd() * 0.07, react: 0.13 + rnd() * 0.1, fin: null, ph: rnd() * 6, col: SING[i], skin: SKIN[(i + 1) % SKIN.length], knock: {}, hk: 0 });
+      // every rival has his own start: reaction time (better athletes react a bit faster, plus a lot of personal spread and the odd slow start)
+      // and his own way of picking up speed (explosive starters vs slow builders), so nobody leaves the blocks together
+      const react = cl(0.205 - rs * 0.05 + (rnd() + rnd() + rnd() - 1.5) * 0.1 + (rnd() < 0.08 ? 0.06 + rnd() * 0.1 : 0), 0.105, 0.4);
+      R.push({ x: 0, v: 0, vmax: lerp(cfg.v[0], cfg.v[1], rs), eff: 0.9 + rnd() * 0.07, react, acc: 1.2 + rnd() * 1.5, fin: null, ph: rnd() * 6, col: SING[i], skin: SKIN[(i + 1) % SKIN.length], knock: {}, hk: 0 });
     }
     const HX = hurd ? Array.from({ length: cfg.nh }, (_, i) => cfg.first + i * cfg.gap) : [];
     const D = (3.0 + 0.7 * s - 0.25 * hard) * Math.max(1, tc * 0.7);
@@ -291,7 +294,7 @@
       P.q.push(q); P.hi++;
     }
     G.start = () => { t = 0; };
-    G._ = () => ({ P, t, gunT, HX, D });
+    G._ = () => ({ P, t, gunT, HX, D, R });
     G.update = (dt) => {
       if (G.done) return;
       t += dt;
@@ -313,7 +316,7 @@
       for (const r of R) {
         if (el > r.react) {
           const fade = cfg.fat && r.x > len * 0.65 ? 1 - (0.12 * (r.x / len - 0.65)) / 0.35 : 1;
-          r.v += (r.vmax * r.eff * fade - r.v) * Math.min(1, 1.9 * dt);
+          r.v += (r.vmax * r.eff * fade - r.v) * Math.min(1, r.acc * dt);
           if (r.fin != null) r.v *= 1 - 1.2 * dt;
         }
         const dx = r.v * tc * dt;

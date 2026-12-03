@@ -178,6 +178,24 @@ ok(wins / 300 < 0.01, "a weak teenager does not win Worlds: " + wins / 300);
   let cbRan = false; cards[0].choices[0][1] = cards[0].choices[0][1]; A.firstPro(x, () => { cbRan = true; }); cards[cards.length - 1].choices[0][1](); ok(cbRan && x.stage === "pro" && !x.contract && !x.ach.pro, "unattached: pro stage, no contract, no 'pro' flag"); cards.length = 0;
   x = mkA(85, 21); x.stage = "college"; A.firstPro(x, () => {}); ok(cards[0] && cards[0].title === "Turning professional" && x.contract && x.ach.pro, "strong athlete signs a pro contract"); cards.length = 0;
 }
+// --- the rivals do not all leave the blocks together: each one has his own reaction time and acceleration
+{
+  const M = w.FL_TRACK_MINI;
+  const spreads = [], accSp = [], mins = [], maxs = [];
+  for (let i = 0; i < 60; i++) {
+    const G = M._make("100", { s: 0.5, hard: 0, attempts: 1, flash() {}, dim() {}, rivals: [70, 70, 70, 70, 70, 70, 70] });
+    const R = G._().R, rs = R.map((r) => r.react), ac = R.map((r) => r.acc);
+    spreads.push(Math.max(...rs) - Math.min(...rs)); accSp.push(Math.max(...ac) - Math.min(...ac)); mins.push(Math.min(...rs)); maxs.push(Math.max(...rs));
+    ok(R.every((r) => r.react >= 0.105 && r.react <= 0.4), "reaction times stay human (0.105 - 0.4 s)");
+  }
+  const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  ok(avg(spreads) > 0.12, "same-level rivals: reaction spread between first and last in one race is wide, avg " + avg(spreads).toFixed(3) + " s");
+  ok(avg(accSp) > 0.8, "rivals pick up speed differently, avg spread " + avg(accSp).toFixed(2));
+  ok(avg(mins) < 0.14 && avg(maxs) > 0.23, "the fastest reacts near 0.12 s and the slowest well after (0.23+), got " + avg(mins).toFixed(3) + " / " + avg(maxs).toFixed(3));
+  // better athletes react faster on average
+  const mean = (rv) => { let t = 0, c = 0; for (let i = 0; i < 80; i++) { const G = M._make("100", { s: 0.5, hard: 0, attempts: 1, flash() {}, dim() {}, rivals: Array(7).fill(rv) }); G._().R.forEach((r) => { t += r.react; c++; }); } return t / c; };
+  ok(mean(95) < mean(30), "stronger rivals react a little faster on average: " + mean(95).toFixed(3) + " vs " + mean(30).toFixed(3));
+}
 // --- relays
 ok(D.relays.length === 2, "2 relays");
 D.relays.forEach((r) => ["m", "w"].forEach((g) => { ok(Math.abs(A.markFromS(r, g, 1) - r.wr[g]) < 1e-6, "relay s=1 is WR " + r.id); ok(A.better(r, A.markFromS(r, g, 0.8), A.markFromS(r, g, 0.3)), "relay monotonic"); }));
