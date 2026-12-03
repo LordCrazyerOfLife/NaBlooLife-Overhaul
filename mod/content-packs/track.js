@@ -941,7 +941,7 @@
     h += row("interview", "emoji/1f3a4.png", "Interview", n.intLeft > 0 ? `Talk to the press · ${n.intLeft} left this year` : "No interviews left this year");
     h += row("rivals", "emoji/1f525.png", "Rivals", n.rivals.length ? n.rivals.map((r) => r.name).join(" · ") : "None yet");
     if (n.stage === "pro") h += row("money", "emoji/1f4b0.png", "Contract and sponsors", n.contract ? `${n.contract.club} · ${money(n.contract.sal)}/yr${n.sponsors.length ? " · " + n.sponsors.length + " sponsor(s)" : ""}` : "No contract");
-    h += row("medals", "emoji/1f947.png", "Medals and awards", `Olympic ${medalStr(n.medals.oly)} · Worlds ${medalStr(n.medals.wc)}`);
+    h += row("medals", "emoji/1f3c6.png", "Medals and awards", `Olympic ${medalStr(n.medals.oly)} · Worlds ${medalStr(n.medals.wc)}`);
     h += row("retire", "emoji/1f6aa.png", "Retire", "Hang up the spikes");
     sList.innerHTML = h;
     wire({ train: openTrain, events: openEvents, skills: openSkills, pbs: openPbs, records: openRecords, interview: openInterview, rivals: openRivals, money: openMoney, medals: openMedals, retire: () => retireCard(n, false) });
