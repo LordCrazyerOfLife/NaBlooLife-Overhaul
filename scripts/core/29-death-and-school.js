@@ -1358,7 +1358,7 @@
       }
       function gotDetention(e) {
         const t = state.school;
-        if (t && !state.dead) {
+        if (t && !state.dead && state.age <= 18) {
           if (((t.trouble = (t.trouble || 0) + 1), (t.grades = clamp(t.grades - 2)), t.trouble >= 3))
             return punish(0, !0);
           parentArgument(/skip|leaving school/i.test(e || "") ? "skip" : "detention");

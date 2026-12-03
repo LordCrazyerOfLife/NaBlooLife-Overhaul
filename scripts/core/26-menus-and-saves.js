@@ -717,6 +717,13 @@
             "Disable Mental Health & Insanity",
             "Turns off the Mental Health and Insanity bars, therapy, conditions, trauma, the psych ward and every Mental Health expansion",
           ) +
+          '<div class="sec">Difficulty</div>' +
+          e(
+            "hardMoney",
+            "emoji/1f4b0.png",
+            "Harder Money",
+            "Income from jobs, crime, businesses and careers is about 35% lower. Turn off for the original easy economy.",
+          ) +
           '<div class="sec">Pets</div>' +
           e(
             "exoticMarket",

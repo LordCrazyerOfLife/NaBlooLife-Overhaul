@@ -2050,7 +2050,7 @@
         [
           `Accept the ${h(t)}`,
           () => {
-            (state.money += t),
+            (state.money += window.hardInc ? hardInc(t) : t),
               renderStats(),
               (e.bribes = (e.bribes || 0) + 1),
               (e.thrown = (e.thrown || 0) + 1),

@@ -346,7 +346,7 @@
     if (norm) c.norms[norm]++;
     const newTitles = checkTitles(c);
     if (prize) {
-      state.money += prize;
+      state.money += window.hardInc ? hardInc(prize) : prize;
       c.earned += prize;
       typeof chaChing === "function" && chaChing();
     }
@@ -432,7 +432,7 @@
       const won = st.me > st.them;
       if (st.tb) tb = " after tiebreaks";
       const prize = price(200000 * st.wins + (won ? 600000 : 500000));
-      state.money += prize;
+      state.money += window.hardInc ? hardInc(prize) : prize;
       c.earned += prize;
       if (won) {
         c.champion = true;
@@ -588,7 +588,7 @@
     c.yr.lessons = 1;
     const hours = ri(60, 220);
     const pay = price(lessonRate(c) * hours);
-    state.money += pay;
+    state.money += window.hardInc ? hardInc(pay) : pay;
     c.earned += pay;
     typeof chaChing === "function" && chaChing();
     typeof renderStats === "function" && renderStats();
@@ -654,7 +654,7 @@
     const place = score >= 10 ? 1 : score >= 9.5 ? ri(1, 3) : score >= 9 ? ri(2, 6) : score >= 8 ? ri(5, 20) : ri(20, 300);
     const prize = place <= 10 ? price(pay[place]) : 0;
     if (prize) {
-      state.money += prize;
+      state.money += window.hardInc ? hardInc(prize) : prize;
       c.earned += prize;
       typeof chaChing === "function" && chaChing();
     }
@@ -1294,10 +1294,11 @@
       rows.push(["Rating", `${before} → ${c.fide} (${sign(c.fide - before)})`]);
     }
     if (fx.money) {
-      const m = price(Math.abs(fx.money)) * Math.sign(fx.money);
-      state.money += m;
-      if (m > 0) c.earned += m;
-      rows.push(["Money", `${m > 0 ? "+" : "-"}${money(Math.abs(m))}`]);
+      const m = price(Math.abs(fx.money)) * Math.sign(fx.money),
+        mm = window.hardInc ? hardInc(m) : m;
+      state.money += mm;
+      if (mm > 0) c.earned += mm;
+      rows.push(["Money", `${mm > 0 ? "+" : "-"}${money(Math.abs(mm))}`]);
       m > 0 && typeof chaChing === "function" && chaChing();
     }
     for (const k of ["H", "He", "S", "L"]) {
@@ -1433,14 +1434,14 @@
     // streaming: ingresos pasivos
     if (c.followers > 500) {
       const inc = price(Math.round(c.followers * 0.6));
-      state.money += inc;
+      state.money += window.hardInc ? hardInc(inc) : inc;
       c.earned += inc;
       c.followers = Math.round(c.followers * (last.stream ? 1.05 : 0.85));
     }
     // patrocinio y liga: pagan cada año (la liga te suelta si bajas de 2200)
     if (c.sponsor) {
       const inc = price(c.sponsor);
-      state.money += inc;
+      state.money += window.hardInc ? hardInc(inc) : inc;
       c.earned += inc;
     }
     if (c.league) {
@@ -1449,7 +1450,7 @@
         say("My chess league team released me.");
       } else {
         const inc = price(c.league);
-        state.money += inc;
+        state.money += window.hardInc ? hardInc(inc) : inc;
         c.earned += inc;
       }
     }

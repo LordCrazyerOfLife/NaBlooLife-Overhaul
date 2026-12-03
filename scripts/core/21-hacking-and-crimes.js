@@ -257,7 +257,7 @@
           if (ok) {
             const stages = Math.max(1, Number(e.__stages) || 1);
             const t = Math.round(rint(...e.range) * (1 + 0.35 * (stages - 1)));
-            state.money += t;
+            state.money += window.hardInc ? hardInc(t) : t;
             renderStats();
             say(`I hacked into ${n} bank account and stole ${usd(t)}.`);
             hackSnd("ComputerAccessSuccess");
@@ -978,7 +978,7 @@
                 (state.burgleLoot = (state.burgleLoot || 0) + r),
                 t
                   ? (say(`${n} I stole ${s}.`), t(r, s, e))
-                  : ((state.money += r),
+                  : ((state.money += window.hardInc ? hardInc(r) : r),
                     renderStats(),
                     say(`${n} I stole ${s}, and the pawn shop gave me ${usd(r)} for it.`),
                     notice(
@@ -1438,7 +1438,7 @@
               }
               const e = 1e3 * rint(5, 120);
               return chance(0.6)
-                ? ((state.money += e),
+                ? ((state.money += window.hardInc ? hardInc(e) : e),
                   renderStats(),
                   chaChing(),
                   say(`I kidnapped ${n} and collected a ${usd(e)} ransom before letting them go.`),
@@ -1499,7 +1499,7 @@
                 state.record++,
                 arrest("drug dealing"))
               : u < 0.65 || mods.neverCaught
-                ? ((state.money += i),
+                ? ((state.money += window.hardInc ? hardInc(i) : i),
                   renderStats(),
                   chaChing(),
                   say(`I sold ${n} to ${c.replace("your ", "my ")} for ${usd(i)}.`),
@@ -1620,8 +1620,9 @@
           ["On foot", "on foot"],
         ],
         bankLoot = () => {
-          const e = Math.random();
-          return localPrice(e < 0.85 ? rint(5e3, 25e4) : e < 0.98 ? rint(250001, 2e6) : rint(2000001, 2e7));
+          const e = Math.random(),
+            t = localPrice(e < 0.85 ? rint(5e3, 25e4) : e < 0.98 ? rint(250001, 2e6) : rint(2000001, 2e7));
+          return window.hardInc ? hardInc(t) : t;
         };
       function bankOdds(e) {
         let t = 0.28;
@@ -1842,7 +1843,7 @@
             ),
             a = rint(1, 6);
           return (
-            (state.money += t),
+            (state.money += window.hardInc ? hardInc(t) : t),
             renderStats(),
             chaChing(),
             say(
@@ -1885,7 +1886,7 @@
               kind: "Crime",
               make: () => ({ who: a, av: "1f47a", icon: "1f47a", title: a, feedback: !0, ...e }),
             }),
-          n = (e, t) => ((state.money += e), renderStats(), t);
+          n = (e, t) => ((state.money += window.hardInc ? hardInc(e) : e), renderStats(), t);
         if ("mischief" === e)
           return o({
             desc: "What kind of mischief do you want to get into?",

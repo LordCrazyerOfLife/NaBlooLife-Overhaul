@@ -1,9 +1,14 @@
       const MODS_LOCKED = !1;
       try {
         const e = (JSON.parse(localStorage.getItem("bitlifepp-pick") || "null") || {}).lookMods || [];
-        e.length
-          ? localStorage.setItem("bitlifepp-mods", JSON.stringify(Object.fromEntries(e.map((e) => [e, !0]))))
-          : localStorage.removeItem("bitlifepp-mods");
+        if (e.length) {
+          let o = {};
+          try {
+            o = JSON.parse(localStorage.getItem("bitlifepp-mods")) || {};
+          } catch {}
+          for (const t of e) o[t] = !0;
+          localStorage.setItem("bitlifepp-mods", JSON.stringify(o));
+        }
       } catch {}
       window.blReload = () => {
         try {

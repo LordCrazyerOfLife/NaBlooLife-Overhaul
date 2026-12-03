@@ -2913,6 +2913,7 @@
             extendedCars: !1,
             goldenNeko: !1,
             noMentalHealth: !1,
+            hardMoney: !0,
             modLoader: !0,
           },
           (() => {
@@ -2923,6 +2924,8 @@
             }
           })(),
         );
+      window.hardInc = (n) =>
+        typeof n === "number" && n > 0 && mods.hardMoney ? Math.max(1, Math.round(n * 0.65)) : n;
       btShow && (mods.birthTraits = !0);
       try {
         localStorage.getItem("bitlifepp-expjobs-default") ||

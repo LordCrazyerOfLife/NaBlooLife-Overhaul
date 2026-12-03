@@ -429,7 +429,8 @@
                                             choices: [["Continue", _]],
                                           });
                                       })(s, r, t, e);
-                                    const d = INVEST.receiveCoin(t.id, i, !0);
+                                    const loot = window.hardInc ? hardInc(i) : i,
+                                      d = INVEST.receiveCoin(t.id, loot, !0);
                                     if (!(d > 0))
                                       return (
                                         (e.result = "failed"),
@@ -441,8 +442,8 @@
                                           !0,
                                         )
                                       );
-                                    (e.reward = i),
-                                      (a.totalStolen += i),
+                                    (e.reward = loot),
+                                      (a.totalStolen += loot),
                                       (a.grossStolen = (a.grossStolen || 0) + r),
                                       ((a.dirty ||= {})[t.id] = (a.dirty[t.id] || 0) + d),
                                       s &&

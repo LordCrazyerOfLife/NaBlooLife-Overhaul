@@ -8625,6 +8625,7 @@
           state.dead ||
             state.featSeen.has("Vaccination") ||
             state.age < state.vaxAge ||
+            state.age > 6 ||
             !aliveParents().length ||
             (state.featSeen.add("Vaccination"),
             queuePopup(() => openEvent(featuredEvent(FEATURED.find((e) => "Vaccination" === e.t)))));

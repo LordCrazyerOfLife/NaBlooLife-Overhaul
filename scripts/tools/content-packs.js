@@ -29,7 +29,7 @@
       id: "chess-career",
       name: "Chess Career",
       icon: "emoji/265f-fe0f.png",
-      src: "../mod/content-packs/chess.js?v=6",
+      src: "../mod/content-packs/chess.js?v=7",
       deps: ["../mod/content-packs/chess-engine.js?v=2", "../mod/content-packs/chess-puzzles.js?v=2", "../mod/content-packs/chess-events.js?v=2"],
       desc: "Play chess from childhood to the World Championship: FIDE rating, titles from CM to GM, norms, tournaments, coaches, lessons, puzzles and the Pawnder site. Find it in Occupation, Special Careers.",
     },
@@ -67,7 +67,7 @@
       id: "special-life",
       name: "Special Life: Racer, Judge & Artist",
       icon: "emoji/1f3ce-fe0f.png",
-      src: "../mod/content-packs/special-life.js?v=3",
+      src: "../mod/content-packs/special-life.js?v=4",
       desc: "Three special careers: illegal street racer with nationwide police heat and an underground exotic-car auction, judge with evidence, sentences, bribes and revenge, and artist with a real drawing canvas whose pieces persist in localStorage.",
     },
     {
@@ -163,7 +163,7 @@
       id: "bank-heist",
       name: "Bank Heist",
       icon: "emoji/1f3e6.png",
-      src: "../mod/content-packs/bank-heist.js?v=19",
+      src: "../mod/content-packs/bank-heist.js?v=20",
       desc: "Replaces the quick Bank Robbery in Crimes with a playable heist: a bank with a main hall, tellers, vault room, offices, roof and service tunnels. Recruit a crew, bring gear, get past guards and cameras, take hostages, face the police standoff and negotiations, then escape. Not available in old eras.",
     },
     {
