@@ -126,6 +126,46 @@ const hsn = w.state.track; hsn.sk.spd = 40; hsn.sk.acc = 40; hsn.sk.pwr = 40; hs
 let wins = 0; for (let i = 0; i < 300; i++) if (A.resolve(hsn, e100, A.MEETS.wc, 50, 0).win) wins++;
 ok(wins / 300 < 0.01, "a weak teenager does not win Worlds: " + wins / 300);
 
+// --- the place you finish on the track is the place on the result card (field passed to the minigame)
+{
+  const wk = w.state.track; // an elite sprinter from the block above
+  for (const ev of [A.EVT("100"), A.EVT("800"), A.EVT("LJ"), A.EVT("110H")]) {
+    for (let p = 1; p <= 8; p++) {
+      const field = A.mkField(wk, ev, A.MEETS.nat, 7);
+      const r = A.resolve(wk, ev, A.MEETS.nat, 50, 0, { field, mg: { place: p, of: 8 } });
+      ok(r.place === p, `${ev.id}: minigame place ${p} -> result place ${r.place}`);
+      ok(r.all.length === 8 && r.all[p - 1].you, "you sit at your place in the table");
+      for (let i = 1; i < r.all.length; i++) ok(!A.better(ev, r.all[i].mark, r.all[i - 1].mark), `${ev.id} p${p}: marks stay in order at row ${i + 1}`);
+    }
+  }
+  const field2 = A.mkField(wk, A.EVT("100"), A.MEETS.nat, 7);
+  const r2 = A.resolve(wk, A.EVT("100"), A.MEETS.nat, 50, 0, { field: field2, mg: { place: 1, of: 5 } });
+  ok(r2.place >= 1 && r2.all.length === 8, "a minigame with another field size is ignored (falls back to the sim)");
+  // a weak athlete that the sim puts near the back stays at the back when the track says so
+  const weak = JSON.parse(JSON.stringify(wk)); Object.keys(weak.sk).forEach((k) => (weak.sk[k] = 30));
+  const fl = A.mkField(weak, A.EVT("100"), A.MEETS.nat, 7);
+  ok(A.resolve(weak, A.EVT("100"), A.MEETS.nat, 50, 0, { field: fl, mg: { place: 7, of: 8 } }).place === 7, "weak athlete 7th on the track is 7th on the card");
+}
+// --- the minigame itself: with the real field passed in, the lanes ARE the field and the place comes back (headless bot, no DOM)
+{
+  const M = w.FL_TRACK_MINI;
+  const race = (ev, ovr, rivals) => {
+    const S = { s: Math.min(1, Math.max(0, (ovr - 20) / 79)), hard: 0, attempts: 1, flash() {}, dim() {}, rivals };
+    const G = M._make(ev, S);
+    let t = 0, ft = 0, side = 0; const dt = 1 / 60;
+    if (G.start) G.start();
+    while (!G.done && t < 120) { t += dt; ft += dt; if (t > 3.2 && ft > 0.1) { ft = 0; G.down(side ? "R" : "L"); G.up(side ? "R" : "L"); side = 1 - side; } G.update(dt); }
+    return { place: G.place, of: G.of };
+  };
+  for (const ev of ["100", "400"]) {
+    const avg = (f) => { let t = 0, last = null; for (let i = 0; i < 12; i++) { last = f(); t += last.place; } return [t / 12, last]; };
+    const [wp, wl] = avg(() => race(ev, 50, Array(7).fill(30))), [sp, sl] = avg(() => race(ev, 50, Array(7).fill(95))), none = race(ev, 50, null);
+    ok(wl.of === 8 && sl.of === 8, ev + ": 8 lanes when the field is passed in");
+    ok(wp <= 3, ev + ": a decent run against a weak field finishes up front, avg place " + wp.toFixed(1));
+    ok(sp >= 7, ev + ": the same run against a stacked field finishes at the back, avg place " + sp.toFixed(1));
+    ok(none.of === 5, ev + ": without a field it keeps the old 5-lane race");
+  }
+}
 // --- relays
 ok(D.relays.length === 2, "2 relays");
 D.relays.forEach((r) => ["m", "w"].forEach((g) => { ok(Math.abs(A.markFromS(r, g, 1) - r.wr[g]) < 1e-6, "relay s=1 is WR " + r.id); ok(A.better(r, A.markFromS(r, g, 0.8), A.markFromS(r, g, 0.3)), "relay monotonic"); }));

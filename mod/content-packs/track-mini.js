@@ -45,8 +45,8 @@
   };
   const DEF = { sprint: "100", mid: "1500", hurdle: "110H", jump: "LJ", throw: "SP", multi: "DEC" };
   const SK = (o) => cl(((Number(o) || 60) - 20) / 79, 0, 1);
-  const SING = ["#e63946", "#2a9d8f", "#8e7dbe", "#f4a261", "#4cc9f0"];
-  const SKIN = ["#c68642", "#8d5524", "#f1c27d", "#5c3a21", "#e0ac69"];
+  const SING = ["#e63946", "#2a9d8f", "#8e7dbe", "#f4a261", "#4cc9f0", "#ffd166", "#06d6a0"];
+  const SKIN = ["#c68642", "#8d5524", "#f1c27d", "#5c3a21", "#e0ac69", "#a0683c", "#d9a066"];
   const ME = { col: "#ffd23f", col2: "#1d3557", skin: "#a86b3c", ol: 1 };
   const ord = (n) => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
   const fmtT = (x) => {
@@ -231,7 +231,7 @@
 
   // ---------- sprints and hurdles
   function Race(S, cfg) {
-    const s = S.s, hard = S.hard, hurd = cfg.m === "hurdle", len = cfg.len, tc = cfg.tc, nR = 4;
+    const s = S.s, hard = S.hard, hurd = cfg.m === "hurdle", len = cfg.len, tc = cfg.tc, nR = S.rivals && S.rivals.length ? Math.min(7, S.rivals.length) : 4;
     const vmax = lerp(cfg.v[0], cfg.v[1], s);
     const G = {
       name: cfg.n, gun: true, done: false, score: 0, lines: [],
@@ -242,7 +242,7 @@
     const P = { x: 0, v: 0, last: "", ph: 0, react: null, fin: null, stam: 1, air: null, hi: 0, q: [], hits: 0, knock: {}, stT: -1 };
     const R = [];
     for (let i = 0; i < nR; i++) {
-      const rs = cl(s + (rnd() - 0.5) * 0.26 + hard * 0.07, 0, 1);
+      const rs = S.rivals && S.rivals[i] != null ? cl(SK(S.rivals[i]) + (rnd() - 0.5) * 0.03, 0, 1) : cl(s + (rnd() - 0.5) * 0.26 + hard * 0.07, 0, 1);
       R.push({ x: 0, v: 0, vmax: lerp(cfg.v[0], cfg.v[1], rs), eff: 0.9 + rnd() * 0.07, react: 0.13 + rnd() * 0.1, fin: null, ph: rnd() * 6, col: SING[i], skin: SKIN[(i + 1) % SKIN.length], knock: {}, hk: 0 });
     }
     const HX = hurd ? Array.from({ length: cfg.nh }, (_, i) => cfg.first + i * cfg.gap) : [];
@@ -268,10 +268,11 @@
       if (G.done) return;
       G.done = true;
       const T = P.fin;
-      if (dq || T == null) { G.score = dq ? 0.03 : 0.05; G.lines = [cfg.n + ": " + (dq ? "disqualified (two false starts)" : "did not finish")]; return; }
+      if (dq || T == null) { G.place = nR + 1; G.of = nR + 1; G.score = dq ? 0.03 : 0.05; G.lines = [cfg.n + ": " + (dq ? "disqualified (two false starts)" : "did not finish")]; return; }
       const el = gunT >= 0 ? t - gunT : 0;
       R.forEach((r) => { if (r.fin == null) r.fin = (el + (len - r.x) / Math.max(0.5, r.v * tc)) * tc; });
       const place = 1 + R.filter((r) => r.fin < T).length, placeS = (nR + 1 - place) / nR;
+      G.place = place; G.of = nR + 1;
       const timeS = cl(1 - (T / refT() - 1) / (hurd ? 0.3 : 0.22), 0, 1);
       const reactS = cl(1 - (P.react - 0.12) / 0.4, 0, 1) * (fs ? 0.6 : 1);
       if (hurd) { const hq = P.q.reduce((a, b) => a + b, 0) / HX.length; G.score = 0.12 * reactS + 0.4 * hq + 0.3 * timeS + 0.18 * placeS; }
@@ -403,7 +404,7 @@
 
   // ---------- middle distance, distance and marathon
   function Distance(S, cfg) {
-    const s = S.s, hard = S.hard, len = cfg.len, road = !!cfg.road, nR = 4;
+    const s = S.s, hard = S.hard, len = cfg.len, road = !!cfg.road, nR = S.rivals && S.rivals.length ? Math.min(7, S.rivals.length) : 4;
     const vb = lerp(cfg.v[0], cfg.v[1], s), tc = len / (vb * 22), kickAt = 0.86, gs = cl(500 / len, 0.03, 1), laps = Math.ceil(len / 400);
     const G = {
       name: cfg.n, done: false, score: 0, lines: [],
@@ -413,7 +414,7 @@
     const P = { d: 0, vis: 0, e: 0.42, st: 1, kick: 0, push: false, last: "", ph: 0, v: vb, drinks: 0, fin: null };
     const R = [];
     for (let i = 0; i < nR; i++) {
-      const rs = cl(s + (rnd() - 0.5) * 0.24 + hard * 0.06, 0, 1);
+      const rs = S.rivals && S.rivals[i] != null ? cl(SK(S.rivals[i]) + (rnd() - 0.5) * 0.03, 0, 1) : cl(s + (rnd() - 0.5) * 0.24 + hard * 0.06, 0, 1);
       R.push({ d: 0, v: 0, vb: lerp(cfg.v[0], cfg.v[1], rs), eb: 0.48 + rnd() * 0.12 + hard * 0.05, e: 0.5, surge: 0, kickAt: 0.82 + rnd() * 0.08, fin: null, ph: rnd() * 6, col: SING[i], skin: SKIN[(i + 2) % SKIN.length] });
     }
     const ST = road ? [5, 10, 15, 20, 25, 30, 35, 40].map((k) => ({ d: k * 1000, x: null, hit: false, act: false })) : [];
@@ -425,6 +426,7 @@
       const T = P.fin != null ? P.fin : t * tc + (len - P.d) / Math.max(0.5, P.v);
       R.forEach((r) => { if (r.fin == null) r.fin = t * tc + (len - r.d) / Math.max(0.5, r.v); });
       const place = 1 + R.filter((r) => r.fin < T).length, placeS = (nR + 1 - place) / nR;
+      G.place = place; G.of = nR + 1;
       const timeS = cl(1 - (T / Tref - 1) / 0.14, 0, 1);
       G.score = 0.65 * timeS + 0.35 * placeS;
       G.lines = [`${cfg.n}: ${fmtT(T)} · ${ord(place)} of ${nR + 1}`, road ? `Water stations hit: ${P.drinks}/${ST.length}` : `Energy left at the line: ${Math.round(P.st * 100)}%`];
@@ -957,14 +959,15 @@
     const root = el("div", "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0b1220;display:flex;flex-direction:column;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none");
     document.body.appendChild(root);
     let onKey = null, unlisten = null;
-    const close = (g) => {
+    let lastInfo = null;
+    const close = (g, info) => {
       if (dead) return;
       dead = true;
       try { cancelAnimationFrame(raf); } catch (e) {}
       if (unlisten) { try { unlisten(); } catch (e) {} }
       if (onKey) { window.removeEventListener("keydown", onKey, true); window.removeEventListener("keyup", onKey, true); }
       try { root.remove(); } catch (e) {}
-      if (!called) { called = true; if (cb) cb(g); }
+      if (!called) { called = true; if (cb) cb(g, info); }
     };
     try {
       const bar = el("div", "display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))");
@@ -1059,7 +1062,7 @@
         });
       };
       const S = {
-        s, hard, attempts, flash,
+        s, hard, attempts, flash, rivals: Array.isArray(opts.rivals) && opts.rivals.length ? opts.rivals : null,
         dim: (id, on) => { if (btns[id]) btns[id].style.opacity = on ? ".35" : "1"; },
       };
       const make = (id) => { const cf = EV[id]; return MAKE[cf.m](S, cf); };
@@ -1084,6 +1087,7 @@
       };
       const gameOver = () => {
         scores.push(cl(game.score, 0, 1)); lines.push(...game.lines);
+        if (seq.length === 1 && game.place != null) lastInfo = { place: game.place, of: game.of };
         idx++;
         releaseAll(); ctrl.style.visibility = "hidden";
         if (idx < seq.length) {
@@ -1093,7 +1097,7 @@
         } else {
           state = "result";
           const g = Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100);
-          card(opts.title || top.n, [g >= 85 ? "Perfect execution." : g >= 65 ? "Strong effort." : g >= 40 ? "Room to improve." : "Not your day."].concat(lines), "OK", () => close(g), false, g);
+          card(opts.title || top.n, [g >= 85 ? "Perfect execution." : g >= 65 ? "Strong effort." : g >= 40 ? "Room to improve." : "Not your day."].concat(lines), "OK", () => close(g, lastInfo), false, g);
         }
       };
       const fit = () => {

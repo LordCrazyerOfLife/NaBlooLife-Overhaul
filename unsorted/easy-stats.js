@@ -22,10 +22,6 @@
     });
     try {
       if (state.mh && typeof state.mh.stress === "number") state.mh.stress = cl(state.mh.stress - ri(2, 5));
-      else if (window.FL_MH) {
-        const m = FL_MH.state();
-        if (m && typeof m.stress === "number") m.stress = cl(m.stress - ri(2, 5));
-      }
     } catch {}
     try {
       renderStats();

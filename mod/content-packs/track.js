@@ -187,6 +187,7 @@
   const fireHook = (name, ...a) => (hooks[name] || []).forEach((fn) => { try { fn(...a); } catch (e) { warn("hook " + name, e); } });
   const addHL = (n, h) => { n.history.push({ y: yr(), ...h }); if (n.history.length > 80) n.history.shift(); };
 
+
   // ------------------------------------------------------------------ races
   function mkField(n, e, meet, count) {
     const field = [];
@@ -202,14 +203,30 @@
     return field;
   }
   // you in a race. grade: 0-100 from the minigame (50 = neutral)
-  function resolve(n, e, meet, grade, inj) {
+  // pre = { field, mg }: the field you raced in the minigame and the place you finished on the track. When you race it yourself the
+  // track IS the race: the place you finish on the screen is the place on the result card (the rivals on the track are the real field).
+  function resolve(n, e, meet, grade, inj, pre) {
     const g = gOf(n);
-    const field = mkField(n, e, meet, 7);
+    const field = pre && pre.field ? pre.field : mkField(n, e, meet, 7);
     const dura = n.sk.dura;
-    const form = gauss() * (0.022 - n.sk.men * 0.00016) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0006 - (inj || 0) * 0.05;
+    const form = gauss() * (0.022 - n.sk.men * 0.00016) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0008 - (inj || 0) * 0.05;
     const me = { name: "YOU", cc: state.country, s: evScore(n, e) + form, you: true };
-    const all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + gauss() * 0.008) }));
+    let all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + gauss() * 0.008) }));
     all.sort((a, b) => (better(e, a.mark, b.mark) ? -1 : 1));
+    const mg = pre && pre.mg;
+    if (mg && mg.place >= 1 && mg.of === field.length + 1) {
+      // keep the AI order, put you at the place you finished, and give you a mark that fits between your neighbours
+      const ai = all.filter((a) => !a.you);
+      const p = Math.min(mg.place, ai.length + 1);
+      const t = e.kind === "time", eps = e.kind === "pts" ? 1 : 0.01;
+      let m = all.find((a) => a.you).mark;
+      const hi = ai[p - 2], lo = ai[p - 1];
+      if (hi) m = t ? Math.max(m, hi.mark + eps) : Math.min(m, hi.mark - eps);
+      if (lo) m = t ? Math.min(m, lo.mark - eps) : Math.max(m, lo.mark + eps);
+      if (hi && lo && (t ? m <= hi.mark : m >= hi.mark)) m = (hi.mark + lo.mark) / 2;
+      const you = { ...all.find((a) => a.you), mark: m };
+      all = [...ai.slice(0, p - 1), you, ...ai.slice(p - 1)];
+    }
     const place = all.findIndex((a) => a.you) + 1;
     const mine = all[place - 1];
     const rv = all.find((a) => a.rival);
@@ -251,13 +268,14 @@
   // interactive final for the main event, auto for the rest
   function playMain(n, e, meet, label, cb, hard) {
     const mini = DATA().miniBy[e.group] || "sprint";
+    const field = mkField(n, e, meet, 7); // the real rivals: they are the other lanes on the track
     card({
       iconSrc: ICON, title: label, lead: `${evName(e, gOf(n))}. ${hard ? "This is the one that matters. " : ""}Take your mark.`,
       rows: [["Event", evName(e, gOf(n))], ["Your PB", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]],
       choices: [["Race it", () => {
-        const run = (g) => cb(g);
-        MINI().play(mini, { ovr: ovr(n), title: label, hard: !!hard, reps: 1, ev: e.id }, run);
-      }], ["Let the sim decide", () => cb(null)]],
+        const run = (g, info) => cb(g, { field, mg: info });
+        MINI().play(mini, { ovr: ovr(n), title: label, hard: !!hard, reps: 1, ev: e.id, rivals: field.map((a) => Math.round(a.s * 100)) }, run);
+      }], ["Let the sim decide", () => cb(null, { field })]],
     });
   }
   function medalAdd(n, level, place) { const m = n.medals[level]; if (place === 1) m.g++; else if (place === 2) m.s++; else if (place === 3) m.b++; }
@@ -445,8 +463,8 @@
         const e = list.shift();
         if (!e) return done();
         const interactive = o.interactive && e.id === n.main && o.frac < 0.6;
-        const fin = (grade) => {
-          const r = resolve(n, e, meet, grade, o.frac);
+        const fin = (grade, pre) => {
+          const r = resolve(n, e, meet, grade, o.frac, pre);
           r.e = e; r.meet = meet;
           results[e.id] = r;
           if (o.frac >= 0.85) { r.dns = true; }
@@ -774,7 +792,7 @@
       iconSrc: ICON, title: "Sponsorship offer",
       lead: `${brand} want to put your name on their kit: ${money(pay * ifx())} a year for ${yrs} years.`,
       rows: [["World rank", "#" + rk], ["Fame", Math.round(n.fame) + "%"]],
-      choices: [["Sign", () => { n.sponsors.push({ brand, pay, yrs }); sayIt(`I signed a sponsorship with ${brand}.`); next(); }], ["Decline", next]],
+      choices: [["Sign", () => { n.sponsors.push({ brand, pay, yrs }); n.ach.sponsored = true; sayIt(`I signed a sponsorship with ${brand}.`); next(); }], ["Decline", next]],
     });
   }
 
@@ -1080,6 +1098,6 @@
     document.getElementById("ageBtn").addEventListener("click", () => setTimeout(() => { try { tick(); } catch (e) { warn("tick", e); } }, 600));
     console.log("[track] loaded");
   }
-  window.FL_TRACK = { open: () => openTrack(), start: startCareer, state: () => N(), on, tick, ovr: () => ovr(N()), eventNow: (id) => { const e = (window.FL_TRACK_EV || []).find((x) => x.id === id); return e ? runEvent(N(), e, () => {}) : null; }, hooks, api };
+  window.FL_TRACK = { open: () => openTrack(), start: startCareer, state: () => N(), on, tick, ovr: () => ovr(N()), eventNow: (id) => { const e = (window.FL_TRACK_EV || []).find((x) => x.id === id); return e ? runEvent(N(), e, () => {}) : null; }, hooks, api, status: () => { const n = N(); return `${rankName(n)} · ${evName(mainEv(n), gOf(n))}`; } };
   boot();
 })();

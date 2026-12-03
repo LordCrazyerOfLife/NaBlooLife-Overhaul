@@ -1509,6 +1509,8 @@
             [2026, 3],
           ],
         },
+        // [mod] exposed so commodities.js can extend the price tables past 2026
+        ORE_EXPORT = ((window.ORE_PRICE = ORE_PRICE), (window.priceAt = priceAt)),
         MINERALS = Object.fromEntries(
           [
             [
