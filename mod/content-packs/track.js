@@ -581,7 +581,7 @@
       return;
     }
     const ij = injuryRoll(n);
-    runMeet(n, "colConf", `${yr()} · Conference Championships`, steps, { frac: ij.frac, after: (r) => { const rm = r[n.main]; if (rm && rm.win && !rm.dns) { n.awards.push({ y: yr(), a: `Conference champion · ${evName(e, g)}`, k: "conf" }); n.fame = cl(n.fame + 4); } } });
+    runMeet(n, "colConf", `${yr()} · Conference Championships`, steps, { frac: ij.frac, interactive: true, after: (r) => { const rm = r[n.main]; if (rm && rm.win && !rm.dns) { n.awards.push({ y: yr(), a: `Conference champion · ${evName(e, g)}`, k: "conf" }); n.fame = cl(n.fame + 4); } } });
     steps.push((next) => {
       const s = perfS(n, e);
       const rk = rankOf(s, "col");
@@ -703,7 +703,7 @@
       const cal2 = calendar(yr());
       if (!cal2.dl || (n.dlPoints || 0) < 14 || ij.frac >= 0.6) return next();
       const sub = [];
-      runMeet(n, "dlFinal", `${yr()} · Diamond League Final`, sub, { frac: ij.frac, after: (r) => {
+      runMeet(n, "dlFinal", `${yr()} · Diamond League Final`, sub, { frac: ij.frac, interactive: true, hard: true, after: (r) => {
         const rm = r[n.main];
         if (!rm || rm.dns) return;
         const pz = prizeFor("dlFinal", rm.place); if (pz) addMoney(pz);

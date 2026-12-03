@@ -45,7 +45,7 @@
       name: "Drift Boy",
       icon: "emoji/1f3ce-fe0f.png",
       src: "../mod/content-packs/drift.js?v=10",
-      deps: ["../mod/content-packs/drift-track.js?v=8"],
+      deps: ["../mod/content-packs/drift-track.js?v=9"],
       desc: "A new special career: from illegal street runs to the pro league. Tandem battles (you lead, you chase, the judges score Angle, Speed and Line), tuning, a mechanic who may scam you, sponsors, a team and trips to Tokyo, Hakone and Fuji. You can also drive the track yourself in a drift minigame from the Drift Boy menu. Find it in Occupation, Special Careers.",
     },
     {
@@ -134,7 +134,7 @@
       id: "track-career",
       name: "Track & Field",
       icon: "emoji/1f3c3.png",
-      src: "../mod/content-packs/track.js?v=8",
+      src: "../mod/content-packs/track.js?v=9",
       deps: ["../mod/content-packs/track-data.js?v=2", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=7"],
       desc: "A track and field life: pick up to three of 20 events (100m to the marathon, hurdles, jumps, throws, decathlon / heptathlon). High school regionals and state, college conference and NCAA, then the pro circuit: Diamond League, National Championships or Olympic Trials, national team selection, World Championships and the Olympic Games. Real marks anchored on the world records, personal bests, national and world records, world rankings, rivals, sponsors, a pro contract, 10 career ranks from High School Athlete to Track & Field Legend, event minigames, retirement and the Hall of Fame.",
     },
