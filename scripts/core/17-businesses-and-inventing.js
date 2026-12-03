@@ -825,7 +825,7 @@
               );
             continue;
           }
-          (state.money = cents(state.money + i.net)),
+          (state.money = cents(state.money + (window.hardInc ? hardInc(i.net) : i.net))),
             (n += i.net),
             a.push([s.name, `${i.net >= 0 ? "Cleared" : "Lost"} ${usd(Math.abs(i.net))}`]),
             (s.losses = i.net < 0 ? (s.losses || 0) + 1 : 0);
@@ -1356,7 +1356,7 @@
             [
               `Sell the idea (${usd(s)})`,
               () => {
-                t.done.push(e.id), delete t.work[e.id], (state.money = cents(state.money + s));
+                t.done.push(e.id), delete t.work[e.id], (state.money = cents(state.money + (window.hardInc ? hardInc(s) : s)));
                 const a = invFame(8);
                 renderStats(),
                   play("coins"),
@@ -1478,7 +1478,7 @@
             s >= 1 && chance(0.08) && queuePopup(() => suitCard(o, n));
         }
         a &&
-          ((state.money = cents(state.money + a)),
+          ((state.money = cents(state.money + (window.hardInc ? hardInc(a) : a))),
           renderStats(),
           say(`My patents earned ${usd(a)} in royalties this year.`));
       }
@@ -1500,7 +1500,7 @@
                   : ((state.money = cents(state.money - o)),
                     crimeSnd("Stamp"),
                     chance(0.55 + (state.stats.Smarts || 50) / 400)
-                      ? ((state.money = cents(state.money + n)),
+                      ? ((state.money = cents(state.money + (window.hardInc ? hardInc(n) : n))),
                         eraResult("Court", "freelife/apple/1f4dc.png", [
                           1,
                           `I won my patent lawsuit over the ${t.name.toLowerCase()}. The court awarded me ${usd(n)} in damages.`,

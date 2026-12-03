@@ -1213,7 +1213,7 @@ que el usuario diga "es mio" no cuenta.
       s.crew = s.crew.filter((x) => x.id !== m.id);
       return `${m.name.split(" ")[0]} took his cut and left the city.`;
     } },
-    { t: "The Fence Pays Up Front", e: () => ((state.money += Math.round(localPrice(50000))), "The fence paid half up front for the gold, no questions.") },
+    { t: "The Fence Pays Up Front", e: () => ((state.money += window.hardInc ? hardInc(Math.round(localPrice(50000))) : Math.round(localPrice(50000))), "The fence paid half up front for the gold, no questions.") },
   ];
 
   function preEventCard(p, next) {
@@ -3862,7 +3862,7 @@ que el usuario diga "es mio" no cuenta.
     // what they say there decides how much heat follows you home.
     const talk = st ? resolveCrew(st) : { rows: [], snitches: 0 };
     if (talk.snitches) s.heat = Math.min(100, s.heat + talk.snitches * 10);
-    state.money += net;
+    state.money += window.hardInc ? hardInc(net) : net;
     renderStats();
     try {
       chaChing();

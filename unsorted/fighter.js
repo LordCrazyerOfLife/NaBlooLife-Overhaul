@@ -1252,7 +1252,7 @@
                 "Sign it",
                 () => {
                   e.sponsors.push({ n: a, pay: o, until: state.age + n }),
-                    (state.money += o),
+                    (state.money += window.hardInc ? hardInc(o) : o),
                     renderStats(),
                     say(`I signed a sponsorship deal with ${a}.`),
                     notice(
@@ -1906,7 +1906,7 @@
             )
           : 0,
       v = e.purse - y + k + $;
-    (state.money += v),
+    (state.money += window.hardInc ? hardInc(v) : v),
       (o.earn += v),
       v && chaChing(),
       o.contract && --o.contract.left <= 0 && (o.contract = null),
@@ -2116,7 +2116,7 @@
           `Sign with ${e}`,
           () => {
             o.sponsors.push({ n: e, pay: n, until: state.age + rint(1, 3), ...a }),
-              (state.money += n),
+              (state.money += window.hardInc ? hardInc(n) : n),
               he(
                 "Sponsored",
                 `${e} is paying you ${usd(n)} a year.`,
@@ -2532,7 +2532,7 @@
                 (e.trainAge = state.age),
                 (e.trains = Math.max(e.trains || 0, 2));
               const t = localPrice(1e4 * rint(2, 20));
-              (state.money += t),
+              (state.money += window.hardInc ? hardInc(t) : t),
                 he(
                   "Roll camera",
                   `The documentary was a hit and paid you ${usd(t)}, but the cameras got in the way of your training.`,
@@ -2553,7 +2553,7 @@
             "Sign on",
             () => {
               const t = localPrice(1e4 * rint(5, 50));
-              (state.money += t),
+              (state.money += window.hardInc ? hardInc(t) : t),
                 (e.hype = clamp(e.hype + rint(3, 8))),
                 (e.trainAge = state.age),
                 (e.trains = Math.max(e.trains || 0, 3)),
@@ -2577,7 +2577,7 @@
             "Take the job",
             () => {
               const e = localPrice(1e4 * rint(2, 15));
-              (state.money += e),
+              (state.money += window.hardInc ? hardInc(e) : e),
                 he(
                   "On the mic",
                   `You called a big fight night and earned ${usd(e)}. People said you were a natural.`,
@@ -2975,7 +2975,7 @@
     const a = S();
     if (a < 10 || state.prison) return;
     const o = localPrice(1e3 * Math.round((a ** 2 * rint(150, 400) * e) / 1e3));
-    (state.money += o),
+    (state.money += window.hardInc ? hardInc(o) : o),
       (g().earn += o),
       renderStats(),
       say(`I made ${usd(o)} from endorsements and appearances as a famous fighter.`),
@@ -3054,7 +3054,7 @@
     }
     const o = e.sponsors.filter((e) => e.until >= state.age).reduce((e, t) => e + t.pay, 0);
     if (
-      ((e.sponsors = e.sponsors.filter((e) => !(e.until < state.age) && ((state.money += e.pay), !0))),
+      ((e.sponsors = e.sponsors.filter((e) => !(e.until < state.age) && ((state.money += window.hardInc ? hardInc(e.pay) : e.pay), !0))),
       me(1, o),
       state.age > 32)
     ) {

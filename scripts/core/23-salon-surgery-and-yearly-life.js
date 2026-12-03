@@ -1470,7 +1470,14 @@
         });
       }
       function payAnnualIncome() {
-        const e = taxJobs();
+        const e = taxJobs().map((j) => ({
+          ...j,
+          annualSalary: window.hardInc ? hardInc(j.annualSalary) : j.annualSalary,
+          overtime: window.hardInc ? hardInc(j.overtime) : j.overtime,
+          tips: window.hardInc ? hardInc(j.tips) : j.tips,
+          commission: window.hardInc ? hardInc(j.commission) : j.commission,
+          bonus: window.hardInc ? hardInc(j.bonus) : j.bonus,
+        }));
         if (!e.length || !window.BitLifeTaxEngine) return;
         const t = (state.family || []).filter((e) => "child" === e.kind && !e.dead && relAge(e) < 17).length,
           a = {

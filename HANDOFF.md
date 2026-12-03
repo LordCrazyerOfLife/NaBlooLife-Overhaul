@@ -114,3 +114,40 @@ Bandos/roles/persecucion/noticias cargados y probados en Node. Siguiente: paso 4
 - Track: `track-mini.js` rehecho en canvas 2D lateral con botones táctiles grandes + teclado, una variante por prueba. NFL: sin minijuegos (decisiones de jugada en momentos clave, "Position work" como evento), `nfl-mini.js` borrado.
 - Tests Node OK (track_career, nfl_career, commodities). Lo visual está **no visto en navegador**: probar con `unsorted/dev/minigames.html` (doble click) en teléfono y escritorio.
 - Pendiente: i18n de textos nuevos (freebuff). Detalle en CONTEXT.md.
+
+## 2026-12-03: logros + dock deportivo (sin commit, solo Node)
+- Hecho: logros del juego para NFL y Track; dock de Ocupación con NFL/NBA/Track/Futbolista. content-packs.js ?v=11, nfl.js ?v=4, track.js ?v=4, career-dock.js ?v=3. En `main` solo esta lo subido antes (a078e84); esto falta subirlo.
+- Falta: logros para NBA y fútbol, i18n (freebuff), verlo en navegador.
+
+## 2026-12-03: logros dificiles + dock + sin Mental Health (sin commit)
+- Hecho: ver CONTEXT.md. content-packs.js ?v=12, easy-stats.js ?v=2, trophies ?v=2, nfl.js ?v=4, track.js ?v=4, nuevo pack sports-dock.js ?v=1.
+- Subido a `main` antes: solo a078e84 (NFL + Track). TODO esto de hoy esta solo en la rama `test` local.
+- Pendiente: limpiar strings de Mental Health en i18n (freebuff), verlo todo en navegador.
+
+## Fix Track: el puesto de la pista = el puesto final (2026-12-03, sin commit, solo Node)
+- Bug: en Nationals ganabas la carrera 2D y la tarjeta decia 6to. Causa: los rivales del minijuego se generaban al nivel de TU atleta (no del campo real) y `resolve()` solo usaba la nota como un ajuste minimo, asi que eran dos calculos distintos.
+- Ahora `playMain` crea el campo real (7 rivales) ANTES de la carrera y se lo pasa a `track-mini.js` (`opts.rivals`, en escala ovr). La pista dibuja 8 carriles con esos rivales, y al terminar devuelve `cb(grade, {place, of})`; `resolve(..., pre={field, mg})` pone a tu atleta en ese puesto con una marca coherente entre sus vecinos. Si ganas la pista, la tarjeta dice 1ro; si el campo es mas fuerte que tu, la pista lo muestra (quedas atras). Pasa en sprints, vallas, medio fondo/fondo y maraton.
+- Saltos y lanzamientos NO tienen puesto en la pista (marca propia): ahi la nota pesa mas (+-0.04 de s en vez de +-0.03) pero la marca final la calcula la simulacion, asi que la distancia del minijuego y la de la tarjeta pueden diferir. Pendiente si molesta.
+- Tests: `track_career_test.js` (puesto 1..8 x 4 pruebas, bot sin DOM contra campo debil/fuerte). track.js ?v=5, track-mini.js ?v=6, content-packs.js ?v=13.
+
+## Fix Track: suerte real + beca y contrato pro ganados (2026-12-03, sin commit, solo Node)
+- Medido con `node dev/track_winrate.js` (100m, nota 50, stats normales: overall ~37 a los 14, pico ~60): sin minijuego el resultado era un precipicio (overall 60: 94% en State HS y 0% en Conference) y el 100% recibia beca y contrato pro, incluso con overall 37.
+- Suerte (`resolve()` en track.js): `luck(sd)` ~ +-1% en tiempo, los dias buenos pesan 0.65x los malos, y 6% de las veces hay una sorpresa (+0.05..) o un desastre (-0.07..); a los rivales tambien. Un 97 de overall gana el Mundial ~68% (antes ~90%) y rompe el record en ~12% de sus carreras.
+- Beca: `collegeOffers` exige "pull" >= 52 (ovr + hype*.4 + fame*.2); debajo sale "No scholarship offers" con 2 opciones: entrar de walk-on a Metro Community College (sin beca) o dejarlo. Pro: `firstPro` exige rank mundial estimado <= 1200; si no, "No pro offers": correr sin club (sin salario ni sponsors, `n.contract = null`) o retirarse. Sin club, `contractStep` te ofrece uno cuando mejoras (70% al ano).
+- Resultado con el bot (600 carreras, siempre primera opcion): beca real 46%, walk-on 54%, llega a pro con contrato 50%, titulo estatal 16%, NCAA 7%, nacional 6%, mundial 2%, olimpico 15%, record mundial 1%.
+- track.js ?v=6, content-packs.js ?v=14. Tests nuevos en `track_career_test.js` (beca/pro ganados). Todo esto falta subirlo a main.
+
+## Test de partners de Track (2026-12-03, ya en main)
+- "Partners" = los 3 companeros del relevo (4x100 / 4x400). `unsorted/dev/track_partners_test.js` (Node) mide medallas por nivel, pais/escuela, % de DQ del testigo segun tecnica y que la tabla de medallas cuadre.
+- Bug arreglado: en el NCAA los partners salian segun tu PAIS; ahora segun el prestigio de tu UNIVERSIDAD (`n.pres`). Como pro siguen siendo tu seleccion (pais potencia = -0.02 al nivel del campeonato, otro = -0.10). track.js ?v=7.
+- Hallazgo (no cambiado): los partners pesan mas que tu nivel. NCAA, overall 80: universidad chica 5% podio vs grande 93%. Mundial con overall 95: EEUU 17% vs pais no potencia 0%.
+
+## 2026-12-03: Homeless activities (sin commit, solo Node)
+- Nuevo `unsorted/homeless-life.js` (`?v=1` en `game.html`, justo despues de `poor-family.js`): seccion **Survival** en Activities solo si `state.homeless` y no `state.prison`. Acciones: Scavenge, Beg in the street, Steal from a shop, Fight for change, Cause chaos y Shelter; cupo `state.homelessActs` de 4 por ano, con reset propio en el listener de `ageBtn` (no se toco `homelessYear`).
+- Reusa `jCard`, `say`, `notice`, `clamp`, `chance`, `rint`, `pickR`, `usd`, `busted("shoplifting"/"vandalism")` y `mischief()`. Dinero siempre `>= 0`. Test nuevo `dev/homeless_life_test.js` (200 corridas por actividad, TODO OK). **No visto en navegador.**
+- i18n pendiente (freebuff): todos los strings nuevos de `unsorted/homeless-life.js` (titulos, cuerpos de notice y lineas de say).
+
+## 2026-12-03: Harder Money (sin commit, solo Node)
+- Helper `window.hardInc` + default `mods.hardMoney` en 25; toggle en Settings -> Mod Workshop -> Difficulty (26). Baja ~35% los ingresos de trabajos, crimenes, negocios, deportes, premios y loteria; apagado = economia original.
+- Tests: `dev/hard_money_test.js` 16/16; packs OK (dock_sports, track_career, nfl_career, nba_events/extras, bank_heist x4). No visto en navegador.
+- Sin tocar por duda: ventas de assets/negocios/anillos, casino (devuelve stake), intereses, stash del banco, acting/musician, gang/politician/rich-life/auctions. i18n pendiente (freebuff): "Difficulty", "Harder Money" y la descripcion.

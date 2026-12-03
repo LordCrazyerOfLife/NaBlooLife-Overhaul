@@ -49,7 +49,8 @@
     if (state.stats) state.stats[k] = cl((Number(state.stats[k]) || 0) + d);
   };
   const addMoney = (n) => {
-    state.money = Math.max(0, (Number(state.money) || 0) + n);
+    const amt = window.hardInc ? hardInc(n) : n;
+    state.money = Math.max(0, (Number(state.money) || 0) + amt);
     render();
   };
   const yr = () => (Number(state.birthYear) || 2000) + (Number(state.age) || 0);

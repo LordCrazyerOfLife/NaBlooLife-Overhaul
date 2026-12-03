@@ -2441,7 +2441,10 @@
               }
         }).observe(document.getElementById("log"), { childList: !0, subtree: !0 });
       const achQueue = [];
+      // [mod] easy achievements removed on purpose: only the hard ones unlock now (see trophies-410.js)
+      const EASY_ACH = new Set(["Moviegoer", "Mischief Managed", "Fight Club", "BITLIFE RECODED", "We All Started Somewhere", "Ring, Ring", "Full Ride", "Rich", "First Blood", "Acquired Taste", "Rat Spotter", "Real Estate Tycoon"]);
       function showAchievement(e, t) {
+        if (EASY_ACH.has(e)) return;
         achSeen.add(e),
           achAll.has(e) ||
             (achAll.add(e),
@@ -2910,6 +2913,7 @@
             extendedCars: !1,
             goldenNeko: !1,
             noMentalHealth: !1,
+            hardMoney: !0,
             modLoader: !0,
           },
           (() => {
@@ -2920,6 +2924,8 @@
             }
           })(),
         );
+      window.hardInc = (n) =>
+        typeof n === "number" && n > 0 && mods.hardMoney ? Math.max(1, Math.round(n * 0.65)) : n;
       btShow && (mods.birthTraits = !0);
       try {
         localStorage.getItem("bitlifepp-expjobs-default") ||

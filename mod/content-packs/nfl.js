@@ -34,7 +34,7 @@
   const sayIt = (s) => { try { typeof say === "function" && say(s); } catch {} };
   const render = () => { try { renderStats(); } catch {} };
   const stat = (k, d) => { if (state.stats) state.stats[k] = cl((Number(state.stats[k]) || 0) + d); };
-  const addMoney = (n) => { state.money = Math.max(0, (Number(state.money) || 0) + n); render(); };
+  const addMoney = (n) => { const amt = window.hardInc ? hardInc(n) : n; state.money = Math.max(0, (Number(state.money) || 0) + amt); render(); };
   const yr = () => (Number(state.birthYear) || 2000) + (Number(state.age) || 0);
   const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const f1 = (v) => Math.round(v * 10) / 10;
@@ -409,6 +409,7 @@
   const hooks = { onRetire: [], onSeasonEnd: [], onStart: [], onEndCareer: [] };
   const fireHook = (name, ...a) => (hooks[name] || []).forEach((fn) => { try { fn(...a); } catch (e) { warn("hook " + name, e); } });
   const addHL = (n, h) => { if (!Array.isArray(n.history)) n.history = []; n.history.push({ y: yr(), ...h }); if (n.history.length > 60) n.history.shift(); };
+
 
   // ------------------------------------------------------------------ agent and contracts
   function ensureAgent(n) {
@@ -1324,6 +1325,6 @@
     document.getElementById("ageBtn").addEventListener("click", () => setTimeout(() => { try { tick(); } catch (e) { warn("tick", e); } }, 600));
     console.log("[nfl] loaded");
   }
-  window.FL_NFL = { open: () => openNfl(), start: startCareer, state: () => N(), on, tick, ovr: () => ovr(N()), eventNow: (id) => { const e = (window.FL_NFL_EV || []).find((x) => x.id === id); return e ? runEvent(N(), e, () => {}) : null; }, hooks, api };
+  window.FL_NFL = { open: () => openNfl(), start: startCareer, state: () => N(), on, tick, ovr: () => ovr(N()), eventNow: (id) => { const e = (window.FL_NFL_EV || []).find((x) => x.id === id); return e ? runEvent(N(), e, () => {}) : null; }, hooks, api, status: () => { const n = N(); return `${stageName(n)} · ${POSN[n.pos]}`; } };
   boot();
 })();

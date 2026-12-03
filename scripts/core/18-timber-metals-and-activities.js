@@ -1950,7 +1950,7 @@
                       screen.classList.remove("open"),
                       say(1 === n ? "I bought a lottery ticket." : `I bought ${n} lottery tickets.`),
                       chance(n >= 10 ? LOTTO_TEN : LOTTO_ONE)
-                        ? ((state.money += t),
+                        ? ((state.money += window.hardInc ? hardInc(t) : t),
                           (state.lotto = null),
                           (state.lottoWins = (state.lottoWins || 0) + 1),
                           renderStats(),

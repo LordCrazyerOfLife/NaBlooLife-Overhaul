@@ -35,7 +35,7 @@
   const sayIt = (s) => { try { typeof say === "function" && say(s); } catch {} };
   const render = () => { try { renderStats(); } catch {} };
   const stat = (k, d) => { if (state.stats) state.stats[k] = cl((Number(state.stats[k]) || 0) + d); };
-  const addMoney = (n) => { state.money = Math.max(0, (Number(state.money) || 0) + n); render(); };
+  const addMoney = (n) => { const amt = window.hardInc ? hardInc(n) : n; state.money = Math.max(0, (Number(state.money) || 0) + amt); render(); };
   const yr = () => (Number(state.birthYear) || 2000) + (Number(state.age) || 0);
   const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const note = (title, text, cb) => notice(title, text, cb || null, true);
@@ -124,6 +124,14 @@
     if (e.kind === "time") return wr * (1 + c * Math.pow(d, PW.time)) * (1 - over * 0.012);
     return wr * (1 - c * Math.pow(d, PW[e.kind])) * (1 + over * 0.012);
   }
+  // the level (s) that a mark corresponds to: the inverse of markFromS
+  function sFromMark(e, g, mark) {
+    const wr = e.wr[g], c = coef(e, g), p = PW[e.kind];
+    if (!(mark > 0)) return 0;
+    if (e.kind === "time") { const r = mark / wr; return r <= 1 ? 1 + (1 - r) / 0.012 : 1 - Math.pow((r - 1) / c, 1 / p); }
+    const r = mark / wr;
+    return r >= 1 ? 1 + (r - 1) / 0.012 : 1 - Math.pow((1 - r) / c, 1 / p);
+  }
   const better = (e, a, b) => (e.kind === "time" ? a < b : a > b);
   function fmtMark(e, v) {
     if (v == null || !isFinite(v)) return "-";
@@ -148,6 +156,8 @@
     Object.keys(e.w).forEach((k) => { s += (Number(n.sk[k]) || 0) * e.w[k]; t += e.w[k]; });
     return cl(s / t + bodyEdge(n, e) - learn(n, e), 5, 100) / 100;
   }
+  // the level you actually ran at this season (best mark); before your first race of the year, what your stats say
+  const perfS = (n, e) => (n.sb && n.sb[e.id] != null ? cl(sFromMark(e, gOf(n), n.sb[e.id]), 0, 1.1) : evScore(n, e));
   const mainEv = (n) => EVT(n.main) || DATA().events[0];
   const ovr = (n) => Math.round(evScore(n, mainEv(n)) * 100);
   const nrOf = (n, e) => {
@@ -163,10 +173,11 @@
     if (!n.wr[e.id]) n.wr[e.id] = { mark: e.wr[gOf(n)], who: "The world record holder", y: 0 };
     return n.wr[e.id];
   };
-  // rank among the competitive field at this level
+  // rank among the competitive field at this level. s is the level you RAN at (see perfS), not your stats.
+  // About 15,900 serious pro sprinters worldwide: s=0.79 (a 10.00 in the 100m) is around #300, s=0.90 around #30, s=0.97 is #1
   function rankOf(s, level) {
-    const pool = level === "hs" ? 1500 : level === "col" ? 800 : 5000;
-    return Math.max(1, Math.round(pool * Math.pow(cl((1 - s) / 0.8, 0, 2), 2.6)));
+    const pool = level === "hs" ? 4500 : level === "col" ? 2400 : 15900;
+    return Math.max(1, Math.round(pool * Math.pow(cl((1 - s) / 0.8, 0, 2), 3)));
   }
 
   // ------------------------------------------------------------------ job, contract
@@ -187,6 +198,7 @@
   const fireHook = (name, ...a) => (hooks[name] || []).forEach((fn) => { try { fn(...a); } catch (e) { warn("hook " + name, e); } });
   const addHL = (n, h) => { n.history.push({ y: yr(), ...h }); if (n.history.length > 80) n.history.shift(); };
 
+
   // ------------------------------------------------------------------ races
   function mkField(n, e, meet, count) {
     const field = [];
@@ -202,14 +214,31 @@
     return field;
   }
   // you in a race. grade: 0-100 from the minigame (50 = neutral)
-  function resolve(n, e, meet, grade, inj) {
+  // pre = { field, mg }: the field you raced in the minigame and the place you finished on the track. When you race it yourself the
+  // track IS the race: the place you finish on the screen is the place on the result card (the rivals on the track are the real field).
+  function resolve(n, e, meet, grade, inj, pre) {
     const g = gOf(n);
-    const field = mkField(n, e, meet, 7);
-    const dura = n.sk.dura;
-    const form = gauss() * (0.022 - n.sk.men * 0.00016) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0006 - (inj || 0) * 0.05;
+    const field = pre && pre.field ? pre.field : mkField(n, e, meet, 7);
+    // luck: about +-1% in time on a normal day. Bad days are easier than great days, and now and then somebody has a breakthrough or a disaster
+    const luck = (sd) => { let x = gauss() * sd; if (x > 0) x *= 0.65; if (ch(0.06)) x += (ch(0.5) ? 0.05 : -0.07) * (0.5 + rnd()); return x; };
+    const form = luck(cl(0.036 - n.sk.men * 0.00018, 0.02, 0.036)) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0008 - (inj || 0) * 0.05;
     const me = { name: "YOU", cc: state.country, s: evScore(n, e) + form, you: true };
-    const all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + gauss() * 0.008) }));
+    let all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + luck(a.you ? 0.004 : 0.024)) }));
     all.sort((a, b) => (better(e, a.mark, b.mark) ? -1 : 1));
+    const mg = pre && pre.mg;
+    if (mg && mg.place >= 1 && mg.of === field.length + 1) {
+      // keep the AI order, put you at the place you finished, and give you a mark that fits between your neighbours
+      const ai = all.filter((a) => !a.you);
+      const p = Math.min(mg.place, ai.length + 1);
+      const t = e.kind === "time", eps = e.kind === "pts" ? 1 : 0.01;
+      let m = all.find((a) => a.you).mark;
+      const hi = ai[p - 2], lo = ai[p - 1];
+      if (hi) m = t ? Math.max(m, hi.mark + eps) : Math.min(m, hi.mark - eps);
+      if (lo) m = t ? Math.min(m, lo.mark - eps) : Math.max(m, lo.mark + eps);
+      if (hi && lo && (t ? m <= hi.mark : m >= hi.mark)) m = (hi.mark + lo.mark) / 2;
+      const you = { ...all.find((a) => a.you), mark: m };
+      all = [...ai.slice(0, p - 1), you, ...ai.slice(p - 1)];
+    }
     const place = all.findIndex((a) => a.you) + 1;
     const mine = all[place - 1];
     const rv = all.find((a) => a.rival);
@@ -251,13 +280,14 @@
   // interactive final for the main event, auto for the rest
   function playMain(n, e, meet, label, cb, hard) {
     const mini = DATA().miniBy[e.group] || "sprint";
+    const field = mkField(n, e, meet, 7); // the real rivals: they are the other lanes on the track
     card({
       iconSrc: ICON, title: label, lead: `${evName(e, gOf(n))}. ${hard ? "This is the one that matters. " : ""}Take your mark.`,
       rows: [["Event", evName(e, gOf(n))], ["Your PB", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]],
       choices: [["Race it", () => {
-        const run = (g) => cb(g);
-        MINI().play(mini, { ovr: ovr(n), title: label, hard: !!hard, reps: 1, ev: e.id }, run);
-      }], ["Let the sim decide", () => cb(null)]],
+        const run = (g, info) => cb(g, { field, mg: info });
+        MINI().play(mini, { ovr: ovr(n), title: label, hard: !!hard, reps: 1, ev: e.id, rivals: field.map((a) => Math.round(a.s * 100)) }, run);
+      }], ["Let the sim decide", () => cb(null, { field })]],
     });
   }
   function medalAdd(n, level, place) { const m = n.medals[level]; if (place === 1) m.g++; else if (place === 2) m.s++; else if (place === 3) m.b++; }
@@ -326,12 +356,21 @@
   function collegeOffers(next) {
     const n = N();
     const appeal = ovr(n) + n.hype * 0.4 + n.fame * 0.2;
-    const count = appeal < 40 ? 1 : appeal < 52 ? 2 : appeal < 66 ? 3 : appeal < 80 ? 4 : 5;
+    const count = appeal < 52 ? 0 : appeal < 60 ? 1 : appeal < 70 ? 2 : appeal < 80 ? 3 : appeal < 90 ? 4 : 5;
+    if (!count) {
+      return card({
+        iconSrc: ICON, title: "No scholarship offers",
+        lead: "Your times are not enough for a scholarship yet. You can walk on at a community college, pay your own way and prove yourself, or stop competing.",
+        rows: [["Your pull", String(Math.round(appeal))], ["Needed", "52"]],
+        choices: [["Walk on at Metro Community College", () => { n.school = "Metro Community College"; n.pres = 25; n.stage = "college"; n.collegeYr = n.collegeYr || 1; n.trust = 55; n.ach.college = true; n.walkOn = true; sayIt("I walked on at Metro Community College."); next(); }],
+          ["Stop competing", () => { endCareer(n, "no scholarship"); }]],
+      });
+    }
     const ceil = Math.min(99, 22 + (appeal - 28) * 1.5);
     let pool = COLLEGES.filter((c) => presOf(c) <= ceil && presOf(c) >= ceil - 42);
     if (pool.length < count) pool = COLLEGES.filter((c) => presOf(c) <= ceil + 12);
     let opts = pool.sort(() => rnd() - 0.5).slice(0, count).map((c) => ({ c, pres: presOf(c) }));
-    if (appeal < 34 || !opts.length) opts = [{ c: "Metro Community College", pres: 25 }];
+    if (!opts.length) opts = [{ c: "Metro Community College", pres: 25 }];
     opts.sort((x, y) => y.pres - x.pres);
     card({
       iconSrc: ICON, title: "Scholarship offers",
@@ -346,8 +385,8 @@
   }
   function proContract(n) {
     const e = mainEv(n);
-    const r = rankOf(evScore(n, e), "pro");
-    const sal = r <= 10 ? 400000 : r <= 50 ? 150000 : r <= 200 ? 60000 : r <= 800 ? 25000 : 9000;
+    const r = rankOf(perfS(n, e), "pro");
+    const sal = r <= 12 ? 400000 : r <= 78 ? 150000 : r <= 388 ? 60000 : r <= 1916 ? 25000 : 9000;
     const club = pick(DATA().clubs);
     n.contract = { club, sal: Math.round(sal * ifx()), yrs: ri(2, 4), kind: "Professional contract" };
     n.stage = "pro";
@@ -356,6 +395,15 @@
     return n.contract;
   }
   function firstPro(n, cb) {
+    const rk = rankOf(perfS(n, mainEv(n)), "pro");
+    if (rk > 2000) {
+      return card({
+        iconSrc: ICON, title: "No pro offers",
+        lead: `You are around #${rk} in the world. No club or shoe company wants to sign you yet. You can keep racing unattached (prize money only, no salary) and hope to improve, or retire.`,
+        rows: [["World rank (est.)", "#" + rk], ["Needed for a club", "#2000"]],
+        choices: [["Race unattached", () => { n.stage = "pro"; n.contract = null; clearJob(); sayIt("I kept racing as an unattached athlete."); cb(); }], ["Retire from competition", () => { endCareer(n, "no pro offers"); }]],
+      });
+    }
     const c = proContract(n);
     sayIt(`I turned professional with the ${c.club}.`);
     card({ iconSrc: ICON, title: "Turning professional", lead: `The ${c.club} sign you to a ${c.yrs}-year deal. From now on there is prize money, appearance fees and the real stage.`, rows: [["Club", c.club], ["Salary", money(c.sal) + "/yr"]], ok: cb });
@@ -445,8 +493,8 @@
         const e = list.shift();
         if (!e) return done();
         const interactive = o.interactive && e.id === n.main && o.frac < 0.6;
-        const fin = (grade) => {
-          const r = resolve(n, e, meet, grade, o.frac);
+        const fin = (grade, pre) => {
+          const r = resolve(n, e, meet, grade, o.frac, pre);
           r.e = e; r.meet = meet;
           results[e.id] = r;
           if (o.frac >= 0.85) { r.dns = true; }
@@ -511,7 +559,7 @@
     n.hype += Math.max(0, (ovr(n) - 45) / 3);
     n.trust = cl(n.trust + ri(-3, 5));
     steps.push((next) => {
-      const s = evScore(n, e);
+      const s = perfS(n, e);
       const r = rankOf(s, "hs");
       n.rank[e.id] = { r, lvl: "hs" };
       card({ iconSrc: ICON, title: `${yr()} · Season wrap`, lead: `You finish the season ranked ${ord(r)} nationally in the ${evName(e, g)} among high schoolers.`, rows: [["Season best", fmtMark(e, n.sb[e.id])], ["Personal best", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]], ok: next });
@@ -535,11 +583,11 @@
     const ij = injuryRoll(n);
     runMeet(n, "colConf", `${yr()} · Conference Championships`, steps, { frac: ij.frac, after: (r) => { const rm = r[n.main]; if (rm && rm.win && !rm.dns) { n.awards.push({ y: yr(), a: `Conference champion · ${evName(e, g)}`, k: "conf" }); n.fame = cl(n.fame + 4); } } });
     steps.push((next) => {
-      const s = evScore(n, e);
+      const s = perfS(n, e);
       const rk = rankOf(s, "col");
-      if (ij.frac >= 0.85 || rk > 70) {
+      if (ij.frac >= 0.85 || rk > 145) {
         n.ncaaIn = false;
-        return card({ iconSrc: ICON, title: "NCAA qualification", lead: ij.frac >= 0.85 ? "You are hurt and cannot go to the NCAA Championships." : `You are ranked ${ord(rk)} nationally. Only the top 70 in the country qualify for the NCAA Championships.`, ok: next });
+        return card({ iconSrc: ICON, title: "NCAA qualification", lead: ij.frac >= 0.85 ? "You are hurt and cannot go to the NCAA Championships." : `You are ranked ${ord(rk)} nationally. Only the top 145 in the country qualify for the NCAA Championships.`, ok: next });
       }
       n.ncaaIn = true;
       const pre = [];
@@ -561,11 +609,11 @@
     steps.push((next) => {
       const yrc = n.collegeYr;
       n.collegeYr++;
-      const r = rankOf(evScore(n, e), "pro");
+      const r = rankOf(perfS(n, e), "pro");
       n.rank[e.id] = { r, lvl: "pro" };
       const go = () => firstPro(n, next);
       if (yrc >= 4) return go();
-      if (yrc >= 3 && r <= 250) return card({ iconSrc: ICON, title: "Turn pro?", lead: `You are ranked about ${ord(r)} in the world. A shoe company and a pro club want you now instead of a final year of college.`, rows: [["World rank (est.)", String(r)], ["Overall", String(ovr(n))]], choices: [["Turn pro", go], ["Finish college", next]] });
+      if (yrc >= 3 && r <= 500) return card({ iconSrc: ICON, title: "Turn pro?", lead: `You are ranked about ${ord(r)} in the world. A shoe company and a pro club want you now instead of a final year of college.`, rows: [["World rank (est.)", String(r)], ["Overall", String(ovr(n))]], choices: [["Turn pro", go], ["Finish college", next]] });
       next();
     });
   }
@@ -580,9 +628,9 @@
     DATA().events.forEach((x) => { if (ch(0.04)) { const w = wrOf(n, x); const d = x.kind === "time" ? 1 - (0.001 + rnd() * 0.002) : 1 + (0.001 + rnd() * 0.002); if (w.who !== "You") n.wr[x.id] = { mark: w.mark * d, who: "An elite rival", y: yr() }; } });
     // Diamond League (or Grand Prix) and fees: auto sim, one summary card
     steps.push((next) => {
-      const s0 = evScore(n, e);
+      const s0 = perfS(n, e);
       const rk0 = rankOf(s0, "pro");
-      const dlIn = rk0 <= 150;
+      const dlIn = rk0 <= 300;
       const meet = dlIn ? MEETS.dl : MEETS.ct;
       const lines = [];
       let pts = 0, prize = 0;
@@ -625,10 +673,10 @@
       const big = cal.oly ? "oly" : cal.wc ? "wc" : null;
       if (!big) return next();
       const rm = natRes[n.main];
-      const sel = ij.frac < 0.6 && rm && rm.place <= 3 && (evScore(n, e) >= 0.72 || rankOf(evScore(n, e), "pro") <= 120);
+      const sel = ij.frac < 0.6 && rm && rm.place <= 3 && (evScore(n, e) >= 0.72 || rankOf(perfS(n, e), "pro") <= 250);
       const label = big === "oly" ? `${yr()} Olympic Games` : `${yr()} World Championships`;
       if (!sel) {
-        const pool = relayFor(n) && ij.frac < 0.6 && rankOf(evScore(n, e), "pro") <= 220 && ch(0.6);
+        const pool = relayFor(n) && ij.frac < 0.6 && rankOf(perfS(n, e), "pro") <= 430 && ch(0.6);
         const lead = ij.frac >= 0.6 ? "Injury keeps you off the national team this year." : rm && rm.place <= 3 ? "You finish in the top three, but you do not have the qualifying standard." : "You miss the top three. The team goes without you.";
         if (pool) return card({ iconSrc: ICON, title: "Relay pool", lead: lead + " But the relay coach names you to the relay pool.", ok: () => { n.ach[big === "oly" ? "olympian" : "worldTeam"] = true; chain([relayStep(n, big, label, big, ij.frac), () => next()]); } });
         return card({ iconSrc: ICON, title: "National team", lead, ok: next });
@@ -665,10 +713,10 @@
     });
     // season wrap: rankings, awards, money
     steps.push((next) => {
-      const sc = evScore(n, e);
+      const sc = perfS(n, e);
       const rk = rankOf(sc, "pro");
       n.rank[e.id] = { r: rk, lvl: "pro" };
-      n.events.forEach((id) => { const x = EVT(id); if (id !== e.id) n.rank[id] = { r: rankOf(evScore(n, x), "pro"), lvl: "pro" }; });
+      n.events.forEach((id) => { const x = EVT(id); if (id !== e.id) n.rank[id] = { r: rankOf(perfS(n, x), "pro"), lvl: "pro" }; });
       const aoy = (n.ach.worldChamp || n.ach.olyMedal) && rk <= 3 && ch(0.35) && n.awards.length && (n.awards[n.awards.length - 1].y === yr());
       if (aoy) { n.awards.push({ y: yr(), a: "World Athlete of the Year", k: "waoy" }); sayIt("I was named World Athlete of the Year."); n.fame = cl(n.fame + 8); }
       n.fame = cl(n.fame + (ovr(n) - 55) / 12);
@@ -713,7 +761,8 @@
       const g = gOf(n), meet = MEETS[meetKey], t1 = DATA().tier1.includes(state.country);
       const leg = EVT(r.leg);
       const run = (grade) => {
-        const mate = cl(meet.mean - (t1 ? 0.02 : 0.1) + gauss() * 0.02, 0.2, 0.98);
+        // your partners: at the NCAA they are your college teammates (a big program has a strong relay), as a pro they are your national team (power countries are deep)
+        const mate = cl(medalKey === "ncaa" ? meet.mean + ((n.pres || 40) - 55) * 0.0025 + gauss() * 0.02 : meet.mean - (t1 ? 0.02 : 0.1) + gauss() * 0.02, 0.2, 0.98);
         const mine = (evScore(n, leg) + mate * 3) / 4 + ((grade == null ? 50 : grade) - 50) * 0.0004 + gauss() * 0.012;
         const drop = ch(cl(0.1 - n.sk.tec * 0.0008, 0.02, 0.1));
         const teams = [];
@@ -752,29 +801,34 @@
 
   // ------------------------------------------------------------------ contract and sponsors
   function contractStep(n, next) {
-    if (!n.contract || n.contract.yrs > 0) { syncJob(n); return next(); }
     const e = mainEv(n);
-    const rk = rankOf(evScore(n, e), "pro");
-    if (rk > 2500 && n.proYears >= 4) return card({ iconSrc: ICON, title: "No contract", lead: "Your club does not renew you. You can still race for prize money, but the paychecks stop.", ok: () => { n.contract = null; clearJob(); next(); } });
+    const rk = rankOf(perfS(n, e), "pro");
+    if (!n.contract && n.stage === "pro") {
+      // unattached: a club comes calling once your level is good enough
+      if (rk <= 2000 && ch(0.7)) { const c = proContract(n); sayIt(`I signed with the ${c.club}.`); return note("Club offer", `The ${c.club} sign you for ${c.yrs} years at ${money(c.sal)} a year. You are no longer unattached.`, next); }
+      return next();
+    }
+    if (!n.contract || n.contract.yrs > 0) { syncJob(n); return next(); }
+    if (rk > 7000 && n.proYears >= 4) return card({ iconSrc: ICON, title: "No contract", lead: "Your club does not renew you. You can still race for prize money, but the paychecks stop.", ok: () => { n.contract = null; clearJob(); next(); } });
     const old = n.contract;
     const c = proContract(n);
     note("Contract", `${c.club} offer a new ${c.yrs}-year deal: ${money(c.sal)} a year.`, next);
   }
   function sponsorStep(n, next) {
     const e = mainEv(n);
-    const rk = rankOf(evScore(n, e), "pro");
-    if (n.sponsors.length >= 3 || rk > 600 || n.fame < 18 || !ch(n.sponsorBump ? 0.9 : 0.4)) { n.sponsorBump = false; return next(); }
+    const rk = rankOf(perfS(n, e), "pro");
+    if (n.sponsors.length >= 3 || rk > 1400 || n.fame < 18 || !ch(n.sponsorBump ? 0.9 : 0.4)) { n.sponsorBump = false; return next(); }
     n.sponsorBump = false;
     const used = n.sponsors.map((s) => s.brand);
     const brand = pick(DATA().brands.filter((b) => !used.includes(b)));
     if (!brand) return next();
-    const pay = Math.round((20000 + n.fame * 2500 + Math.max(0, 300 - rk) * 1200) * (rk <= 5 ? 3 : rk <= 25 ? 1.8 : 1));
+    const pay = Math.round((20000 + n.fame * 2500 + Math.max(0, 680 - rk) * 540) * (rk <= 6 ? 3 : rk <= 35 ? 1.8 : 1));
     const yrs = ri(2, 4);
     card({
       iconSrc: ICON, title: "Sponsorship offer",
       lead: `${brand} want to put your name on their kit: ${money(pay * ifx())} a year for ${yrs} years.`,
       rows: [["World rank", "#" + rk], ["Fame", Math.round(n.fame) + "%"]],
-      choices: [["Sign", () => { n.sponsors.push({ brand, pay, yrs }); sayIt(`I signed a sponsorship with ${brand}.`); next(); }], ["Decline", next]],
+      choices: [["Sign", () => { n.sponsors.push({ brand, pay, yrs }); n.ach.sponsored = true; sayIt(`I signed a sponsorship with ${brand}.`); next(); }], ["Decline", next]],
     });
   }
 
@@ -1000,7 +1054,7 @@
       };
       MINI().play(mini, { ovr: ovr(n), ev: e.id }, done);
     };
-    top.forEach((k) => (map[k] = () => { if (!use()) return; addSk(n, k, ch(0.75) ? ri(1, 2) : 0); n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}.`, () => openTrain()); }));
+    top.forEach((k) => (map[k] = () => { if (!use()) return; const before = n.sk[k]; addSk(n, k, ch(0.6) ? ri(1, 2) : 1); const got = n.sk[k] - before; n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}${got ? ` (+${got})` : " (maxed out)"}.`, () => openTrain()); }));
     map.rest = () => { if (!use()) return; n.fit = cl(n.fit + 14); note("Rest", "A full week of recovery.", () => openTrain()); };
     wire(map);
   }
@@ -1050,7 +1104,7 @@
   }
 
   // ------------------------------------------------------------------ boot
-  const api = { card, note, N, ovr: (n) => ovr(n || N()), ri, ch, cl, pick, stat, sayIt, addMoney, render, yr, money, snd, gauss, markFromS, fmtMark, better, evScore, evName, EVT, begin, calendar, rankOf, rankIdx, rankName, legacy, hofCheck, relayStep, relayFor, retireCard, retireNow: (n) => setTimeout(() => retireCard(n, false), 50), growth, injuryRoll, resolve, mkField, nrOf, wrOf, MEETS, availEv, bodyEdge, learn, coef };
+  const api = { card, note, N, ovr: (n) => ovr(n || N()), ri, ch, cl, pick, stat, sayIt, addMoney, render, yr, money, snd, gauss, markFromS, sFromMark, perfS, fmtMark, better, evScore, evName, EVT, begin, calendar, rankOf, rankIdx, rankName, legacy, hofCheck, relayStep, relayFor, collegeOffers, firstPro, retireCard, retireNow: (n) => setTimeout(() => retireCard(n, false), 50), growth, injuryRoll, resolve, mkField, nrOf, wrOf, MEETS, availEv, bodyEdge, learn, coef };
   function boot() {
     if (typeof state === "undefined" || typeof jCard !== "function" || typeof notice !== "function" || typeof sList === "undefined" || typeof openSpecialCareers !== "function" || !document.getElementById("ageBtn") || !window.FL_TRACK_DATA || !window.FL_TRACK_MINI) return setTimeout(boot, 80);
     const orig = window.openSpecialCareers;
@@ -1080,6 +1134,6 @@
     document.getElementById("ageBtn").addEventListener("click", () => setTimeout(() => { try { tick(); } catch (e) { warn("tick", e); } }, 600));
     console.log("[track] loaded");
   }
-  window.FL_TRACK = { open: () => openTrack(), start: startCareer, state: () => N(), on, tick, ovr: () => ovr(N()), eventNow: (id) => { const e = (window.FL_TRACK_EV || []).find((x) => x.id === id); return e ? runEvent(N(), e, () => {}) : null; }, hooks, api };
+  window.FL_TRACK = { open: () => openTrack(), start: startCareer, state: () => N(), on, tick, ovr: () => ovr(N()), eventNow: (id) => { const e = (window.FL_TRACK_EV || []).find((x) => x.id === id); return e ? runEvent(N(), e, () => {}) : null; }, hooks, api, status: () => { const n = N(); return `${rankName(n)} · ${evName(mainEv(n), gOf(n))}`; } };
   boot();
 })();

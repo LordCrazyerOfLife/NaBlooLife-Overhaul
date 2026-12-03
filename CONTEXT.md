@@ -2132,3 +2132,54 @@ Estado previo de ropa: el avatar es solo una cabeza (250x250, capas `faces/` por
 - Versiones: content-packs.js?v=8 (game.html), track.js?v=3, track-mini.js?v=3, nfl.js?v=3 (sin dep nfl-mini). Tester: `unsorted/dev/minigames.html` (21 pruebas + 6 kinds, solo Track).
 - Verificado en Node: bots que juegan cada prueba (buena ejecución 75-100, mediocre 0-65), flujo completo con DOM falso (intro, botones, teclas, resultado, skip, multi). Lo visual (layout, tamaños, que se vea bien en teléfono) NO está visto en navegador.
 - Falta: i18n de los textos nuevos (freebuff), revisión visual en teléfono y escritorio.
+
+## Logros y dock de carreras deportivas (2026-12-03, sin commit, solo Node)
+- **Logros:** NFL y Track ahora llaman a `showAchievement(titulo, texto)` (la lista Achievements del menú; ignora repetidos). `checkAch(n)` corre al final de cada temporada, al retirarse, en el draft/UDFA, al pasar a pro y en el voto del Hall of Fame. NFL: 19 logros (Friday Night Lights, Heisman Winner, Draft Day, Pro Bowler, Super Bowl Champion, Ring Collector, Nine Figures, Pro Football Hall of Famer...). Track: 19 (State Champion, NCAA Champion, Going Pro, Olympian, Olympic Medalist, World Record, Sub-10 Club / Sub-11 Club en mujeres, Track & Field Legend...). NBA y fútbol NO tienen logros todavía. `trophies-410.js` NO se tocó (tiene aviso de dueño).
+- **Dock:** `scripts/core/career-dock.js` (?v=3) ahora muestra NFL, NBA, Track y Futbolista bajo "Special Career" en Ocupación (aunque estén en HS/college, sin job). Cada pack expone `status()` (NFL y Track) para el subtítulo. `FL_CAREERS.names()` también cuenta NBA/NFL/Track activos pa la regla "una carrera a la vez".
+- Tests: `nfl_career_test.js` y `track_career_test.js` verifican logros; `dock_sports_test.js` verifica el dock.
+
+## Logros dificiles, dock deportivo y adios Mental Health (2026-12-03, sin commit, solo Node)
+- **Logros (`trophies-410.js`, ahora mod "Hard Achievements", ?v=2):** el dueno autorizo editar el archivo protegido. Se quitaron las familias/tramos faciles (Turn 11, Owned 1 Car, Started X Career, Hit $100...). Quedan 126 trofeos: 74 tramos duros de las familias viejas + **52 nuevos**: vida larga/dinero (Prodigy, Self-Made at 25, Rich Forever, Fit at 100, Old Money, Midas Touch, Grandmaster of Fate, Renaissance Athlete...), NFL (Dynasty, Seven Rings, The Triple Crown, 50,000 Club, Quarter Billion, Canton Calling...), Track (Triple Gold, World Domination, Record Machine, Faster Than Fast, Edge of History...), NBA (Six Rings, Four-Time MVP, The Full Collection...). Leen `state.nfl / track / nba / cmd / chess` via `sportsSnap()` y el tracker (`billAge`, `sports`). El total ya no es 410 (`TOTAL = TROPHIES.length`).
+- **Popups del core:** `showAchievement` en `25-health-and-event-picker.js` ignora 12 faciles (`EASY_ACH`: Moviegoer, Fight Club, Mischief Managed, We All Started Somewhere, Rich, etc.).
+- **Dock:** el pack `sports-dock.js` (mod "Sports in Occupation") muestra NFL/NBA/Track/Futbolista bajo "Special Career" en Ocupacion. NO edita `career-dock.js` (protegido; se revirtio un edit mio hecho sin clave).
+- **Mental Health ELIMINADO:** se borro `mod/content-packs/mentalhealth.js` (FL_MH, state.mhx: depresion, ansiedad, TDAH, bipolar, TEPT, terapia, medicacion, rasgo de sadismo), su entrada `mental-health` en `content-packs.js` y la rama `FL_MH` de `unsorted/easy-stats.js` (?v=2). Los saves viejos con `state.mhx` quedan inertes. NO se toco el sistema de salud mental del propio juego (barras Mental Health/Insanity, terapia, psych ward en el core, con su interruptor `noMentalHealth` en ajustes). Quedan strings muertas en i18n (`ui.tsv`, `events.tsv`, `es/pt/fr.js`, `work/new_mentalhealth.tsv`): limpiarlas es trabajo de freebuff + rebuild.
+- Tests nuevos: `hard_achievements_test.js`, `dock_sports_test.js`.
+
+## Fix Track: el puesto de la pista = el puesto final (2026-12-03, sin commit, solo Node)
+- Bug: en Nationals ganabas la carrera 2D y la tarjeta decia 6to. Causa: los rivales del minijuego se generaban al nivel de TU atleta (no del campo real) y `resolve()` solo usaba la nota como un ajuste minimo, asi que eran dos calculos distintos.
+- Ahora `playMain` crea el campo real (7 rivales) ANTES de la carrera y se lo pasa a `track-mini.js` (`opts.rivals`, en escala ovr). La pista dibuja 8 carriles con esos rivales, y al terminar devuelve `cb(grade, {place, of})`; `resolve(..., pre={field, mg})` pone a tu atleta en ese puesto con una marca coherente entre sus vecinos. Si ganas la pista, la tarjeta dice 1ro; si el campo es mas fuerte que tu, la pista lo muestra (quedas atras). Pasa en sprints, vallas, medio fondo/fondo y maraton.
+- Saltos y lanzamientos NO tienen puesto en la pista (marca propia): ahi la nota pesa mas (+-0.04 de s en vez de +-0.03) pero la marca final la calcula la simulacion, asi que la distancia del minijuego y la de la tarjeta pueden diferir. Pendiente si molesta.
+- Tests: `track_career_test.js` (puesto 1..8 x 4 pruebas, bot sin DOM contra campo debil/fuerte). track.js ?v=5, track-mini.js ?v=6, content-packs.js ?v=13.
+
+## Fix Track: suerte real + beca y contrato pro ganados (2026-12-03, sin commit, solo Node)
+- Medido con `node dev/track_winrate.js` (100m, nota 50, stats normales: overall ~37 a los 14, pico ~60): sin minijuego el resultado era un precipicio (overall 60: 94% en State HS y 0% en Conference) y el 100% recibia beca y contrato pro, incluso con overall 37.
+- Suerte (`resolve()` en track.js): `luck(sd)` ~ +-1% en tiempo, los dias buenos pesan 0.65x los malos, y 6% de las veces hay una sorpresa (+0.05..) o un desastre (-0.07..); a los rivales tambien. Un 97 de overall gana el Mundial ~68% (antes ~90%) y rompe el record en ~12% de sus carreras.
+- Beca: `collegeOffers` exige "pull" >= 52 (ovr + hype*.4 + fame*.2); debajo sale "No scholarship offers" con 2 opciones: entrar de walk-on a Metro Community College (sin beca) o dejarlo. Pro: `firstPro` exige rank mundial estimado <= 1200; si no, "No pro offers": correr sin club (sin salario ni sponsors, `n.contract = null`) o retirarse. Sin club, `contractStep` te ofrece uno cuando mejoras (70% al ano).
+- Resultado con el bot (600 carreras, siempre primera opcion): beca real 46%, walk-on 54%, llega a pro con contrato 50%, titulo estatal 16%, NCAA 7%, nacional 6%, mundial 2%, olimpico 15%, record mundial 1%.
+- track.js ?v=6, content-packs.js ?v=14. Tests nuevos en `track_career_test.js` (beca/pro ganados). Todo esto falta subirlo a main.
+
+## Test de partners de Track (2026-12-03, ya en main)
+- "Partners" = los 3 companeros del relevo (4x100 / 4x400). `unsorted/dev/track_partners_test.js` (Node) mide medallas por nivel, pais/escuela, % de DQ del testigo segun tecnica y que la tabla de medallas cuadre.
+- Bug arreglado: en el NCAA los partners salian segun tu PAIS; ahora segun el prestigio de tu UNIVERSIDAD (`n.pres`). Como pro siguen siendo tu seleccion (pais potencia = -0.02 al nivel del campeonato, otro = -0.10). track.js ?v=7.
+- Hallazgo (no cambiado): los partners pesan mas que tu nivel. NCAA, overall 80: universidad chica 5% podio vs grande 93%. Mundial con overall 95: EEUU 17% vs pais no potencia 0%.
+
+## Homeless activities (2026-12-03, sin commit, solo Node, NO visto en navegador)
+- `unsorted/homeless-life.js` agrega la seccion **Survival** al menu de Activities cuando `state.homeless` existe y no hay `state.prison`. Se engancha envolviendo `openActivities` (inserta antes de la seccion "All" y conserva el return original).
+- Seis actividades, todas gastan 1 de `state.homelessActs` (max 4 por ano). El cupo se resetea con un listener propio de `ageBtn` y tambien de forma perezosa si cambia `state.age`; `homelessYear` no se toco.
+  - **Scavenge** (4 areas): comida/+Health, chatarra $2-$40, enfermedad/herida, guardia; Junkyard/Construction pueden dar $50-$300.
+  - **Beg in the street** (4 lugares): $0-$35, mejor con Looks alto y peor de noche (`state.night` si existe; si no, 30% de las salidas).
+  - **Steal from a shop** (4 tiendas): $10-$120 o comida; ~30-40% de ser atrapado -> `busted("shoplifting")`.
+  - **Fight for change**: odds por Strength/Health/azar; gana $5-$60 o pierde salud/dinero, con 8% de hospital.
+  - **Cause chaos** (4 acciones): baja `state.art.fame`, +Happiness, 55% `busted("vandalism")`, a veces dinero/comida o multitud grabando.
+  - **Shelter**: +Health pequeno, 20% de que este lleno.
+- Reusa `jCard`, `say`, `notice`, `clamp`, `chance`, `rint`, `pickR`, `usd`, `busted`, `mischief`. `state.money = Math.max(0, ...)` en cada cambio.
+- Test: `unsorted/dev/homeless_life_test.js` (200 corridas por actividad, cupo anual, reset por edad, visibilidad y no-corre sin homeless; TODO OK). i18n de todos los strings nuevos: freebuff.
+
+## Harder Money: toggle de dificultad economica (2026-12-03, sin commit, solo Node)
+- Helper central en `scripts/core/25-health-and-event-picker.js`: default `mods.hardMoney = !0` y `window.hardInc(n)` que devuelve `Math.max(1, Math.round(n * 0.65))` solo para numeros > 0; con el toggle apagado devuelve `n`. Los sitios lo llaman como `window.hardInc ? hardInc(x) : x`.
+- Settings -> Mod Workshop, seccion **Difficulty**: fila "Harder Money" (icono `emoji/1f4b0.png`). Usa el mismo sistema `data-mod`/`saveMods`.
+- Ingresos envueltos: salario anual (`payAnnualIncome` en 23, incluye overtime/tips/commission/bonus), gigs/freelance (03), crimenes (21: hack, burglary, rescate, drogas, identidad, bankLoot, mischief; 19: venta de arte; bank-heist: fence upfront y `finishEscaped`; sim-swapping: crypto robada), negocios (17: neto anual, venta de idea, regalias, danos de juicio; bizempire: dividendos), deportes/famosos (addMoney de nfl/track/nba, bolsas/sponsors/documental/TV de fighter, soborno de basketball), premios de ajedrez y loteria, y salarios/purses/sobornos de special-life.
+- NO aplicado (a proposito): ventas de assets/negocios/casas/anillos/pinturas de inversion, devoluciones de apuestas/stake del casino, reembolsos, herencias, depositos, transferencias, intereses de banco/inversiones, stash del banco y los mods de dev/cheats. Tampoco se toco `acting.js`/`musician.js` (tienen ingresos, pero no estaban en el pedido; anotado).
+- Tests: `unsorted/dev/hard_money_test.js` (16/16 OK). `dock_sports_test`, `track_career_test`, `nfl_career_test`, `nba_events_test`, `nba_extras_test`, `bank_heist_test`, `bank_heist_art_test`, `bank_heist_siege_test` y `bank_heist_ui_test` OK. `node --check` OK en los 19 archivos tocados. **No visto en navegador.**
+- `?v`: 03=3, 17=1, 18=1, 19=3, 21=1, 23=1, 25=1, 26=1; sim-swapping=17, bizempire=8, basketball=31, fighter=9; content-packs.js=16; packs chess=7, special-life=4, nba=9, track=8, nfl=5, bank-heist=20.
+- i18n pendiente (freebuff): "Difficulty", "Harder Money" y la descripcion de la fila.

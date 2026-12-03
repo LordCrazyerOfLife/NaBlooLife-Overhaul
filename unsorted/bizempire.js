@@ -203,7 +203,7 @@
 
   // ------------------------------------------------------------------ company maths
   const C_ = (c) => CATS[c.cat];
-  const maxLocs = (c) => STAGE_MAX[c.stage];
+  const maxLocs = (c) => 1e6; // no location cap; stages are only a size label
   const locCost = (c) => rN(C_(c).startup * K() * (0.85 + c.locs * 0.004));
   const salary = (lvl) => rN(70e3 * K() * (1 + lvl * 0.9));
   const avgHype = (c) => (c.stock.length ? c.stock.reduce((s, f) => s + (c.hype[f] ?? 60), 0) / c.stock.length : 50);
@@ -495,8 +495,8 @@
     if (!E().cos.includes(c)) return openEmpire();
     const C = C_(c);
     let h = eSec(`${cname(c)} · ${esc(c.city)}`);
-    h += infoRow(`Value ${money(value(c))} · you own ${Math.round(c.own * 100)}% (${money(myValue(c))})`, `${STAGES[c.stage]} · ${c.locs}/${maxLocs(c)} locations · cash ${money(c.cash)} · debt ${money(c.debt)}${c.pub ? ` · share ${usdf(sharePrice(c))}` : ""}${c.franchise ? " · franchise" : ""}${c.union ? " · union" : ""}`);
-    h += barsRow([["Reputation", c.rep, ""], ["Locations", (c.locs / maxLocs(c)) * 100, `${c.locs}/${maxLocs(c)}`]]);
+    h += infoRow(`Value ${money(value(c))} · you own ${Math.round(c.own * 100)}% (${money(myValue(c))})`, `${STAGES[c.stage]} · ${c.locs} location${c.locs === 1 ? "" : "s"} · cash ${money(c.cash)} · debt ${money(c.debt)}${c.pub ? ` · share ${usdf(sharePrice(c))}` : ""}${c.franchise ? " · franchise" : ""}${c.union ? " · union" : ""}`);
+    h += barsRow([["Reputation", c.rep, ""], ["Locations", Math.min(100, (c.locs / STAGE_MAX[Math.min(c.stage, 3)]) * 100), `${c.locs}`]]);
     if (c.last) h += infoRow(`Last year: revenue ${money(c.last.rev)} · profit ${money(c.last.profit)}`, `${c.hist.length} year${c.hist.length === 1 ? "" : "s"} of history`);
     h += `<div class="sec">Grow</div>`;
     h += row(`data-a="expand"`, "freelife/apple/1f3d7-fe0f.png", "Expand", c.stage < 3 ? `${STAGES[c.stage]} → open locations or go ${STAGES[c.stage + 1]}` : "Open more locations worldwide");
@@ -540,7 +540,7 @@
     const lc = locCost(c);
     const room = maxLocs(c) - c.locs;
     const choices = [];
-    [1, 5, 10].forEach((n) => {
+    [1, 5, 10, 25, 50].forEach((n) => {
       if (room >= n) choices.push([`Open ${n} location${n > 1 ? "s" : ""} (${money(lc * n)})`, () => openLocs(c, n)]);
     });
     if (c.stage < 3) {
@@ -552,7 +552,7 @@
     ccard(c, {
       title: "Expand",
       lead: room <= 0 ? `You are at the limit for a ${STAGES[c.stage].toLowerCase()} company.` : "More locations mean more revenue, but every one costs money and talent.",
-      rows: [["Locations", `${c.locs}/${maxLocs(c)}`], ["Cost per location", usdf(lc)], ["Available", usdf(coFunds(c))], ...(req ? [[`To go ${STAGES[c.stage + 1]}`, `${req[0]}+ locations${req[1] ? `, reputation ${req[1]}+` : ""}`]] : [])],
+      rows: [["Locations", `${c.locs}`], ["Cost per location", usdf(lc)], ["Available", usdf(coFunds(c))], ...(req ? [[`To go ${STAGES[c.stage + 1]}`, `${req[0]}+ locations${req[1] ? `, reputation ${req[1]}+` : ""}`]] : [])],
       choices,
     });
   }
@@ -573,7 +573,7 @@
     c.stage++;
     c.rep = cl(c.rep + 6);
     logLine(`${c.name} became a ${STAGES[c.stage].toLowerCase()} company.`);
-    note(`${STAGES[c.stage]} company`, `${c.name} goes ${STAGES[c.stage].toLowerCase()}. You can now run up to ${maxLocs(c)} locations.`, () => openCo(c));
+    note(`${STAGES[c.stage]} company`, `${c.name} goes ${STAGES[c.stage].toLowerCase()}. There is no limit on locations.`, () => openCo(c));
   }
 
   // ---- products
@@ -984,7 +984,7 @@
     if (c.pay > 0 && profit > 0) {
       const total = Math.min(c.cash, profit * c.pay);
       c.cash -= total;
-      div = total * c.own;
+      div = window.hardInc ? hardInc(total * c.own) : total * c.own;
       earn(div);
     }
     c.hist.push({ y: yearNow(), rev, profit });

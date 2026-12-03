@@ -235,7 +235,7 @@
       r.rep = clamp(r.rep + ri(7, 14), 0, 999);
       r.heat = clamp(r.heat + ri(5, 11), 0, 100);
       r.earned += purse;
-      state.money += purse;
+      state.money += window.hardInc ? hardInc(purse) : purse;
       if (typeof renderStats === "function") renderStats();
       if (typeof say === "function") say(`I won an illegal street race in my ${carName(c)} and made ${money(purse)}.`);
       if (typeof notice === "function")
@@ -700,7 +700,7 @@
     j.bribes++;
     c.bribed = true;
     c.bribe = amount;
-    state.money += amount;
+    state.money += window.hardInc ? hardInc(amount) : amount;
     if (typeof renderStats === "function") renderStats();
     if (typeof say === "function") say(`I took a ${money(amount)} bribe from ${caseName(c)}.`);
     if (typeof notice === "function")
@@ -1028,7 +1028,7 @@
         if (state.job && state.job.racing) state.job.yrs = (state.job.yrs || 0) + 1;
         r.earned += ip(RANKS[r.rank].pay);
         if (ip(RANKS[r.rank].pay)) {
-          state.money += ip(RANKS[r.rank].pay);
+          state.money += window.hardInc ? hardInc(ip(RANKS[r.rank].pay)) : ip(RANKS[r.rank].pay);
           if (typeof renderStats === "function") renderStats();
         }
         updateRacingRank(true);
@@ -1040,7 +1040,7 @@
         j.lastAge = state.age;
         if (state.job && state.job.judge) state.job.yrs = (state.job.yrs || 0) + 1;
         j.earned += ip(JUDGE_RANKS[j.rank].pay);
-        state.money += ip(JUDGE_RANKS[j.rank].pay);
+        state.money += window.hardInc ? hardInc(ip(JUDGE_RANKS[j.rank].pay)) : ip(JUDGE_RANKS[j.rank].pay);
         if (typeof renderStats === "function") renderStats();
         if (j.corruption > 0 && rnd() < clamp(j.corruption / 320, 0, 0.35)) {
           j.active = false;

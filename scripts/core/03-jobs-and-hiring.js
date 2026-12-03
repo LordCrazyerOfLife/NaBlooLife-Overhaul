@@ -605,7 +605,8 @@
               return notice("Degree required", `${s} only hires people with a university degree.`, null, !0);
             if ((screen.classList.remove("open"), "freelance" === t)) {
               const e = 2 + Math.floor(7 * Math.random()),
-                t = Math.max(1, Math.round(e * wageHr(n) * (1 + 0.4 * Math.random())));
+                t0 = Math.max(1, Math.round(e * wageHr(n) * (1 + 0.4 * Math.random()))),
+                t = window.hardInc ? hardInc(t0) : t0;
               return (
                 (state.money += t),
                 renderStats(),
@@ -936,15 +937,27 @@
       }
       function hireJob(e, t, a) {
         const { t: o, pay: n } = e;
-        if (((a = a || employerFor(e)), state.homeless && !chance(0.3)))
+        a = a || employerFor(e);
+        const povRej = state.homeless
+          ? chance(0.85)
+            ? pickR([
+                ["No permanent address", `${a} decided not to hire you.`, "wouldn't hire me because I'm homeless"],
+                ["Appearance and smell", `The manager at ${a} wouldn't let you past the front desk. You hadn't showered in days.`, "was turned away at the door because I smelled and looked homeless"],
+                ["Company reputation", `${a} didn't want someone like you hurting their image.`, "wouldn't risk their image on a homeless applicant"],
+              ])
+            : null
+          : state.ged && chance(0.12)
+            ? ["Background", `${a} went with a candidate with a regular diploma.`, "passed me over because I only have a GED"]
+            : null;
+        if (povRej)
           return (
-            say(`${a} wouldn't hire me because I'm homeless.`),
+            say(`${a} ${povRej[2]}.`),
             notice(
               "Rejected",
-              `${a} decided not to hire you.`,
+              povRej[1],
               null,
               !0,
-              '<table class="nt"><tr><td><b>Reason:</b> No permanent address</td></tr></table>',
+              `<table class="nt"><tr><td><b>Reason:</b> ${povRej[0]}</td></tr></table>`,
             )
           );
         if (window.DRUG_USE && DRUG_USE.rejects())
@@ -1164,7 +1177,8 @@
                   ));
             n.n++, (state.gigExp[e.t] = l + 1);
             const h = rint(3, 40),
-              p = Math.max(1, Math.round(h * a)),
+              p0 = Math.max(1, Math.round(h * a)),
+              p = window.hardInc ? hardInc(p0) : p0,
               m = pickR(GIG_CLIENTS),
               f = uname(chance(0.5) ? "m" : "f");
             (state.money += p),
