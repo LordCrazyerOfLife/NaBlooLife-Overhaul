@@ -1036,6 +1036,8 @@
     const mini = DATA().miniBy[e.group] || "sprint";
     let h = `<div class="sec">${n.trainLeft} sessions left</div>`;
     if (n.inj) h += `<div class="mm-foot" style="padding:8px 14px">You are rehabbing ${esc(n.inj.name)}, so training is lighter.</div>`;
+    const treatCost = n.inj ? Math.round(localPrice(1500) * Math.max(1, Math.min(4, n.inj.carry || 1))) : 0;
+    if (n.inj) h += row("treat", "emoji/1f3e5.png", `Treat ${n.inj.name}`, `Physio and doctors · ${money(treatCost)} · cuts the recovery by a season`);
     h += row("drill", ICON, MINI().names[mini][0], "Event drill: the grade gives skill points");
     const top = Object.keys(e.w).filter((k) => k !== "dura").sort((a, b) => e.w[b] - e.w[a]).slice(0, 5);
     h += top.map((k) => row(k, ICON, `Train ${SKN[k].toLowerCase()}`, `${n.sk[k]}`)).join("");
@@ -1055,6 +1057,20 @@
       MINI().play(mini, { ovr: ovr(n), ev: e.id }, done);
     };
     top.forEach((k) => (map[k] = () => { if (!use()) return; const before = n.sk[k]; addSk(n, k, ch(0.6) ? ri(1, 2) : 1); const got = n.sk[k] - before; n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}${got ? ` (+${got})` : " (maxed out)"}.`, () => openTrain()); }));
+    map.treat = () => {
+      if (!n.inj) return openTrain();
+      if ((Number(state.money) || 0) < treatCost) return note("Not enough money", `Treatment costs ${money(treatCost)}.`, () => openTrain());
+      if (!use()) return;
+      state.money = Math.max(0, (Number(state.money) || 0) - treatCost);
+      n.inj.carry -= 1;
+      const healed = n.inj.carry <= 0.01;
+      const nm = n.inj.name;
+      if (healed) n.inj = null;
+      n.fit = cl(n.fit + 3);
+      stat("Health", ri(2, 5));
+      render();
+      note("Treatment", healed ? `Your ${nm} is fully healed. You are cleared to compete.` : `The treatment on your ${nm} helps. You are closer to full recovery.`, () => openTrain());
+    };
     map.rest = () => { if (!use()) return; n.fit = cl(n.fit + 14); note("Rest", "A full week of recovery.", () => openTrain()); };
     wire(map);
   }
