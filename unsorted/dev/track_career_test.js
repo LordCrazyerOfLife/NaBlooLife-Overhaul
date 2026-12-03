@@ -196,6 +196,21 @@ ok(wins / 300 < 0.01, "a weak teenager does not win Worlds: " + wins / 300);
   const mean = (rv) => { let t = 0, c = 0; for (let i = 0; i < 80; i++) { const G = M._make("100", { s: 0.5, hard: 0, attempts: 1, flash() {}, dim() {}, rivals: Array(7).fill(rv) }); G._().R.forEach((r) => { t += r.react; c++; }); } return t / c; };
   ok(mean(95) < mean(30), "stronger rivals react a little faster on average: " + mean(95).toFixed(3) + " vs " + mean(30).toFixed(3));
 }
+// --- the world rank comes from what you RAN (season best), not from your stats
+{
+  D.events.forEach((ev) => ["m", "w"].forEach((g) => { if (ev.only && ev.only !== g) return; [0.2, 0.5, 0.8, 0.95, 1, 1.03].forEach((sv) => { const mk = A.markFromS(ev, g, sv), back = A.sFromMark(ev, g, mk); ok(Math.abs(back - sv) < 1e-6, `${ev.id}${g}: sFromMark(markFromS(${sv})) = ${back}`); }); }));
+  const rk = (mark) => A.rankOf(A.sFromMark(e100, "m", mark), "pro");
+  const r1000 = rk(10.00);
+  ok(r1000 >= 250 && r1000 <= 350, "a 10.00 in the 100m is around #300 in the world, got #" + r1000);
+  ok(rk(9.58) === 1 && rk(9.7) < 40 && rk(9.9) > rk(9.7) && rk(10.2) > r1000 && rk(10.5) > rk(10.2) && rk(11.5) > 3000, "ranks climb steadily as the mark gets slower: " + [9.58, 9.7, 9.9, 10.0, 10.2, 10.5, 11.5].map((m) => rk(m)).join(", "));
+  const wk = (() => { w.state = mk(25); w.state.track = undefined; A.begin("100", "m"); drain(); const x = w.state.track; Object.keys(x.sk).forEach((k) => (x.sk[k] = 45)); x.exp["100"] = 9; x.sb = {}; return x; })();
+  const noRace = A.rankOf(A.perfS(wk, e100), "pro");
+  wk.sb["100"] = 10.0; // weak stats, but he ran 10.00 this season
+  const rkRan = A.rankOf(A.perfS(wk, e100), "pro");
+  ok(noRace > 3000, "before racing, a 45 overall is ranked far down: #" + noRace);
+  ok(rkRan >= 250 && rkRan <= 350, "after running 10.00 the rank follows the mark, not the stats: #" + rkRan);
+  ok(Math.abs(A.sFromMark(e100, "m", 10.0) - 0.787) < 0.01, "10.00 corresponds to level 0.79: " + A.sFromMark(e100, "m", 10.0).toFixed(3));
+}
 // --- relays
 ok(D.relays.length === 2, "2 relays");
 D.relays.forEach((r) => ["m", "w"].forEach((g) => { ok(Math.abs(A.markFromS(r, g, 1) - r.wr[g]) < 1e-6, "relay s=1 is WR " + r.id); ok(A.better(r, A.markFromS(r, g, 0.8), A.markFromS(r, g, 0.3)), "relay monotonic"); }));
