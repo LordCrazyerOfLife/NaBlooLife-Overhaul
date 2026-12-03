@@ -242,6 +242,8 @@
     if (state.age > 28) return note("NBA Career", "It is too late to start a playing career.");
     if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Pro Athlete")) return;
     if (state.job && state.job.athlete && !state.job.nba) return note("NBA Career", "You are already a pro athlete.");
+    if (window.FL_NFL && window.FL_NFL.on && window.FL_NFL.on()) return note("NBA Career", "You are already building an NFL career. One sport at a time.");
+    if (window.FL_TRACK && window.FL_TRACK.on && window.FL_TRACK.on()) return note("NBA Career", "You are already building a track and field career. One sport at a time.");
     card({
       iconSrc: ICON,
       title: "NBA Career",

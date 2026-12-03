@@ -130,6 +130,22 @@
       desc: "A full NBA life with all 30 teams, coaches, rosters and logos: high school, college offers, the draft lottery, rookie scale and free-agent contracts, playoffs, awards (All-Star, All-NBA, MVP, DPOY, ROY, Finals MVP), sneaker deals, trades, injuries, 25+ events, retirement and the Hall of Fame. Find it in Occupation, Special Careers, Pro Athlete.",
     },
     {
+      id: "nfl-career",
+      name: "NFL Career",
+      icon: "sports/nfl/leagues/nfl.png",
+      src: "../mod/content-packs/nfl.js?v=3",
+      deps: ["../mod/content-packs/nfl-data.js?v=1", "../mod/content-packs/nfl-events.js?v=1"],
+      desc: "A full NFL life with all 32 teams and logos: pick one of 13 positions (your body decides what fits), high school, college and the portal, the combine, the 7-round draft or undrafted free agency, rookie deals, fifth-year options, extensions, the franchise tag and free agency under the salary cap. The real 17-game schedule formula, a 14-team playoff bracket and the Super Bowl (play the final drive), awards (MVP, OPOY, DPOY, rookies, All-Pro, Pro Bowl), injuries by weeks, the concussion protocol, 40+ events, position drills as training minigames, retirement and a Hall of Fame vote five years later.",
+    },
+    {
+      id: "track-career",
+      name: "Track & Field",
+      icon: "emoji/1f3c3.png",
+      src: "../mod/content-packs/track.js?v=3",
+      deps: ["../mod/content-packs/track-data.js?v=2", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=5"],
+      desc: "A track and field life: pick up to three of 20 events (100m to the marathon, hurdles, jumps, throws, decathlon / heptathlon). High school regionals and state, college conference and NCAA, then the pro circuit: Diamond League, National Championships or Olympic Trials, national team selection, World Championships and the Olympic Games. Real marks anchored on the world records, personal bests, national and world records, world rankings, rivals, sponsors, a pro contract, 10 career ranks from High School Athlete to Track & Field Legend, event minigames, retirement and the Hall of Fame.",
+    },
+    {
       id: "zookeeper",
       name: "Zookeeper",
       icon: "emoji/1f981.png",
