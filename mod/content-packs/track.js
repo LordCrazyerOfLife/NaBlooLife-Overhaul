@@ -750,7 +750,8 @@
       const g = gOf(n), meet = MEETS[meetKey], t1 = DATA().tier1.includes(state.country);
       const leg = EVT(r.leg);
       const run = (grade) => {
-        const mate = cl(meet.mean - (t1 ? 0.02 : 0.1) + gauss() * 0.02, 0.2, 0.98);
+        // your partners: at the NCAA they are your college teammates (a big program has a strong relay), as a pro they are your national team (power countries are deep)
+        const mate = cl(medalKey === "ncaa" ? meet.mean + ((n.pres || 40) - 55) * 0.0025 + gauss() * 0.02 : meet.mean - (t1 ? 0.02 : 0.1) + gauss() * 0.02, 0.2, 0.98);
         const mine = (evScore(n, leg) + mate * 3) / 4 + ((grade == null ? 50 : grade) - 50) * 0.0004 + gauss() * 0.012;
         const drop = ch(cl(0.1 - n.sk.tec * 0.0008, 0.02, 0.1));
         const teams = [];
