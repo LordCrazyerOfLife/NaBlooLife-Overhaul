@@ -1054,7 +1054,7 @@
       };
       MINI().play(mini, { ovr: ovr(n), ev: e.id }, done);
     };
-    top.forEach((k) => (map[k] = () => { if (!use()) return; addSk(n, k, ch(0.75) ? ri(1, 2) : 0); n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}.`, () => openTrain()); }));
+    top.forEach((k) => (map[k] = () => { if (!use()) return; const before = n.sk[k]; addSk(n, k, ch(0.6) ? ri(1, 2) : 1); const got = n.sk[k] - before; n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}${got ? ` (+${got})` : " (maxed out)"}.`, () => openTrain()); }));
     map.rest = () => { if (!use()) return; n.fit = cl(n.fit + 14); note("Rest", "A full week of recovery.", () => openTrain()); };
     wire(map);
   }
