@@ -166,6 +166,18 @@ ok(wins / 300 < 0.01, "a weak teenager does not win Worlds: " + wins / 300);
     ok(none.of === 5, ev + ": without a field it keeps the old 5-lane race");
   }
 }
+// --- scholarships and pro contracts have to be earned
+{
+  const mkA = (v, age) => { w.state = mk(age); w.state.track = undefined; cards.length = 0; A.begin("100", "m"); drain(); const x = w.state.track; Object.keys(x.sk).forEach((k) => (x.sk[k] = v)); x.exp["100"] = 9; x.hype = 0; x.fame = 0; x.fit = 70; x.stage = "hs"; cards.length = 0; return x; };
+  let x = mkA(25, 17); A.collegeOffers(() => {}); ok(cards[0] && cards[0].title === "No scholarship offers", "weak athlete: no scholarship, got " + (cards[0] && cards[0].title));
+  ok(cards[0].choices.length === 2 && /Walk on/.test(cards[0].choices[0][0]), "weak athlete can walk on");
+  cards[0].choices[0][1](); ok(x.walkOn === true && x.school === "Metro Community College" && x.ach.college, "walking on puts you at the community college"); cards.length = 0;
+  x = mkA(25, 17); A.collegeOffers(() => {}); cards[0].choices[1][1](); ok(x.retired === true, "weak athlete can stop competing"); cards.length = 0;
+  x = mkA(80, 17); A.collegeOffers(() => {}); ok(cards[0] && cards[0].title === "Scholarship offers" && cards[0].choices.length >= 3, "strong athlete gets real offers"); cards.length = 0;
+  x = mkA(25, 21); x.stage = "college"; A.firstPro(x, () => {}); ok(cards[0] && cards[0].title === "No pro offers", "weak athlete: no pro contract, got " + (cards[0] && cards[0].title));
+  let cbRan = false; cards[0].choices[0][1] = cards[0].choices[0][1]; A.firstPro(x, () => { cbRan = true; }); cards[cards.length - 1].choices[0][1](); ok(cbRan && x.stage === "pro" && !x.contract && !x.ach.pro, "unattached: pro stage, no contract, no 'pro' flag"); cards.length = 0;
+  x = mkA(85, 21); x.stage = "college"; A.firstPro(x, () => {}); ok(cards[0] && cards[0].title === "Turning professional" && x.contract && x.ach.pro, "strong athlete signs a pro contract"); cards.length = 0;
+}
 // --- relays
 ok(D.relays.length === 2, "2 relays");
 D.relays.forEach((r) => ["m", "w"].forEach((g) => { ok(Math.abs(A.markFromS(r, g, 1) - r.wr[g]) < 1e-6, "relay s=1 is WR " + r.id); ok(A.better(r, A.markFromS(r, g, 0.8), A.markFromS(r, g, 0.3)), "relay monotonic"); }));

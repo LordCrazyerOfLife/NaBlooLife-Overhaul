@@ -208,10 +208,11 @@
   function resolve(n, e, meet, grade, inj, pre) {
     const g = gOf(n);
     const field = pre && pre.field ? pre.field : mkField(n, e, meet, 7);
-    const dura = n.sk.dura;
-    const form = gauss() * (0.022 - n.sk.men * 0.00016) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0008 - (inj || 0) * 0.05;
+    // luck: about +-1% in time on a normal day. Bad days are easier than great days, and now and then somebody has a breakthrough or a disaster
+    const luck = (sd) => { let x = gauss() * sd; if (x > 0) x *= 0.65; if (ch(0.06)) x += (ch(0.5) ? 0.05 : -0.07) * (0.5 + rnd()); return x; };
+    const form = luck(cl(0.036 - n.sk.men * 0.00018, 0.02, 0.036)) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0008 - (inj || 0) * 0.05;
     const me = { name: "YOU", cc: state.country, s: evScore(n, e) + form, you: true };
-    let all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + gauss() * 0.008) }));
+    let all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + luck(a.you ? 0.004 : 0.024)) }));
     all.sort((a, b) => (better(e, a.mark, b.mark) ? -1 : 1));
     const mg = pre && pre.mg;
     if (mg && mg.place >= 1 && mg.of === field.length + 1) {
@@ -344,12 +345,21 @@
   function collegeOffers(next) {
     const n = N();
     const appeal = ovr(n) + n.hype * 0.4 + n.fame * 0.2;
-    const count = appeal < 40 ? 1 : appeal < 52 ? 2 : appeal < 66 ? 3 : appeal < 80 ? 4 : 5;
+    const count = appeal < 52 ? 0 : appeal < 60 ? 1 : appeal < 70 ? 2 : appeal < 80 ? 3 : appeal < 90 ? 4 : 5;
+    if (!count) {
+      return card({
+        iconSrc: ICON, title: "No scholarship offers",
+        lead: "Your times are not enough for a scholarship yet. You can walk on at a community college, pay your own way and prove yourself, or stop competing.",
+        rows: [["Your pull", String(Math.round(appeal))], ["Needed", "52"]],
+        choices: [["Walk on at Metro Community College", () => { n.school = "Metro Community College"; n.pres = 25; n.stage = "college"; n.collegeYr = n.collegeYr || 1; n.trust = 55; n.ach.college = true; n.walkOn = true; sayIt("I walked on at Metro Community College."); next(); }],
+          ["Stop competing", () => { endCareer(n, "no scholarship"); }]],
+      });
+    }
     const ceil = Math.min(99, 22 + (appeal - 28) * 1.5);
     let pool = COLLEGES.filter((c) => presOf(c) <= ceil && presOf(c) >= ceil - 42);
     if (pool.length < count) pool = COLLEGES.filter((c) => presOf(c) <= ceil + 12);
     let opts = pool.sort(() => rnd() - 0.5).slice(0, count).map((c) => ({ c, pres: presOf(c) }));
-    if (appeal < 34 || !opts.length) opts = [{ c: "Metro Community College", pres: 25 }];
+    if (!opts.length) opts = [{ c: "Metro Community College", pres: 25 }];
     opts.sort((x, y) => y.pres - x.pres);
     card({
       iconSrc: ICON, title: "Scholarship offers",
@@ -374,6 +384,15 @@
     return n.contract;
   }
   function firstPro(n, cb) {
+    const rk = rankOf(evScore(n, mainEv(n)), "pro");
+    if (rk > 1200) {
+      return card({
+        iconSrc: ICON, title: "No pro offers",
+        lead: `You are around #${rk} in the world. No club or shoe company wants to sign you yet. You can keep racing unattached (prize money only, no salary) and hope to improve, or retire.`,
+        rows: [["World rank (est.)", "#" + rk], ["Needed for a club", "#1200"]],
+        choices: [["Race unattached", () => { n.stage = "pro"; n.contract = null; clearJob(); sayIt("I kept racing as an unattached athlete."); cb(); }], ["Retire from competition", () => { endCareer(n, "no pro offers"); }]],
+      });
+    }
     const c = proContract(n);
     sayIt(`I turned professional with the ${c.club}.`);
     card({ iconSrc: ICON, title: "Turning professional", lead: `The ${c.club} sign you to a ${c.yrs}-year deal. From now on there is prize money, appearance fees and the real stage.`, rows: [["Club", c.club], ["Salary", money(c.sal) + "/yr"]], ok: cb });
@@ -770,9 +789,14 @@
 
   // ------------------------------------------------------------------ contract and sponsors
   function contractStep(n, next) {
-    if (!n.contract || n.contract.yrs > 0) { syncJob(n); return next(); }
     const e = mainEv(n);
     const rk = rankOf(evScore(n, e), "pro");
+    if (!n.contract && n.stage === "pro") {
+      // unattached: a club comes calling once your level is good enough
+      if (rk <= 1200 && ch(0.7)) { const c = proContract(n); sayIt(`I signed with the ${c.club}.`); return note("Club offer", `The ${c.club} sign you for ${c.yrs} years at ${money(c.sal)} a year. You are no longer unattached.`, next); }
+      return next();
+    }
+    if (!n.contract || n.contract.yrs > 0) { syncJob(n); return next(); }
     if (rk > 2500 && n.proYears >= 4) return card({ iconSrc: ICON, title: "No contract", lead: "Your club does not renew you. You can still race for prize money, but the paychecks stop.", ok: () => { n.contract = null; clearJob(); next(); } });
     const old = n.contract;
     const c = proContract(n);
@@ -1068,7 +1092,7 @@
   }
 
   // ------------------------------------------------------------------ boot
-  const api = { card, note, N, ovr: (n) => ovr(n || N()), ri, ch, cl, pick, stat, sayIt, addMoney, render, yr, money, snd, gauss, markFromS, fmtMark, better, evScore, evName, EVT, begin, calendar, rankOf, rankIdx, rankName, legacy, hofCheck, relayStep, relayFor, retireCard, retireNow: (n) => setTimeout(() => retireCard(n, false), 50), growth, injuryRoll, resolve, mkField, nrOf, wrOf, MEETS, availEv, bodyEdge, learn, coef };
+  const api = { card, note, N, ovr: (n) => ovr(n || N()), ri, ch, cl, pick, stat, sayIt, addMoney, render, yr, money, snd, gauss, markFromS, fmtMark, better, evScore, evName, EVT, begin, calendar, rankOf, rankIdx, rankName, legacy, hofCheck, relayStep, relayFor, collegeOffers, firstPro, retireCard, retireNow: (n) => setTimeout(() => retireCard(n, false), 50), growth, injuryRoll, resolve, mkField, nrOf, wrOf, MEETS, availEv, bodyEdge, learn, coef };
   function boot() {
     if (typeof state === "undefined" || typeof jCard !== "function" || typeof notice !== "function" || typeof sList === "undefined" || typeof openSpecialCareers !== "function" || !document.getElementById("ageBtn") || !window.FL_TRACK_DATA || !window.FL_TRACK_MINI) return setTimeout(boot, 80);
     const orig = window.openSpecialCareers;
