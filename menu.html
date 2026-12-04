@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#1d3a6b" />
+    <meta name="theme-color" content="#1e1f22" />
     <title>NaBlooLife</title>
     <!-- the game's files live in unsorted/, like in game.html -->
     <base href="unsorted/" />
@@ -18,7 +18,7 @@
       * { box-sizing: border-box; }
       html, body { margin: 0; height: 100%; }
       body {
-        background: radial-gradient(120% 80% at 50% 0%, #27508f 0%, #1d3a6b 60%, #142a50 100%); /* the logo's navy */
+        background: radial-gradient(120% 80% at 50% 0%, #3a2440 0%, #1e1f22 55%, #141518 100%); /* dark grey with a hint of the logo's purple */
         color: #fff;
         font: 600 16px/1.4 "Nunito", "Mulish", system-ui, sans-serif;
         -webkit-tap-highlight-color: transparent;
@@ -40,17 +40,17 @@
       #home p.sub { margin: 0 0 18px; opacity: 0.7; font-size: 14px; }
       .big {
         width: 100%; max-width: 320px; border: 0; border-radius: 16px; padding: 16px 20px; cursor: pointer;
-        font: 900 20px/1 inherit; color: #fff; background: #26487f; box-shadow: 0 4px 0 #0006;
+        font: 900 20px/1 inherit; color: #fff; background: #2f3136; box-shadow: 0 4px 0 #0006;
         display: flex; align-items: center; justify-content: center; gap: 10px;
       }
-      .big.start { background: #d10ade; /* the logo's magenta */ font-size: 24px; padding: 20px; }
+      .big.start { background: #b40cc0; /* the logo's purple */ font-size: 24px; padding: 20px; }
       .big:active { transform: translateY(2px); box-shadow: 0 2px 0 #0006; }
       .big small { font-size: 13px; font-weight: 700; opacity: 0.8; }
       /* ---- sub screens ---- */
       .bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
       .bar h2 { flex: 1; margin: 0; font-size: 22px; font-weight: 900; }
       .back { border: 0; background: #ffffff22; color: #fff; border-radius: 12px; padding: 9px 14px; font: 800 15px inherit; cursor: pointer; }
-      h3 { margin: 18px 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #f59cfa; }
+      h3 { margin: 18px 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #e097ec; }
       .list { background: #ffffff10; border-radius: 16px; overflow: hidden; }
       .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid #ffffff12; }
       .row:first-child { border-top: 0; }
@@ -64,14 +64,14 @@
       .sw input { opacity: 0; width: 0; height: 0; }
       .sw i { position: absolute; inset: 0; border-radius: 30px; background: #ffffff33; transition: 0.15s; cursor: pointer; }
       .sw i::after { content: ""; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.15s; }
-      .sw input:checked + i { background: #d10ade; }
+      .sw input:checked + i { background: #b40cc0; }
       .sw input:checked + i::after { transform: translateX(20px); }
       select, input[type="range"] { flex-shrink: 0; }
-      select { background: #142a50; color: #fff; border: 1px solid #ffffff33; border-radius: 10px; padding: 8px 10px; font: 700 14px inherit; }
+      select { background: #141518; color: #fff; border: 1px solid #ffffff33; border-radius: 10px; padding: 8px 10px; font: 700 14px inherit; }
       .small-btn { border: 0; border-radius: 10px; padding: 8px 12px; font: 800 13px inherit; color: #fff; background: #ffffff22; cursor: pointer; flex-shrink: 0; }
       .small-btn.bad { background: #c0392b; }
-      .small-btn.go { background: #d10ade; }
-      .search { width: 100%; margin: 0 0 10px; padding: 11px 14px; border-radius: 12px; border: 1px solid #ffffff22; background: #142a50; color: #fff; font: 600 15px inherit; }
+      .small-btn.go { background: #b40cc0; }
+      .search { width: 100%; margin: 0 0 10px; padding: 11px 14px; border-radius: 12px; border: 1px solid #ffffff22; background: #141518; color: #fff; font: 600 15px inherit; }
       .note { font-size: 12.5px; opacity: 0.6; margin: 10px 4px 0; }
       .count { font-size: 13px; opacity: 0.7; }
       #toast {
