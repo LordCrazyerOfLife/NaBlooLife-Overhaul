@@ -551,7 +551,14 @@
       const dt = Math.min(0.05, (now - last) / 1000);
       const elapsed = now - START;
       const timeCurve = Math.min(1, elapsed / TARGET_MS);
-      progress = loaded || elapsed > TARGET_MS ? Math.max(progress, timeCurve) : Math.min(0.9, 0.95 * timeCurve);
+      // [boot] real progress from boot-progress.js (scripts run, page loaded, mod files loaded); the old 16-second
+      // timer is only a fallback if that file is missing
+      const boot = window.NBL_BOOT;
+      progress = boot
+        ? Math.max(progress, boot.isReady() ? 1 : boot.progress())
+        : loaded || elapsed > TARGET_MS
+          ? Math.max(progress, timeCurve)
+          : Math.min(0.9, 0.95 * timeCurve);
       displayed += (progress - displayed) * Math.min(1, 6 * dt);
       fill.style.width = `${(100 * displayed).toFixed(2)}%`;
       if (!done) dots.textContent = ".".repeat(1 + (Math.floor(elapsed / 380) % 3));
@@ -567,7 +574,13 @@
         }
         resources = [...seen];
       }
-      if (resources.length && !done) {
+      if (boot && !done) {
+        // [boot] the real count: game files run plus mod files loaded, out of all of them
+        const f = boot.files();
+        shown = Math.max(shown, Math.min(f.done, f.total));
+        stepCount.textContent = `${shown.toLocaleString()} / ${f.total.toLocaleString()}`;
+        stepLabel.textContent = STEPS.filter((s) => displayed >= s[0]).pop()[1];
+      } else if (resources.length && !done) {
         const want = Math.round(displayed * resources.length);
         shown = Math.min(want, shown + Math.max(1, Math.ceil(0.25 * (want - shown))));
         stepCount.textContent = `${shown.toLocaleString()} / ${resources.length.toLocaleString()}`;
@@ -576,7 +589,8 @@
 
       drawSparkles(now);
 
-      if (displayed > 0.995 && !done) {
+      // [boot] end when the game is really ready (the bar has caught up), not on a timer
+      if (displayed > 0.995 && !done && (!boot || boot.isReady())) {
         done = true;
         loadingTxt.firstChild.textContent = "Ready";
         dots.textContent = "!";
@@ -601,10 +615,11 @@
         container.remove();
       }, 1300);
     }
+    // [boot] a tap skips the rest of the animation only once the game is ready (not while mods still load)
     container.addEventListener("click", () => {
-      if (loaded) finish();
+      if (window.NBL_BOOT ? NBL_BOOT.isReady() : loaded) finish();
     });
-    setTimeout(finish, 20000);
+    setTimeout(finish, window.NBL_BOOT ? 50000 : 20000); // safety net only
   }
 
   function snow1(r, c) {

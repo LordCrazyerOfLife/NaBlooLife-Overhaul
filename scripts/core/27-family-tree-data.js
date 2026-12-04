@@ -107,7 +107,7 @@ function lifeLoading(done) {
     loader.offsetWidth;
     loader.classList.add("on");
   }
-  setTimeout(done, fluid ? 5400 : rint(900, 1300));
+  setTimeout(done, fluid ? 700 : rint(900, 1300)); // [boot] long enough to fade in; the reload does the real waiting
 }
 function switchLife(lifeId) {
   const afterSave = () => {

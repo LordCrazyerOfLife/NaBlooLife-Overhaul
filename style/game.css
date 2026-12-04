@@ -1453,7 +1453,7 @@
         position: absolute;
         inset: 0;
         z-index: 100000;
-        background: #e53000;
+        background: #16161b; /* [boot] the purple loading screen's own background (was BitLife red #e53000) */
         overflow: hidden;
         transition: opacity 0.5s;
       }

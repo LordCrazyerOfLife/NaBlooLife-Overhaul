@@ -961,7 +961,9 @@
   t.classList.add("out"),
     A({ username: "Player" }),
     O &&
-      U.then((e) => $(Math.max(0, e + 1500 - Date.now())))
+      // [boot] the splash now ends when the game is really ready, so this cover can go straight away
+      // (it used to wait a fixed 1.5 s + 3 s for the PC / Mobile question, which is switched off)
+      U.then(() => (window.NBL_BOOT ? NBL_BOOT.ready : null))
         .then(() => F(O))
-        .then((e) => $(3e3).then(() => (e ? P() : I(O))));
+        .then((e) => (e ? P() : I(O)));
 })();

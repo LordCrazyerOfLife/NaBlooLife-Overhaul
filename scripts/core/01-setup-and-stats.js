@@ -124,7 +124,7 @@ const SHOW_INTRO_VIDEO = false;
           splash.classList.add("s2");
           frameTimer = setInterval(() => {
             frame = (frame + 1) % 6;
-            sperm.src = frames[frame];
+            if (sperm) sperm.src = frames[frame];
           }, 70);
         },
       ],
@@ -153,7 +153,8 @@ const SHOW_INTRO_VIDEO = false;
 
   if (quickReload) {
     splash.remove();
-  } else {
+  } else if (!window.NBL_SPLASH_STARTED) {
+    // (boot-progress.js normally starts it already, as early as possible)
     startSplash();
   }
 }
@@ -253,15 +254,16 @@ window.FL_LOADER_HTML = `<div class="ll-spin">${Array.from({ length: 12 }, (unus
     overlay.className = "ll-fl on";
     overlay.innerHTML = FL_LOADER_HTML;
     document.querySelector(".phone").append(overlay);
-    const fadeOut = () =>
+    const fadeOut = () => {
+      overlay.classList.add("spun");
       setTimeout(() => {
-        overlay.classList.add("spun");
-        setTimeout(() => {
-          overlay.classList.add("gone");
-          setTimeout(() => overlay.remove(), 750);
-        }, 400);
+        overlay.classList.add("gone");
+        setTimeout(() => overlay.remove(), 750);
       }, 400);
-    if (document.readyState !== "loading") {
+    };
+    if (window.NBL_BOOT) {
+      NBL_BOOT.ready.then(fadeOut); // when the game and its mods have really loaded
+    } else if (document.readyState !== "loading") {
       setTimeout(fadeOut, 0);
     } else {
       addEventListener("DOMContentLoaded", fadeOut, { once: true });
