@@ -227,12 +227,14 @@
     c.fillStyle = "rgba(0,0,0,.45)"; c.fillRect(x0 - 2, y - 3, x1 - x0 + 4, 6);
     items.forEach(([f, col, me]) => { c.fillStyle = col; c.beginPath(); c.arc(x0 + (x1 - x0) * cl(f, 0, 1), y, me ? 6 : 4, 0, 2 * PI); c.fill(); if (me) { c.strokeStyle = "#000"; c.lineWidth = 1.5; c.stroke(); } });
   }
-  const tap = (o, id, vmax) => { if (id === o.last) { o.v *= 0.9; return false; } o.last = id; o.v = Math.min(vmax, o.v + (vmax * 1.08 - o.v) * 0.2); return true; };
+  const tap = (o, id, vmax, gain) => { if (id === o.last) { o.v *= 0.9; return false; } o.last = id; o.v = Math.min(vmax, o.v + (vmax * 1.08 - o.v) * (gain || 0.2)); return true; };
 
   // ---------- sprints and hurdles
   function Race(S, cfg) {
     const s = S.s, hard = S.hard, hurd = cfg.m === "hurdle", len = cfg.len, tc = cfg.tc, nR = S.rivals && S.rivals.length ? Math.min(7, S.rivals.length) : 4;
     const vmax = lerp(cfg.v[0], cfg.v[1], s);
+    // your real stats matter: start/reaction (acc) sets how fast you pick up speed, endurance (end) how little you fade
+    const kAcc = S.acc != null ? S.acc : s, kEnd = S.end != null ? S.end : s, gainTap = 0.12 + 0.16 * kAcc, fadeK = 1.45 - 0.9 * kEnd;
     const G = {
       name: cfg.n, gun: true, done: false, score: 0, lines: [],
       hint: hurd ? "Alternate LEFT and RIGHT to run. Tap JUMP just before each hurdle: too early or too late and you clip it."
@@ -302,7 +304,7 @@
       if (gunT < 0) return;
       const el = t - gunT;
       if (P.react != null) {
-        if (cfg.fat) P.stam = cl(P.stam - 0.055 * Math.pow(P.v / vmax, 4) * dt, 0, 1);
+        if (cfg.fat) P.stam = cl(P.stam - 0.055 * fadeK * Math.pow(P.v / vmax, 4) * dt, 0, 1);
         P.v -= P.v * (P.air ? 0.06 : 0.18) * dt;
         const cp = cap();
         if (P.v > cp) P.v = Math.max(cp, P.v - vmax * 0.6 * dt);
@@ -340,7 +342,7 @@
         }
         if (P.fin != null) return;
         if (P.air) { P.last = id; return; }
-        if (!tap(P, id, cap()) && t - P.stT > 0.4) { P.stT = t; S.flash("STUMBLE", "#ffb703", 0.4); }
+        if (!tap(P, id, cap(), gainTap) && t - P.stT > 0.4) { P.stT = t; S.flash("STUMBLE", "#ffb703", 0.4); }
       } else if (id === "A" && hurd && P.react != null && !P.air && P.fin == null) P.air = { x0: P.x, D };
     };
     G.up = () => {};
@@ -393,7 +395,7 @@
       txt(c, fmtT(clock), 12, 20, 22, "#fff");
       txt(c, cfg.n, 12, 44, 13, "#cfe3ff");
       txt(c, Math.max(0, Math.ceil(len - P.x)) + " m", W - 12, 20, 16, "#fff", "right");
-      meter(c, 12, 70, Math.min(150, W * 0.35), 9, P.v / vmax, "#ffd23f", "SPEED");
+      meter(c, 12, 70, Math.min(150, W * 0.35), 9, P.v / cfg.v[1], "#ffd23f", "SPEED");
       if (cfg.fat) meter(c, 12, 98, Math.min(150, W * 0.35), 9, P.stam, P.stam < 0.3 ? "#ff5a5a" : "#7CFC8A", "ENERGY");
       if (gunT < 0 && P.react == null) {
         txt(c, t < 0.7 ? "ON YOUR MARKS" : "SET", W / 2, H * 0.3, cl(W / 10, 24, 50), "#ffd23f", "center");
@@ -1065,7 +1067,7 @@
         });
       };
       const S = {
-        s, hard, attempts, flash, rivals: Array.isArray(opts.rivals) && opts.rivals.length ? opts.rivals : null,
+        s, hard, attempts, flash, acc: Number.isFinite(opts.acc) ? opts.acc : null, end: Number.isFinite(opts.end) ? opts.end : null, rivals: Array.isArray(opts.rivals) && opts.rivals.length ? opts.rivals : null,
         dim: (id, on) => { if (btns[id]) btns[id].style.opacity = on ? ".35" : "1"; },
       };
       const make = (id) => { const cf = EV[id]; return MAKE[cf.m](S, cf); };

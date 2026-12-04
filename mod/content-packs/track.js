@@ -207,7 +207,7 @@
     if (meet === MEETS.nat && t1) { mean = MEETS.natT1.mean; sd = MEETS.natT1.sd; }
     for (let i = 0; i < (count || 7); i++) field.push({ name: aiName(), cc: meet.lvl === "pro" && meet !== MEETS.nat && meet !== MEETS.natT1 ? pick(CC()) : state.country, s: cl(mean + gauss() * sd * 0.8, 0.05, 1.0) });
     field.sort((a, b) => b.s - a.s);
-    if (field.length) field[0].s = cl(Math.max(field[0].s, mean + 1.9 * sd), 0.05, 1.0);
+    if (field.length) field[0].s = cl(Math.max(field[0].s, mean + (meet === MEETS.ct ? 1.1 : 1.9) * sd), 0.05, 1.0);
     // a rival of yours shows up if they run this event
     const rv = n.rivals.find((r) => r.ev === e.id);
     if (rv && ch(0.75) && field.length) { field[field.length - 1] = { name: rv.name, cc: rv.cc, s: cl(rv.s + gauss() * 0.01, 0.05, 1.02), rival: rv }; }
@@ -286,7 +286,8 @@
       rows: [["Event", evName(e, gOf(n))], ["Your PB", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]],
       choices: [["Race it", () => {
         const run = (g, info) => cb(g, { field, mg: info });
-        MINI().play(mini, { ovr: ovr(n), title: label, hard: !!hard, reps: 1, ev: e.id, rivals: field.map((a) => Math.round(a.s * 100)) }, run);
+        const skn = (k) => cl(((Number(n.sk[k]) || 35) - 15) / 84, 0, 1);
+        MINI().play(mini, { ovr: ovr(n), acc: skn("acc"), end: skn("end"), title: label, hard: !!hard, reps: 1, ev: e.id, rivals: field.map((a) => Math.round(a.s * 100)) }, run);
       }], ["Let the sim decide", () => cb(null, { field })]],
     });
   }
@@ -466,6 +467,7 @@
     const n = N();
     if (n.last === state.age) return;
     n.last = state.age;
+    if (state.age <= 17 && n.stage !== "hs") { n.stage = "hs"; n.contract = null; n.sponsors = []; clearJob(); }
     n.trainLeft = 4; n.intLeft = 2;
     n.sb = {};
     const steps = [];
@@ -1026,7 +1028,7 @@
       n.events.forEach((id) => { const x = EVT(id); if (id !== e.id) n.rank[id] = { r: rankOf(perfS(n, x), "pro"), lvl: "pro" }; });
       const aoy = (n.ach.worldChamp || n.ach.olyMedal) && rk <= 3 && ch(0.35) && n.awards.length && (n.awards[n.awards.length - 1].y === yr());
       if (aoy) { n.awards.push({ y: yr(), a: "World Athlete of the Year", k: "waoy" }); sayIt("I was named World Athlete of the Year."); n.fame = cl(n.fame + 8); }
-      n.fame = cl(n.fame + (ovr(n) - 55) / 12);
+      n.fame = cl(n.fame + (ovr(n) - 55) / 12 - (rk > 1000 ? 4 : rk > 500 ? 2.5 : rk > 250 ? 1 : 0));
       n.trust = cl(n.trust + ri(-3, 4));
       const rowsPb = [["Season best", n.sb[e.id] != null ? fmtMark(e, n.sb[e.id]) : "-"], ["Personal best", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["World rank", "#" + rk], ["World record", fmtMark(e, wrOf(n, e).mark)]];
       let pay = 0;
@@ -1136,7 +1138,10 @@
     const used = n.sponsors.map((s) => s.brand);
     const brand = pick(DATA().brands.filter((b) => !used.includes(b)));
     if (!brand) return next();
-    const pay = Math.round((20000 + n.fame * 2500 + Math.max(0, 680 - rk) * 540) * (rk <= 6 ? 3 : rk <= 35 ? 1.8 : 1) * (1 + Math.min(0.3, tenure * 0.02) + titleBonus * 0.5));
+    // pay follows world rank first (a #800 athlete does not make millions); fame, years and titles only nudge it
+    const rankBase = rk <= 3 ? 900000 : rk <= 10 ? 600000 : rk <= 35 ? 350000 : rk <= 100 ? 180000 : rk <= 300 ? 90000 : rk <= 800 ? 40000 : rk <= 1500 ? 22000 : 12000;
+    const nudge = Math.min(0.3, tenure * 0.015 + titleBonus * 0.4);
+    const pay = Math.round(rankBase * (0.85 + n.fame / 330) * (1 + nudge) / 1000) * 1000;
     const yrs = ri(2, 4);
     card({
       iconSrc: ICON, title: "Sponsorship offer",

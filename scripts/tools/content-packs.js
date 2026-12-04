@@ -134,8 +134,8 @@
       id: "track-career",
       name: "Track & Field",
       icon: "emoji/1f3c3.png",
-      src: "../mod/content-packs/track.js?v=16",
-      deps: ["../mod/content-packs/track-data.js?v=2", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=7"],
+      src: "../mod/content-packs/track.js?v=18",
+      deps: ["../mod/content-packs/track-data.js?v=2", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=8"],
       desc: "A track and field life: pick up to three of 20 events (100m to the marathon, hurdles, jumps, throws, decathlon / heptathlon). High school regionals and state, college conference and NCAA, then the pro circuit: Diamond League, National Championships or Olympic Trials, national team selection, World Championships and the Olympic Games. Real marks anchored on the world records, personal bests, national and world records, world rankings, rivals, sponsors, a pro contract, 10 career ranks from High School Athlete to Track & Field Legend, event minigames, retirement and the Hall of Fame.",
     },
     {
