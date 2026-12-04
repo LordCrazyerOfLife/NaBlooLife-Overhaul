@@ -28,7 +28,7 @@
       77777777: {
         name: "Unlock All Themes",
         icon: "menu/moon-crescent.png",
-        desc: "Use every theme in Main Menu, Themes: Superstar, Halloween, Christmas, Famous, Rainbow and 2018 BitLife.",
+        desc: "Use every theme in Main Menu, Themes: Superstar, Halloween, Christmas, Famous and Rainbow.",
         flags: ["allThemes"],
       },
       "01011900": {

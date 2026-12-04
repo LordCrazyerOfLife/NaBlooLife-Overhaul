@@ -98,22 +98,6 @@
         padding-right: max(calc(31.5px * var(--ui-size)), var(--pccol));
         padding-left: var(--pccol);
       }
-      html.pc .phone.y2018 .nav {
-        background: #335e80;
-        border-top: 1px solid #4e7799;
-        border-bottom: 1px solid #1d3449;
-      }
-      html.pc .phone.y2018 .tab {
-        border-right: 1px solid #22405a !important;
-        height: 100%;
-        min-height: 0;
-      }
-      html.pc .phone.y2018 .name .pflag {
-        left: calc(max(calc(11px * var(--ui-size)), var(--pccol)) + calc(29px * var(--ui-size)));
-      }
-      html.pc .phone.y2018 .tab:first-child {
-        border-left: 1px solid #22405a !important;
-      }
       html.pc .s-list {
         padding: 0 max(0px, calc(50% - calc(470px * var(--ui-size))));
       }
@@ -1232,16 +1216,16 @@
         height: calc(34px * var(--ui-size));
         flex: none;
       }
-      .phone.flui:not(.y2018) #picker {
+      .phone.flui #picker {
         background: radial-gradient(120% 80% at 50% 40%, rgba(70, 130, 200, 0.55), rgba(14, 40, 86, 0.78));
       }
-      .phone.flui:not(.y2018) #picker .pk-q {
+      .phone.flui #picker .pk-q {
         color: #fff36b;
         text-shadow:
           0 0 calc(10px * var(--ui-size)) rgba(255, 240, 120, 0.55),
           0 2px calc(3px * var(--ui-size)) rgba(0, 0, 0, 0.45);
       }
-      .phone.flui:not(.y2018) #picker .pk-btn {
+      .phone.flui #picker .pk-btn {
         position: relative;
         overflow: hidden;
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -1250,7 +1234,7 @@
           0 0 calc(18px * var(--ui-size)) calc(3px * var(--ui-size)) var(--pk-glow),
           inset 0 calc(-6px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(0, 0, 0, 0.08);
       }
-      .phone.flui:not(.y2018) #picker .pk-btn::before {
+      .phone.flui #picker .pk-btn::before {
         content: "";
         position: absolute;
         left: 6%;
@@ -1261,30 +1245,30 @@
         pointer-events: none;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08));
       }
-      .phone.flui:not(.y2018) #picker .pk-btn > * {
+      .phone.flui #picker .pk-btn > * {
         position: relative;
       }
-      .phone.flui:not(.y2018) #picker .pk-m {
+      .phone.flui #picker .pk-m {
         background: linear-gradient(180deg, #5fd8ff, #14b4ff);
         --pk-glow: rgba(80, 200, 255, 0.75);
       }
-      .phone.flui:not(.y2018) #picker .pk-f {
+      .phone.flui #picker .pk-f {
         background: linear-gradient(180deg, #ffb3f5, #ff6fe6);
         --pk-glow: rgba(255, 130, 235, 0.75);
       }
-      .phone.flui:not(.y2018) #picker .pk-c0 {
+      .phone.flui #picker .pk-c0 {
         background: linear-gradient(180deg, #5cf07c, #18d24a);
         --pk-glow: rgba(70, 235, 110, 0.7);
       }
-      .phone.flui:not(.y2018) #picker .pk-c1 {
+      .phone.flui #picker .pk-c1 {
         background: linear-gradient(180deg, #fff57a, #ffe81a);
         --pk-glow: rgba(255, 240, 80, 0.75);
       }
-      .phone.flui:not(.y2018) #picker .pk-c2 {
+      .phone.flui #picker .pk-c2 {
         background: linear-gradient(180deg, #ffc35c, #ff9a14);
         --pk-glow: rgba(255, 170, 60, 0.75);
       }
-      .phone.flui:not(.y2018) #picker .pk-c1 {
+      .phone.flui #picker .pk-c1 {
         text-shadow: none;
       }
       .ll-fl {
@@ -2512,8 +2496,8 @@
         font-size: calc(14px * var(--ui-size));
         margin: calc(-11px * var(--ui-size)) calc(4px * var(--ui-size)) 0 0;
       }
-      .phone.flui:not(.y2018) .topbar .pill.stars,
-      .phone.flui:not(.y2018) .topbar .pill.tt {
+      .phone.flui .topbar .pill.stars,
+      .phone.flui .topbar .pill.tt {
         display: none !important;
       }
       .phone.gold .pill.tt {
@@ -3647,13 +3631,10 @@
       .week-btn:active {
         transform: translateX(-50%) scale(0.92);
       }
-      .phone.died .week-btn,
-      .phone.y2018 .week-btn {
+      .phone.died .week-btn{
         display: none !important;
       }
-      .phone.died .age-btn,
-      .phone.gold .age-btn,
-      .phone.y2018 .age-btn {
+      .phone.died .age-btn,.phone.gold .age-btn{
         -webkit-mask: none;
         mask: none;
       }
@@ -4025,12 +4006,6 @@
       }
       .phone.died .tab[data-tab="Occupation"] {
         background: var(--blue);
-      }
-      .phone.y2018 .tab[data-tab="Occupation"][data-mode="dead"]::before {
-        background-image: url(../unsorted/2018/toolbarDeathButton.png);
-      }
-      .phone.y2018.died .age-btn {
-        background-image: url(../unsorted/2018/toolbarNewLifeAnimation_01.png) !important;
       }
       .phone.died .age-btn {
         background: url(../unsorted/ui/toolbarNewLifeButton.png) center/100% 100% no-repeat !important;
@@ -5126,7 +5101,7 @@
       .shopbtn:active {
         filter: brightness(0.95);
       }
-      .phone.flui:not(.y2018) .shopbtn {
+      .phone.flui .shopbtn {
         position: relative;
         background: linear-gradient(180deg, #7ffcfc 0%, #2ff0f0 45%, #12dede 100%);
         text-shadow:
@@ -5137,7 +5112,7 @@
           inset 0 calc(-3px * var(--ui-size)) calc(8px * var(--ui-size)) rgba(0, 120, 140, 0.18),
           0 0 calc(16px * var(--ui-size)) rgba(80, 240, 255, 0.45);
       }
-      .phone.flui:not(.y2018) .shopbtn img {
+      .phone.flui .shopbtn img {
         filter: drop-shadow(0 2px calc(3px * var(--ui-size)) rgba(0, 80, 100, 0.35));
       }
       .row canvas.face {
@@ -5326,16 +5301,6 @@
         width: calc(40px * var(--ui-size));
         height: calc(40px * var(--ui-size));
         margin-top: calc(-4px * var(--ui-size));
-      }
-      .phone.y2018.jailed .tab[data-tab="Occupation"] {
-        background: none;
-      }
-      .phone.y2018 .tab[data-tab="Occupation"][data-mode="prison"]::before {
-        background-image: url(../unsorted/2018/toolbarPrisonButton.png);
-      }
-      .phone.y2018.jailed .tab[data-tab]:not([data-tab="Occupation"])::before {
-        opacity: 0.25;
-        filter: grayscale(1);
       }
       .jm-tag.brick {
         background: url(../unsorted/prison/focus.png) right center/100% 100% no-repeat;
@@ -5976,326 +5941,6 @@
       }
       /* christmas theme used to swap in an old "BiTLiFE" wordmark image here; now it
          just keeps the normal crowned NaBlooLife logo + text. */
-      .phone.y2018 .topbar {
-        background: #e8391d;
-        justify-content: space-between;
-        padding: calc(8px * var(--ui-size)) calc(10px * var(--ui-size));
-      }
-      .phone.y2018 .menu-btn {
-        border: none;
-        background: url(../unsorted/2018/navbarMenuButton.png) center/100% 100% no-repeat;
-        width: calc(33px * var(--ui-size));
-        height: calc(33px * var(--ui-size));
-      }
-      .phone.y2018 .menu-btn i {
-        display: none;
-      }
-      .phone.y2018 .logo {
-        flex: none;
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      /* y2018 theme used to swap in an old "BiTLiFE" wordmark image here; now it
-         just keeps the normal crowned NaBlooLife logo + text. */
-      .phone.y2018 .pill {
-        display: none;
-      }
-      .phone.y2018 .topbar::after {
-        content: "";
-        width: calc(58px * var(--ui-size));
-        height: calc(40px * var(--ui-size));
-        background: url(../unsorted/ui/navbarNabloo.png) center/contain no-repeat;
-      }
-      .phone.y2018 .profile {
-        position: relative;
-        height: calc(58px * var(--ui-size));
-        padding-left: calc(14px * var(--ui-size));
-        gap: calc(10px * var(--ui-size));
-      }
-      .phone.y2018 .avatar {
-        width: calc(44px * var(--ui-size));
-        height: calc(44px * var(--ui-size));
-      }
-      .phone.y2018 .name .pflag {
-        position: absolute;
-        left: calc(43px * var(--ui-size));
-        top: calc(33px * var(--ui-size));
-        width: calc(17px * var(--ui-size));
-        height: calc(17px * var(--ui-size));
-        border-radius: 50%;
-        box-shadow: 0 0 0 1.5px #fff;
-      }
-      .phone.y2018 .name::after {
-        content: "";
-        flex: none;
-        width: calc(19px * var(--ui-size));
-        height: calc(19px * var(--ui-size));
-        background: url("../unsorted/2018/emoji/2139-fe0f.png") center/contain no-repeat;
-        margin-left: -1px;
-      }
-      .phone.y2018 .name {
-        gap: calc(6px * var(--ui-size));
-      }
-      .phone.y2018 .sub {
-        margin-top: calc(3px * var(--ui-size));
-      }
-      .phone.y2018 .log {
-        padding: calc(20px * var(--ui-size)) calc(22px * var(--ui-size)) calc(70px * var(--ui-size));
-      }
-      .phone.y2018 .year {
-        margin-bottom: calc(24px * var(--ui-size));
-      }
-      .phone.y2018 .year h3 {
-        color: #3c6a95;
-        font-weight: 800;
-        font-size: calc(14px * var(--ui-size));
-        letter-spacing: 0.5px;
-        margin-bottom: calc(3px * var(--ui-size));
-      }
-      .phone.y2018 .year p {
-        color: #5f6670;
-        font-size: calc(13px * var(--ui-size));
-        line-height: 1.5;
-      }
-      .phone.y2018 .name,
-      .phone.y2018 .money .lbl,
-      .phone.y2018 .sub {
-        color: #2c5d8c;
-      }
-      .phone.y2018 .stat-l {
-        color: #566170;
-        font-weight: 700;
-        border-right-color: #c7ccd3;
-      }
-      .phone.y2018 .bar {
-        height: calc(21px * var(--ui-size));
-      }
-      .phone.y2018 .stats {
-        row-gap: calc(4px * var(--ui-size));
-      }
-      .phone.y2018 .bar .bi {
-        right: 0;
-      }
-      .phone.y2018 .bar .pct {
-        display: none;
-      }
-      .phone.y2018 .fill .fin {
-        display: block;
-        color: #fff;
-        font-weight: 800;
-        font-size: calc(13px * var(--ui-size));
-      }
-      .phone.y2018 .nav {
-        background: url(../unsorted/2018/toolbarButtonBackgrounds.png) center/100% 100% no-repeat;
-        border: none;
-      }
-      .phone.y2018 .tab {
-        border: none !important;
-        padding-top: calc(6px * var(--ui-size));
-      }
-      .phone.y2018 .tab .ic,
-      .phone.y2018 .tab span {
-        display: none;
-      }
-      .phone.y2018 .tab[data-tab]::before {
-        content: "";
-        width: calc(72px * var(--ui-size));
-        height: calc(80px * var(--ui-size));
-        background: center/contain no-repeat;
-      }
-      .phone.y2018 .tab[data-tab="Occupation"]::before {
-        background-image: url(../unsorted/2018/toolbarOccupationButton.png);
-      }
-      .phone.y2018 .tab[data-tab="Occupation"][data-mode="school"]::before {
-        background-image: url(../unsorted/2018/toolbarSchoolButton.png);
-      }
-      .phone.y2018 .tab[data-tab="Occupation"][data-mode="locked"]::before {
-        background-image: url(../unsorted/2018/toolbarInfantButton.png);
-      }
-      .phone.y2018 .tab[data-tab="Occupation"][data-mode="work"]::before {
-        background-image: url(../unsorted/2018/toolbarJobButton.png);
-      }
-      .phone.y2018 .tab[data-tab="Assets"]::before {
-        background-image: url(../unsorted/2018/toolbarAssetsButton.png);
-      }
-      .phone.y2018 .tab[data-tab="Relationships"]::before {
-        background-image: url(../unsorted/2018/toolbarRelationshipsButton.png);
-      }
-      .phone.y2018 .tab[data-tab="Activities"]::before {
-        background-image: url(../unsorted/2018/toolbarMoreButton.png);
-      }
-      .phone.y2018 .age-btn {
-        background: url(../unsorted/2018/toolbarAgeButton.png) center/100% 100% no-repeat;
-        border: none;
-        box-shadow: none;
-        width: calc(108px * var(--ui-size));
-        height: calc(108px * var(--ui-size));
-        top: calc(-14px * var(--ui-size));
-      }
-      .phone.y2018 .age-btn svg,
-      .phone.y2018 .age-btn span {
-        visibility: hidden;
-      }
-      .phone.y2018 .minus {
-        display: none;
-      }
-      .phone.y2018 .s-head {
-        background: #335f8a;
-      }
-      .phone.y2018 .screen:has(.row.mm) .s-head {
-        background: #e8391d;
-      }
-      .phone.y2018 .row .t b {
-        color: #2f5378;
-      }
-      .phone.y2018 .row .t span {
-        color: #5c7da0;
-        font-weight: 500;
-      }
-      .phone.y2018 .row {
-        border-bottom-color: #2b3046;
-      }
-      .phone.y2018 .row .chev {
-        width: calc(12px * var(--ui-size));
-        height: calc(21px * var(--ui-size));
-        background: url(../unsorted/2018/tableArrow.png) center/contain no-repeat;
-      }
-      .phone.y2018 .row .chev svg {
-        display: none;
-      }
-      .phone.y2018 .row .dots i {
-        background: #2f5378;
-      }
-      .phone.y2018 .jm {
-        border-style: solid;
-        border-color: transparent;
-        border-width: calc(62px * var(--ui-size)) calc(20px * var(--ui-size)) calc(30px * var(--ui-size));
-        border-image: url(../unsorted/2018/alertBackground.png) 190 58 86 58 fill / calc(62px * var(--ui-size)) calc(20px * var(--ui-size)) calc(30px * var(--ui-size)) stretch;
-        background: none;
-        border-radius: 0;
-        box-shadow: none;
-        padding: 0 calc(14px * var(--ui-size)) calc(6px * var(--ui-size));
-        overflow: visible !important;
-        max-height: none !important;
-      }
-      .phone.y2018 .jm.death18 {
-        border-image-source: url(../unsorted/2018/alertBackgroundDeath.png);
-      }
-      .phone.y2018 .jm-tag,
-      .phone.y2018 .ev-tag {
-        position: absolute;
-        right: 2px;
-        top: calc(-57px * var(--ui-size));
-        height: auto;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: none !important;
-        z-index: 2;
-      }
-      .phone.y2018 .ev-tag .ev-av,
-      .phone.y2018 .ev-tag img,
-      .phone.y2018 .ev-tag .who {
-        display: none;
-      }
-      .phone.y2018 .jm-tag,
-      .phone.y2018 .ev-tag .kind {
-        font-family: "Mulish", sans-serif;
-        font-style: normal;
-        font-weight: 900;
-        font-size: calc(27px * var(--ui-size));
-        color: #fff;
-        letter-spacing: 0.3px;
-        -webkit-text-stroke: 1.2px #2a0a06;
-        paint-order: stroke fill;
-        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
-      }
-      .phone.y2018 .jm h4 {
-        margin: calc(14px * var(--ui-size)) 0 calc(14px * var(--ui-size));
-        color: #4a1d1d;
-      }
-      .phone.y2018 .jm .lead {
-        color: #6b3d3d;
-        font-weight: 600;
-      }
-      .phone.y2018 .jm-apply {
-        width: calc(100% + calc(64px * var(--ui-size)));
-        margin-left: calc(-32px * var(--ui-size));
-        height: calc(50px * var(--ui-size));
-        font-size: calc(17px * var(--ui-size));
-        margin-bottom: calc(8px * var(--ui-size));
-        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
-      }
-      .phone.y2018 .ev-surprise {
-        margin-top: 2px;
-      }
-      .phone.y2018 .hr-sel {
-        border: 1px solid #bdbdbd;
-        border-radius: calc(7px * var(--ui-size));
-        background: #f7f7f7;
-        height: calc(36px * var(--ui-size));
-      }
-      .phone.y2018 .hr-sel::after {
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23555' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-          center/calc(13px * var(--ui-size)) no-repeat;
-        width: calc(28px * var(--ui-size));
-      }
-      .phone.y2018 .hr-lab {
-        color: #3b2a2a;
-        font-size: calc(14px * var(--ui-size));
-      }
-      .phone.y2018 .jm-x {
-        border: none;
-        background: url(../unsorted/2018/alertDismissButton.png) center/100% 100% no-repeat;
-        box-shadow: none;
-        width: calc(34px * var(--ui-size));
-        height: calc(34px * var(--ui-size));
-        left: calc(-22px * var(--ui-size)) !important;
-        top: calc(-22px * var(--ui-size)) !important;
-      }
-      .phone.y2018 .jm-x svg {
-        visibility: hidden;
-      }
-      .phone.y2018 .jm-apply {
-        background: url(../unsorted/2018/alertChoiceButton.png) center/100% 100% no-repeat;
-        border: none;
-        border-radius: 0;
-        height: calc(42px * var(--ui-size));
-        font-weight: 600;
-      }
-      .phone.y2018 .notice {
-        border: calc(16px * var(--ui-size)) solid transparent;
-        border-image: url(../unsorted/2018/alertFeedbackStyleBackground.png) 90 fill / calc(18px * var(--ui-size)) stretch;
-        background: none;
-        border-radius: 0;
-        box-shadow: none;
-        padding: calc(18px * var(--ui-size)) calc(12px * var(--ui-size)) calc(14px * var(--ui-size));
-      }
-      .phone.y2018 .notice h4 {
-        color: #4f8bc0;
-      }
-      .phone.y2018 .notice p {
-        color: #57708c;
-      }
-      .phone.y2018 .notice::after {
-        content: "tap anywhere to continue";
-        display: block;
-        margin-top: calc(22px * var(--ui-size));
-        color: #33506e;
-        font-weight: 800;
-        font-size: calc(14px * var(--ui-size));
-        letter-spacing: 0.3px;
-      }
-      .phone.y2018 .jm {
-        animation-duration: 0.6s;
-      }
-      .phone.y2018 .notice {
-        animation-duration: 0.45s;
-      }
-      .phone.y2018 .screen,
-      .phone.y2018 .screen.open {
-        transition-duration: 0.65s, 0s;
-      }
       .gm-row {
         display: flex;
         justify-content: space-between;
@@ -6507,28 +6152,28 @@
         border-radius: 50%;
         box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
       }
-      .phone.flui:not(.y2018) .screen.lb .sec {
+      .phone.flui .screen.lb .sec {
         position: relative;
         top: auto;
       }
-      .phone.flui:not(.y2018) .lb-sort {
+      .phone.flui .lb-sort {
         background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.12) 45%, transparent 60%),
           linear-gradient(#2f63ad, #1d4787);
         box-shadow:
           0 2px calc(8px * var(--ui-size)) rgba(0, 20, 60, 0.45),
           inset 0 -2px 0 rgba(120, 215, 255, 0.55);
       }
-      .phone.flui:not(.y2018) .lb-sort span {
+      .phone.flui .lb-sort span {
         color: #d9eeff;
       }
-      .phone.flui:not(.y2018) .lb-sort a {
+      .phone.flui .lb-sort a {
         color: #fff;
         text-decoration: none;
         padding: calc(6px * var(--ui-size)) calc(10px * var(--ui-size));
         border-radius: calc(12px * var(--ui-size));
         border: 1.5px solid rgba(255, 255, 255, 0.35);
       }
-      .phone.flui:not(.y2018) .lb-sort a.on {
+      .phone.flui .lb-sort a.on {
         color: #0b3a73;
         background: #8ff0ff;
         border-color: #c8f8ff;
@@ -6731,7 +6376,7 @@
         color: #3b3b3b;
         margin-top: 2px;
       }
-      .phone.flui:not(.y2018) .ach {
+      .phone.flui .ach {
         left: calc(6px * var(--ui-size));
         right: calc(6px * var(--ui-size));
         top: calc(4px * var(--ui-size));
@@ -6747,7 +6392,7 @@
           inset 0 0 calc(12px * var(--ui-size)) rgba(120, 225, 255, 0.35),
           0 calc(4px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(0, 20, 60, 0.45);
       }
-      .phone.flui:not(.y2018) .ach.show {
+      .phone.flui .ach.show {
         animation: achGlow 1.8s ease-in-out infinite alternate;
       }
       @keyframes achGlow {
@@ -6759,16 +6404,16 @@
             0 calc(4px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(0, 20, 60, 0.45);
         }
       }
-      .phone.flui:not(.y2018) .ach b {
+      .phone.flui .ach b {
         color: #fff;
         text-shadow:
           0 0 calc(8px * var(--ui-size)) rgba(120, 230, 255, 0.9),
           0 1px 2px rgba(0, 30, 80, 0.6);
       }
-      .phone.flui:not(.y2018) .ach span {
+      .phone.flui .ach span {
         color: #d6f3ff;
       }
-      .phone.flui:not(.y2018) .ach img {
+      .phone.flui .ach img {
         filter: drop-shadow(0 0 calc(6px * var(--ui-size)) rgba(255, 220, 120, 0.6)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
       }
 
@@ -8441,7 +8086,7 @@
         background: #1f2b40;
         border-color: #2a3d5c;
       }
-      .phone.flui:not(.y2018) .gl-grp:not(.cave) .gl-gh {
+      .phone.flui .gl-grp:not(.cave) .gl-gh {
         background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.12) 45%, transparent 60%),
           linear-gradient(#2f63ad, #1d4787);
       }

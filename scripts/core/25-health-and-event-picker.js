@@ -2660,10 +2660,7 @@ const SND = {
 document.addEventListener(
   "click",
   (click) => {
-    const inList = document.querySelector(".phone").classList.contains("y2018");
-    if (inList && click.target.closest("#sList .row:not(.dis)")) {
-      old18(click.target.closest("#sList .row").querySelector(".chev") ? "Sublist" : "TableCellButton");
-    } else if (
+    if (
       click.target.closest(
         '#sList .row:not(.dis):not([data-late]):not([data-k="all"]):not(#ftRow), #jmApply, .ev-btn, .ev-surprise',
       )
@@ -2671,48 +2668,12 @@ document.addEventListener(
       play("choice");
     }
     if (click.target.closest(".tab[data-tab]:not(.locked)")) {
-      if (inList) {
-        old18("ToolbarButton");
-      }
       play("toList");
     }
-    if (inList && click.target.closest("a[href], .pet-rand, .ev-surprise")) {
-      old18("HyperlinkButton");
-    }
   },
   true,
 );
-document.addEventListener(
-  "pointerdown",
-  (click) => {
-    if (
-      click.target.closest(".hr-sel select") &&
-      document.querySelector(".phone").classList.contains("y2018")
-    ) {
-      old18("DropDownMenu");
-    }
-  },
-  true,
-);
-const old18 = (id) => {
-  new Audio(`sounds2018/a16_snd${id}.wav`).play().catch(() => {});
-};
 SND.toList = new Audio("sounds/a16_sndMainScreenToList.wav");
-const OLD_SND = new Set([
-  "a16_sndAchievement",
-  "a16_sndAgeButton",
-  "a16_sndBaby",
-  "a16_sndChoiceButton",
-  "a16_sndDamageFemale",
-  "a16_sndDamageMale",
-  "a16_sndDeath",
-  "a16_sndDismissButton",
-  "a16_sndFeedbackScenarioAppears",
-  "a16_sndFeedbackScenarioDismissed",
-  "a16_sndMainScreenToList",
-  "a16_sndMenuButton",
-  "a16_sndScenarioAppears",
-]);
 const SOUND_PACKS = {
   bitlife: {},
   freelife: {
@@ -2917,10 +2878,7 @@ HTMLMediaElement.prototype.play = function () {
     /(?:^|\/)(sounds|vampire|hack)\/([\w-]+)\.(?:wav|mp3)(?:\?|$)/,
   );
   const replacement =
-    match &&
-    phone &&
-    !phone.classList.contains("y2018") &&
-    soundPack()[match[1] === "sounds" ? match[2] : `${match[1]}/${match[2]}`];
+    match && phone && soundPack()[match[1] === "sounds" ? match[2] : `${match[1]}/${match[2]}`];
   if (replacement) {
     const saved = this.src;
     this.src = replacement;
@@ -2939,15 +2897,7 @@ HTMLMediaElement.prototype.play = function () {
 };
 const sndSrc = (el) => {
   const match = el.src.match(/sounds\/(a16_snd\w+)\.wav$/);
-  if (document.querySelector(".phone").classList.contains("y2018")) {
-    if (match && OLD_SND.has(match[1])) {
-      return `sounds2018/${match[1]}.wav`;
-    } else {
-      return el.src;
-    }
-  } else {
-    return (match && soundPack()[match[1]]) || el.src;
-  }
+  return (match && soundPack()[match[1]]) || el.src;
 };
 const AC = window.AudioContext ? new AudioContext() : null;
 const clips = new Map();
@@ -3050,7 +3000,6 @@ SND.statDown = new Audio("freelife/sounds/stat-down.mp3");
       !sameAge ||
       state.dead ||
       !phone.classList.contains("flui") ||
-      phone.classList.contains("y2018") ||
       performance.now() < quietUntil
     ) {
       return;

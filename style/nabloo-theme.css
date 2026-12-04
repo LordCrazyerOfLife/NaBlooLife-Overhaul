@@ -263,18 +263,18 @@
         background: #ec6fff;
 }
 
-.phone:where(.dark).flui:not(.y2018) #picker {
+.phone:where(.dark).flui #picker {
         background: radial-gradient(120% 80% at 50% 40%, rgba(188,84,204,0.55), rgba(46,30,58,0.78));
 }
 
-.phone:where(.dark).flui:not(.y2018) #picker .pk-btn {
+.phone:where(.dark).flui #picker .pk-btn {
         box-shadow:
           0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.28),
           0 0 calc(18px * var(--ui-size)) calc(3px * var(--ui-size)) var(--pk-glow),
           inset 0 calc(-6px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(0,0,0,0.08);
 }
 
-.phone:where(.dark).flui:not(.y2018) #picker .pk-m {
+.phone:where(.dark).flui #picker .pk-m {
         background: linear-gradient(180deg, #f5b3ff, #ee7dff);
         --pk-glow: rgba(242,157,255,0.75);
 }
@@ -782,7 +782,7 @@
         background: #402950;
 }
 
-.phone:where(.dark).flui:not(.y2018) .shopbtn {
+.phone:where(.dark).flui .shopbtn {
         background: linear-gradient(180deg, #fae1fe 0%, #f5cbfb 45%, #f0b3f9 100%);
         text-shadow:
           0 1px 2px rgba(130,42,144,0.45),
@@ -793,7 +793,7 @@
           0 0 calc(16px * var(--ui-size)) rgba(248,206,255,0.45);
 }
 
-.phone:where(.dark).flui:not(.y2018) .shopbtn img {
+.phone:where(.dark).flui .shopbtn img {
         filter: drop-shadow(0 2px calc(3px * var(--ui-size)) rgba(127,0,147,0.35));
 }
 
@@ -903,52 +903,6 @@
         background: #000000 url(../unsorted/christmas/snow.png) 0 0/calc(110px * var(--ui-size)) calc(110px * var(--ui-size)) repeat;
 }
 
-.phone:where(.dark).y2018 .year h3 {
-        color: #a234b3;
-}
-
-.phone:where(.dark).y2018 .name,
-.phone:where(.dark).y2018 .money .lbl,
-.phone:where(.dark).y2018 .sub {
-        color: #8f2e9e;
-}
-
-.phone:where(.dark).y2018 .stat-l {
-        color: #9831a8;
-}
-
-.phone:where(.dark).y2018 .s-head {
-        background: #8c3899;
-}
-
-.phone:where(.dark).y2018 .row .t b {
-        color: #80298e;
-}
-
-.phone:where(.dark).y2018 .row .t span {
-        color: #b94aca;
-}
-
-.phone:where(.dark).y2018 .row {
-        border-bottom-color: #372345;
-}
-
-.phone:where(.dark).y2018 .row .dots i {
-        background: #793484;
-}
-
-.phone:where(.dark).y2018 .notice h4 {
-        color: #c15ed0;
-}
-
-.phone:where(.dark).y2018 .notice p {
-        color: #ad38c0;
-}
-
-.phone:where(.dark).y2018 .notice::after {
-        color: #7c2889;
-}
-
 :where(.phone.dark) .gm-range::-webkit-slider-runnable-track {
         background: #7b509a;
 }
@@ -991,7 +945,7 @@
         box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
 }
 
-.phone:where(.dark).flui:not(.y2018) .lb-sort {
+.phone:where(.dark).flui .lb-sort {
         background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.12) 45%, transparent 60%),
           linear-gradient(#9f30b0, #771d85);
         box-shadow:
@@ -999,11 +953,11 @@
           inset 0 -2px 0 rgba(245,181,255,0.55);
 }
 
-.phone:where(.dark).flui:not(.y2018) .lb-sort span {
+.phone:where(.dark).flui .lb-sort span {
         color: #f6e6f8;
 }
 
-.phone:where(.dark).flui:not(.y2018) .lb-sort a.on {
+.phone:where(.dark).flui .lb-sort a.on {
         color: #5e1e68;
         background: #f9d6ff;
         border-color: #fceaff;
@@ -1034,7 +988,7 @@
         color: #6a2275;
 }
 
-.phone:where(.dark).flui:not(.y2018) .ach {
+.phone:where(.dark).flui .ach {
         border: 2px solid #f9d6ff;
         background:
           linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.14) 45%, transparent 60%),
@@ -1055,17 +1009,17 @@
             0 calc(4px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(24,16,31,0.45);
 }
 
-.phone:where(.dark).flui:not(.y2018) .ach b {
+.phone:where(.dark).flui .ach b {
         text-shadow:
           0 0 calc(8px * var(--ui-size)) rgba(236,205,241,0.9),
           0 1px 2px rgba(54,17,59,0.6);
 }
 
-.phone:where(.dark).flui:not(.y2018) .ach span {
+.phone:where(.dark).flui .ach span {
         color: #f7eaf9;
 }
 
-.phone:where(.dark).flui:not(.y2018) .ach img {
+.phone:where(.dark).flui .ach img {
         filter: drop-shadow(0 0 calc(6px * var(--ui-size)) rgba(255, 220, 120, 0.6)) drop-shadow(0 1px 1px rgba(0,0,0,0.3));
 }
 
@@ -1416,7 +1370,7 @@
         border-color: #442c55;
 }
 
-.phone:where(.dark).flui:not(.y2018) .gl-grp:not(.cave) .gl-gh {
+.phone:where(.dark).flui .gl-grp:not(.cave) .gl-gh {
         background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.12) 45%, transparent 60%),
           linear-gradient(#9f30b0, #771d85);
 }
@@ -2002,9 +1956,9 @@
   box-shadow: inset 0 0 calc(20px * var(--ui-size)) rgba(255, 140, 255, 0.55);
 }
 /* the game masks the button to cut the two notches for "1 Week" and "Age -". That mask is a square, so any glow
-   showed up as a faded square. A third, round layer keeps everything inside the circle. (Not for the died, gold,
-   rainbow and 2018 looks, which switch the mask off.) */
-.phone.dark.dark:not(.died):not(.gold):not(.rainbow):not(.y2018) .age-btn {
+   showed up as a faded square. A third, round layer keeps everything inside the circle. (Not for the died, gold
+   and rainbow looks, which switch the mask off.) */
+.phone.dark.dark:not(.died):not(.gold):not(.rainbow) .age-btn {
   -webkit-mask:
     radial-gradient(circle at var(--nx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,
     radial-gradient(circle at var(--wx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,

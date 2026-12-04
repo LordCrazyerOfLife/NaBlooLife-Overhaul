@@ -5,23 +5,22 @@
 // used by other files, so they are not renamed. Player text is kept exactly as written (translations).
 //
 // CONTENTS
-//  1. MAIN MENU (line 27)
-//  2. COMMUNITY AND LEADERBOARDS (line 180)
-//  3. CUSTOM LIFE (line 361)
-//  4. THEMES AND THE PHONE LOOK (line 399)
-//  5. 2018 ICON SWAP (line 464)
-//  6. THEMES SCREEN (line 542)
-//  7. MOD SETTINGS (line 667)
-//  8. FAMILY TREE SCREEN (line 1028)
-//  9. FAMILY TREE NAMES AND ANCESTORS (line 1158)
-//  10. ROYAL FAMILIES (line 1231)
-//  11. CAVE ANCESTORS (line 1465)
-//  12. FAMILY TREE PACKS AND PREPARATION (line 1615)
-//  13. SAVING LIVES (line 1874)
-//  14. SWITCHING TO ANOTHER PERSON (line 2074)
-//  15. PAST LIVES AND THE HEIR (line 2802)
-//  16. NEW LIFE MENU (line 2882)
-//  17. MARKETPLACE AND STAT BOOSTS (line 3797)
+//  1. MAIN MENU (line 26)
+//  2. COMMUNITY AND LEADERBOARDS (line 179)
+//  3. CUSTOM LIFE (line 360)
+//  4. THEMES AND THE PHONE LOOK (line 398)
+//  5. THEMES SCREEN (line 452)
+//  6. MOD SETTINGS (line 576)
+//  7. FAMILY TREE SCREEN (line 937)
+//  8. FAMILY TREE NAMES AND ANCESTORS (line 1067)
+//  9. ROYAL FAMILIES (line 1140)
+//  10. CAVE ANCESTORS (line 1374)
+//  11. FAMILY TREE PACKS AND PREPARATION (line 1524)
+//  12. SAVING LIVES (line 1783)
+//  13. SWITCHING TO ANOTHER PERSON (line 1983)
+//  14. PAST LIVES AND THE HEIR (line 2711)
+//  15. NEW LIFE MENU (line 2791)
+//  16. MARKETPLACE AND STAT BOOSTS (line 3706)
 
 // =================================================================================================
 // 1. MAIN MENU
@@ -71,7 +70,7 @@ function openMainMenu() {
     row("redeem", menuIcon("star"), "Redeem Code", "Redeem a gift code", DOTS) +
     '<div class="mm-foot">NaBlooLife v0.2<br>99% bug-free. The other 1% is a feature.<span class="solo">Made by Nan089111 and ItzBloodie.dev</span></div>';
   const phone = document.querySelector(".phone");
-  const flat = phone.classList.contains("flui") && !phone.classList.contains("y2018");
+  const flat = phone.classList.contains("flui");
   if (flat) {
     const hidden = new Set([
       "market",
@@ -411,7 +410,8 @@ try {
 /** Saved theme name (stored in localStorage), used on load. */
 const getTheme = () => {
   try {
-    return localStorage.getItem(THEME_KEY) || "dark";
+    const saved = localStorage.getItem(THEME_KEY) || "dark";
+    return saved === "2018" ? "dark" : saved; // the "2018" theme was removed
   } catch {
     return "dark";
   }
@@ -437,7 +437,6 @@ let applyTheme = (theme) => {
   phoneEl.classList.toggle("gold", theme === "superstar");
   phoneEl.classList.toggle("christmas", theme === "christmas" || theme === "christmas-dark");
   phoneEl.classList.toggle("rainbow", theme === "rainbow");
-  phoneEl.classList.toggle("y2018", theme === "2018");
   phoneEl.classList.toggle("famous-theme", theme === "famous" || theme === "famous-dark");
   phoneEl.classList.toggle("halloween", theme === "halloween" || theme === "halloween-dark");
   if (theme !== "halloween" && theme !== "halloween-dark" && state.acc && state.acc.mask) {
@@ -447,99 +446,10 @@ let applyTheme = (theme) => {
     } catch {}
   }
 };
-/** Icons from the 2018 look: swapped in when the phone is set to y2018. */
-const OLD_EMOJI = new Set(window.EMOJI_2018 || []);
-const JOB2018 = {};
-Object.values(JOB_DATA)
-  .flat()
-  .forEach((group) =>
-    (group.items || [group]).forEach((item) => {
-      if (item.s && item.e && !JOB2018[item.s]) {
-        JOB2018[item.s] = item.e;
-      }
-    }),
-  );
-
-// =================================================================================================
-// 5. 2018 ICON SWAP
-// =================================================================================================
-const swapIcon = (el) => {
-  const isOld = phoneEl.classList.contains("y2018");
-  const src = el.getAttribute("src") || "";
-  if (isOld) {
-    const match = src.match(/^([a-z0-9-]+\/[\w-]+)\.png$/);
-    let iconKey = match && (window.ICON_2018 || {})[match[1]];
-    if (!iconKey && match) {
-      const [parts, pieces] = match[1].split("/");
-      if (parts !== "pets" || pieces.startsWith("ui-")) {
-        if (parts === "houses") {
-          iconKey = /house(1|2|4|5|6|7|12|13|15|16|17|20|26)\b|garden/.test(pieces) ? "1f3e1" : "1f3e0";
-        } else if (parts !== "cars" || pieces.startsWith("ui-")) {
-          if (parts === "job-emoji") {
-            const oldJob = JOB2018[pieces];
-            if (oldJob) {
-              iconKey = oldJob;
-            }
-          }
-        } else {
-          iconKey = "1f698";
-        }
-      } else {
-        iconKey = (window.PET_2018 || {})[pieces.replace(/[a-z]$/, "")];
-      }
-    }
-    if (iconKey && !OLD_EMOJI.has(iconKey) && OLD_EMOJI.has(iconKey.replace(/-fe0f/g, ""))) {
-      iconKey = iconKey.replace(/-fe0f/g, "");
-    }
-    if (iconKey && !OLD_EMOJI.has(iconKey)) {
-      iconKey = null;
-    }
-    if (iconKey) {
-      el.dataset.newSrc = src;
-      el.setAttribute("src", `2018/emoji/${iconKey}.png`);
-      return;
-    }
-    const emojiMatch = src.match(/^emoji\/([0-9a-f-]+)\.png$/);
-    if (!emojiMatch) {
-      return;
-    }
-    const code = OLD_EMOJI.has(emojiMatch[1])
-      ? emojiMatch[1]
-      : OLD_EMOJI.has(emojiMatch[1].replace(/-fe0f/g, ""))
-        ? emojiMatch[1].replace(/-fe0f/g, "")
-        : null;
-    if (code) {
-      el.dataset.newSrc = src;
-      el.setAttribute("src", `2018/emoji/${code}.png`);
-    }
-  } else if (el.dataset.newSrc) {
-    el.setAttribute("src", el.dataset.newSrc);
-    delete el.dataset.newSrc;
-  }
-};
-const swapAllIcons = (root) =>
-  (root.matches && root.matches("img")
-    ? [root]
-    : [...(root.querySelectorAll ? root.querySelectorAll("img") : [])]
-  ).forEach(swapIcon);
-new MutationObserver((mutations) => {
-  if (phoneEl.classList.contains("y2018")) {
-    mutations.forEach((mutation) =>
-      mutation.type === "attributes"
-        ? swapIcon(mutation.target)
-        : mutation.addedNodes.forEach((node) => node.nodeType === 1 && swapAllIcons(node)),
-    );
-  }
-}).observe(phoneEl, {
-  childList: true,
-  subtree: true,
-  attributes: true,
-  attributeFilter: ["src"],
-});
 const _applyTheme = applyTheme;
 
 // =================================================================================================
-// 6. THEMES SCREEN
+// 5. THEMES SCREEN
 // =================================================================================================
 function styleRows(style, mark) {
   const settingsUi = window.SETTINGS_UI;
@@ -600,7 +510,6 @@ function openThemes() {
     themeRowB("famous", "star-plain", "Famous Mode", "Live like a star", checkbox("famous")) +
     themeRowB("famous-dark", "star-plain", "Famous Dark Mode", "Star of the night", checkbox("famous-dark")) +
     themeRowB("rainbow", "../emoji/1f308", "Rainbow Mode", "Go RGB", checkbox("rainbow")) +
-    themeRowB("2018", "../2018/sperm1", "2018 BitLife", "Go back to where it all began", checkbox("2018")) +
     styleRows(activeTheme, suffix);
   sList.querySelectorAll("[data-style]").forEach(
     (row) =>
@@ -648,7 +557,6 @@ function openThemes() {
 }
 applyTheme = (themeArg) => {
   _applyTheme(themeArg);
-  swapAllIcons(phoneEl);
   if (typeof renderAvatar == "function") {
     try {
       renderAvatar();
@@ -664,7 +572,7 @@ document.querySelector(".menu-btn").addEventListener("click", () => {
 });
 
 // =================================================================================================
-// 7. MOD SETTINGS
+// 6. MOD SETTINGS
 // =================================================================================================
 const modBox = (isOn) =>
   phoneEl.classList.contains("gold")
@@ -949,7 +857,7 @@ function openModSettings() {
       "allThemes",
       "menu/moon-crescent.png",
       "Unlock All Themes",
-      "Use every theme in Main Menu → Themes: Superstar, Halloween, Christmas, Famous, Rainbow and 2018 BitLife",
+      "Use every theme in Main Menu → Themes: Superstar, Halloween, Christmas, Famous and Rainbow",
     ) +
     (WS_SHOW_SOURCE
       ? `<div class="sec">Make Your Own</div><a class="row" id="ghMods" href="${GITHUB_URL}" target="_blank" rel="noopener" style="text-decoration:none;height:auto;min-height:76px;padding-top:12px;padding-bottom:12px"><svg viewBox="0 0 16 16" width="38" height="38" style="flex:none;margin:0 4px"><path fill="#181717" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div class="t"><b>Make your own mods</b><span>BitLife++ is a fully recoded version, meaning you can download the source code and put it into any AI code editor and get any option you have ever wanted in BitLife. View my source code here!</span></div>${CHEV}</a>`
@@ -1025,7 +933,7 @@ function openModSettings() {
 }
 
 // =================================================================================================
-// 8. FAMILY TREE SCREEN
+// 7. FAMILY TREE SCREEN
 // =================================================================================================
 const ftWrap = document.getElementById("ftWrap");
 const ftTree = document.getElementById("ftTree");
@@ -1155,7 +1063,7 @@ const FT_OLD_NAMES = {
 };
 
 // =================================================================================================
-// 9. FAMILY TREE NAMES AND ANCESTORS
+// 8. FAMILY TREE NAMES AND ANCESTORS
 // =================================================================================================
 const ftNow = () => state.birthYear + state.age;
 const ftName = (gender, year) => (year < 1935 && chance(0.65) ? any(FT_OLD_NAMES[gender]) : uname(gender));
@@ -1228,7 +1136,7 @@ function ftExtend(tree) {
 }
 
 // =================================================================================================
-// 10. ROYAL FAMILIES
+// 9. ROYAL FAMILIES
 // =================================================================================================
 function ftRoyalDynasty(tree) {
   const royal = state.royal;
@@ -1462,7 +1370,7 @@ function ftSetup() {
 }
 
 // =================================================================================================
-// 11. CAVE ANCESTORS
+// 10. CAVE ANCESTORS
 // =================================================================================================
 const FT_CAVE_NAMES = {
   m: ["Ugo", "Tor", "Grak", "Bru", "Kael", "Rok", "Dag", "Thog", "Oro", "Brak", "Hun", "Zug", "Arn", "Gor"],
@@ -1612,7 +1520,7 @@ function ftCaveClan() {
 }
 
 // =================================================================================================
-// 12. FAMILY TREE PACKS AND PREPARATION
+// 11. FAMILY TREE PACKS AND PREPARATION
 // =================================================================================================
 const ftY = (yearNum) => (yearNum < 0 ? `${(-yearNum).toLocaleString("en-US")} BC` : `${yearNum}`);
 const FT_PACK = {
@@ -1871,7 +1779,7 @@ setTimeout(() => {
 }, 600);
 
 // =================================================================================================
-// 13. SAVING LIVES
+// 12. SAVING LIVES
 // =================================================================================================
 const LIVES_INDEX = "bitlifepp-lives-index";
 const ACTIVE_KEY = "bitlifepp-active";
@@ -2071,7 +1979,7 @@ function saveLife() {
 }
 
 // =================================================================================================
-// 14. SWITCHING TO ANOTHER PERSON
+// 13. SWITCHING TO ANOTHER PERSON
 // =================================================================================================
 function startNewLife() {
   openNewLifeMenu({
@@ -2799,7 +2707,7 @@ function switchToPerson(rel, age, { died: dead = false } = {}) {
 }
 
 // =================================================================================================
-// 15. PAST LIVES AND THE HEIR
+// 14. PAST LIVES AND THE HEIR
 // =================================================================================================
 function pastLifeOf(diedAt) {
   const age = state.age;
@@ -2879,7 +2787,7 @@ const switchRow = (person) =>
   `<div class="row sm" data-a="switch"><img src="night/switch.png"><div class="t"><b>Switch Lives</b><span>Play as ${person}</span></div>${DOTS}</div>`;
 
 // =================================================================================================
-// 16. NEW LIFE MENU
+// 15. NEW LIFE MENU
 // =================================================================================================
 /** Colour choices shown in the new-life appearance menu. */
 const NL_COLS = ["green", "yellow", "orange", "red", "purple", "blue"];
@@ -3794,7 +3702,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
 }
 
 // =================================================================================================
-// 17. MARKETPLACE AND STAT BOOSTS
+// 16. MARKETPLACE AND STAT BOOSTS
 // =================================================================================================
 const MKT = [
   [

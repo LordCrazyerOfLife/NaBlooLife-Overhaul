@@ -339,51 +339,6 @@ function newSchool(type) {
 // =================================================================================================
 const yearsLeft = () => levelFor(state.age).max - state.age + 1;
 const schoolTitle = (school) => `${school.type === "Public" ? "Public" : school.type} ${school.level}`;
-function school2018Card() {
-  const school = state.school;
-  const level = levelFor(state.age) || SCHOOL_LEVELS[0];
-  const yearsIn = Math.max(0, state.age - level.min);
-  const leftYears = Math.max(1, level.max - state.age + 1);
-  ev.innerHTML = `<div class="jm-x" id="sc18X"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div style="height:26px"></div><div class="jm-tag" style="margin-top:12px">School</div>\n      <h4><img src="emoji/1f34e.png" alt=""><span>${school.level}</span></h4>\n      <table class="fin18"><tbody><tr><td><b>Years Completed:</b> ${yearsIn}</td></tr><tr><td><b>Years Left:</b> ${leftYears}</td></tr></tbody></table>\n      <button class="jm-apply ev-btn" data-sc="study">Study harder</button><button class="jm-apply ev-btn" data-sc="drop">Drop out of ${school.level.toLowerCase()}</button>\n      <button class="jm-apply ev-btn" data-sc="class">View class</button>`;
-  const close = () => evWrap.classList.remove("open");
-  document.getElementById("sc18X").onclick = () => {
-    play("dismiss");
-    close();
-  };
-  ev.querySelectorAll("[data-sc]").forEach(
-    (button) =>
-      (button.onclick = () => {
-        const action = button.dataset.sc;
-        close();
-        if (action === "class") {
-          screen.classList.add("open");
-          return openSchool();
-        }
-        if (action === "drop") {
-          if (state.age < 16) {
-            return notice(
-              "Drop out",
-              `You must be at least 16 to drop out of ${school.level.toLowerCase()}.`,
-              null,
-              true,
-            );
-          } else {
-            return schoolAction("drop");
-          }
-        }
-        const levelName = school.level.toLowerCase();
-        if (!school.studied) {
-          school.studied = 1;
-          school.grades = clamp(school.grades + rint(3, 9));
-          state.stats.Smarts = clamp(state.stats.Smarts + rint(1, 3));
-          renderStats();
-          say(`I began studying harder for ${levelName}.`);
-        }
-        notice("Nose in the books", `You began studying harder for ${levelName}.`, null, true);
-      }),
-  );
-  evWrap.classList.add("open");
-}
 function openSchool() {
   const school = state.school;
   if (!school) {
@@ -1037,7 +992,6 @@ function openProfile() {
   const closeIcon =
     '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg>';
   const fullName = document.getElementById("pname").textContent;
-  const is2018Mode = is2018();
   const partner =
     (state.lovers || []).find((lover) => lover.married) ||
     (state.lovers || []).find((current) => current.main);
@@ -1054,7 +1008,7 @@ function openProfile() {
           ? "University"
           : "High School";
   const row = (label, value) => `<tr><td><b>${label}:</b> ${value}</td></tr>`;
-  ev.innerHTML = `<div class="jm-x" id="profX">${closeIcon}</div><div style="height:26px"></div>\n      <div class="ev-tag"><img class="ev-av" src="emoji/1f476.png"><span class="who">${fullName}</span><span class="kind">${is2018Mode ? "Profile" : "You"}</span></div>\n      <h4>${is2018Mode ? '<canvas class="prof-face" width="250" height="250"></canvas>' : '<img src="menu/magnifier.png" alt="">'}<span>${is2018Mode ? fullName : "Profile"}</span></h4>\n      <table class="prof"><tbody>${row("Gender", state.genderId && state.genderId !== "Cisgender" ? state.genderId : PG() === "f" ? "Female" : "Male")}${row("Species", state.species && state.species !== "human" ? "Hybrid" : "Human")}${row("Age", state.age)}${state.age >= 13 ? row("Sexuality", state.sexuality || "Straight") + row("Marital Status", partnerLine) : ""}\n        ${row("Education", schoolLevel)}${row("Location", city === country ? city : `${city}, ${country}`)}${state.talent && TALENTS[state.talent] ? row("Special Talent", TALENTS[state.talent].name) : ""}</tbody></table>\n      <div class="ev-bars" style="row-gap:9px;margin-top:22px">${Object.entries(
+  ev.innerHTML = `<div class="jm-x" id="profX">${closeIcon}</div><div style="height:26px"></div>\n      <div class="ev-tag"><img class="ev-av" src="emoji/1f476.png"><span class="who">${fullName}</span><span class="kind">${"You"}</span></div>\n      <h4>${'<img src="menu/magnifier.png" alt="">'}<span>${"Profile"}</span></h4>\n      <table class="prof"><tbody>${row("Gender", state.genderId && state.genderId !== "Cisgender" ? state.genderId : PG() === "f" ? "Female" : "Male")}${row("Species", state.species && state.species !== "human" ? "Hybrid" : "Human")}${row("Age", state.age)}${state.age >= 13 ? row("Sexuality", state.sexuality || "Straight") + row("Marital Status", partnerLine) : ""}\n        ${row("Education", schoolLevel)}${row("Location", city === country ? city : `${city}, ${country}`)}${state.talent && TALENTS[state.talent] ? row("Special Talent", TALENTS[state.talent].name) : ""}</tbody></table>\n      <div class="ev-bars" style="row-gap:9px;margin-top:22px">${Object.entries(
     {
       ...state.stats,
       ...(state.attrs || {}),
@@ -1081,97 +1035,24 @@ function openProfile() {
     play("dismiss");
     close();
   };
-  if (is2018Mode) {
-    const section = (title, icon, body, extra) => {
-      ev.innerHTML = `<div class="jm-x" id="f18X">${closeIcon}</div><div style="height:26px"></div>\n          <div class="jm-tag" style="margin-top:12px">${title}</div><h4><img src="${icon}" alt=""><span>${body}</span></h4>${extra}`;
-      document.getElementById("f18X").onclick = () => {
-        play("dismiss");
-        close();
-      };
-      evWrap.classList.add("open");
-    };
-    document.getElementById("profMoney").onclick = () => {
-      const propSum =
-        state.props.reduce(
-          (sum, prop) => sum + (prop.yearsLeft ? Math.round((prop.price * 0.8 * prop.yearsLeft) / 30) : 0),
-          0,
-        ) +
-        state.cars.reduce((sum, prop) => sum + (prop.loanYears ? prop.loanPay * 12 * prop.loanYears : 0), 0);
-      const otherAssets = netWorth() - state.money;
-      const expenses =
-        state.props.reduce((sum, prop) => sum + prop.expense + (prop.yearsLeft ? prop.mortgage : 0), 0) +
-        state.cars.reduce((sum, prop) => sum + prop.expense + (prop.loanYears ? prop.loanPay : 0), 0) +
-        (state.pets || []).reduce((sum, prop) => sum + prop.expense, 0);
-      section(
-        "Finances",
-        "2018/emoji/2139-fe0f.png",
-        fullName,
-        `<table class="fin18"><tbody>${row("Bank Balance", usd(state.money))}${row("Income", usd(state.job ? state.job.pay : 0))}\n          ${row("Monthly Outflow", usd(expenses))}${row("Assets", usd(otherAssets))}${row("Liabilities", usd(propSum))}${row("Net Worth", usd(state.money + otherAssets - propSum))}</tbody></table>`,
-      );
-    };
-    document.getElementById("profSocial").onclick = () => {
-      if (Object.keys(state.social || {}).length) {
-        close();
-        screen.classList.add("open");
-        syncProfile();
-        return openSocial();
-      }
-      section(
-        "Social",
-        "emoji/1f465.png",
-        "Social Media",
-        '<div class="lead">Your friends are all joining social media.<br><br>Will you join too?</div>\n          <button class="jm-apply ev-btn" id="s18Go">Join social media</button>',
-      );
-      document.getElementById("s18Go").onclick = () => {
-        close();
-        if (state.age < 13) {
-          return notice("Too young", "You must be at least 13 to join social media.", null, true);
-        }
-        const socials = SOCIALS.filter(
-          (social) =>
-            social[5] <= state.age &&
-            social[0] !== "onlyfans" &&
-            socLive(social[0]) &&
-            !NON_SOCIAL.has(social[0]),
-        ).map((social) => socOf(social[0]));
-        if (!socials.length) {
-          return notice("Not yet", "There isn't any social media to join yet.", null, true);
-        }
-        const [site, handle] = pickR(socials);
-        pickEmail(handle, (social) =>
-          signUpWithPw(site, handle, social, () =>
-            notice(
-              "Better learn photoshop",
-              `You signed up for ${/^[AEIOU]/.test(handle) ? "an" : "a"} ${handle} account on ${social}.`,
-              null,
-              true,
-            ),
-          ),
-        );
-      };
-    };
-  } else {
-    document.getElementById("profMoney").onclick = () => {
-      close();
-      const worth = netWorth();
-      const job = state.job;
-      notice(
-        "My finances",
-        "Here's where you stand financially.",
-        null,
-        true,
-        `<table class="nt"><tr><td><b>Bank Balance:</b> ${usd(state.money)}</td></tr><tr><td><b>Net Worth:</b> ${usd(worth)}</td></tr><tr><td><b>Income:</b> ${job ? usd(job.pay) + "/yr" : "None"}</td></tr><tr><td><b>Properties:</b> ${state.props.length}</td></tr><tr><td><b>Cars:</b> ${state.cars.length}</td></tr></table>`,
-      );
-    };
-  }
-  if (!is2018Mode) {
-    document.getElementById("profSocial").onclick = () => {
-      close();
-      screen.classList.add("open");
-      syncProfile();
-      openSocial();
-    };
-  }
+  document.getElementById("profMoney").onclick = () => {
+    close();
+    const worth = netWorth();
+    const job = state.job;
+    notice(
+      "My finances",
+      "Here's where you stand financially.",
+      null,
+      true,
+      `<table class="nt"><tr><td><b>Bank Balance:</b> ${usd(state.money)}</td></tr><tr><td><b>Net Worth:</b> ${usd(worth)}</td></tr><tr><td><b>Income:</b> ${job ? usd(job.pay) + "/yr" : "None"}</td></tr><tr><td><b>Properties:</b> ${state.props.length}</td></tr><tr><td><b>Cars:</b> ${state.cars.length}</td></tr></table>`,
+    );
+  };
+  document.getElementById("profSocial").onclick = () => {
+    close();
+    screen.classList.add("open");
+    syncProfile();
+    openSocial();
+  };
   play("choice");
   evWrap.classList.add("open");
 }

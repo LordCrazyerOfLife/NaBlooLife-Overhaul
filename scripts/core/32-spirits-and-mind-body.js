@@ -1235,7 +1235,7 @@ function openCasinoGames() {
   const row = (key, title, sub) =>
     `<div class="row" data-cg="${key}"><img src="casino/casino-${key}.png"><div class="t"><b>${title}</b><span>${sub}</span></div><img class="seal" src="casino/seal.png" alt=""></div>`;
   const phone = document.querySelector(".phone");
-  const premium = phone.classList.contains("flui") && !phone.classList.contains("y2018");
+  const premium = phone.classList.contains("flui");
   sList.innerHTML = `<div class="row" data-cg="blackjack"><img src="casino/casino-blackjack.png"><div class="t"><b>Blackjack</b><span>Play blackjack</span></div>${DOTS}</div>${premium ? "" : '<div class="sec">Premium Casino Games</div>' + row("craps", "Craps", "Play at a craps table") + row("high-low", "High-Low", "Play at a high-low table") + row("keno", "Keno", "Play at a keno table") + row("roulette", "Roulette", "Play at a roulette table") + row("slots", "Slots", "Play at a slot machine") + row("sports-betting", "Sports Betting", "Participate in sports betting") + '<div class="row" data-cg="texas"><img src="casino/casino-texas.png"><div class="t"><b>Texas Hold\'em</b><span>Play Texas hold\'em</span></div><img class="free-badge" src="casino/free.png" alt="FREE!"></div>'}`;
   sList.querySelectorAll("[data-cg]").forEach(
     (item) =>

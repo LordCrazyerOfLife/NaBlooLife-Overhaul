@@ -94,7 +94,7 @@ function lifeLoading(done) {
   const loader = document.createElement("div");
   loader.id = "lifeLoad";
   const phone = document.querySelector(".phone");
-  const fluid = phone.classList.contains("flui") && !phone.classList.contains("y2018");
+  const fluid = phone.classList.contains("flui");
   if (fluid) {
     loader.className = "ll-fl";
     loader.innerHTML = window.FL_LOADER_HTML || "";
@@ -117,7 +117,7 @@ function switchLife(lifeId) {
     blReload();
   };
   const phone = document.querySelector(".phone");
-  if (phone.classList.contains("flui") && !phone.classList.contains("y2018")) {
+  if (phone.classList.contains("flui")) {
     lifeLoading(() => saveLife().then(afterSave, afterSave));
   } else {
     saveLife().then(afterSave, afterSave);

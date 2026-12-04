@@ -108,7 +108,7 @@
     },
     c = () => {
       const e = document.querySelector(".phone");
-      return !!e && e.classList.contains("flui") && !e.classList.contains("y2018");
+      return !!e && e.classList.contains("flui");
     },
     d = {
       BTC: [

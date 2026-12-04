@@ -1760,39 +1760,6 @@ function npcAcc(look, stageNum) {
   return glasses || hat || scar || patch ? { eyewear: glasses, headwear: hat, mask: null, scar: scar, patch: patch } : null;
 }
 
-// =====================================================================================================
-// 11. FACES OF OTHER PEOPLE (NPCFACE)
-// =====================================================================================================
-
-/** True with the "2018" look, where faces are plain emoji. */
-const is2018 = () => document.querySelector(".phone").classList.contains("y2018");
-
-/** The 2018-style emoji face for a gender and age (baby, child, adult, old). */
-const oldFaceSrc = (gender, age) => {
-  let code;
-  if (age < 4) code = "1f476";
-  else if (age < 13) code = gender === "f" ? "1f467" : "1f466";
-  else if (age < 60) code = gender === "f" ? "1f469" : "1f468";
-  else code = gender === "f" ? "1f475" : "1f474";
-  return `2018/emoji/${code}.png`;
-};
-
-/** Loaded 2018-style face images, by file. */
-const oldFaceImgs = {};
-
-/** Draws a 2018-style emoji face on a canvas (when its image has loaded). */
-const drawOldFace = (canvas, gender, age) => {
-  const src = oldFaceSrc(gender, age);
-  const img = (oldFaceImgs[src] ||= Object.assign(new Image(), { src: src }));
-  const draw = () => {
-    const ctx = canvas.getContext("2d");
-    ctx.clearRect(0, 0, 250, 250);
-    ctx.drawImage(img, 25, 25, 200, 200);
-  };
-  if (img.complete) draw();
-  else img.addEventListener("load", draw, { once: true });
-};
-
 /**
  * A new 250x250 canvas with someone's face (drawn when ready). Faces are cached by everything that
  * changes them. mood: "happy", "angry" or "sad"; className: optional class for the canvas.
@@ -1808,10 +1775,7 @@ function npcFace(look, gender, age, mood = "happy", className = "") {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 250;
   if (className) canvas.className = className;
-  if (is2018()) {
-    drawOldFace(canvas, gender, age);
-    return canvas;
-  }
+  
   (npcCache[cacheKey] ||= composeFace(stageNum, mood, look, gender, acc)).then((face) =>
     canvas.getContext("2d").drawImage(face, 0, 0),
   );
@@ -2363,14 +2327,7 @@ function renderAvatar() {
   const modded =
     state.mod.style != null || state.mod.effect !== "none" || state.mod.eyeFx !== "none" || state.mod.skinFx !== "none";
   const moddedHair = moddedHairNum(stageNum);
-  if (is2018()) {
-    faceKey = "2018";
-    cancelAnimationFrame(modLoop);
-    modParts = null;
-    document.querySelectorAll("canvas.avatar").forEach((canvas) => drawOldFace(canvas, PG(), state.age));
-    document.getElementById("pjob").textContent = stageName(state.age);
-    return;
-  }
+  
   const acc = wornAcc();
   // illness marks
   if ((state.ills || []).some((ill) => ill.name === "Chickenpox")) state.look.pox = 1;

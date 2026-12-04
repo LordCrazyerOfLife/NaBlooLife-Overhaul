@@ -1363,9 +1363,7 @@ document.querySelectorAll(".tab[data-tab]").forEach((old) => {
     fresh.dataset.tab === "Occupation"
       ? () =>
           state.school
-            ? is2018()
-              ? school2018Card()
-              : openSchool()
+            ? openSchool()
             : state.expelled
               ? eduCard({
                   icon: "1f97e",

@@ -309,9 +309,9 @@ HAND = """
   box-shadow: inset 0 0 calc(20px * var(--ui-size)) rgba(255, 140, 255, 0.55);
 }
 /* the game masks the button to cut the two notches for "1 Week" and "Age -". That mask is a square, so any glow
-   showed up as a faded square. A third, round layer keeps everything inside the circle. (Not for the died, gold,
-   rainbow and 2018 looks, which switch the mask off.) */
-.phone.dark.dark:not(.died):not(.gold):not(.rainbow):not(.y2018) .age-btn {
+   showed up as a faded square. A third, round layer keeps everything inside the circle. (Not for the died, gold
+   and rainbow looks, which switch the mask off.) */
+.phone.dark.dark:not(.died):not(.gold):not(.rainbow) .age-btn {
   -webkit-mask:
     radial-gradient(circle at var(--nx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,
     radial-gradient(circle at var(--wx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,

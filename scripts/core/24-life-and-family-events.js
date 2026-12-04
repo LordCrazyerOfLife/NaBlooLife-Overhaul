@@ -11812,7 +11812,7 @@ function openEvent(item) {
       attributeFilter: ["class"],
     });
   }
-  ev.innerHTML = `\n      ${info.plain ? `<div class="jm-tag" style="margin-top:12px">${item.kind}</div>` : `<div class="ev-tag ${info.tagClass || ""}"><img class="ev-av" src="${info.avSrc || `emoji/${info.av}.png`}"><span class="who">${info.who}</span><span class="kind">${info.title === "Death" && is2018() ? "Death" : (info.kindText ?? item.kind)}</span></div>`}\n      <h4><img src="${info.iconSrc || `emoji/${info.icon}.png`}"><span>${info.title}</span></h4>\n      <div class="lead">${info.desc}</div>${tableHtml}${barsHtml}\n      ${info.choices.map((opt, slot) => `<button class="jm-apply ev-btn${opt[2] && opt[2].hi ? " ev-hi" : ""}" data-c="${slot}">${opt[0]}</button>`).join("")}\n      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>`;
+  ev.innerHTML = `\n      ${info.plain ? `<div class="jm-tag" style="margin-top:12px">${item.kind}</div>` : `<div class="ev-tag ${info.tagClass || ""}"><img class="ev-av" src="${info.avSrc || `emoji/${info.av}.png`}"><span class="who">${info.who}</span><span class="kind">${info.kindText ?? item.kind}</span></div>`}\n      <h4><img src="${info.iconSrc || `emoji/${info.icon}.png`}"><span>${info.title}</span></h4>\n      <div class="lead">${info.desc}</div>${tableHtml}${barsHtml}\n      ${info.choices.map((opt, slot) => `<button class="jm-apply ev-btn${opt[2] && opt[2].hi ? " ev-hi" : ""}" data-c="${slot}">${opt[0]}</button>`).join("")}\n      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>`;
   const choose = (index) => {
     evWrap.classList.remove("open");
     if (item.kind === "Crime") {
