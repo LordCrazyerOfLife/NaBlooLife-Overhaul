@@ -1,0 +1,250 @@
+1	I. Karimov
+2	H. Tanaka
+3	après départage
+4	Championnat du monde
+5	Je suis devenu champion du monde d'échecs{1} ! J'ai gagné {2}.
+6	J'ai perdu le match du Championnat du monde{1}. J'ai quand même gagné {2}.
+7	Partie de départage {1}
+8	Championnat du monde · {1}
+9	Score du match : {1} – {2}
+10	as étudié les finales
+11	as résolu des problèmes tactiques
+12	as revu des parties de grands maîtres
+13	as travaillé mes ouvertures
+14	as analysé mes défaites
+15	as pratiqué le calcul
+16	Tu {1}. Ton jeu d'échecs s'améliore.
+17	Il te faut {1} par an pour engager un coach d'échecs. Tu as {2}.
+18	J'ai engagé un nouveau coach d'échecs ({1}).
+19	J'ai donné {1} heures de cours d'échecs et j'ai gagné {2}.
+20	Tu as donné {1} heures de cours cette année et tu as gagné {2}.
+21	J'ai créé un compte sur {1}.
+22	Bienvenue sur {1} ! Tes classements démarrent à 800 et bougent vite au début.
+23	J'ai joué {1} {2} parties sur {3} ({4}V {5}N {6}D).
+24	Tu as joué {1} {2} parties.
+25	{1}V {2}N {3}D
+26	J'ai joué {1} Titled Tuesday et j'ai marqué {2}/11{3}.
+27	Titled Tuesday
+28	J'ai streamé des échecs sur {1} et j'ai gagné {2} abonnés.
+29	Tu as gagné {1} abonnés. Tu en as {2} maintenant.
+30	Nulle par {1}.
+31	{1} La réponse était {2}.
+32	Échec et mat en 1.
+33	Échec et mat en 2.
+34	Trouve le meilleur coup.
+35	{1} au trait. {2}
+36	Puzzle · classé {1}
+37	Ton classement puzzle : {1}
+38	Classement puzzle : {1} → {2}
+39	J'ai joué des parties rapides en direct sur {1}.
+40	Classement rapide : {1} → {2}
+41	Parties classées
+42	Titres gagnés
+43	Meilleur résultat
+44	Gains
+45	IM {1}/3 · GM {2}/3
+46	Tes résultats récents.
+47	Aucun tournoi joué pour l'instant.
+48	Mon classement
+49	{1}/5 parties pour obtenir un classement
+50	Normes IM {1}/3 GM {2}/3
+51	Travaille tes échecs ({1} restant cette année)
+52	Classement puzzle {1} · {2} résolus
+53	Banni jusqu'à l'âge de {1}
+54	Réservé aux moins de {1} ans
+55	Sur invitation ({1}+)
+56	Gagne {1}/heure
+57	Rapide 5+3 contre un vrai adversaire · {1}{2}
+58	{1} par an
+59	Disponible dès 6 ans
+60	un refuge quand les gens ont peur
+61	moitié précieux, moitié industriel
+62	pots catalytiques et bijoux
+63	systèmes d'échappement de voitures à essence
+64	fils, moteurs et tout ce qui est électrique
+65	batteries pour téléphones et voitures
+66	combustible pour les centrales nucléaires
+67	{n} bondit à la forte demande
+68	Inquiétudes d'approvisionnement font monter {n}
+69	{n} atteint son plus haut niveau en plusieurs ans
+70	Un gros acheteur se stocke en {n}
+71	{n} chute à mesure que la demande retombe
+72	Une nouvelle mine inonde le marché de {n}
+73	{n} recule sur un dollar plus fort
+74	Les investisseurs vendent {n}
+75	Crise financière : les investisseurs se réfugient dans l'or pendant que les usines ralentissent
+76	Une poussée d'inflation fait monter tous les actifs durs
+77	Boom industriel mondial, les usines ne peuvent pas avoir assez de métal
+78	Vague nucléaire : des pays relancent leurs réacteurs
+79	Surplus de batteries : trop de mines de lithium ouvertes d'un coup
+80	Marché fermé.
+81	Tu dois avoir 18 ans pour ouvrir un compte de matières premières.
+82	n'est pas disponible à l'achat pour l'instant.
+83	Rien à acheter.
+84	Tu n'as pas assez d'argent.
+85	Tu n'en as aucun.
+86	Métaux & Minerais
+87	Le marché n'est pas prêt. Réessaie dans un instant.
+88	· tu as {1}
+89	{1} par {2} · {3} cette année · {4} dans 5 ans{5}
+90	Marchand de lingots
+91	Achète des pièces et des lingots à garder dans ton coffre
+92	Achète avec tout ton argent
+93	Vendre la moitié
+94	J'ai acheté
+95	Tu as acheté {1} pour {2}.
+96	Tu as vendu {1} pour {2}. {3} : {4}.
+97	{1}Tes avoirs {2} {3}% cette année et valent maintenant {4}.
+98	ligne d'actifs
+99	3 ans actifs, puis réserve
+100	1re GM : classes mobilisées vers le dépôt
+101	Entre-deux-guerres : 1-2 ans selon l'année
+102	2e GM et occupation ; Vichy et la France libre mobilisaient tous les deux
+103	Service national ; objection de conscience reconnue dès 1963
+104	Supprimé 1997-2001 ; armée professionnelle désormais
+105	Empire : 2-3 ans actifs plus réserve
+106	Conscription dans la Wehrmacht ; Volkssturm appelle les hommes de 16 à 60 ans en 1944-45
+107	Allemagne de l'Ouest ; Allemagne de l'Est mobilisée 1962-1990. Suspendu en juillet 2011
+108	Loi sur le service militaire de la 1re GM ; les objecteurs passaient devant des tribunaux
+109	2e GM puis service national ; derniers partants en 1963
+110	Quintas ; durée variable, 18 mois dans les années 1970
+111	Supprimé en 2001 ; armée professionnelle à partir de 2002
+112	Suspendu en 2005 ; 12 mois à la fin
+113	Armée de milice ; stages de recyclage jusque dans les années 40
+114	Levée en masse austro-hongroise
+115	Anschluss : conscription dans la Wehrmacht
+116	6 mois depuis 2006
+117	Entraînement en temps de paix, puis réserve
+118	Sélectif, mixte depuis 2018
+119	12 mois plus exercices de rappel
+120	Mixte depuis 2015
+121	4-12 mois selon le service
+122	Levée en masse de l'Empire russe
+123	6-12 mois, plus stages de réserve
+124	9-12 mois ; obligations de réserve jusqu'à 45 ans
+125	Garde nationale ; réserve jusqu'à 50 ans
+126	Levée en masse impériale ; mobilisation générale de la 1re GM
+127	Conscription soviétique : appelés 18-27 ans, mobilisation générale plus large
+128	12 mois ; âge maximal relevé à 30 ans à partir de 2024
+129	Seconde République polonaise
+130	République populaire puis Troisième République ; supprimé en 2009
+131	Tchécoslovaquie ; la République tchèque l'a supprimé en 2004
+132	État slovaque de guerre
+133	La Serbie l'a supprimé en 2011
+134	Supprimé après l'indépendance
+135	Rétabli pendant la guerre du Donbass
+136	Rétabli en 2015 ; 6-9 mois
+137	Levée en masse ottomane
+138	12-18 mois ; exemption payante existait depuis des décennies
+139	Existe sur le papier ; sélectif en pratique
+140	Armée impériale ; supprimé sous l'occupation américaine
+141	18-21 mois ; réserve jusqu'à 35 ans
+142	Environ 10 ans de service ; les femmes sont aussi concernées
+143	4 mois d'entraînement depuis 2018 ; réserve jusqu'à 36 ans
+144	18 mois ; réserve jusqu'à 35 ans
+145	Loi de 2010 appliquée à partir de 2024
+146	Tirage au sort ; 2 ans
+147	2 ans ; réserve jusqu'à 40 ans
+148	Nord-Vietnam d'abord ; 2 ans à l'échelle nationale après 1975
+149	Hommes 3 ans, femmes 2 ; réserve jusqu'à 40 ans et plus
+150	Monarchie puis Baas ; expiré après 2003
+151	18-24 mois, souvent prolongé
+152	Yémen unifié ; souvent non appliqué
+153	Conscription de masse du PDPA pendant la guerre soviétique
+154	12-36 mois selon la formation
+155	Rétabli en 2018 ; 12 mois
+156	Sur le papier ; application variable
+157	Conscription de l'époque de la guerre civile
+158	Conscription de masse du Derg
+159	Service national, souvent prolongé indéfiniment
+160	Sur le papier ; capacité de l'État variable
+161	Conscription pendant la guerre civile
+162	Hommes blancs ; 9-12 mois, fin en 1994
+163	Service sélectif de la 1re GM
+164	2e GM ; 18-45 ans à partir de 1942
+165	Conscription de la guerre froide ; fin en 1973. Inscription seulement après 1980
+166	Crise de conscription ; service à l'étranger limité
+167	Défense nationale ; service à l'étranger uniquement en volontaire
+168	Service national sur le papier ; surtout tirage au sort/cérémoniel
+169	Obligatoire sur le papier
+170	Supprimé après 1989
+171	Rarement appliqué
+172	12-24 mois ; réserve jusqu'à 50 ans
+173	Volontaire depuis 1999
+174	Alistamento militar ; 12 mois
+175	Volontaire après 1991
+176	Ley Riccheri 1901 ; fin en 1995
+177	Entraînement de cadets obligatoire ; service à l'étranger resté volontaire
+178	2e GM ; milice limitée à la défense nationale jusqu'en 1943
+179	Service national
+180	Tirage au sort par date de naissance de l'époque du Vietnam
+181	Tirage au sort de la 1re GM
+182	Entraînement militaire obligatoire ; fin en 1972
+183	Le jab qui est passé
+184	{foe} lance un jab sur mon nez et il est déjà à mi-chemin.
+185	Je me suis reculé et j'ai senti le vent sur ma joue.
+186	Ça m'a touché en plein nez.
+187	Je l'ai arrêté sur mon avant-bras.
+188	Contre-attaque
+189	Je suis entré dedans et je lui ai donné dans les côtes.
+190	Il m'a devancé et m'a tapé sur mes nudilles.
+191	J'ai cligné des yeux et son poing m'a trouvé le nez.
+192	La feinte de la gauche
+193	{foe} montre son poing gauche et fait passer sa droite dans ma garde.
+194	Le poing droit m'a touché la tempe.
+195	J'ai tourné l'épaule et je l'ai pris là.
+196	J'ai lu la feinte et j'ai donné une paume dans sa poitrine.
+197	J'ai cru à la feinte et il l'a exploitée.
+198	J'ai suivi ses mains et il a terminé sur ma mâchoire.
+199	Le coup de pied sournois de Roshi
+200	{foe} donne un coup de pied à mon tibia pendant que je m'incline comme un bon élève.
+201	Reculer
+202	J'ai vu la chaussure arriver et je me suis esquivé.
+203	Il m'a eu en plein tibia.
+204	Je l'ai pris en garde et je suis resté en salut.
+205	J'ai balayé sa jambe d'appui avant qu'il atterrisse.
+206	Il donne plus fort qu'il n'en a l'air.
+207	Je suis resté poli et j'ai encaissé le coup de pied.
+208	Une paume sur l'épaule
+209	{foe} pousse une paume ouverte dans mon épaule pour tester mon équilibre.
+210	Je me suis décalé et sa paume a frappé le vide.
+211	Je suis reculé d'un pas complet.
+212	Je me suis raffermi et j'ai tenu la poussée.
+213	J'ai transformé sa poussée en coup sur son menton.
+214	Il m'a déséquilibré et a suivi.
+215	Je suis resté là et il m'a poussé en arrière.
+216	Le coude dans les côtes
+217	{foe} se glisse dans ma garde et donne un coude dans mes côtes.
+218	J'ai dégagé mes côtes et ça m'a frôlé.
+219	Le coude a bien atterri.
+220	J'ai bloqué, mais la pointe s'est enfoncée dans une côte.
+221	J'ai répondu avec un coude.
+222	Il était plus près que je pensais.
+223	Je me suis replié sur le coup et il s'est écarté.
+224	Le coup d'entraînement
+225	{foe} lance un direct avec juste assez de vitesse pour m'embarrasser.
+226	J'ai monté l'avant-bras à temps.
+227	Il m'a touché avant que je bouge.
+228	J'ai croisé avec un crochet au corps.
+229	Trop lent. Il m'a effleuré le menton.
+230	Le coup a touché et mes pieds ont oublié le pas.
+231	Il vise la bosse
+232	{foe} continue à fixer le même endroit sur ma joue. Puis il frappe dessus.
+233	J'ai bougé avant qu'il s'engage.
+234	Il a frappé exactement où il regardait.
+235	J'ai couvert l'endroit et j'ai tenu.
+236	J'ai attrapé son poignet et j'ai frappé au-dessus.
+237	Il a changé d'angle sur moi.
+238	Le même endroit s'est refait frapper.
+239	Le genou que je n'ai pas vu
+240	{foe} cache un genou dans un coup lent et paresseux.
+241	J'ai sauté en arrière et le genou a manqué de peu.
+242	Il est monté sous ma garde.
+243	J'ai tout mis dans le blocage.
+244	J'ai donné un coup court alors qu'il montait.
+245	Il m'a repris avec le genou.
+246	Ce genou revenait et je continuais à l'encaisser.
+247	L'uppercut dans le sillage
+248	{foe} recule d'un pas comme pour battre en retraite puis lance un uppercut de nulle part.
+249	Je me suis glissé dessous et j'ai entendu l'air se déchirer.
+250	Ça m'a soulevé de terre une seconde.

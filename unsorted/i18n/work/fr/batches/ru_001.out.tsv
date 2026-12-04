@@ -1,0 +1,235 @@
+1	Âge : $1 ans ($2)
+2	Âge : $1 ans
+3	Âge $1
+4	(Âge $1)
+5	$1 semaines
+6	Mort à $1 ans
+7	(Mort à $1 ans)
+8	Mort il y a $1 ans
+9	Mort il y a environ $1 ans
+10	nés entre $1 et $2
+11	≈ $1 générations plus tard
+12	c. $1 av. J.-C.
+13	c. $1 av. J.-C. · Clan du Mammouth
+14	c. $1 av. J.-C.
+15	membres de la famille ·
+16	vivants · les
+17	(lignée)
+18	$1e arrière-grands-parents
+19	$1e arrière-grand-père
+20	$1e arrière-grand-mère
+21	$1e arrière-
+22	Arrière-
+23	Hérité de $1
+24	Vétéran de $1
+25	Accro à $1
+26	($1)
+27	$1 ($2)
+28	Travaille tes échecs (il te reste $1 cette année)
+29	Classement de problèmes $1 · $2 résolus
+30	pic $1
+31	$1/5 parties pour être classé
+32	Normes MI $1/3 GM $2/3
+33	Âge $1+
+34	Moins de $1 ans seulement
+35	Sur invitation seulement ($1+)
+36	$1 rondes · sur invitation
+37	$1 rondes · tes parents paient l'inscription
+38	$1 rondes · inscription $2 + voyage
+39	$1 rondes · inscription $2
+40	Gagne $1/h
+41	Rapide 5+3 contre un vrai adversaire · $1
+42	$1 abonnés
+43	$1 : tu es à $2/$3 avant la dernière ronde.
+44	Ton adversaire est $1 ($2).
+45	$1 · Ronde $2
+46	Tu as gagné $1 !
+47	Bon tournoi à $1.
+48	Tournoi difficile à $1.
+49	Premier classement : $1
+50	$1e
+51	Norme $1 ($2/3)
+52	J'ai joué $1, j'ai fait $2/$3 et j'ai fini à la $4e place. J'ai gagné $5.
+53	J'ai joué $1, j'ai fait $2/$3 et j'ai fini à la $4e place.
+54	J'ai obtenu une norme $1 !
+55	J'ai reçu le titre de $1 !
+56	La FIDE t'a décerné le titre de $1 ($2).
+57	Je suis devenu champion du monde d'échecs en départage ! J'ai gagné $1.
+58	Je suis devenu champion du monde d'échecs ! J'ai gagné $1.
+59	J'ai perdu le match du championnat du monde en départage. J'ai quand même gagné $1.
+60	J'ai perdu le match du championnat du monde. J'ai quand même gagné $1.
+61	$1 – $2 en départage
+62	Actuel : $1
+63	$1 ($2/an) (actuel)
+64	$1 ($2/an)
+65	$1 (actuel)
+66	J'ai embauché un nouvel entraîneur d'échecs ($1).
+67	J'ai donné $1 heures de cours d'échecs et j'ai gagné $2.
+68	Tu as donné $1 heures de cours cette année et tu as gagné $2.
+69	Il te faut $1 pour t'inscrire (inscription + voyage).
+70	Il te faut $1 pour t'inscrire.
+71	Tu as déjà joué $1 tournois cette année. Repose-toi !
+72	J'ai joué $1 parties $2 sur Pawnder ($3G $4N $5P).
+73	Séance de $1
+74	Tu as joué $1 parties de $2.
+75	$1G $2N $3P
+76	J'ai joué le Titled Tuesday de Pawnder, j'ai fait $1/11 et j'ai gagné $2.
+77	J'ai joué le Titled Tuesday de Pawnder et j'ai fait $1/11.
+78	J'ai streamé des échecs sur Pawnder et j'ai gagné $1 abonnés.
+79	Tu as gagné $1 abonnés. Tu en as $2 maintenant.
+80	Problème · niveau $1
+81	Ton classement de problèmes : $1
+82	Classement de problèmes : $1 → $2
+83	Classement en rapides : $1 → $2
+84	Mauvais coup. La réponse était $1.
+85	Pas tout à fait. La réponse était $1.
+86	Suspendu jusqu'à $1 ans
+87	La FIDE t'a suspendu jusqu'à $1 ans.
+88	$1 ans
+89	$1 par an
+90	Partie $1
+91	Partie de départage $1
+92	Championnat du monde · $1
+93	Score du match : $1 – $2
+94	Match du championnat du monde contre $1 ($2).
+95	$1 avec une arme à feu
+96	$1 et possession illégale d'arme à feu
+97	$1 et possession d'arme automatique
+98	tentative d'achat d'arme à feu illégale
+99	Tu dois avoir au moins $1 ans pour acheter ça.
+100	Puissance $1
+101	Pression policière +$1
+102	Chargeurs $1
+103	Pièces $1
+104	Prix : $1
+105	$1 ×$2
+106	Switch ($1)
+107	Réputation $1
+108	Pression $1
+109	Nécessite un rang : $1
+110	$1 · $2
+111	Confiance $1
+112	$1 membres
+113	Acheter · $1
+114	Mandat $1–$2 · Élection dans $3 ans
+115	$1–$2 · Élection dans 1 an
+116	$1–$2 · Élection dans $3 ans
+117	$1–$2 · Élection cette année
+118	$1 · $2 ans
+119	Mandat $1–$2 · Élection cette année
+120	Actions de campagne ($1 restantes)
+1	Âge : $1 ans ($2)
+2	Âge : $1 ans
+3	Âge $1
+4	(Âge $1)
+5	$1 semaines
+6	Mort à $1 ans
+7	(Mort à $1 ans)
+8	Mort il y a $1 ans
+9	Mort il y a environ $1 ans
+10	nés entre $1 et $2
+11	≈ $1 générations plus tard
+12	v. $1 av. J.-C.
+13	v. $1 av. J.-C. · Clan du Mammouth
+14	v. $1 av. J.-C.
+18	$1e arrière-grands-parents
+19	$1e arrière-grand-père
+20	$1e arrière-grand-mère
+21	$1e arrière-
+23	Hérité de $1
+24	Vétéran de $1
+25	Accro à $1
+26	($1)
+27	$1 ($2)
+28	Entraîne-toi aux échecs (il te reste $1 cette année)
+29	Rating de problèmes $1 · $2 résolus
+30	pic $1
+31	$1/5 parties pour être classé
+32	Normes MI $1/3 GM $2/3
+33	Âge $1+
+34	Réservé aux moins de $1 ans
+35	Sur invitation seulement ($1+)
+36	$1 rondes · sur invitation
+37	$1 rondes · tes parents paient l'inscription
+38	$1 rondes · inscription $2 + voyage
+39	$1 rondes · inscription $2
+40	Gagne $1/heure
+41	Rapide 5+3 contre un vrai adversaire · $1
+42	$1 abonnés
+43	$1 : tu as $2/$3 avant la dernière ronde.
+44	Ton adversaire est $1 ($2).
+45	$1 · Ronde $2
+46	Tu as gagné le $1 !
+47	Un bon tournoi au $1.
+48	Un tournoi difficile au $1.
+49	Premier rating : $1
+50	$1e
+51	Norme $1 ($2/3)
+52	J'ai joué le $1, fait $2/$3 et terminé $4e. J'ai gagné $5.
+53	J'ai joué le $1, fait $2/$3 et terminé $4e.
+54	J'ai obtenu une norme $1 !
+55	J'ai reçu le titre de $1 !
+56	La FIDE t'a décerné le titre de $1 ($2).
+57	Je suis devenu champion du monde d'échecs après les départages ! J'ai gagné $1.
+58	Je suis devenu champion du monde d'échecs ! J'ai gagné $1.
+59	J'ai perdu le match du championnat du monde après les départages. J'ai quand même gagné $1.
+60	J'ai perdu le match du championnat du monde. J'ai quand même gagné $1.
+61	$1 – $2 après départage
+62	Actuel : $1
+63	$1 ($2/an) (actuel)
+64	$1 ($2/an)
+65	$1 (actuel)
+66	J'ai embauché un nouvel entraîneur d'échecs ($1).
+67	J'ai donné $1 heures de cours d'échecs et j'ai gagné $2.
+68	Tu as donné $1 heures de cours cette année et tu as gagné $2.
+69	Tu as besoin de $1 pour t'inscrire (inscription + voyage).
+70	Tu as besoin de $1 pour t'inscrire.
+71	Tu as déjà joué $1 tournois cette année. Repose-toi !
+72	J'ai joué $1 parties de $2 sur Pawnder ($3G $4N $5P).
+73	Séance de $1
+74	Tu as joué $1 parties de $2.
+75	$1G $2N $3P
+76	J'ai joué le Titled Tuesday de Pawnder, fait $1/11 et gagné $2.
+77	J'ai joué le Titled Tuesday de Pawnder et fait $1/11.
+78	J'ai streamé des échecs sur Pawnder et gagné $1 abonnés.
+79	Tu as gagné $1 abonnés. Tu en as $2 maintenant.
+80	Problème · niveau $1
+81	Ton rating de problèmes : $1
+82	Rating de problèmes : $1 → $2
+83	Rating de rapides : $1 → $2
+84	Mauvais coup. La réponse était $1.
+85	Pas tout à fait. La réponse était $1.
+86	Suspendu jusqu'à $1 ans
+87	La FIDE t'a suspendu jusqu'à $1 ans.
+88	$1 ans
+89	$1 par an
+90	Partie $1
+91	Partie de départage $1
+92	Championnat du monde · $1
+93	Score du match : $1 – $2
+94	Match du championnat du monde contre $1 ($2).
+95	$1 avec une arme à feu
+96	$1 et possession illégale d'une arme à feu
+97	$1 et possession d'une arme automatique
+99	Tu dois avoir au moins $1 ans pour acheter ça.
+100	Puissance $1
+101	Pression policière +$1
+102	Chargeurs $1
+103	Pièces $1
+104	Prix : $1
+105	$1 ×$2
+106	Switch ($1)
+107	Réputation $1
+108	Pression $1
+109	Rang requis : $1
+110	$1 · $2
+111	Lien $1
+112	$1 membres
+113	Acheter · $1
+114	Mandat $1–$2 · Élection dans $3 ans
+115	$1–$2 · Élection dans 1 an
+116	$1–$2 · Élection dans $3 ans
+117	$1–$2 · Élection cette année
+118	$1 · $2 ans
+119	Mandat $1–$2 · Élection cette année
+120	Actions de campagne ($1 restantes)

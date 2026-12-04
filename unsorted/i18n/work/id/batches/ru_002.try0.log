@@ -1,0 +1,182 @@
+$ opencode run -m opencode/iceman-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_002.tsv: 120 in, 120 out
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/INSTRUCTIONS_ID.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_002.tsv 
+[0m$ [0mGet-ChildItem 'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches' | Select-Object -First 10 Name,Length
+/usr/bin/bash: line 1: Get-ChildItem: command not found
+/usr/bin/bash: line 1: Select-Object: command not found
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_002.tsv [90m[offset=200, limit=120][0m
+[0m$ [0mpython -c "p='C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_002.tsv'; print(sum(1 for _ in open(p,encoding='utf-8')))"
+120
+> build · iceman-free
+[0m$ [0mpython - <<'PY'
+import os, sys
+out = r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_002.out.tsv'
+lines = [
+"121\tAksi ($1 tersisa)",
+"122\tPemilu dalam 1 tahun",
+"123\tPemilu dalam $1 tahun",
+"124\t$1 · Persetujuan $2%",
+"125\tKandidat untuk $1",
+"126\tMencalonkan diri sebagai $1",
+"127\tCalonkan diri untuk $1",
+"128\tMasa jabatan $1 tahun",
+"129\t$1/tahun",
+"130\tBagianmu $1%",
+"131\tBagian lawan $1%",
+"132\tUang pribadi: $1",
+"133\tBola jatuh ke kamu di kotak penalti di menit 89. $1 butuh menang. Bek menutup, kiper sudah maju.",
+"134\t$1 unggul satu poin dari zona degradasi. Lawan juga berjuang untuk hal yang sama. Lapangannya seperti rawa.",
+"135\tLagu kebangsaan berkumandang, lampu meredup, dan tim tandang adalah raksasa Eropa. $1 belum pernah melangkah sejauh ini.",
+"136\tAku pakai $1 untuk pulih.",
+"137\tAku cedera saat latihan $1.",
+"138\tAku melatih $1 di $2.",
+"139\tAku masuk akademi $1.",
+"140\tKamu sekarang pemain akademi $1. Tim utama masih jauh, tapi pintunya terbuka.",
+"141\t$1 tidak akan menawarkan kontrak profesional. Agenmu dapat tawaran trial di $2.",
+"142\tAku teken kontrak setahun dengan $1 setelah dilepas.",
+"143\tBukan dongeng, tapi ini kontrak. $1 percaya sama kamu cukup untuk kasih kamu setahun.",
+"144\tAku pindah ke luar negeri untuk memulai karierku di $1.",
+"145\tKamu kemas satu koper dan teken kontrak dengan $1. Belum ada yang kenal namamu di sini.",
+"146\t$1 mau promosikan kamu ke tim utama. Agenmu sudah pegang berkasnya. Badanmu punya pendapat sendiri.",
+"147\tAku teken kontrak profesional pertamaku dengan $1.",
+"148\tKamu sekarang pemain tim utama. Anak-anak akademi sudah minta jerseymu.",
+"149\tAku teken kontrak pro dan dipinjamkan ke $1.",
+"150\tKamu teken kontrak dengan $1 dan langsung dipinjamkan ke $2. Rencananya biar dapat menit main rutin.",
+"151\tAku memenangkan $1 bersama negaraku.",
+"152\tKita memenangkan $1!",
+"153\tAku pindah ke $1 untuk tetap bermain.",
+"154\tKamu gabung $1. Tekanan lebih kecil, menit main lebih banyak, dan kesempatan untuk menutup karier dengan baik.",
+"155\tAku teken kontrak baru dengan $1.",
+"156\tKamu tetap di $1. Gaji naik $2% dan klausul rilisnya ikut naik.",
+"157\tAku pindah dari $1 ke $2.",
+"158\tKamu sekarang pemain $1. Kota baru, ruang ganti baru, semangat yang sama.",
+"159\tAku bantu mengalahkan $1 $2-$3 di laga derby.",
+"160\tKita imbang $1-$2 dengan $3.",
+"161\tKita kalah $1-$2 dari $3.",
+"162\tFinis di $1 besar",
+"163\tRating rata-rata $1 atau lebih",
+"164\tAku memulai karier sepak bolaku sebagai $1.",
+"165\t$1 · Reputasi $2",
+"166\tMemenangkan $1",
+"167\tTersingkir di $1",
+"168\tLolos ke $1 · mainkan minggu demi minggu",
+"169\tSepatu Emas $1",
+"170\tBola Emas $1",
+"171\tKamu harus berusia minimal $1 tahun.",
+"172\tKamu butuh $1 dulu.",
+"173\tKamu sekarang punya lisensi: $1. $2",
+"174\tUjiannya biaya $1 dan kamu tidak mampu membayarnya.",
+"175\t$1/$2 benar. Sekarang tes praktik.",
+"176\tKamu dapat $1/$2. Kamu butuh $3. Mengulang biayanya $4.",
+"177\tMengulang tes praktik biayanya $1.",
+"178\t$1/$2 percobaan bagus, butuh $3. Ujian tertulismu masih berlaku. Mengulang biayanya $4.",
+"179\tIkuti ujian tertulis ($1)",
+"180\t$1/$2 benar",
+"181\t$1/$2 lisensi: menyetir, kapal, pesawat, senjata",
+"182\tAku dapat $1!",
+"183\tAku gagal ujian tertulis untuk $1.",
+"184\tAku gagal tes praktik untuk $1.",
+"185\tKamu menang $1 di $2!",
+"186\tKamu kalah $1 di $2.",
+"187\tKamu impas di $1.",
+"188\tKamu punya $1 yang dipertaruhkan di taruhan ini.",
+"189\tLebih tinggi (x$1)",
+"190\tLebih rendah (x$1)",
+"191\tCairkan $1",
+"192\tTaruh $1",
+"193\tIkut $1",
+"194\tSeri! ($1)",
+"195\tPilih $1/10 · hadiah utama x$2",
+"196\tBola $1/20 · kena: $2",
+"197\t$1 kena! x$2",
+"198\t$1 kena. Tidak dapat hadiah",
+"199\t$1 kena. Tidak dapat hadiah",
+"200\tPoinnya $1. Lempar lagi sebelum dapat 7.",
+"201\tDapat $1. Poinnya $2.",
+"202\t$1! Poin tercapai.",
+"203\tWaktu penuh: $1",
+"204\tGOL! $1 ($2')",
+"205\tBandar bertaruh $1.",
+"206\tKasino lokal mana yang akan kamu kunjungi untuk main $1?",
+"207\tLagi ($1)",
+"208\tKatalog $1",
+"209\tTawar $1",
+"210\tTawaran lompat $1",
+"211\tTawaran berani $1",
+"212\tBayar autentikasi ($1)",
+"213\tPara ahli bilang $1 itu palsu. Rumah lelang menarik lot itu. Biaya $2 yang kamu bayar jadi jalan keluar yang bagus.",
+"214\t$1 tidak mencapai harga cadangan dan ditarik.",
+"215\t$1 menawar $2.",
+"216\tKamu menawar $1.",
+"217\tAku memenangkan $1 di lelang seharga $2.",
+"218\tAku kalah lelang $1.",
+"219\tAku menjual $1ku di lelang seharga $2.",
+"220\t$1 lot tahun ini · tawar, jual, investasi",
+"221\t$2 berumur $1 tahun",
+"222\tLukisan cat minyak di kanvas karya $1",
+"223\tJam tangan $1",
+"224\tRantai $1",
+"225\tDonasi $1",
+"226\tGas masuk dengan $1",
+"227\tKamu investasi $1 di $SILLY. Developernya berhenti update pada $2. Investasimu sekarang bernilai $0.00.",
+"228\tAku investasi $1 di $SILLY.",
+"229\tAku bayar $1 di lelang gala amal.",
+"230\t\"Milik $1\" - ketenaran melipatgandakan harga (x$2).",
+"231\tProvenansi menyeramkan: kolektor memorabilia mengerikan mulai mengincar (x$1).",
+"232\tKeluargaku melelang $1 barangku dan mengumpulkan $2.$3",
+"233\t Namaku bikin semuanya terjual lebih mahal.",
+"234\t$1 · perkiraan $2 · $3",
+"235\tdengan provenansi ~$1",
+"236\tPakai $1 di $2",
+"237\t$1 sekarang sudah dimuat.",
+"238\t$1 akan mati saat YourLife dimuat berikutnya.",
+"239\t$1 akan dilewati saat YourLife dimuat berikutnya.",
+"240\tPERANG TAWARAN! $1 menawar $2.",
+]
+with open(out, 'w', encoding='utf-8', newline='\n') as f:
+    for i,l in enumerate(lines):
+        f.write(l)
+        if i < len(lines)-1:
+            f.write('\n')
+print(len(lines))
+PY
+
+120
+> build · iceman-free
+[0m$ [0mpython - <<'PY'
+inp = r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_002.tsv'
+out = r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_002.out.tsv'
+with open(inp,encoding='utf-8') as f: il=[l.rstrip('\n') for l in f]
+with open(out,encoding='utf-8') as f: ol=[l.rstrip('\n') for l in f]
+print(len(il), len(ol))
+for i,(a,b) in enumerate(zip(il,ol),1):
+    aid=a.split('\t')[0]
+    bid=b.split('\t')[0]
+    if aid!=bid: print('ID mismatch',i,aid,bid)
+    if b.count('\t')!=1: print('TAB issue',i,b)
+# fixes
+fixes = {
+    '195': '195\tDipilih $1/10 · hadiah utama x$2',
+    '219': '219\tAku menjual $1 di lelang seharga $2.',
+}
+for idx,l in enumerate(ol):
+    tid=l.split('\t')[0]
+    if tid in fixes:
+        ol[idx]=fixes[tid]
+with open(out,'w',encoding='utf-8',newline='\n') as f:
+    f.write('\n'.join(ol))
+print('fixed')
+PY
+
+120 120
+fixed
+> build · iceman-free
+

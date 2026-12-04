@@ -1,0 +1,150 @@
+$ opencode run -m opencode/iceman-free
+returncode=1
+--- stdout ---
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/INSTRUCTIONS_ID.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_003.tsv 
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_003.tsv [90m[offset=121, limit=200][0m
+[0m$ [0mGet-Content "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_003.tsv" | Measure-Object -Line | Select-Object -ExpandProperty Lines
+/usr/bin/bash: line 1: Get-Content: command not found
+/usr/bin/bash: line 1: Measure-Object: command not found
+/usr/bin/bash: line 1: Select-Object: command not found
+> build · iceman-free
+[0m$ [0mwc -l "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_003.tsv"
+120 C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_003.tsv
+> build · iceman-free
+[0m$ [0mpython - <<'PY'
+lines = r'''241	Mempertahankan gaya hidupku menghabiskan $1 tahun ini (staf, keamanan, keanggotaan).
+242	Kebahagiaan +$1.
+243	Perusahaan cangkang mencuci uangnya: tekanan polisi -$1.
+244	Rumah menaksirnya seharga $1.
+245	Total kemenangan kasinomu seumur hidup $1.
+246	Total kekalahan kasinomu seumur hidup $1.
+247	Kamu mempertaruhkan $1.
+248	Biaya: $1
+249	Ini harganya $1 dan kamu nggak punya.
+250	Aku bayar $1.
+251	$1 $2 membeli $3 seharga $4
+252	$1 $2 kena tipu investasi palsu
+253	$1 $2 diaudit kantor pajak
+254	Sikap: $1
+255	$1 item di koleksimu · $2
+256	$1 item · $2 ditaksir
+257	$1 item
+258	$1 · ditawar
+259	Palsu · nilainya $1
+260	Asli · nilainya $1
+261	Dibayar $1 · belum ditaksir
+262	Aku beli $1 di pasar gelap.
+263	Aku jual $1 ke penadah.
+264	Kamu kena tilang dan ceramah soal masa depanmu. Denda: $1.
+265	Juri nggak bisa memisahkan kamu dan $1. Dua mobil turun lagi, satu tikungan, pemenang ambil semua.
+266	$1 · $2
+267	Kamu di depan dan atur tempo. $1
+268	Kamu kejar $1 sedekat mungkin. $2
+269	$1 "$2"
+270	$1 "$2" nyalain lampu ke kamu di meet-up: battle tandem di $3.
+271	$1 "$2" mau menyelesaikan urusan. Battle tandem, tanpa hadiah tapi demi harga diri.
+272	$1 "$2" nunggu di atas lintasan.
+273	$1 "$2" adalah pengemudi terbaik di sini minggu ini.
+274	$1 nyalain lampu hazard sebagai tanda hormat. $2
+275	$1 ambil kemenangan. Penonton bersorak untuk dia dan kamu balik ke mobil.
+276	Aku menang battle tandem lawan $1 di $2.
+277	Aku kalah battle tandem lawan $1.
+278	$1 · $2
+279	Kamu menang turnamen di $1. Pialanya lebih besar dari kursi penumpang.
+280	Lolos ke $1
+281	Kamu ngalahin $1. Battle berikutnya segera mulai.
+282	Aku sekarang $1.
+283	Kamu sekarang $1. $2
+284	Bengkel $1
+285	Mekanikmu kenal mobilmu dan kebiasaan burukmu. Kepercayaan: $1%.
+286	Perbaiki mobil ($1)
+287	Biaya perbaikannya $1.
+288	Tuning · $1
+289	Rating $1/100. Tiap level nambah cengkeraman, kontrol, atau tenaga, sampai 5.
+290	$1 $2/5 — $3
+291	$1 level $2 harganya $3.
+292	$1 level $2 terpasang. $3.
+293	Aku upgrade $1-ku: $2.
+294	$1 (rating $2)
+295	$1 sekarang jadi mobil drift-mu.
+296	$1 sekarang milikmu. Bannya udah ketakutan duluan.
+297	$1 (bekas)
+298	$1 (mulus)
+299	Harganya $1.
+300	$1 ada di garasi. $2
+301	$1 mau logonya nempel di mobilmu. Mereka minta minimal $2 kemenangan per tahun.
+302	$1 nggak suka sikapmu dan pergi. Mungkin tahun depan.
+303	$1 setuju sama hargamu. Bayaran tahunan: $2.
+304	$1 nyambut kamu di keluarga. Bayaran tahunan: $2.
+305	Putuskan $1
+306	Kamu berpisah dengan $1.
+307	$1/tahun · $2 kemenangan
+308	Co-driver: $1 (pecat)
+309	Rekrut co-driver ($1/tahun)
+310	$1 gabung sebagai co-driver. Battle-mu jadi sedikit lebih gampang.
+311	Mekanik: $1 (pecat)
+312	Rekrut $1 sebagai mekanik tim ($2/tahun)
+313	$1 gabung ke tim: perbaikan dan suku cadang jadi lebih murah.
+314	Tiket pesawat, hotel, dan trailer sewaan: $1. Mau ke mana?
+315	Biaya perjalanannya $1.
+316	Aku latihan di $1.
+317	$1 minta $2 kemenangan dan kamu nggak bisa kasih. Mereka putus kontrak.
+318	$1 · rating $2 · $3M/$4K · $5 gelar
+319	$1 aktivitas tersisa tahun ini · $2 pengikut · skill $3
+320	$1 · $2
+321	$1 · $2 kemenangan
+322	$1/tahun
+323	Suku cadang ini harganya $1.
+324	Pasang di $1
+325	Slot: $1. Part baru di slot ini mengganti yang lama. $2
+326	, dan tabrakan bikin mobil lebih aman
+327	, dan tabrakan bikin kamu lebih aman
+328	+$1 rating drift
+329	$1 part · rating $2
+330	$1 part
+331	$1 mobil di garasimu
+332	$1 mobil · ketuk untuk buka atau tutup daftar
+333	Mobil tersedia untuk $1
+334	($1 · $2% · $3)
+335	Kamu butuh $1 untuk $2.
+336	$1 ada di garasimu.
+337	Yang bekas warna $1: kondisi $2%, jadi lebih murah dan butuh sedikit perhatian.
+338	Yang mulus warna $1 langsung turun dari kapal. Sempurna buat nge-drift.
+339	Aku beli $1 di JDM Mods.
+340	Aku pasang $1 di $2-ku.
+341	Aku beli $1 buat mulai nge-drift.
+342	Aku nemu $1.
+343	Aku menang turnamen drift di $1.
+344	$1 harganya $2.
+345	$1 harganya $2.
+346	Kejar dia · taruhan $1
+347	Ambil taruhan · $1
+348	Masuk pit dan dinginkan · $1
+349	Sirkuit Lokal · $1
+350	Sesi di sirkuit harganya $1.
+351	Tandem vs $1
+352	Lap $1
+353	Posisi $1 dari $2
+354	$1 gabung sebagai co-driver. Battle jadi lebih gampang (+5 skill, peluang lebih bagus di setiap gerakan) dan di trek dia kasih aba-aba tikungan dan kamu dapat skor 10% lebih banyak.
+355	Juri nggak bisa memisahkan kamu dan $1. Selesaikan sendiri di trek, atau biarkan mobil yang bicara.
+356	Kiri tajam · $1
+357	Kanan tajam · $1
+358	kiri · $1
+359	kanan · $1
+360	$1 · kalahkan $2'''
+path = r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_003.out.tsv'
+with open(path, 'w', encoding='utf-8', newline='\n') as f:
+    f.write(lines + '\n')
+print('ok')
+PY
+
+ok
+> build · iceman-free
+[91m[1mError: [0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+

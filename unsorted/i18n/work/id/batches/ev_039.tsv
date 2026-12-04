@@ -1,0 +1,400 @@
+15201	Hew it into square timber
+15202	I hewed {1} into square timber with my broad axe.
+15203	Burn it to keep warm this winter
+15204	I burned {1} to keep my home warm.
+15205	I got rid of {1}.
+15206	Seasoned firewood keeps for years.
+15207	Sell your logs before they rot. Logs left lying more than two years start to go bad.
+15208	{1} inches across
+15209	A load of my timber
+15210	{1} loads of my timber
+15211	rotted away before I could sell it.
+15212	· 5-Year Price per Ounce
+15213	Quarter Eagle ($2.50 gold piece)
+15214	Half Eagle ($5 gold piece)
+15215	eagle
+15216	Eagle ($10 gold piece)
+15217	Double Eagle ($20 gold piece)
+15218	guinea
+15219	Gold Bar (10 oz)
+15220	Silver Bar (10 oz)
+15221	Silver Bar (100 oz)
+15222	{1} an ounce · {2} this year · {3} in 5 years
+15223	Your shares are worth {1}
+15224	Buy shares in {1} listed companies
+15225	· paid in paper money
+15226	Prices in {1}{2}
+15227	Owning gold is against the law
+15228	The government banned private gold in 1933. Dealers won't sell it, and only shady buyers will take yours, at a discount.
+15229	The war has paper money falling
+15230	Gold costs {1}% more in paper dollars than its face value
+15231	Your Vault · worth {1}
+15232	Worth {1} · {2} since you bought in {3}
+15233	Buy from the Bullion Dealer
+15234	{1} oz of {2}
+15235	The bullion dealer won't sell to a child.
+15236	I bought {1} for {2}.
+15237	hold their value when banks fail. You can keep them, sell them, or leave them to your children.
+15238	What an ounce of {1} has sold for over the last five years.
+15239	{1} an ounce
+15240	You bought these in {1}.
+15241	Gain or Loss
+15242	Sell all {1}
+15243	Executive Order 6102
+15244	Turn In Your Gold
+15245	President Roosevelt has ordered every American to turn in their gold coins and bars to the Federal Reserve at $20.67 an ounce. Hoarding gold is now a crime punishable by prison.
+15246	Rumor says the government will raise the price of gold to $35 right after.
+15247	The Government Pays
+15248	I turned in my gold to the government for {1} under Executive Order 6102.
+15249	Hide it under the floorboards
+15250	I hid my gold under the floorboards instead of turning it in.
+15251	and fined me {1}
+15252	Treasury agents found the gold I had hidden. They seized it all{1}.
+15253	and fined you {1}
+15254	Treasury agents searched your home and found the gold you hid. They seized every ounce{1}.
+15255	Owning gold became legal again, and I dug my hidden gold out from under the floorboards.
+15256	Gold Is Legal Again
+15257	President Ford signed the law making it legal for Americans to own gold again. You pulled your hidden gold out from under the floorboards. It's worth far more than when you hid it.
+15258	Gold and silver worth {1}
+15259	:root.era1800
+15260	html.era1800 {1}
+15261	gained
+15262	My gold and silver {1} {2} in value this year.
+15263	Gold & Silver in {1}
+15264	Your vault of gold and silver gained value this year.
+15265	Your vault of gold and silver lost value this year.
+15266	{1} an ounce · {2}
+15267	accessories
+15268	Accessorize yourself
+15269	adoption
+15270	Adopt a child
+15271	Commit a crime
+15272	Visit the doctor
+15273	emigrate
+15274	Move to another country
+15275	fertility
+15276	Visit a fertility clinic
+15277	fight
+15278	Bet on an Ultimate Fighting League match
+15279	gamble
+15280	Visit a local casino
+15281	horse
+15282	Go to the horse track
+15283	hunting
+15284	identity
+15285	Define your identity
+15286	lawsuit
+15287	Sue someone
+15288	licenses
+15289	Manage your licenses
+15290	loan
+15291	Borrow money
+15292	lottery
+15293	Play the lottery
+15294	love
+15295	Find someone to love
+15296	Mind & Body
+15297	Work on self-improvement
+15298	Go to the movies
+15299	Go clubbing
+15300	pets
+15301	Get a pet
+15302	Go under the knife
+15303	Pray to the BitLife devs
+15304	rehab
+15305	Battle your addictions
+15306	salon
+15307	Salon & Spa
+15308	Take time for yourself
+15309	shopping
+15310	Go shopping
+15311	Enter the sweepstakes
+15312	therapy
+15313	Work on your mental health
+15314	Travel back in time
+15315	vacation
+15316	Go on a vacation
+15317	will
+15318	Manage your legacy
+15319	Go to the zoo
+15320	Manage your royal life
+15321	passport
+15322	Don't give up on {1}!
+15323	Continue this life
+15324	Are you sure you want to surrender the life of {1}?
+15325	Use your golden passport!
+15326	I emigrated to {1}, {2} using my golden passport.
+15327	I lost my job as {1} {2} when I moved away.
+15328	news
+15329	from the academy
+15330	Dude, Where's My Kidney?
+15331	Grandma Got Tased
+15332	Mall Cop 3: Escalation
+15333	Bridesmaids Gone Wild
+15334	Meet the Fockingtons
+15335	Hot Tub Time Machine 4
+15336	Anchorman: The Legend Continues Again
+15337	Dumb and Dumbest
+15338	The 41-Year-Old Virgin
+15339	Nacho Libre 2: Extra Cheese
+15340	Office Space Invaders
+15341	Borat Jr.
+15342	Weekend at Bernie's Cousin's
+15343	The Secret Life of Pigeons
+15344	March of the Accountants
+15345	Free Solo Cup
+15346	Making a Murderer's Sandwich
+15347	Inside the Mind of a Toaster
+15348	Cosmos: Beyond Uranus
+15349	My Octopus Landlord
+15350	The Last Blockbuster Video
+15351	Fyre and Ice
+15352	Searching for Sugar Daddy
+15353	Jiro Dreams of Pizza
+15354	Bowling for Columbus
+15355	comedy
+15356	Go see a comedy
+15357	documentary
+15358	Go see a documentary
+15359	You are unable to find an interesting new {1} to go see.
+15360	Boost your {1} by going to see {2} today!
+15361	Go see it
+15362	I went to the theater to see '{1}'.
+15363	You went to the theater to see '{1}'.
+15364	gender
+15365	Identify your gender
+15366	Change your name
+15367	sexuality
+15368	Declare your sexuality
+15369	You are feeling {1} tendencies.
+15370	How do you identify?
+15371	Birth Gender:
+15372	Pick your gender identity:
+15373	That feels right
+15374	I'm not sure
+15375	I'm still figuring out my gender identity.
+15376	You already identify as {1}.
+15377	I came out as {1}.
+15378	Feels right
+15379	It doesn't feel quite right.
+15380	You now identify as {1}.{2}
+15381	You must be 18 to legally change your name.
+15382	File a request to legally change your name today!
+15383	First Name:
+15384	Last Name:
+15385	File a request
+15386	That's already your name!
+15387	You can't afford to file a name change request.
+15388	I legally changed my name from {1} to {2} {3}.
+15389	New me
+15390	Your request was approved!
+15391	You are now legally known as {1} {2}.
+15392	You're too young to know your sexuality yet.
+15393	very strong heterosexual
+15394	heterosexual
+15395	bisexual
+15396	homosexual
+15397	very strong homosexual
+15398	What are you?
+15399	Out and proud
+15400	Buckley & Associates
+15401	Hayes & Associates
+15402	Chislehurst & Associates
+15403	Goldberg Law Group
+15404	Pierce & Pierce
+15405	Sterling & Sons
+15406	Dewey Cheatham & Howe
+15407	Ramirez Law Offices
+15408	Kowalski & Partners
+15409	Abernathy & Lowe
+15410	When there's a will...
+15411	Don't catch me in the streets
+15412	Not guilty
+15413	{n} burst into tears as the verdict was read.
+15414	{n} called you a gold digger on the courthouse steps.
+15415	{n} laughed at you as you left the courtroom.
+15416	{n} threatened to kill you as you left the courtroom.
+15417	{n} stormed out of the courtroom.
+15418	{n} shook your hand and apologized.
+15419	You don't have anyone to sue right now.
+15420	When someone wrongs you, you'll have a few years to file a lawsuit against them.
+15421	File a lawsuit against someone today!
+15422	Find a law firm
+15423	Which local law firm will you hire to sue {1} for {2}?
+15424	Pick your damages:
+15425	You can't afford to hire {1}.
+15426	I hired {1} for {2} to sue {3} for {4}.
+15427	I lost my lawsuit against {1}.
+15428	You lost your lawsuit against {1}, for {2}.
+15429	Legal Fees:
+15430	I won my lawsuit against {1} and was awarded {2}.
+15431	announced it would appeal the verdict.
+15432	refused to comment.
+15433	blamed the ruling on a rogue manager.
+15434	You won your lawsuit against {1}, for {2}!
+15435	Buy a lottery ticket today!
+15436	Ticket Cost:
+15437	Buy a ticket
+15438	Buy 10 tickets
+15439	a lottery ticket
+15440	{1} lottery tickets
+15441	I bought {1} lottery tickets.
+15442	I won the {1} lottery jackpot!
+15443	Oh my god
+15444	You won the {1} lottery jackpot!
+15445	Jackpot...not!
+15446	You did not win the lottery jackpot.
+15447	Go to an Ultimate Fighting League fight and bet on the outcome today!
+15448	You can't afford the admission.
+15449	I went to an Ultimate Fighting League match between {1} {2} and {3} {4}.
+15450	Place a bet!
+15451	This Ultimate Fighting League match is between {1} and {2}.
+15452	Place your bets!
+15453	Pick your fighter:
+15454	I'll just watch
+15455	I bet {1} that {2} {3} would win.
+15456	Your Fighter:
+15457	Your Bet:
+15458	You're just here to watch.
+15459	{1} won the Ultimate Fighting League match.
+15460	{1} won the match!
+15461	I won {1} after betting that {2} would win.
+15462	You won {1} by betting that {2} would win.
+15463	I lost {1} after betting that {2} would win.
+15464	You lost {1} by betting that {2} would win.
+15465	sperm
+15466	Give your {1} to someone in need
+15467	Get in-vitro fertilization
+15468	surrogate
+15469	Find a sperm donor
+15470	Hire a surrogate
+15471	sterilize
+15472	Get sterilized
+15473	Approach {1} {2} to be your {3} today!
+15474	Ask {1} {2} to be your {3} today!
+15475	Pick your egg donor:
+15476	Pick your sperm donor:
+15477	You can't afford to hire {1} as your {2}.
+15478	Your {1}, {2}, is not interested in using a {3}.
+15479	Argue with {1}
+15480	I argued with my {1}, {2}, about using a {3}. {4} eventually came around.
+15481	I argued with my {1}, {2}, about using a {3}.
+15482	You argued with {1}, but {2} still doesn't want a {3}.
+15483	Proceed anyway
+15484	Never mind then
+15485	I decided not to use a {1} because my {2}, {3}, wasn't interested.
+15486	Not a chance
+15487	{She}'s worried you won't live long enough to raise a child.
+15488	Bad omen
+15489	{She} thinks you look way too sickly to be a parent.
+15490	{She} thinks you're too old to be starting a family.
+15491	No way
+15492	{She} says you'd be mistaken for the kid's great-grandparent.
+15493	{She} was weird anyways
+15494	{She} thinks you're a little too creepy to be parenting a child.
+15495	{She} took one look at you and laughed.
+15496	No money for you then
+15497	{She} doesn't like your attitude.
+15498	{She} decided {she} isn't ready to help you have a child.
+15499	Not happening
+15500	{She} got a bad vibe from you.
+15501	health
+15502	looks
+15503	I asked {1} to be my {2}, but {3} refused.
+15504	{1} has refused to be your {2}.
+15505	I paid {1} {2} to be my sperm donor. I'm now pregnant!
+15506	{1} agreed to be your sperm donor.
+15507	You are now pregnant!
+15508	I paid {1} {2} to be my surrogate. She's now pregnant with my baby!
+15509	{1} agreed to be your surrogate and is now pregnant with your baby!
+15510	Your {1}, {2}, is arguing with you because you went to a fertility clinic against {3} wishes.
+15511	I apologized to my {1}, {2}, for going to a fertility clinic against {3} wishes.
+15512	Argue back to {1}
+15513	My {1}, {2}, broke up with me after we argued about the fertility clinic.
+15514	{1} broke up with you!
+15515	I argued with my {1}, {2}, about the fertility clinic.
+15516	Modded Skin & Eyes
+15517	with a Hat
+15518	at the Window
+15519	Bowl of
+15520	Vase of
+15521	Basket of
+15522	Jar of
+15523	Table of
+15524	People are starting to recognize me for my paintings.
+15525	Fame unlocked!
+15526	So many people love your paintings that you are becoming famous!
+15527	Market value
+15528	paint
+15529	Create a new painting ({1}/3 this year)
+15530	class
+15531	Already took one this year
+15532	Improve your technique ({1})
+15533	Already held one this year
+15534	Show your paintings at a gallery
+15535	You need {1} for an art class.
+15536	(my parents paid for it)
+15537	I took an art class{1}.
+15538	You took an art class and learned new techniques.
+15539	Painting skill +{1}
+15540	You need at least one painting to hold an exhibition.
+15541	I held an art exhibition at {1}.
+15542	Critics hated your exhibition at {1}.
+15543	Your exhibition at {1} drew a big crowd!
+15544	What do you want to paint?
+15545	Pick your subject:
+15546	Pick your medium:
+15547	Start painting
+15548	You need {1} for {2} supplies.
+15549	You painted "{1}", {2}.
+15550	No buyers until next year
+15551	Your {1} {2} painting.
+15552	Your Fans:
+15553	I tried to sell my painting "{1}" for {2}, but nobody bought it.
+15554	No buyers
+15555	Nobody was willing to pay {1} for "{2}".
+15556	Try again next year. It'll be worth more by then.
+15557	I sold my painting "{1}" for {2}.
+15558	A collector bought your painting "{1}" for {2}!
+15559	Light up a fire
+15560	Rob a bank
+15561	burglary
+15562	raccoon
+15563	Burgle a home
+15564	pill
+15565	Buy drugs for yourself
+15566	Embezzle funds from work
+15567	Steal a car
+15568	hack
+15569	Hack into someone's computer
+15570	Arrange a contract killing
+15571	kidnap
+15572	chains
+15573	Kidnap someone
+15574	mischief
+15575	Engage in some mischief
+15576	knife
+15577	Kill someone
+15578	pickpocket
+15579	jeans
+15580	Pickpocket a stranger
+15581	porch
+15582	Steal a neighbor's mail
+15583	Steal merchandise from a store
+15584	Deface someone's property
+15585	Attempt a jewelry store heist
+15586	Steal a valuable masterpiece
+15587	counterfeit
+15588	Deal in fake currency
+15589	Assume a stolen identity
+15590	fraud
+15591	Run a dishonest scheme
+15592	smuggle
+15593	Move forbidden goods
+15594	launder
+15595	Conceal illicit profits
+15596	betting
+15597	Wager in an underground ring
+15598	trespass
+15599	Enter a restricted property
+15600	Enter an illegal street race

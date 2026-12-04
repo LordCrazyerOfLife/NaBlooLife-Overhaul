@@ -1,0 +1,400 @@
+7201	{w} has been bragging about working for "{alias}" at the bar.
+7202	{w} promises to shut up.
+7203	Loose lips sink ships.
+7204	{w} took a beating from {rival} rather than give up your name.
+7205	{w} will follow you anywhere.
+7206	A buyer from out of town wants half your stash for 80% of street price.
+7207	Sell to him
+7208	Cash in a gym bag. Easy.
+7209	He was a federal agent.
+7210	Too good to be true.
+7211	Someone you've never met offers 120% of street price for everything you have.
+7212	It was real. You sell out completely.
+7213	It was a sting.
+7214	Your gut says no.
+7215	Your supplier doubled his prices overnight.
+7216	Pay it
+7217	You stock up anyway.
+7218	Find someone else
+7219	You find a cheaper guy.
+7220	Nobody else has any. You run low.
+7221	Some of your customers got sick from your last batch.
+7222	Pull it off the street
+7223	You trash the bad stuff.
+7224	Sell it anyway
+7225	People keep getting sick. The cops notice.
+7226	A famous actor wants a delivery to their hotel suite.
+7227	Deliver it yourself
+7228	They tip very well.
+7229	Paparazzi got photos of you in the lobby.
+7230	Too much attention.
+7231	A retired chemistry teacher in your neighborhood offers private lessons. No questions asked.
+7232	Take lessons
+7233	He knows his stuff.
+7234	You'll learn from books.
+7235	A trucker offers you a pallet of supplies that "fell off the truck."
+7236	Good stuff at a good price.
+7237	The truck was being watched.
+7238	Not worth the risk.
+7239	A shipment of your supplies never showed up.
+7240	Something broke in your {lab}.
+7241	Fix it properly
+7242	Good as new.
+7243	Duct tape it
+7244	It holds. For now.
+7245	It fails spectacularly. You get burned.
+7246	The power went out for three days. Some of your product spoiled.
+7247	You throw out what spoiled.
+7248	Word of Mouth
+7249	People say {alias} has the best product in the city.
+7250	Raise your prices
+7251	They pay it.
+7252	You don't need the attention.
+7253	A college kid wants to sell for you at parties.
+7254	Your new dealer starts this weekend.
+7255	Too young and too dumb.
+7256	A businessman wants to invest in your "company." He knows exactly what you do.
+7257	Take his money
+7258	Free money. For now.
+7259	No partners
+7260	You run your own business.
+7261	Someone broke into your car and took the cash in the glove box.
+7262	Lesson learned.
+7263	A family member stopped by unannounced and almost found your stash.
+7264	Make up a story
+7265	"It's for my science project."
+7266	They don't believe you.
+7267	They aren't happy.
+7268	Breakdown in the Desert
+7269	Your RV broke down in the middle of the desert.
+7270	Call a tow
+7271	The tow driver gives the RV a long look.
+7272	Walk to town
+7273	It's a long, hot walk.
+7274	A real cartel wants to buy your product in bulk. Saying no to them isn't really an option.
+7275	Partner with them
+7276	The money is incredible.
+7277	They respect it. For now.
+7278	They send a message.
+7279	The ventilation in your superlab failed mid-cook.
+7280	You lose the batch but everyone gets out.
+7281	You finish the batch, coughing.
+7282	People start collapsing.
+7283	A smuggler has a container of precursor chemicals at half price.
+7284	A whole container.
+7285	Customs was tracking it.
+7286	You stick with your usual suppliers.
+7287	A junkie followed you home and keeps knocking on your door at night.
+7288	Give him some
+7289	He goes away. He'll be back.
+7290	Scare him off
+7291	He doesn't come back.
+7292	He goes to the police instead.
+7293	Your cartel guards caught {rival} trying to sneak into your {lab}.
+7294	Let the guards handle it
+7295	Your guards drive them off.
+7296	They get in a shootout. Not everyone walks away.
+7297	Someone is selling garbage on the street and calling it "{alias}'s."
+7298	Find him
+7299	You find him and make an example of him.
+7300	He had friends.
+7301	Your reputation takes a hit.
+7302	place
+7303	{1} units for
+7304	Product lost
+7305	{1} {2} is gone
+7306	My {1}, {2} {3}, was killed.
+7307	New hire
+7308	{1}: It Went Wrong
+7309	I was killed in the drug business.
+7310	being shot by a rival drug crew
+7311	Profit by Age
+7312	You paid your crew {1}.
+7313	You couldn't make payroll. Your whole crew walked out, and they know where your lab is.
+7314	Your dealer {1} {2} was arrested and cut a deal. {3} told the cops where your lab is.
+7315	Your dealer {1} {2} was arrested. {3} kept {4} mouth shut.
+7316	{1} {2} quit. Things were never the same after you made a move on {3}.
+7317	Your dealers sold
+7318	Supplies, gear & hires
+7319	Lost (robbed or seized)
+7320	Top dealer
+7321	Year in Review
+7322	{1} {2} was your best dealer.
+7323	Here's how {1}'s operation did at age {2}.{3}
+7324	after {1} {2} snitched
+7325	The DEA raided my {1}{2}.
+7326	Thanks to {1} {2}, d
+7327	{1} units of product,
+7328	{1}EA agents raid your {2}. They seize {3}every piece of equipment and every supply you had. Your crew scatters.
+7329	You're too young to get into the drug business.
+7330	You could sell a little to people you know... or you could build something. Buy an RV, buy supplies, grow and cook your own product, and sell it.
+7331	Pick the name the street will know you by.
+7332	I got into the drug business. They call me "{1}."
+7333	Warehouses & deliveries
+7334	Delivery Driver (DSP)
+7335	Fulfillment Center Picker
+7336	Amazon Flex Driver
+7337	Stores & supercenters
+7338	Online Grocery Picker
+7339	Deliver food as a Dasher
+7340	Dasher (Full-Time)
+7341	Dasher (Part-Time)
+7342	Deliver food with Uber Eats
+7343	Delivery Driver (Car)
+7344	Delivery Partner (Bike)
+7345	discord
+7346	Work at Discord (university degree)
+7347	Trust & Safety Specialist
+7348	Customer Support Specialist
+7349	married
+7350	shelter
+7351	stray
+7352	Storm Surge Pay
+7353	Parking Spot Thief
+7354	Cart Duty in a Storm
+7355	mother
+7356	father
+7357	divorced
+7358	My parents have divorced.
+7359	affair
+7360	My {1}'s affair ended their marriage.
+7361	Your {1}'s affair was too much to forgive.
+7362	Your parents, {1} and {2}, have divorced.{3}
+7363	The court will decide who you live with.
+7364	who does the chores
+7365	your father working late
+7366	your mother's spending
+7367	where to go on vacation
+7368	sour
+7369	Trouble at Home
+7370	Your parents have been arguing about {1}, and your {2} says {3} wants to move out.
+7371	Comfort my {1}
+7372	I comforted my {1} after my parents had a big fight.
+7373	Shoulder to cry on
+7374	You comforted your {1}.
+7375	Talk to my {1}
+7376	I talked my {1} out of moving out.
+7377	I tried to talk to my {1} about the fighting, but {2} wouldn't listen.
+7378	Not listening
+7379	Your {1} agreed to give the marriage another try.
+7380	Your {1} told you to stay out of grown-up business.
+7381	I stayed out of my parents' argument.
+7382	Not my problem
+7383	You put on your headphones and stayed out of it.
+7384	shared
+7385	shared custody: you'll split your time between both homes
+7386	custody to your
+7387	The court gave my parents shared custody of me.
+7388	The court gave my {1} custody of me.
+7389	Court ruling
+7390	agreed with you and
+7391	didn't follow your wishes and
+7392	Both of your parents are asking for custody of you after their divorce. {1} wants to know where you would prefer to live.
+7393	Live with my mother
+7394	Live with my father
+7395	Request shared custody
+7396	the Amalfi Coast
+7397	stepfather
+7398	stepmother
+7399	My {1}, {2}, married {3} {4}. {5} and my new {6} honeymooned in {7}.
+7400	I now have {1} {2}.
+7401	Your {1}, {2}, has remarried! {3} married {4} {5}, a {6}-year-old {7}, and they honeymooned in {8}.
+7402	I decided to call my {1}, {2}, "{3}".
+7403	Nice to meet you
+7404	Off to a bad start
+7405	Your {1} wants you to move into {2}'s house with {3}{4}.
+7406	Welcome my new family
+7407	and my stepsiblings
+7408	I moved in with my {1}, {2}{3}.
+7409	Home sweet home
+7410	You moved into {1}'s house and made yourself at home.
+7411	Refuse to cooperate
+7412	I made a scene about moving in with my new stepfamily.
+7413	You sulked the whole way, but you still had to move into {1}'s house.
+7414	Ask to stay with my {1}
+7415	I moved in with my {1} instead of my new stepfamily.
+7416	Change of address
+7417	Your {1} agreed to take you in full time.
+7418	I asked to live with my {1}, but the answer was no.
+7419	Your parents decided you're moving in with {1}.
+7420	What would you like to call your new {1}?
+7421	{1} teared up when you called {2} "{3}".
+7422	{1} smiled and said that works just fine.
+7423	{1} thought it was a bit formal, but went along with it.
+7424	{1} thought you were being sarcastic.
+7425	{1} was offended and told your {2} about it.
+7426	Your {1}, {2}, handed you a box of doughnuts. When you opened it, it was full of raw broccoli and brussels sprouts.
+7427	Your {1}, {2}, says you won't be coming on the family vacation unless you start doing all of the chores.
+7428	Your {1}, {2}, has been pretending you're invisible all week, even when you say hello.
+7429	Your {1}, {2}, told your friends that you still wet the bed.
+7430	Your {1}, {2}, threw out your favorite toy, saying it was "clutter".
+7431	Tell my {1}
+7432	I told my {1} about my {2}, {3}.
+7433	You told your {1} what {2} did.
+7434	I confronted my {1}, {2}, who apologized.
+7435	I confronted my {1}, {2}, and it turned into a screaming match.
+7436	Screaming match
+7437	{1} apologized and promised to do better.
+7438	{1} told you to watch your tone.
+7439	I got into a fight with my {1}, {2}.
+7440	Family feud
+7441	You and {1} got into a physical fight. Your {2} had to break it up.
+7442	I ignored my {1}, {2}.
+7443	Rise above
+7444	You ignored {1}.
+7445	My {1}, {2}, divorced my {3}, {4} {5}.
+7446	Another divorce
+7447	Your {1}, {2}, divorced your {3}, {4} {5}.
+7448	drift
+7449	widowed
+7450	girl
+7451	My {1}, {2}, and my {3}, {4}, had a baby {5}: my new {6}, {7}.
+7452	next
+7453	later
+7454	forgive
+7455	{n} grounded you for a month for "your attitude."
+7456	You served your sentence quietly. {He} seemed a little less tense by the end.
+7457	Sneak out anyway
+7458	You snuck out. {He} caught you coming back in through the window.
+7459	Argue about it
+7460	The argument made it two months.
+7461	{n} saw your report card and yelled, "Is this really the best you can do?"
+7462	Promise to try harder
+7463	{He} said {he}'ll believe it when {he} sees it.
+7464	Say {he} never helps you
+7465	{He} slammed the report card on the table and left the room.
+7466	Your shrug made {him} even angrier.
+7467	{n} took your phone away and read all your messages.
+7468	Ask for it back politely
+7469	{He} gave it back a week later, with a lecture.
+7470	{He} kept the phone for a month.
+7471	Steal it back at night
+7472	You got it back. {He} noticed in the morning.
+7473	Why Can't You Be...
+7474	{n} asked why you can't be more like your cousin.
+7475	You laughed. {He} didn't.
+7476	Say "Maybe they should be your kid then"
+7477	{He} was speechless. Then {he} wasn't.
+7478	Go cry in your room
+7479	You cried into your pillow for an hour.
+7480	{n} forgot your birthday this year.
+7481	{He} looked embarrassed and bought you a gas station cake.
+7482	Pretend you don't care
+7483	You pretended. It still hurt.
+7484	{He} felt bad, then got defensive.
+7485	You came home late and {n} had locked the door. "You're late."
+7486	Apologize through the door
+7487	{He} let you in after twenty minutes.
+7488	Sleep at a friend's house
+7489	{He} was furious you didn't come home.
+7490	Bang on the door
+7491	The neighbors came out to watch.
+7492	You overheard {n} telling a neighbor you're "a real handful."
+7493	{He} said you weren't supposed to hear that.
+7494	You pretended you never heard it.
+7495	Be extra good to prove {him} wrong
+7496	{He} noticed. {He} even said thanks.
+7497	Dinner with {n} was completely silent again.
+7498	Break the silence
+7499	You asked about {his} day. {He} actually answered.
+7500	Eat in your room
+7501	{He} didn't try to stop you.
+7502	{He} said "nothing." Something was wrong.
+7503	{n} dumped a list of twenty chores on your bed.
+7504	Do them all
+7505	It took all weekend, but {he} was impressed.
+7506	Do half
+7507	{He} pointed out every one you skipped.
+7508	{He} added ten more to the list.
+7509	{n} cut off your allowance.
+7510	{He} said money is for kids who show respect.
+7511	Sell your old toys
+7512	You sold your old toys online.
+7513	Broke and annoyed.
+7514	In Front of Friends
+7515	{n} yelled at you in front of all your friends.
+7516	Your friends laughed too. Not with you.
+7517	Yell back
+7518	Your friends left quickly.
+7519	You walked off, face burning.
+7520	{n} searched your room while you were at school.
+7521	Demand privacy
+7522	{He} said privacy is for people who pay rent.
+7523	You quietly put everything back.
+7524	Find a better hiding spot
+7525	Behind the loose wall panel. {He}'ll never find it.
+7526	{n} threw out your childhood collection while cleaning.
+7527	Cry about it
+7528	{He} said it was "just junk."
+7529	Dig it out of the trash
+7530	You rescued most of it.
+7531	The silent treatment lasted a week.
+7532	{n} didn't invite you to the family holiday dinner.
+7533	Show up anyway
+7534	Spend it alone
+7535	You ate takeout by yourself.
+7536	{He} texted back "thanks."
+7537	{n} called just to say how disappointed {he} is in your life choices.
+7538	Hang up
+7539	Listen quietly
+7540	Forty minutes. You said "mm-hm" a lot.
+7541	Defend yourself
+7542	You made your case. {He} wasn't convinced.
+7543	{n} hinted {he}'s cutting you out of the will.
+7544	Apologize for the past
+7545	{He} said {he}'d "think about it."
+7546	Say you don't want {his} money
+7547	{He} said good, because you're not getting any.
+7548	Threaten to get a lawyer
+7549	That made it official.
+7550	{n} wants back the money {he} lent you years ago.
+7551	You paid {him} back. {He} seemed surprised.
+7552	Say you forgot
+7553	{He} had a list of dates and amounts.
+7554	{He} called you a freeloader.
+7555	{n} said your taste in people is "tragic."
+7556	Defend your friends
+7557	Half of a laugh. Half of a glare.
+7558	End the call
+7559	You hung up mid-sentence.
+7560	{n} posted about "ungrateful children who never call" online.
+7561	Comment on the post
+7562	The comment section became a family war.
+7563	Out of sight, out of mind. Mostly.
+7564	{He} acted like {he} hadn't posted anything.
+7565	{n} brought up a fight you two had ten years ago.
+7566	Apologize again
+7567	{He} accepted. For now.
+7568	Bring up {his} mistakes
+7569	You both had a long list.
+7570	You grabbed your coat.
+7571	{n} says you two should see a family therapist.
+7572	Agree to go
+7573	It was hard, but you both said things you needed to say.
+7574	{He} said that's exactly the problem.
+7575	Say {he}'s the one who needs it
+7576	{He} went alone.
+7577	{n} showed up at your place unannounced to "see how you live."
+7578	{He} ran a finger along every shelf.
+7579	Close the door
+7580	{He} stood outside for a while, then left.
+7581	Give a sarcastic tour
+7582	"And here is the kitchen, where I eat my sad meals."
+7583	Won't Be There
+7584	{n} said {he} won't show up to your next big moment.
+7585	Beg {him} to come
+7586	Say fine
+7587	You said fine. It wasn't fine.
+7588	Say {he}'ll regret it
+7589	{He} said {he} doubts it.
+7590	{n} sent you a handwritten letter apologizing for the past.
+7591	You called {him}. You both cried a little.
+7592	Read it, don't reply
+7593	You kept the letter in a drawer.
+7594	Tear it up
+7595	The pieces sat in the trash for days.
+7596	{n} is in the hospital and asked for you.
+7597	You sat by the bed for hours. {He} held your hand.
+7598	{He} got the flowers.
+7599	You didn't go. It stayed with you.
+7600	{n} told a relative your life is "embarrassing."

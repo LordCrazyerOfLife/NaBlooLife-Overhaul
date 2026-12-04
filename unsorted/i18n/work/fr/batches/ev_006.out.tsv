@@ -1,0 +1,400 @@
+2001	Pieter van Hollis
+2002	diamant
+2003	objet
+2004	tableau
+2005	Diamant {2} de {1} carats
+2006	La collection {1}
+2007	Le musée privé d'un milliardaire, bourré de pièces inestimables.
+2008	Musée des beaux-arts {1}
+2009	Un musée animé avec des ailes entières de maîtres anciens.
+2010	La galerie {1}
+2011	Une petite galerie privée cachée dans le quartier des arts.
+2012	Tu t'imagines dans les gros titres de demain. Un tableau vaut-il ta liberté ?
+2013	Tes mains tremblent. Tu n'es même pas encore arrivé au parking.
+2014	Un agent de sécurité te salue pendant sa pause clope. On dirait qu'il a des enfants.
+2015	Tu te souviens que ta mère te traînait dans ce musée quand tu étais gamin.
+2016	Le chauffeur de la fuite t'écrit : « t'es sûr ? »
+2017	Un magicien de rue devant dit « l'œil voit tout ». Flippant.
+2018	Ton horoscope ce matin disait « évite les coups risqués ».
+2019	Tu réalises que tu ne t'es jamais entraîné à rouler sous un laser.
+2020	Tu vois une affiche pour la nouvelle expo du musée, « Sécurité renforcée ». Hmm.
+2021	Un pigeon te fixe comme s'il savait exactement ce que tu prépares.
+2022	Tu as passé une semaine à faire semblant de dessiner dans la galerie, en mémorisant les rondes des gardiens.
+2023	Tu as pris un abonnement au musée juste pour apprendre le plan.
+2024	Un agent d'entretien t'a dit que les lasers s'activent selon un schéma. Tu l'as noté.
+2025	Tu as trouvé les plans sur un forum d'« explorateurs urbains ».
+2026	Les infos parlent du « casse de la décennie ».
+2027	La police patauge. Seul indice : un gant unique.
+2028	Le directeur du musée a pleuré en direct à la télé.
+2029	Les enquêteurs du web se disputent déjà sur le coupable.
+2030	Tu as acheté une carte postale du tableau à la place. Beaucoup moins cher.
+2031	Tu as acheté un tote bag « I ❤ Art ». Pas de crime aujourd'hui.
+2032	Tu as acheté une statuette réplique et tu t'es senti bizarrement fier.
+2033	Tu es trop jeune pour réussir un casse d'art.
+2034	Un chef-d'œuvre. Un choix qui change une vie.
+2035	Casses réussis
+2036	Tableaux dans ta planque
+2037	Gagné au marché noir
+2038	FBI Most Wanted
+2039	Repérer un musée
+2040	Ton art volé ({1})
+2041	Ton avis de recherche
+2042	Tous les musées de la ville sont en alerte après tes casses. Réessaie l'an prochain.
+2043	Choisir une cible
+2044	Quelle collection te fait de l'œil cette année ?
+2045	Tableaux exposés
+2046	Butin estimé
+2047	Pièce maîtresse
+2048	Temps à l'intérieur
+2049	Aucune limite de temps
+2050	Conséquence possible
+2051	Chefs d'accusation
+2052	Voir la collection
+2053	visible
+2054	overflow
+2055	auto
+2056	important
+2057	Cambrioler ce soir
+2058	Un remords
+2059	Prendre le risque
+2060	Aller à la boutique de souvenirs
+2061	Ça a coûté {1}.
+2062	J'ai pensé cambrioler {1}, mais j'ai laissé l'art là où il devait être.
+2063	Un changement d'avis
+2064	Tu as laissé l'art là où il devait être et tu es rentré.
+2065	Œuvres emportées
+2066	Argent perdu
+2067	bas
+2068	droite
+2069	gauche
+2070	balayage
+2071	Bureau du directeur
+2072	hall
+2073	couloir
+2074	toilettes
+2075	conduits
+2076	Fais comme si de rien n'était. File dans les toilettes de gauche.
+2077	Pas d'horloge ici, prends ton temps.
+2078	Prends ce que tu peux en {1} secondes.
+2079	Faufile-toi derrière les murs et évite les caméras et les gardiens !
+2080	sombre
+2081	Abandonner le casse
+2082	avertir
+2083	sounds/a16_snd{1}.wav
+2084	pris
+2085	Un gardien t'a vu !
+2086	Une caméra t'a repéré !
+2087	La police arrive et elle entre !
+2088	La police entre par devant ET par la sortie de derrière. Évite-la !
+2089	La police enfonce la porte d'entrée. Trouve une autre sortie !
+2090	Il y a une sortie de derrière ici !
+2091	Le coffre ! Place-toi devant pour le percer.
+2092	Enferme-toi dans une cabine.
+2093	RÉSERVÉ AU PERSONNEL. La porte est fermée. Essaie les toilettes...
+2094	dehors
+2095	échappé
+2096	vide
+2097	La police entre par devant ! Trouve la sortie de derrière !
+2098	Tu es descendu par le plafond. Trouve la salle du coffre sans te faire voir.
+2099	De la lumière en dessous... une grille au-dessus de {1}.
+2100	Occupé ! On ne t'a pas remarqué. Essaie une autre cabine.
+2101	Il y a quelqu'un ! La personne hurle pour appeler la sécurité !
+2102	Tu as fermé la cabine. Tu perces la grille du plafond...
+2103	Tu as chopé « {1} » ({2}) !
+2104	rond
+2105	toile
+2106	intérieur
+2107	briquet
+2108	TEST : alarme activée, police qui entre, gaz qui envahit le magasin.
+2109	TEST : alarme activée, police qui entre.
+2110	MODE FANTÔME : la sécurité ne peut ni te voir ni t'attraper (le gaz peut encore te faire mal).
+2111	Mode fantôme désactivé.
+2112	.esc-pad img
+2113	Tout lâcher et courir ?
+2114	fui
+2115	temps
+2116	coffre
+2117	Le coffre est ouvert ! Prends les diamants et sors avant l'arrivée de la police !
+2118	Le coffre est ouvert ! Le gaz de sécurité envahit le bâtiment dans {1} secondes. Prends ce que tu peux !
+2119	Tu es dans les conduits d'aération. Rampe jusqu'à une grille et descends dans les salles du fond.
+2120	Tu as été repéré ! Le gaz est coupé, mais la police arrive !
+2121	Gaz de sécurité ! Tous les autres sont sortis. Il te reste environ {1} secondes !
+2122	fumée
+2123	vie privée
+2124	Un employé t'a vu et a hurlé ! Les gardiens arrivent !
+2125	tic
+2126	Je me suis effondré dans le gaz de sécurité à {1}.
+2127	inhalation de fumée lors d'un casse de bijoux
+2128	J'ai défoncé une cabine de toilettes occupée à {1}. La sécurité m'a jeté dehors et a appelé la police.
+2129	{1} m'a interdit à vie.
+2130	Viré !
+2131	Tu as ouvert en grand une cabine de toilettes à {1}, et il y avait quelqu'un. La personne a hurlé à réveiller tout l'étage, la sécurité t'a traîné dehors par le col, et la police attendait dehors.
+2132	Tu es poursuivi pour atteinte à la vie privée, et {1} t'a interdit à vie.
+2133	Diamants volés
+2134	Atteintes à la vie privée
+2135	Interdit de
+2136	État de l'affaire
+2137	Passage au tribunal
+2138	Les images de sécurité de {1} m'ont fait grimper à la place n°{2} de la liste des dix criminels les plus recherchés du FBI.
+2139	Les images de sécurité de {1} m'ont placé à la place n°{2} de la liste des dix criminels les plus recherchés du FBI.
+2140	Le FBI m'a ajouté à sa liste des dix criminels les plus recherchés, à la place n°{1}.
+2141	J'ai ouvert le coffre de {1} et je me suis échappé avec {2} {3} d'une valeur de {4}.
+2142	J'ai cambriolé {1} et volé {2} tableau{3} d'une valeur estimée à {4}.
+2143	Le vol de « {1} » a fait le tour du monde.
+2144	Le butin du siècle
+2145	Le coup du coffre
+2146	Le casse du siècle
+2147	Un casse audacieux
+2148	Un chef-d'œuvre volé
+2149	Le « {1} » vaut à lui seul {2}. Toutes les chaînes d'info parlent du plus gros casse de bijoux de l'histoire.
+2150	La bijouterie ne saura même pas que le coffre est vide avant demain matin.
+2151	Le vol de « {1} » a fait la une dans le monde entier, et toutes les chaînes parlent du chef-d'œuvre disparu.
+2152	Tu as déclenché l'alarme, donc la police cherche activement le coupable.
+2153	Voir tes diamants
+2154	Voir ton art volé
+2155	{1} {2} {3} désormais en ta possession. {4}{5}
+2156	Valeur estimée :
+2157	Caché dans ta planque
+2158	t'ont fait grimper à la place n°{1} de
+2159	t'ont ajouté à
+2160	Les caméras de sécurité de {1} ont capté ton visage pendant le casse. Le FBI a récupéré les images, diffusé ton portrait-robot et {2} sa liste des dix criminels les plus recherchés.
+2161	Tu as volé {1} tableaux, et les caméras ont capté ton visage. Le FBI a diffusé ton portrait-robot et t'a ajouté à sa liste des dix criminels les plus recherchés.
+2162	Braquage à main armée : {1}, {2} diamant{3}
+2163	Vol aggravé d'œuvres d'art : {1} tableaux
+2164	Recherché pour
+2165	Diamants emportés
+2166	Images de vidéosurveillance
+2167	Tableaux volés
+2168	Vu à la caméra
+2169	Tu es sur la liste des criminels les plus recherchés du FBI !
+2170	Les dix criminels les plus recherchés du FBI
+2171	Ton portrait-robot est sur le site du FBI, dans les bureaux de poste et au JT du soir.
+2172	J'ai été arrêté en cambriolant {1}.
+2173	J'ai été pris en essayant de voler de l'art à {1}.
+2174	diamants
+2175	Tu es sorti de {1} droit dans un mur de voitures de police. Les agents avaient couvert toutes les sorties et t'attendaient.
+2176	Tu as mis trop de temps dans {1}. La police a pris le bâtiment d'assaut et t'a traîné dehors avec {2} encore dans les mains.
+2177	La police t'a coincé dans {1}. Tu es en état d'arrestation pour suspicion de {2}.
+2178	{1} t'a interdit à vie. Tu ne franchiras plus jamais leur porte.
+2179	Plus de temps !
+2180	Pris en flagrant délit !
+2181	Diamants récupérés
+2182	Œuvres récupérées
+2183	Rien emporté
+2184	Casse de bijoux
+2185	Vol d'art
+2186	le vol à {1} de {2} en diamants
+2187	tentative de cambriolage de {1}
+2188	le vol d'œuvres d'art d'une valeur de {1}
+2189	tentative de vol d'art
+2190	et détention de {1}
+2191	La police a perquisitionné chez moi et saisi {1} d'une valeur de {2}.
+2192	La police a perquisitionné chez moi mais n'a rien trouvé d'autre.
+2193	les
+2194	Ils ont trouvé {1} caché chez toi et ont confisqué tout {2}. Ça s'ajoute à tes chefs d'accusation.
+2195	Ils ont fouillé toutes les pièces sans rien trouver d'autre.
+2196	Récupéré sur place
+2197	Tableaux confisqués ({1})
+2198	Diamants confisqués ({1})
+2199	Ta maison a été perquisitionnée
+2200	Valeur totale :
+2201	Peine encourue :
+2202	Les agents ont enfoncé ta porte à l'aube avec un mandat de perquisition.
+2203	Une équipe du RAID a envahi ta maison pendant que les voisins regardaient depuis leur pelouse.
+2204	Les enquêteurs ont mis ton appartement sens dessus dessous à la recherche d'autres œuvres volées.
+2205	Les chiens policiers ont flairé une pièce cachée derrière ton placard.
+2206	J'ai laissé tomber le cambriolage de {1} et j'ai couru.
+2207	Tu es ressorti de {1} sans prendre un seul {2}.
+2208	Tu as tout lâché et tu es sorti de {1} avant que quiconque te voie.
+2209	Ton art volé
+2210	Aucun art volé
+2211	Réussis un casse pour remplir ta planque
+2212	Les receleurs paient plus quand un tableau s'est refroidi
+2213	La pression baisse chaque année que tu le gardes caché
+2214	Tes {1} diamant{2} volé dans les Actifs
+2215	Vends {1} sur le dark web depuis là
+2216	Valeur estimée
+2217	Volé à
+2218	Vendre sur le dark web
+2219	Vendre au marché noir
+2220	Le garder caché
+2221	Ce {1} est encore chaud. Tous les flics du pays le cherchent.
+2222	À qui vas-tu vendre « {1} » ?{2}
+2223	chef d'accusation
+2224	chefs d'accusation
+2225	{1} {2} de trafic de diamants volés
+2226	{1} {2} de trafic d'art volé
+2227	J'ai été arrêté en essayant de vendre {1} volé, « {2} ». La police a trouvé {3} {4} volés chez moi.
+2228	Coup de filet !
+2229	{1} diamant{2} volé
+2230	{1} tableau{2} volé
+2231	La police a fouillé chez toi et trouvé {1}{2}{3}. Chacun est un chef d'accusation de plus.
+2232	Je me suis fait arnaquer en essayant de vendre {1} volé, « {2} ».
+2233	« {1} » a disparu et tu n'as rien touché.
+2234	sur le dark web
+2235	au marché noir
+2236	{1} a payé {2} pour « {3} ».
+2237	Viktor le Receleur
+2238	Un receleur à l'ancienne. Paie peu, ne pose jamais de questions.
+2239	Un acheteur anonyme en ligne
+2240	Paie bien en crypto. N'importe qui. Même le FBI.
+2241	Un collectionneur milliardaire reclus
+2242	Paie une fortune pour les pièces importantes, mais ne rencontre qu'en personne.
+2243	Un courtier en diamants du darknet
+2244	Achète des pierres seules en Monero, sans poser de questions. Sous-paie tout le monde.
+2245	Un acheteur crypto anonyme
+2246	Paie bien en Bitcoin. N'importe qui. Même le FBI.
+2247	Un joaillier soutenu par un cartel
+2248	Retaille les pierres pour qu'on ne puisse pas les tracer, et paie une fortune pour ça.
+2249	L'« acheteur » a sorti un badge. C'était un coup de filet du FBI.
+2250	Les agents d'Interpol ont pris l'entrepôt d'assaut à la seconde où tu as déballé la toile.
+2251	Le majordome du collectionneur était un inspecteur infiltré.
+2252	L'« acheteur » du dark web était un agent du FBI depuis le début.
+2253	Le point de rendez-vous était cerné par des flics en civil avant même que tu te gares.
+2254	Le portefeuille crypto sur lequel tu as été payé appartenait aux services secrets.
+2255	L'acheteur a pris le tableau sous la menace d'une arme et est parti.
+2256	Le paiement crypto n'est jamais arrivé, et le tableau non plus.
+2257	On t'a refilé une valise pleine de journaux.
+2258	L'acheteur a pris le diamant sous la menace d'une arme et s'est volatilisé.
+2259	Le paiement crypto n'est jamais arrivé, et ton diamant non plus.
+2260	Le site d'« escrow » a fermé à la seconde où tu l'as expédié.
+2261	trafic d'art volé
+2262	trafic de diamants volés
+2263	Tu es trop jeune pour réussir un casse de bijoux.
+2264	Bijouterie {1} & Fils
+2265	Bourse aux diamants {1}
+2266	Le coffre à diamants {1}
+2267	Toutes les bijouteries de la ville ont ta photo derrière le comptoir. Tu es interdit dans chacune.
+2268	Entre comme un client, enferme-toi dans une cabine de toilettes et perce vers les conduits d'aération. Rejoins le coffre sans te faire voir des gardiens.
+2269	Cinq secondes après l'ouverture du coffre, le gaz de sécurité envahit le bâtiment et tu n'as que quelques secondes pour sortir. Si on te repère, c'est la police à la place.
+2270	Quelle bijouterie tu attaques ?
+2271	Entrée
+2272	Grille du plafond des toilettes
+2273	{1}s après l'ouverture du coffre
+2274	Butin du coffre
+2275	Pris à la caméra
+2276	FBI Most Wanted si tu t'en sors
+2277	{1} t'a interdit après que tu t'es fait prendre là-bas. La sécurité te reconnaîtrait dès que tu entres.
+2278	gray
+2279	null
+2280	logo
+2281	tabs
+2282	card
+2283	.ag-go, .ag-alt
+2284	ground
+2285	transparent
+2286	.ag-head img
+2287	load
+2288	freelife/sounds/login-music.wav
+2289	nombre
+2290	objet
+2291	symbole
+2292	date
+2293	vies
+2294	tourné
+2295	parti
+2296	Tu joues comment ?
+2297	Jouer sur PC
+2298	Jouer sur mobile
+2299	asking
+2300	button
+2301	Tu es sûr de vouloir jouer à ce mode ?
+2302	L'interface PC est encore buggée et en cours de travail. Tu risques de tomber souvent sur des bugs qui rendent le jeu plus difficile.
+2303	Chargement de tes données...
+2304	Il te faut un compte pour jouer à Your Life.
+2305	Connecte-toi pour charger tes vies et continuer à jouer.
+2306	3 à 20 lettres, chiffres ou tirets bas
+2307	Au moins 8 caractères
+2308	Tape les lettres que tu vois
+2309	© 2026 Free Life. Tous droits réservés.
+2310	En vigueur le 25 octobre 2026
+2311	light
+2312	freelife/sounds/ui-exit.mp3
+2313	form
+2314	.ag-cap img
+2315	Impossible de charger le captcha. Touche ↻ pour réessayer.
+2316	.ag-cap button
+2317	Les noms d'utilisateur font 3 à 20 lettres, chiffres ou tirets bas.
+2318	Les mots de passe doivent faire au moins 8 caractères.
+2319	Saisis ton nom d'utilisateur et ton mot de passe.
+2320	Compte créé ! Connecte-toi pour commencer à jouer.
+2321	freelife/sounds/login.mp3
+2322	Impossible de joindre le serveur de comptes. Réessaie plus tard.
+2323	Le captcha charge encore. Touche ↻ s'il n'apparaît pas.
+2324	Tape les lettres de l'image.
+2325	input
+2326	1. Acceptation des conditions
+2327	Les présentes conditions d'utilisation (les « Conditions ») régissent votre accès au jeu et au site YourLife (le « Service ») et leur utilisation. Le Service est exploité par YourLife (« YourLife », « nous »). En créant un compte, en vous connectant ou en utilisant le Service de toute autre manière, vous acceptez d'être lié par ces Conditions. Si vous n'êtes pas d'accord, n'utilisez pas le Service.
+2328	2. Licence d'utilisation
+2329	Sous réserve des présentes Conditions, YourLife vous accorde une licence limitée, personnelle, non exclusive, non transférable et révocable d'accéder au Service et d'y jouer via un navigateur web, pour votre divertissement personnel et non commercial. Tous les droits non expressément accordés sont réservés.
+2330	3. Propriété et droits d'auteur
+2331	Le Service, y compris son code source original, ses logiciels, son design, ses textes, ses graphismes, son interface utilisateur et ses autres contenus originaux, appartient à Free Life et est protégé par le droit d'auteur et les autres lois sur la propriété intellectuelle. © 2026 Free Life. Tous droits réservés.
+2332	YourLife est un projet indépendant inspiré de BitLife. Il n'est ni affilié à Candywriter, LLC ou BitLife, ni approuvé ni sponsorisé par eux. Tous les noms et marques de tiers appartiennent à leurs propriétaires respectifs et ne sont utilisés qu'à titre d'identification.
+2333	4. Comportements interdits
+2334	Vous acceptez de ne pas, et de ne pas aider ou laisser quiconque :
+2335	(e) perturber, surcharger ou interrompre le Service ou ses serveurs, ou tenter d'accéder sans autorisation à un compte ou à un système.
+2336	Vous êtes responsable de la sécurité de votre nom d'utilisateur et de votre mot de passe, ainsi que de toute activité effectuée avec votre compte. YourLife peut suspendre ou supprimer les comptes qui enfreignent ces Conditions.
+2337	YourLife peut suspendre ou mettre fin à votre accès au Service à tout moment, avec ou sans préavis, si vous enfreignez ces Conditions. Les articles 3, 4, 7 et 8 survivent à la résiliation.
+2338	7. Exclusion de garanties
+2339	8. Limitation de responsabilité
+2340	Dans toute la mesure permise par la loi, YourLife ne saurait être tenu responsable des dommages indirects, accessoires, spéciaux ou consécutifs, ni d'aucune perte de données ou de progression de jeu résultant de votre utilisation du Service.
+2341	Votre utilisation du Service est également régie par la politique de confidentialité de YourLife.
+2342	10. Modifications des Conditions
+2343	Nous pouvons mettre à jour ces Conditions de temps à autre. Les modifications prennent effet dès leur publication et la date d'entrée en vigueur ci-dessus sera mise à jour en conséquence. La poursuite de l'utilisation du Service après publication vaut acceptation des Conditions révisées.
+2344	YourLife défend la confidentialité plutôt que le profit, et le plaisir plutôt que le profit.
+2345	La présente politique de confidentialité décrit la manière dont YourLife (« YourLife », « nous ») traite les informations liées à votre utilisation du jeu et du site YourLife (le « Service »). En créant un compte ou en utilisant le Service, vous reconnaissez les pratiques décrites ci-dessous.
+2346	2. Informations que nous collectons
+2347	Pour créer un compte, YourLife ne collecte qu'un nom d'utilisateur de votre choix et un mot de passe. Les mots de passe ne sont jamais stockés sous une forme lisible ; ils sont protégés par Argon2id, un hachage cryptographique à sens unique, et ne peuvent être consultés par personne, pas même nous. La progression de jeu que vous enregistrez sur votre compte est stockée avec ce compte.
+2348	3. Informations que nous ne collectons pas
+2349	YourLife ne journalise, n'enregistre ni ne stocke les adresses de protocole Internet (« IP »). Une adresse IP peut être conservée brièvement en mémoire temporaire dans le seul but de limiter les abus, comme les tentatives de connexion répétées échouées, et n'est jamais écrite dans un journal, une base de données ou sur disque.
+2350	YourLife ne collecte, ne demande ni ne stocke d'adresses e-mail, et ne journalise pas les identifiants de navigateur ou d'appareil.
+2351	4. Aucune vente de données personnelles
+2352	YourLife ne vend, ne loue, n'échange et ne divulgue en aucun cas vos données personnelles à un tiers, contre de l'argent ou toute autre contrepartie de valeur.
+2353	Le Service utilise un seul cookie de session dans le seul but de vous maintenir connecté. YourLife n'utilise ni cookies publicitaires, ni traceurs analytiques, ni technologies de suivi de tiers.
+2354	6. Liens vers des tiers
+2355	Le Service peut renvoyer vers des communautés tierces comme Discord et Reddit. Ces services sont régis par leurs propres politiques de confidentialité, et YourLife n'est pas responsable de leurs pratiques.
+2356	7. Modifications de la présente politique
+2357	Nous pouvons mettre à jour la présente politique de confidentialité de temps à autre. Les modifications prennent effet dès leur publication et la date d'entrée en vigueur ci-dessus sera mise à jour en conséquence. La poursuite de l'utilisation du Service après publication vaut acceptation de la politique révisée.
+2358	Retour au jeu
+2359	Sauvegarde de tes données...
+2360	Impossible de sauvegarder tes données sur ton compte, donc tu n'as pas été déconnecté. Réessaie.
+2361	splash
+2362	pingouin
+2363	BitLife Basketball Association
+2364	Los Angeles Lickers
+2365	Golden State Fighters
+2366	Los Angeles Snippers
+2367	New Orleans Pelicons
+2368	New York Knickers
+2369	Oklahoma City Thunderclaps
+2370	San Antonio Spurts
+2371	une entorse de la cheville
+2372	un doigt foulé
+2373	un ischio-jambier étiré
+2374	un genou contusionné
+2375	une fracture de fatigue
+2376	une épaule démise
+2377	une hernie discale
+2378	un tendon d'Achille déchiré
+2379	basket
+2380	scénario
+2381	serré
+2382	vert
+2383	fermer
+2384	équipe
+2385	span
+2386	L'entraîneur de l'équipe {1} de ton {2} t'a demandé de devenir capitaine.
+2387	Accepter de devenir capitaine
+2388	Je suis devenu capitaine des {1} à mon {2}.
+2389	Tu es maintenant capitaine des {1} !
+2390	J'ai refusé d'être capitaine des {1}.
+2391	Années dans l'équipe
+2392	T'entraîner plus dur
+2393	Je me suis entraîné plus dur avec les {1}.
+2394	À bout de souffle
+2395	Tu as commencé à t'entraîner plus dur avec les {1}.
+2396	Tu t'es entraîné encore, mais tu es déjà épuisé.
+2397	Quitter l'équipe
+2398	Tu es sûr de vouloir quitter les {1} ?
+2399	J'ai quitté les {1}.
+2400	Un recruteur universitaire est dans les tribunes du match des {1} ce soir.

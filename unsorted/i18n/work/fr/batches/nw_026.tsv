@@ -1,0 +1,250 @@
+1	Negotiated with coup plotters to remain in power.
+2	You stay in office, weaker and visibly negotiable.
+3	Flee the capital temporarily
+4	I left before the palace became a trap.
+5	forced into exile during a coup attempt
+6	Your absence saves your life, not your authority.
+7	The Popular General
+8	A general returns from the border with victories, medals, and a crowd. The applause lasts too long.
+9	Promote him and keep him close
+10	I gave him honor where I could watch it.
+11	He accepts the promotion, but the crowd still chants his name.
+12	Send him abroad as military attache
+13	I put an ocean between him and my chair.
+14	Distance reduces the threat, not the ambition.
+15	Fabricate charges and remove him
+16	I chose to destroy him before he could test me.
+17	Removed a popular general through fabricated charges.
+18	assassinated by loyalists of a purged general
+19	The general is gone. His friends remain.
+20	Border Incident
+21	Shots are fired at the border. A small incident can become a war if you want it to.
+22	Seek de-escalation through back channels
+23	I chose a quiet call over a loud flag.
+24	The border cools, and hardliners call you weak.
+25	Order a limited retaliatory strike
+26	I answered force with force.
+27	Ordered a retaliatory strike over a border incident.
+28	killed when a border conflict escalated into invasion
+29	The strike restores pride and risks escalation.
+30	Use the incident to demand emergency powers
+31	I turned a border flare into a political weapon.
+32	Used a border incident to expand emergency powers.
+33	The crisis strengthens your hand at home.
+34	Workers in the Square
+35	Workers fill the central square demanding wages, bread, and dignity. The police wait for your signal.
+36	Meet a delegation and concede wages
+37	I chose to hear them before I had to fear them.
+38	The square empties slowly, with cautious relief.
+39	Send in police to clear the square
+40	I ordered the square cleared.
+41	Ordered police to break up a workers' protest.
+42	overthrown after protest repression sparked revolt
+43	The square clears. The anger does not.
+44	Promise reforms and delay action
+45	I promised tomorrow what I could not give today.
+46	The crowd disperses, unconvinced.
+47	Students March
+48	Students march from the university with banners and names of prisoners. Their youth makes the crackdown look worse.
+49	Allow the march and monitor it
+50	The march ends peacefully, but the message spreads.
+51	Close the university temporarily
+52	I shut the doors to quiet the noise.
+53	Closed universities to suppress student dissent.
+54	The campus falls silent. The resentment moves elsewhere.
+55	Arrest organizers
+56	I took the organizers off the street.
+57	Arrested student protest organizers.
+58	overthrown after student arrests ignited unrest
+59	The march ends, and parents start asking questions.
+60	Empty Shelves
+61	Food prices climb and shelves empty. People are no longer asking for ideology; they are asking for bread.
+62	Import emergency food at high cost
+63	I paid for bread before I paid for pride.
+64	The lines shorten. The treasury bleeds.
+65	Seize grain from large landowners
+66	I took food where it was stored.
+67	Seized private grain reserves during a hunger crisis.
+68	The hungry eat, and the owners remember.
+69	Blame hoarders and tighten control
+70	I gave the hunger an enemy.
+71	Used scapegoats during a hunger crisis.
+72	overthrown by hunger riots
+73	The narrative shifts, but stomachs remain empty.
+74	Corruption Scandal
+75	Documents leak showing your inner circle diverted state funds. The evidence is hard to deny.
+76	Sacrifice a scapegoat and promise reform
+77	I gave the public a name to hate.
+78	Protected the inner circle by sacrificing a scapegoat.
+79	The scandal fades, but everyone learns the lesson.
+80	Deny everything and punish the leakers
+81	I attacked the truth instead of the crime.
+82	Covered up a corruption scandal and punished leakers.
+83	The leak stops. The suspicion spreads.
+84	Return funds and prosecute allies
+85	I cut into my own circle to save the regime.
+86	The public approves, and your allies feel exposed.
+87	Assassination Plot
+88	Security services uncover a plot against your life. The trail may be real, or convenient.
+89	Increase security and investigate quietly
+90	I hardened the palace without feeding panic.
+91	The investigation finds fragments, not certainty.
+92	Stage public trials
+93	I turned fear into a spectacle.
+94	Staged public trials after an alleged assassination plot.
+95	assassinated despite heightened security
+96	The trials reassure supporters and terrify everyone else.
+97	Dismiss it as rumor
+98	I refused to live inside a conspiracy.
+99	assassinated after ignoring security warnings
+100	Life goes on, under a shadow.
+101	An earthquake shatters a provincial city. The disaster is natural; the response is political.
+102	Mobilize army and relief funds
+103	I sent help before I sent speeches.
+104	Rescue efforts save lives and buy trust.
+105	Prioritize loyal regions first
+106	I helped the people I could count on.
+107	Politicized disaster relief after an earthquake.
+108	Your base is protected. The rest remembers.
+109	Downplay the damage
+110	I tried to make the ruins invisible.
+111	Survivors fill the silence with anger.
+112	Rivers break their banks and villages disappear under water. Refugees arrive in the capital.
+113	Open emergency shelters and grain stores
+114	I opened the doors before the water did more damage.
+115	The shelters are crowded, but lives are saved.
+116	Use the army to control movement
+117	I treated refugees as a security problem.
+118	Militarized the response to a natural disaster.
+119	Order holds, compassion does not.
+120	Appeal for foreign aid
+121	I asked for help I could not provide alone.
+122	Aid arrives with cameras and conditions.
+123	A long drought ruins harvests. Rural anger moves toward the cities.
+124	Subsidize water and food transport
+125	I moved water and food before I moved blame.
+126	The crisis eases, at heavy cost.
+127	Force peasants to deliver quotas
+128	I demanded harvests from dry land.
+129	Enforced brutal quotas during a drought.
+130	overthrown by rural revolt during famine
+131	The quotas are met on paper. The countryside hardens.
+132	Import grain and cut other spending
+133	I fed the country by starving other plans.
+134	People eat, but the army grumbles.
+135	Elite Split
+136	Your coalition of elites fractures over succession, money, and fear. Private dinners become conspiracies.
+137	Buy loyalty with contracts and posts
+138	I paid for unity.
+139	Bought elite loyalty with state patronage.
+140	The coalition holds, expensively.
+141	Purge the disloyal faction
+142	I cut out the faction before it cut me out.
+143	Purged a faction of the ruling elite.
+144	overthrown by elite conspirators
+145	The palace is quieter and more dangerous.
+146	Make concessions and share power
+147	I gave up ground to keep the chair.
+148	The split heals, but your authority shrinks.
+149	Foreign Aid Offer
+150	A foreign power offers aid with few public conditions and many private ones.
+151	Accept the aid package
+152	I took the help and the invisible strings.
+153	Accepted foreign aid with hidden conditions.
+154	The budget breathes. Independence narrows.
+155	Reject it publicly
+156	I said no with a crowd watching.
+157	Pride rises. Resources do not.
+158	Accept only humanitarian aid
+159	I took what I could defend in public.
+160	The compromise keeps some dignity intact.
+161	Spy Scandal
+162	A foreign spy network is uncovered inside your ministry. Or at least, someone says it is.
+163	Expel diplomats and harden security
+164	I made a show of sovereignty.
+165	The public approves, foreign capitals fume.
+166	I kept the scandal out of the newspapers.
+167	The problem shrinks, but so does accountability.
+168	Use it to justify a wider purge
+169	I turned a spy case into a weapon.
+170	Used a spy scandal to justify a wider purge.
+171	Fear spreads faster than evidence.
+172	Refugee Crisis
+173	War and hunger beyond your borders push refugees toward your cities. The public is divided between fear and compassion.
+174	Open camps and request aid
+175	I chose the harder mercy.
+176	The camps strain resources but save lives.
+177	Close the border
+178	I shut the gate and called it order.
+179	Closed the border to refugees.
+180	The border holds. The reputation suffers.
+181	Allow entry but restrict movement
+182	I offered shelter with a fence around it.
+183	Restricted refugees' movement and rights.
+184	The crisis is contained, not solved.
+185	Currency Crash
+186	The currency loses value in days. Savings vanish, and every shop becomes a political argument.
+187	Freeze prices and control exchange
+188	I put a lid on the panic.
+189	Imposed harsh controls after a currency crash.
+190	The panic slows, but markets distort.
+191	Seek emergency foreign loans
+192	I borrowed breath at high interest.
+193	Took emergency loans that deepened dependence.
+194	The currency steadies, the debt grows.
+195	Do nothing and blame global forces
+196	I explained the collapse while people lived inside it.
+197	overthrown amid economic collapse
+198	Confidence drains away.
+199	General Strike
+200	Transport stops, shops close, and the city falls silent. A general strike can break a government or harden it.
+201	Negotiate with strike leaders
+202	I treated the strike as a warning, not a war.
+203	The country restarts, slowly and grudgingly.
+204	Declare the strike illegal and arrest organizers
+205	I tried to force the country back to work.
+206	Criminalized a general strike and arrested organizers.
+207	overthrown during a general strike
+208	Wait it out and conserve force
+209	I gambled that exhaustion would do my work for me.
+210	The strike fades, leaving deep resentment.
+211	Prison Riot
+212	A prison riot exposes overcrowding and abuse. The public wants answers you do not want to give.
+213	Allow inspectors and reduce overcrowding
+214	Conditions improve slightly. Reports are damning.
+215	Crush the riot by force
+216	I restored control at any cost.
+217	Ordered a violent suppression of a prison riot.
+218	The prison is quiet again. The stories leak out.
+219	Blame outside agitators
+220	I blamed the riot on invisible hands.
+221	The explanation convinces no one who has a relative inside.
+222	The Parade
+223	A military parade is planned to display strength. It can also expose how fragile loyalty really is.
+224	Go ahead and reward loyal units
+225	I put loyalty on display and paid for it.
+226	The parade projects strength.
+227	Cancel it for security reasons
+228	I read the risk and swallowed the embarrassment.
+229	The cancellation feeds rumors of weakness.
+230	Use the parade to arrest disloyal officers
+231	I turned ceremony into a trap.
+232	Used a military parade to arrest suspected officers.
+233	assassinated during a purge at a military parade
+234	Some officers vanish from the stands. Others watch carefully.
+235	Foreign Insult
+236	A foreign leader publicly insults your regime. Your supporters want a response; your diplomats want calm.
+237	Respond with measured diplomacy
+238	I refused to make policy out of pride.
+239	The crisis passes without dignity, but without damage.
+240	Answer with a fiery speech
+241	I gave the crowd the anger it wanted.
+242	Supporters cheer. Diplomats scramble.
+243	Expel the ambassador
+244	I made the insult expensive.
+245	The gesture feels strong and costs real leverage.
+246	Subsidy Cuts
+247	The treasury is bleeding. Your advisors recommend cutting fuel or bread subsidies.
+248	Cut subsidies gradually with compensation
+249	I tried to make the medicine small enough to swallow.
+250	The budget improves, slowly.

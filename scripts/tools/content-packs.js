@@ -293,6 +293,145 @@
       src: "../mod/content-packs/minigame-shooter.js?v=2",
       desc: "A top-down pixel-art shooting game with waves of enemies, allies, bosses and three maps (street, warehouse, park), drawn entirely by code. Your gun's power comes from the Gun Dealers. Gang Wars uses it for gang fights; without it those fights are skipped.",
     },
+    {
+      id: "military-expanded",
+      name: "Military Expanded",
+      icon: "mil/x-combat-helmet.png",
+      flags: ["militaryExpanded", "battleScars", "warReunion", "showMedals"],
+      desc: "MOS careers (sniper, medic, pilot and more), Special Forces selection, wars, real medals and rank insignia, battle scars and war reunions. It used to need the code 06061944; now it is just a switch. The Special Forces World pack builds on this one.",
+    },
+    {
+      id: "special-forces-world",
+      name: "Special Forces World",
+      icon: "mil/sf-sas.png",
+      src: "../mod/content-packs/special-forces-world.js?v=5",
+      desc: "13 foreign elite units (SAS, SBS, Spetsnaz, Sayeret Matkal, Foreign Legion, GIGN and more), each with its own way in (survivability tests, loyalty score, intelligence rating...), missions only that unit does, and a political layer: work for Israel and then Iran and it will catch up with you; the Legion covers your identity under France. Needs Military Expanded.",
+    },
+    {
+      id: "sfw-more-units",
+      name: "SF World: More Units",
+      icon: "mil/x-trident.png",
+      src: "../mod/content-packs/sfw-more-units.js?v=2",
+      desc: "Five more elite units as data: Shayetet 13, KSK, JTF2, SASR and Russian Naval Spetsnaz, each with its own selection and named missions. Needs Special Forces World.",
+    },
+    {
+      id: "sfw-ops",
+      name: "SF World: Operations",
+      icon: "mil/x-bullseye.png",
+      src: "../mod/content-packs/sfw-ops.js?v=3",
+      desc: "Named missions play out in steps (planning, approach, entry, clearing): every choice changes noise, hostage risk, intel and casualties, so the same operation can end clean, costly or failed. Needs Special Forces World.",
+    },
+    {
+      id: "sfw-campaigns",
+      name: "SF World: Campaigns",
+      icon: "mil/x-map.png",
+      src: "../mod/content-packs/sfw-campaigns.js?v=2",
+      deps: ["../mod/content-packs/sfw-campaigns-data.js?v=2"],
+      desc: "30 three-year campaigns based on real operations (a patrol behind the lines, a held outpost, a hostage rescue, a deep-cover agent...). They are not tied to a year, so they can happen in any life. What you choose in year one opens or closes options in years two and three. Needs Special Forces World and SF World: Operations.",
+    },
+    {
+      id: "sfw-veterans",
+      name: "SF World: Veterans & Consequences",
+      icon: "mil/tombstone.png",
+      src: "../mod/content-packs/sfw-veterans.js?v=1",
+      desc: "After service: unit reunions, nightmares tied to what you lived, private contracts, books and NDAs, a veteran in trouble, memorials. And consequences: boards of inquiry, blackmail if you sold secrets, retaliation from countries that burned you. Needs Special Forces World.",
+    },
+    {
+      id: "dexter",
+      name: "Dexter (Serial Killer expansion)",
+      icon: "emoji/1f50e.png",
+      src: "../mod/content-packs/dexter.js?v=1",
+      desc: "Only when you are on the Serial Killer career. The Code (rules and discipline), hunt other killers instead of the innocent, a cover job as a blood spatter analyst or in the police to steer investigations, a boat you name to get rid of evidence at sea, a kill room, a sympathetic cop who may let you go, and juries that may find you not guilty. Fictional and serious in tone, nothing explicit.",
+    },
+    {
+      id: "horse-farm",
+      name: "Horse Farm",
+      icon: "pets/horse3c.png",
+      src: "../mod/content-packs/horse-farm.js?v=1",
+      desc: "Assets > Horse Farm and Occupation > Special Careers > Horse Trainer: buy a farm, buy, breed and train horses, hire a trainer and a jockey, race from Maiden to the Triple Crown, or train client horses for a fee plus a share of the prizes.",
+    },
+    {
+      id: "dragon-ball-z",
+      name: "Dragon Ball Z",
+      icon: "dbz/items/item-03.png",
+      src: "../mod/content-packs/dbz/dbz.js?v=1",
+      deps: [
+        "../mod/content-packs/newlife-extras.js?v=1",
+        "../mod/content-packs/dbz/dbz-world.js?v=1",
+        "../mod/content-packs/dbz/dbz-events.js?v=1",
+        "../mod/content-packs/dbz/dbz-skill-events.js?v=1",
+        "../mod/content-packs/dbz/dbz-life-events.js?v=1",
+        "../mod/content-packs/dbz/dbz-fight-events.js?v=1",
+        "../mod/content-packs/dbz/dbz-extra-fight-events.js?v=1",
+        "../mod/content-packs/dbz/dbz-attack-events.js?v=1",
+        "../mod/content-packs/dbz/dbz-sfx.js?v=1",
+        "../mod/content-packs/dbz/dbz-newlife.js?v=1",
+      ],
+      desc: "New Life > Start Dragon Ball Z: pick Saiyan, Earthling, Namekian or Frost Demon, be born on your race's planet with a family of your race, and live as a Ki Warrior (Activities > Ki Warrior): training, fights from Raditz to Kid Buu, transformations that change your hair, skills, tournaments, raids, Shenron and a Dragon Ball shop.",
+    },
+    {
+      id: "start-at-18",
+      name: "Start at 18",
+      icon: "emoji/1f393.png",
+      src: "../mod/content-packs/start-at-18.js?v=1",
+      deps: ["../mod/content-packs/newlife-extras.js?v=1"],
+      desc: "New Life > Start at 18: you answer five questions about your childhood (school, passions, friends, trouble, home) and the game lives your first 18 years for you with the normal Age up, events included, choosing as you would (a model kid avoids shady options, a troublemaker does not). You arrive at 18 with what really happened. There is always a Stop button.",
+    },
+    {
+      id: "war-front",
+      name: "War Front",
+      icon: "mil/x-fire.png",
+      src: "../mod/content-packs/war-front/war-front.js?v=1",
+      deps: ["../mod/content-packs/war-front/war-front-data.js?v=1"],
+      desc: "Rebuilds the combat tour in Military > War. Battles play out in steps (terrain, approach, contact, fall-back). You have a squad with names, traits and bonds that carries over between tours. Every war has a front, morale and supplies that move each year. Officers make command calls, soldiers handle orders. Moral dilemmas, boards of inquiry, leave and homecoming, trauma, and medical retirement after serious wounds.",
+    },
+    {
+      id: "peacetime-draft",
+      name: "Peacetime Draft",
+      icon: "mil/x-flag-us.png",
+      src: "../mod/content-packs/draft-peace.js?v=1",
+      deps: ["../mod/content-packs/conscription.js?v=1"],
+      desc: "Compulsory military service outside the world wars, by country and year (France, Korea, Israel and more). At call-up age you pick: serve, claim an exemption, conscientious objector, or run.",
+    },
+    {
+      id: "ww2-roles",
+      name: "WW2 Roles",
+      icon: "mil/x-crossed-swords.png",
+      src: "../mod/content-packs/ww-roles.js?v=1",
+      deps: ["../mod/content-packs/ww2-data.js?v=1"],
+      desc: "In World War II you live the war as Allied, Axis, occupied, neutral or colonial, depending on country and year, with role events (resistance, refugee, prisoner, home front, bombing).",
+    },
+    {
+      id: "road-to-power",
+      defaultOn: false, // career entera, sin probar en navegador: se enciende a mano
+      name: "Road to Power",
+      icon: "emoji/1f3db-fe0f.png",
+      src: "../mod/content-packs/dictator.js?v=1",
+      deps: [
+        "../mod/content-packs/leaders.js?v=1",
+        "../mod/content-packs/timeline.js?v=1",
+        "../mod/content-packs/ww2-data.js?v=1",
+        "../mod/content-packs/dictator-data.js?v=1",
+        "../mod/content-packs/dictator-rules.js?v=1",
+      ],
+      desc: "Special career: take power by coup, party, legal route, dynasty or as a puppet, then rule year by year with decrees, laws and military orders. You are always a fictional character.",
+    },
+    {
+      id: "bball-leagues",
+      name: "Basketball Leagues",
+      icon: "bball/ball.png",
+      src: "../mod/content-packs/bball-leagues.js?v=1",
+      deps: ["../mod/content-packs/nba.js?v=9"],
+      desc: "Extra basketball leagues and international play: G-League, Euro-style leagues, WNBA route, and Olympics/FIBA tournaments tied to NBA careers.",
+    },
+    {
+      id: "bball-after",
+      name: "Basketball After Career",
+      icon: "bball/ball.png",
+      src: "../mod/content-packs/bball-after.js?v=1",
+      deps: ["../mod/content-packs/nba.js?v=9"],
+      desc: "Life after basketball: coach, GM, franchise owner, TV analyst, or academy owner.",
+    },
   ];
 
   // ---------------------------------------------------------------- on/off por mod
@@ -314,7 +453,7 @@
     const s = readState();
     if (typeof s[m.id] === "boolean") return s[m.id];
     if (typeof s[m.src] === "boolean") return s[m.src]; // formato viejo, por src
-    return true; // por defecto: encendido
+    return m.defaultOn !== false; // por defecto: encendido (salvo defaultOn:false)
   };
   const setOn = (m, on) => {
     const s = readState();
@@ -346,6 +485,7 @@
     }
   }
   function loadOne(m) {
+    if (m && m.flags && isOn(m) && window.MOD_FLAGS) MOD_FLAGS.set(m.flags, true);
     if (!m || !m.src || !isOn(m)) return false;
     [...(m.deps || []), m.src].forEach((s) => inject(s, m.id));
     return true;
@@ -355,6 +495,7 @@
   function toggle(m, on) {
     setOn(m, on);
     MOD_SWITCH.set(m.id, on);
+    if (m.flags && window.MOD_FLAGS) MOD_FLAGS.set(m.flags, on);
     if (on) loadOne(m);
   }
 

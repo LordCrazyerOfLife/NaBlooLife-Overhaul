@@ -1,0 +1,31 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+Es un job corto: 1 línea, y es una regla regex (`id<TAB>regex<TAB>hint en español`). La salida es `id<TAB>texto francés de reemplazo`, conservando `$1` y sin meter sintaxis regex.
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv: 1 in, 1 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/ru_004.r3.tsv 
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv" && wc -c "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv"
+1 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv
+44 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv
+> build · seaglass-alpha-free
+[0m$ [0mcat -A "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv"
+27^I^Birthplace: (.+)$^ILugar de nacimiento: $
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/ru_004.r3.out.tsv
+Created file successfully: ../fr/batches/ru_004.r3.out.tsv
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.out.tsv" && cat -A "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.out.tsv" && file "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.out.tsv"
+1 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.tsv
+ 1 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.out.tsv
+ 2 total
+27^ILieu de naissance : $1$
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r3.out.tsv: ASCII text
+> build · seaglass-alpha-free
+

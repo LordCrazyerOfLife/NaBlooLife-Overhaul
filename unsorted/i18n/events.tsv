@@ -45971,3 +45971,503 @@ Ball <b>{i}</b>/20 &middot; hits: <b>{hits}</b>	Bola <b>{i}</b>/20 &middot; acie
 Full time: <b>{h} - {a}</b>	Final del partido: <b>{h} - {a}</b>	Fim de jogo: <b>{h} - {a}</b>
 You: <b>{hand}</b> &middot; Dealer: <b>{dealer}</b>	Tú: <b>{hand}</b> &middot; Crupier: <b>{dealer}</b>	Você: <b>{hand}</b> &middot; Crupiê: <b>{dealer}</b>
 The dealer bets <b>{money}</b>.	El crupier apuesta <b>{money}</b>.	O crupiê aposta <b>{money}</b>.
+use strict	use strict	use strict
+Most Wanted	Most Wanted	Most Wanted
+I shot my way out of {1} police officers. {2}	I shot my way out of {1} police officers. {2}	Disparé mi camino fuera de {1} policías. {2}
+I tried to shoot my way out of {1} police officers and got shot instead.	I tried to shoot my way out of {1} police officers and got shot instead.	Intenté disparar mi camino fuera de {1} policías y me dispararon en su lugar.
+A patrol car slows beside you. The officer looks at your face, then at the screen on the dash. He knows who you are.	A patrol car slows beside you. The officer looks at your face, then at the screen on the dash. He knows who you are.	Un auto patrulla se detiene a tu lado. El oficial te mira la cara, luego a la pantalla del tablero. Él sabe quién eres.
+I talked my way out of a police stop.	I talked my way out of a police stop.	Hablé mi camino fuera de un alto policial.
+You keep your voice flat and your hands visible. The officer lets you walk.	You keep your voice flat and your hands visible. The officer lets you walk.	Mantén tu voz plana y tus manos visibles. El oficial te deja caminar.
+The police stopped me and recognized me.	The police stopped me and recognized me.	La policía me detuvo y me reconoció.
+I ran from a police stop and got away.	I ran from a police stop and got away.	Corrí de un alto policial y me escapé.
+You cut through a parking lot and lose the car.	You cut through a parking lot and lose the car.	Cortes a través de un estacionamiento y pierdes el carro.
+I ran from a police stop and they caught me.	I ran from a police stop and they caught me.	Corrí de un alto policial y me atraparon.
+I changed my identity and the police lost my trail for now.	I changed my identity and the police lost my trail for now.	Cambié mi identidad y la policía perdió mi rastro por ahora.
+I changed my look and the police stopped recognizing me.	I changed my look and the police stopped recognizing me.	Cambié mi aspecto y la policía dejó de reconocerte.
+The heat around me died down a little.	The heat around me died down a little.	El calor a mi alrededor murió un poco.
+illegal firearm possession	illegal firearm possession	posesión ilegal de arma de fuego
+possession of an automatic weapon	possession of an automatic weapon	posesión de arma automática
+Shooting Range	Shooting Range	Pista de tiro
+A new range opened a few blocks away. Lanes, paper targets and a guy selling stale coffee.	A new range opened a few blocks away. Lanes, paper targets and a guy selling stale coffee.	Una nueva pista abrió unas cuadras lejos. Carreras, objetivos de papel y un tipo vendiendo café viejo.
+Rent a lane	Rent a lane	Renta un carril
+You put every shot in the middle. The guy next to you wants to shake your hand.	You put every shot in the middle. The guy next to you wants to shake your hand.	Pones cada tiro en el centro. El tipo al lado tuyo quiere saludarte.
+I spent the afternoon at the range and hit every target.	I spent the afternoon at the range and hit every target.	Pasé la tarde en el rango y di en cada blanco.
+Range Day	Range Day	Día de tiro
+You burned through a few boxes of ammo and cleared your head.	You burned through a few boxes of ammo and cleared your head.	Te quemaste unas cajas de munición y aclaraste tu cabeza.
+I went to the shooting range.	I went to the shooting range.	Fui al rango de tiro.
+Gun Show	Gun Show	Exhibición de Armas
+There's a gun show in town. Booths full of mags, optics and old-timers who love to haggle.	There's a gun show in town. Booths full of mags, optics and old-timers who love to haggle.	Hay un show de armas en la ciudad. Puestos llenos de fuzis, ópticas y veteranos que aman regatear.
+Browse the booths	Browse the booths	Navega por los puestos
+Free Magazine	Free Magazine	Revista Gratis
+A vendor gave you a magazine to try. It fits your gun.	A vendor gave you a magazine to try. It fits your gun.	Un vendedor te dio una revista para probar. Ajusta a tu arma.
+I got a free magazine at a gun show.	I got a free magazine at a gun show.	Me conseguí una revista gratis en un show de armas.
+Nothing worth buying today, but you learned a few things.	Nothing worth buying today, but you learned a few things.	Nada vale la pena comprar hoy, pero aprendiste algunas cosas.
+Haggle for a red dot	Good Deal	Buena Oferta
+Good Deal	You talked the price down. The red dot is in your parts box.	Hablaste el precio abajo. El punto rojo está en tu caja de partes.
+You talked the price down. The red dot is in your parts box.	He wouldn't budge and you wasted the afternoon.	No se movió y desperdiciaste la tarde.
+I haggled for a red dot sight at a gun show.	Angry Neighbor	Vecino Enojado
+He wouldn't budge and you wasted the afternoon.	Your neighbor knocks on your door. He's tired of hearing gunshots from your backyard.	Tu vecino golpea en tu puerta. Está cansado de oír disparos de tu patio.
+Angry Neighbor	Peace Made	Paz Lograda
+Your neighbor knocks on your door. He's tired of hearing gunshots from your backyard.	You promised to keep it down. He nodded and left.	Prometiste bajar el ruido. Asintió y se fue.
+Peace Made	I apologized to my neighbor about the noise.	Me disculpé con mi vecino sobre el ruido.
+You promised to keep it down. He nodded and left.	Tell him to mind his business	Dile que se ocupe de sus asuntos
+I apologized to my neighbor about the noise.	My neighbor called the cops on me.	Mi vecino llamó a la policía contra mí.
+Tell him to mind his business	Cops Showed Up	Llegaron los Cops
+My neighbor called the cops on me.	He called the police. Your paperwork was fine, but it cost you a fine and an awkward hour.	Llamó la policía. Tu papelera estaba bien, pero te costó una multa y una hora incómoda.
+Cops Showed Up	My neighbor called the cops about my shooting.	Mi vecino llamó a la policía sobre mi tiroteo.
+He called the police. Your paperwork was fine, but it cost you a fine and an awkward hour.	He Backed Off	Se Retrocedió
+My neighbor called the cops about my shooting.	He grumbled and went home. For now.	Murmuró y fue a casa. Por ahora.
+He Backed Off	Invite him to the range	Invítalo al rango
+He grumbled and went home. For now.	He loved it. Now he borrows your ear protection every weekend.	Lo adoró. Ahora protector auditivo cada fin de semana.
+Invite him to the range	New Shooting Buddy	Nuevo Compañero de Tiro
+New Shooting Buddy	I took my neighbor shooting and we became friends.	Tomé a mi vecino de tiro y nos hicimos amigos.
+He loved it. Now he borrows your ear protection every weekend.	Kid Found Your Gun	Un niño encontró tu gun
+I took my neighbor shooting and we became friends.	A kid visiting your place found your gun in a drawer. Luckily an adult caught him in time.	Un niño visiting tu place encontró tu gun en un cajón. Afortunadamente un adulto lo atrapó a tiempo.
+Kid Found Your Gun	Buy a gun safe	Compra un gun safe
+A kid visiting your place found your gun in a drawer. Luckily an adult caught him in time.	Now your gun is in a safe with a code. Nobody touches it but you.	Now tu gun está en un safe con un código. Nadie lo toca pero tú.
+Buy a gun safe	I bought a gun safe after a scare.	Compré un gun safe después de un susto.
+Now your gun is in a safe with a code. Nobody touches it but you.	The new hiding spot didn't fool him either. Everyone's shaken up.	El nuevo esconderijo tampoco lo enganó. Everyone's shaken up.
+I bought a gun safe after a scare.	A kid found my gun again. That was too close.	Un niño encontró mi gun again. That was too close.
+The new hiding spot didn't fool him either. Everyone's shaken up.	Out of Reach	Fuera de alcance
+A kid found my gun again. That was too close.	Top shelf, locked box, key on you. Good enough for now.	Top shelf, locked box, key on you. Good enough for now.
+Out of Reach	Don't make a big deal	No hagas un gran deal
+Top shelf, locked box, key on you. Good enough for now.	Scary Moment	Momento Scary
+Don't make a big deal	It happened again and you barely stopped it. Your family is furious.	Volvió a suceder y casi lo detuviste. Tu familia está furiosa.
+Scary Moment	A kid almost got hurt with my gun. I felt awful.	Un niño casi se lastimó con mi gun. Felt awful.
+It happened again and you barely stopped it. Your family is furious.	You got lucky this time.	Te fue bien esta vez.
+A kid almost got hurt with my gun. I felt awful.	Gun Stolen	Gun Robado
+You got lucky this time.	Someone broke in while you were out. Your gun is gone.	Alguien break in mientras estuviste out. Tu gun está gone.
+Gun Stolen	Report it to the police	Reporta a la policía
+Someone broke in while you were out. Your gun is gone.	I reported a stolen gun and they asked where I got it.	Reporté un gun robado y preguntaron dónde lo consiguieron.
+Report it to the police	Report Filed	Report Filed
+Report Filed	Someone stole my gun.	Alguien stole mi gun.
+They took notes and promised nothing.	Hunt down the thief	Caza al ladrón
+Someone stole my gun.	Got It Back	Lo conseguí de vuelta
+Hunt down the thief	You found him and got it back without a fight.	Lo encontraste y lo conseguiste de vuelta sin pelear.
+Got It Back	I tracked down the thief and got my gun back.	Rastree al ladrón y conseguí mi gun de vuelta.
+You found him and got it back without a fight.	I got hurt chasing a gun thief.	Me lastimé persiguiendo un ladrón de gun.
+I tracked down the thief and got my gun back.	He wasn't alone. You got hurt and the gun is gone for good.	No estaba solo. Te lastimaste y el gun se fue para siempre.
+I got hurt chasing a gun thief.	Cold Trail	Sendero frío
+Cold Trail	You shrugged it off. It was only a thing.	Te encogiste de hombros. Solo era una cosa.
+Nobody knew anything. The gun is gone.	Tell him upfront	Di esto upfront
+You shrugged it off. It was only a thing.	I got pulled over with a gun and handled it calmly.	Me detuvieron con un gun y lo manejé calmado.
+Tell him upfront	Show your permit	Muestra tu permit
+I got pulled over with a gun and handled it calmly.	carrying a gun with a fake permit	Llevando un gun con un permit falso
+Show your permit	Expired Papers	Papers Expirados
+carrying a gun with a fake permit	Your permit had lapsed. He wrote you a ticket and made you hand the gun over to a friend.	Tu permit had lapsed. Él te escribió un ticket y te hizo entregar el gun a un amigo.
+Expired Papers	A cop fined me for an expired gun permit.	Un policía me multó por un gun permit expirado.
+Your permit had lapsed. He wrote you a ticket and made you hand the gun over to a friend.	Your papers checked out. He told you to drive safe.	Tus papers check out. Te dijo que conduzca seguro.
+Your papers checked out. He told you to drive safe.	Gun Found	Gun Encontrado
+Gun Found	He spotted it on the seat. Legal or not, hiding it cost you a fine and the gun.	Lo spotted en el seat. Legal or not, esconderlo te costó una fine y el gun.
+He spotted it on the seat. Legal or not, hiding it cost you a fine and the gun.	A cop found the gun I tried to hide.	Un policía encontró el gun que intenté hide.
+A cop found the gun I tried to hide.	Close One	Close One
+Close One	He glanced around, handed you a warning and left. Your heart is still pounding.	Él glanced around, te handed una warning y se fue. Tu corazón still pounding.
+He glanced around, handed you a warning and left. Your heart is still pounding.	Pawn Shop Offer	Oferta de Pawn Shop
+Pawn Shop Offer	A pawn shop owner saw you with your gun and wants to buy it right now.	Un pawn shop owner saw you con tu gun y quiere comprarlo right now.
+A pawn shop owner saw you with your gun and wants to buy it right now.	A pawn shop buyer turned out to be a cop.	Un pawn shop buyer resultó ser un cop.
+A pawn shop buyer turned out to be a cop.	Cash on the counter. The gun is gone.	Cash en el counter. El gun está gone.
+Cash on the counter. The gun is gone.	I sold a gun to a pawn shop.	Vendi un gun a un pawn shop.
+I sold a gun to a pawn shop.	Better Price	Mejor Price
+Better Price	He caved and paid more.	Él cedió y pagó más.
+He caved and paid more.	I haggled and sold a gun for a good price.	Regateé y vendí un gun por un buen price.
+I haggled and sold a gun for a good price.	He Walked	Se fue
+He Walked	He refused and left. You still have your gun.	Él se negó y se fue. Todavía tienes tu gun.
+He refused and left. You still have your gun.	Gun Jams	El gun se traba
+Gun Jams	Your gun jams mid-session. A round is stuck and the guy next to you is looking.	Tu gun se traba mid-session. Una round está atascado y el tipo al lado te está looking.
+Your gun jams mid-session. A round is stuck and the guy next to you is looking.	Clear it calmly	Límpialo calmly
+Clear it calmly	Tap, rack, ready. You learned something today.	Tap, rack, ready. Aprendiste algo today.
+Tap, rack, ready. You learned something today.	My gun jammed but I cleared it like a pro.	Mi gun se trabó pero lo limpié como un pro.
+My gun jammed but I cleared it like a pro.	Still Stuck	Aún atascado
+Still Stuck	It won't budge. You'll need a gunsmith.	No se moverá. Necesitarás un gunsmith.
+It won't budge. You'll need a gunsmith.	Take it to a gunsmith	Llévalo a un gunsmith
+Take it to a gunsmith	He cleaned it and swapped a worn spring. Good as new.	Límpio y cambió una spring gastada. Good as new.
+He cleaned it and swapped a worn spring. Good as new.	Force it	Force it
+I took my jammed gun to a gunsmith.	I forced a jammed gun and it hurt me.	Fuercé un gun atascado y me lastimé.
+Force it	It went off in the wrong direction. You got hurt.	Se fue en la dirección equivocada. Te lastimaste.
+I forced a jammed gun and it hurt me.	It Popped Free	Se soltó
+It went off in the wrong direction. You got hurt.	Reckless, but it worked.	Reckless, pero funcionó.
+It Popped Free	Gun Safe Sale	Venta de gun safe
+Reckless, but it worked.	A store is dumping its gun safes at a discount. Fingerprint lock and everything.	Una tienda está vaciando sus gun safes a discount. Huella dactilar lock y everything.
+Gun Safe Sale	Buy a safe	Compra un safe
+A store is dumping its gun safes at a discount. Fingerprint lock and everything.	Safe Bought	Safe Bought
+Buy a safe	Your guns are locked down. Kids and thieves can forget about them.	Tus guns están locked down. Kids y thieves pueden olvidarse de them.
+Safe Bought	I bought a gun safe.	Compré un gun safe.
+Ammo Shortage	Ammo Shortage	Escasez de ammo
+Every store is out of ammo and the few boxes left cost double. People are panic buying.	Every store is out of ammo and the few boxes left cost double. People are panic buying.	Cada tienda está out of ammo y las pocas boxes left cuestan double. People are panic buying.
+Stock up anyway	Stock up anyway	Stock up anyway
+Stocked Up	Stocked Up	Stocked Up
+Price Gouged	Price Gouged	Price Gouged
+You found a seller and left with a full bag and a spare magazine.	You found a seller and left with a full bag and a spare magazine.	Encontraste un seller y te fuiste con una full bag y una spare magazine.
+The seller doubled the price again. You left with almost nothing.	The seller doubled the price again. You left with almost nothing.	El seller dobló el price again. Te fuiste con casi nada.
+I stocked up on ammo during a shortage.	I stocked up on ammo during a shortage.	Stocké ammo durante una shortage.
+Reload your own	Reload your own	Recarga your own
+A homemade round blew up in my hand.	A homemade round blew up in my hand.	Una homemade round explotó en mi hand.
+A bad load went off in your hand. It hurt a lot.	A bad load went off in your hand. It hurt a lot.	Una bad load se fue en tu hand. Duele mucho.
+DIY Ammo	DIY Ammo	DIY Ammo
+It took all weekend, but it saved you money.	It took all weekend, but it saved you money.	Tomó todo el weekend, pero te ahorró money.
+Permit Renewal	Permit Renewal	Renovación de permit
+Your firearm permit is about to expire. The office has a line out the door.	Your firearm permit is about to expire. The office has a line out the door.	Tu permit de firearm está por expirar. La oficina tiene una línea out the door.
+Renew it	Renew it	Renovarlo
+Another few years of being legal. Boring, but safe.	Another few years of being legal. Boring, but safe.	Another few years de being legal. Aburrido, pero safe.
+I renewed my gun permit.	I renewed my gun permit.	Renové mi gun permit.
+They caught the lapse and fined you more than the renewal would've cost.	They caught the lapse and fined you more than the renewal would've cost.	They caught the lapse y te multaron más que el renewal would've cost.
+I got fined for letting my gun permit expire.	I got fined for letting my gun permit expire.	Me multaron por dejar mi gun permit expire.
+Noise at Night	Noise at Night	Ruido en la noche
+You wake up at 3 AM. Something just hit the floor downstairs.	You wake up at 3 AM. Something just hit the floor downstairs.	Te despiertas a las 3 AM. Algo acabo de hit el floor downstairs.
+Grab your gun and check	Grab your gun and check	Agarra tu gun y checkea
+Just the Cat	Just the Cat	Solo el gato
+The cat knocked a plant off the shelf. You feel ridiculous.	The cat knocked a plant off the shelf. You feel ridiculous.	El gato knockó una planta off the shelf. Te sientes ridiculous.
+I grabbed my gun to check a noise. It was the cat.	I grabbed my gun to check a noise. It was the cat.	Grabé mi gun para checkear un noise. Era el gato.
+Burglar Fled	Burglar Fled	El ladrón huyó
+I scared off a burglar with my gun.	I scared off a burglar with my gun.	Asusté a un burglar con mi gun.
+Police found my illegal gun after a break-in.	Police found my illegal gun after a break-in.	La policía found mi gun ilegal después de un break-in.
+I got shot by a burglar in my own home.	I got shot by a burglar in my own home.	Me dispararon un burglar en mi propia home.
+He fired first. You hit the floor, got hurt, but he ran.	He fired first. You hit the floor, got hurt, but he ran.	Él fired first. Te hit el suelo, te lastimaste, pero corrió.
+Cops Came	Cops Came	Los cops llegaron
+They searched the house. Nobody there. They told you you did the right thing.	They searched the house. Nobody there. They told you you did the right thing.	They searched the house. Nadie there. Te dijeron que lo right.
+I called the police over a noise at night.	I called the police over a noise at night.	Llamé a la policía por un ruido en la noche.
+Hide and stay quiet	Hide and stay quiet	Escondete y stay quiet
+They Took Cash	They Took Cash	Se llevaron cash
+Someone really was in the house. They grabbed cash and left.	Someone really was in the house. They grabbed cash and left.	Alguien really estaba en la house. Tomaron cash y se fueron.
+A burglar stole my cash while I hid.	A burglar stole my cash while I hid.	Un burglar stole mi cash mientras me escondí.
+Silence. Nothing else happened. You barely slept.	Silence. Nothing else happened. You barely slept.	Silencio. Nada más sucedió. Practicamente dormiste.
+Bar Argument	Bar Argument	Discusión en el bar
+A guy at the bar is in your face over a spilled drink. You have a gun on you.	A guy at the bar is in your face over a spilled drink. You have a gun on you.	Un tipo en el bar está en tu face por un drink derramado. Tienes un gun en ti.
+Cool Head	Cool Head	Frío head
+You left your drink and walked out. The night is saved.	You left your drink and walked out. The night is saved.	Te drink left y caminaste out. La night está saved.
+I walked away from a bar fight with a gun on me.	I walked away from a bar fight with a gun on me.	Caminé away de una pelea de bar con un gun en mí.
+Show him your gun	Show him your gun	Muestra tu gun
+He went pale and apologized. But everyone saw it.	He went pale and apologized. But everyone saw it.	Se puso pale y apologized. Pero everyone lo saw.
+I showed my gun in a bar and the guy backed off.	I showed my gun in a bar and the guy backed off.	Mostré mi gun en un bar y el tipo se backed off.
+The bartender called the cops when I flashed my gun.	The bartender called the cops when I flashed my gun.	El bartender llamó a los cops cuando flashé mi gun.
+brandishing a firearm	brandishing a firearm	brandishing a firearm
+One clean hit and he's on the floor. The bouncer throws you both out.	One clean hit and he's on the floor. The bouncer throws you both out.	One clean hit y está en el floor. El bouncer te throws a both out.
+He had friends. You left with a black eye.	He had friends. You left with a black eye.	Tenía friends. Te fuiste con un black eye.
+Hunting Invite	Hunting Invite	Caza Invite
+A coworker invites you on a weekend hunting trip. Cabin, campfire and early mornings.	A coworker invites you on a weekend hunting trip. Cabin, campfire and early mornings.	Un compañero de trabajo te invita en un fin de semana hunting trip. Cabin, campfire y early mornings.
+You couldn't afford the hunting license.	You couldn't afford the hunting license.	No podías affording the hunting license.
+A bad fall in the woods. You came home on a stretcher.	A bad fall in the woods. You came home on a stretcher.	Una mala caída en los woods. Te fuiste en una stretcher.
+You came home with a trophy and a freezer full of meat.	You came home with a trophy and a freezer full of meat.	Viniste a casa con un trophy y un freezer full de meat.
+I went hunting with a coworker and caught something big.	I went hunting with a coworker and caught something big.	I went hunting with un coworker y catch something big.
+Quiet Weekend	Quiet Weekend	Fin de semanaquieto
+You saw nothing but trees. Still peaceful.	You saw nothing but trees. Still peaceful.	Viste nothing but trees. Still peaceful.
+Campfire Stories	Campfire Stories	Historias de campfire
+You skipped the shooting but drank cocoa and heard some wild stories.	You skipped the shooting but drank cocoa and heard some wild stories.	Te saltaste the shooting pero tomaste cocoa y heard some wild stories.
+Collector Wants It	Collector Wants It	Collector quiere It
+A collector spotted your antique and offers way above market price for it.	A collector spotted your antique and offers way above market price for it.	Un collector spotted tu antique y ofrece way above market price por it.
+The collector was an undercover cop.	The collector was an undercover cop.	El collector era un undercover cop.
+He paid in cash and handled it like a baby.	He paid in cash and handled it like a baby.	Pagó en cash y handled it like a baby.
+I sold an antique gun to a collector.	I sold an antique gun to a collector.	Vendi un antique gun a un collector.
+Hold out for more	Hold out for more	Espera more
+He gave in and paid even more.	He gave in and paid even more.	Se rindió y pagó even more.
+I sold an antique gun for a fortune.	I sold an antique gun for a fortune.	Vendi un antique gun por una fortune.
+He found another one somewhere else. Greed bites.	He found another one somewhere else. Greed bites.	Encontró another one somewhere else. Greed bites.
+Friend Wants to Borrow	Friend Wants to Borrow	Friend quiere tomar prestado
+A friend asks to borrow your gun for the weekend. He says he's going to the range.	A friend asks to borrow your gun for the weekend. He says he's going to the range.	Un friend asks to borrow tu gun para el fin de semana. Dice que va al range.
+My friend used my gun in a crime and the cops traced it to me.	My friend used my gun in a crime and the cops traced it to me.	Mi friend usó mi gun en un crime y los cops traced it a mí.
+accessory to a firearm offense	accessory to a firearm offense	acceso a offense de firearm
+Never Returned	Never Returned	Never Returned
+He stopped answering your calls. So much for friendship.	He stopped answering your calls. So much for friendship.	Dejó de responder tus llamadas. So much for friendship.
+A friend never gave my gun back.	A friend never gave my gun back.	Un friend nunca dio back mi gun.
+Returned Clean	Returned Clean	Returned Clean
+He gave it back cleaned and with a box of ammo as thanks.	He gave it back cleaned and with a box of ammo as gracias.	Te lo dio cleaned y con una caja de ammo como gracias.
+I lent my gun to a friend and he returned it.	I lent my gun to a friend and he returned it.	Presté mi gun a un friend y él regresó.
+He said he understood. He didn't look like it.	He said he understood. He didn't look like it.	Dijo que entendía. No se veía like it.
+Go to the range together	Go to the range together	Ve al range together
+Good Day	Good Day	Buen día
+You both shot, laughed and went for burgers after.	You both shot, laughed and went for burgers after.	Disparasteis, te reísteis y fuisteis a burgers after.
+I took a friend to the range instead of lending my gun.	I took a friend to the range instead of lending my gun.	Levé un amigo al range en vez de prestar mi gun.
+Gun Safety Class	Gun Safety Class	Clase de seguridad de gun
+A local instructor runs a weekend gun safety class. Handling, storage and what to do under stress.	A local instructor runs a weekend gun safety class. Handling, storage and what to do under stress.	Un instructor local runs un weekend gun safety class. Handling, storage y qué hacer under stress.
+You walk out calmer and sharper. You'll handle a real emergency better now.	You walk out calmer and sharper. You'll handle a real emergency better now.	Caminas out más calmado y sharpened. Manejarás una emergency real better now.
+I took a gun safety class.	I took a gun safety class.	Tomé un gun safety class.
+Gun Pic Goes Viral	Gun Pic Goes Viral	Foto de gun Goes Viral
+You took a great pic of your gun on the table. Your thumb is hovering over 'Post'.	You took a great pic of your gun on the table. Your thumb is hovering over 'Post'.	Tomaste una great pic de tu gun en la table. Tu thumb está hovering over 'Post'.
+Police saw the pic of my gun online.	Police saw the pic of my gun online.	La policía saw la pic de mi gun online.
+Likes Rolling In	Likes Rolling In	Like$s Rolling In
+Thousands of likes. Nobody official saw it. Keep your luck.	Thousands of likes. Nobody official saw it. Keep your luck.	Thousands of likes. Nadie official lo saw. Keep your luck.
+Thousands of likes and a few weirdos in the comments.	Thousands of likes and a few weirdos in the comments.	Thousands of likes y some weirdos en los comments.
+I posted a pic of my gun online.	I posted a pic of my gun online.	Publicé una pic de mi gun online.
+Blur the details	Blur the details	Borrura los detalles
+Smart Move	Smart Move	Movimiento inteligente
+Same flex, no serial numbers, no trouble.	Same flex, no serial numbers, no trouble.	mismo flex, no serial numbers, no trouble.
+Shots on Your Block	Shots on Your Block	Disparos en tu block
+Gunshots outside your house at midnight. Tires screech and everything goes quiet.	Gunshots outside your house at midnight. Tires screech and everything goes quiet.	Disparos outside tu house a medianoche. Tires screech y everything goes quiet.
+You stayed down until the sirens came. Nobody was hurt.	You stayed down until the sirens came. Nobody was hurt.	Te quedaste down hasta que llegaron los sirens. Nadie estaba hurt.
+I hid on the floor during a shooting on my block.	I hid on the floor during a shooting on my block.	Me escondí en el floor durante un shooting en mi block.
+Peek through the window	Peek through the window	Mira a través del window
+Stray Bullet	Stray Bullet	Bala perdida
+Saw Nothing	Saw Nothing	Vi Nothing
+A dark car sped away. The police asked if you saw anything.	A dark car sped away. The police asked if you saw anything.	Un carro oscuro se fue rápido. La policía asked if you saw anything.
+Go out with your gun	Go out with your gun	Sale con tu gun
+Cops arrived and found me outside with an illegal gun.	Cops arrived and found me outside with an illegal gun.	Cops llegaron y me found outside con un gun ilegal.
+I got hit going out during a shooting.	I got hit going out during a shooting.	Me lastimé going out during un shooting.
+Wrong Move	Wrong Move	Mal movimiento
+They were still around. You got hit and went back in bleeding.	They were still around. You got hit and went back in bleeding.	Aún estaban alrededor. Te lastimaste y te fuiste bleeding de vuelta adentro.
+Empty Street	Empty Street	Calle vacía
+Nobody there. Just casings on the asphalt and curtains moving.	Nobody there. Just casings on the asphalt and curtains moving.	Nadie there. Solo casings en el asphalt y cortinas moving.
+Switch Offer	Switch Offer	Oferta de switch
+A guy you know says he can put a switch on your Glock for cheap. Illegal as hell, and it turns it full auto.	A guy you know says he can put a switch on your Glock for cheap. Illegal as hell, and it turns it full auto.	Un tipo que conoces dice que puede poner un switch en tu Glock barato. Illegal as hell, y it turns it full auto.
+Take the switch	Take the switch	Toma el switch
+The switch deal was a police trap.	The switch deal was a police trap.	La operación de switch fue una trampa de policía.
+attempted purchase of an automatic weapon part	attempted purchase of an automatic weapon part	Intenta compra de pieza de weapon automático
+He took your cash and gave you a piece of plastic.	He took your cash and gave you a piece of plastic.	Te took cash y gave una pieza de plastic.
+Switch in Hand	Switch in Hand	Switch en la mano
+It's in your parts box. Install it from your gun's screen. Careful with that.	It's in your parts box. Install it from your gun's screen. Careful with that.	Está en tu parts box. Instálalo desde tu gun's screen. Careful with that.
+I bought an illegal switch for my Glock.	I bought an illegal switch for my Glock.	Compré un switch ilegal para mi Glock.
+He wasn't alone. You got hurt and the gun is gone for good.	No estaba solo. Saliste herido y el arma se perdió para siempre.	Ele não estava sozinho. Você se machucou e a arma sumiu pra sempre.
+A cop fined me for an expired gun permit.	Un policía me multó porque mi permiso de armas estaba vencido.	Um policial me multou porque meu porte de arma estava vencido.
+Your guns are locked down. Kids and thieves can forget about them.	Tus armas están bajo llave. Los niños y los ladrones pueden olvidarse de ellas.	Suas armas estão trancadas. Crianças e ladrões podem esquecer delas.
+I bought a gun safe.	Compré una caja fuerte para armas.	Comprei um cofre para armas.
+I reported a stolen gun and they asked where I got it.	Reporté un arma robada y me preguntaron dónde la conseguí.	Denunciei uma arma roubada e me perguntaram onde eu consegui.
+The cops thanked you. Everyone on your block now looks at you funny.	Los polis te lo agradecieron. Ahora todos en tu cuadra te miran raro.	Os policiais te agradeceram. Agora todo mundo na sua rua te olha estranho.
+Cheap Gun From a Guy	Pistola barata de un tipo	Pistola barata de um cara
+A guy in a parking lot pops his trunk. 'No papers, no questions, half price.'	A guy in a parking lot pops his trunk. 'No papers, no questions, half price.'	Um cara em um estacionamento abre o porta-malas. 'No papers, no questions, half price.'
+attempted purchase of an illegal firearm	attempted purchase of an illegal firearm	Compra tentativa de arma ilegal
+A suppressor is in your parts box. Using it can get you in trouble in some places.	A silenciador is in your parts box. Using it can get you in trouble in some places.	Un silenciador está en tu parts box. Usándolo pode metetr em problemas em algunos lugares.
+A bear stands up on its hind legs thirty feet away while you're hunting.	A bear stands up on its hind legs thirty feet away while you're hunting.	Un oso se para sobre sus patas traseiras a treinta pies mientras caces. Um oso se para em cima de suas patas traseiras a trinta pés enquanto você cace.
+The bear dropped and bolted into the trees.	The bear dropped and bolted into the trees.	El oso cayó y se precipitó a los árboles. O oso caiu e se precipitou aos árvores.
+I scared off a bear with a warning shot.	I scared off a bear with a warning shot.	Asusté a un oso con un shot de aviso. Assustei um oso com um shot de aviso.
+A bear attacked me in the woods.	A bear attacked me in the woods.	Un oso me atacó en los woods. Um oso me atacou na woods.
+It charged anyway. You survived, barely.	It charged anyway. You survived, barely.	Cargó de todos modos. Você sobreviveu, apenas.
+It sniffed the air and went the other way.	It sniffed the air and went the other way.	Olfateó el aire y fue al otro way. O cheirou o ar e foi ao outro lado.
+It charged and clawed you before you got away.	It charged and clawed you before you got away.	Cargó y te arañó antes de que te escaparas. Cargou e te arañó antes de você se afastar.
+Your family sits you down. They're scared of the gun in the house.	Your family sits you down. They're scared of the gun in the house.	Tu familia te sitúa. Están asustados del gun en la house. Sua família te senta. Eles têm medo do gun na house.
+You handed it in. The house feels lighter and everyone hugs you.	You handed it in. The house feels lighter and everyone hugs you.	Te lo entregaste. La house se siente más ligera y todos te abrazan. Você entregou. A house fica mais leve e todos te abraçam.
+I got rid of my gun for my family.	I got rid of my gun for my family.	Me desprendí de mi gun por mi familia. Eu me desfiz do meu gun por minha família.
+You promised to lock it up and use it responsibly.	You promised to lock it up and use it responsibly.	Prometiste cerrarlo y usarlo responsablemente. Você prometeu trancá-lo e usá-lo responsabilmente.
+Nobody talked to you the rest of the night.	Nobody talked to you the rest of the night.	Nadie te habló el resto de la night. Ninguém te falou o resto da noite.
+I fought with my family about my gun.	I fought with my family about my gun.	Luché con mi familia sobre mi gun. lutei com minha família sobre meu gun.
+A retired soldier at the range watches you shoot and offers to show you a few things.	A retired soldier at the range watches you shoot and offers to show you a few things.	Un jubilado soldado en el range te mira disparar y ofrece enseñarte unas cosas. Um soldato jubilado no range te observa disparar e oferece ensinar-lhe algumas coisas.
+Stance, breathing, trigger control. You shoot way better now.	Stance, breathing, trigger control. You shoot way better now.	Postura, respiración, control del trigger. Disparas mucho mejor ahora. Postura, respiração, controle do trigger. Você dispara muito melhor agora.
+A veteran taught me how to shoot properly.	A veteran taught me how to shoot properly.	Un veterano me enseñó a disparar correctamente. Um veterano me ensinou a disparar corretamente.
+He handed you your pride in a bag and a sore wrist.	He handed you your pride in a bag and a sore wrist.	Te entregó tu orgullo en una bolsa y un muñequo dolorido. Ele entregou seu orgulho em uma bolsa e um punho dolorido.
+He showed you a couple of tricks and told war stories.	He showed you a couple of tricks and told war stories.	Te mostró un par de trucos y contó historias de guerra. Ele te mostrou um par de truques e contou histórias de guerra.
+Your crew has a job tonight and one of the OGs needs your gun for it.	Your crew has a job tonight and one of the OGs needs your gun for it.	Tu crew tiene un job esta noche y uno de los OGs necesita tu gun por él. Sua crew tem um job esta noite e um dos OGs precisa do seu gun para ele.
+The job went bad. The gun is gone and so is the OG's trust in the crew.	The job went bad. The gun is gone and so is the OG's trust in the crew.	El job salió mal. El gun se fue y también se fue la trust del OG en la crew. O job saiu mal. O gun se foi e também se foi a trust do OG na crew.
+My crew used my gun on a job and it got burned.	My crew used my gun on a job and it got burned.	Mi crew usó mi gun en un job y se quemó. Minha crew usou meu gun em um job e ele queimou.
+The OG owes you one. The gun is gone for good, but your name is up.	The OG owes you one. The gun is gone for good, but your name is up.	El OG te debe uno. El gun se fue para siempre, pero tu nombre está arriba. O OG te deve um. O gun se fue para sempre, mas seu nome está acima.
+I handed my gun to my crew and earned respect.	I handed my gun to my crew and earned respect.	Manégué mi gun a mi crew y gané respeto. Eu entreguei meu gun à minha crew e ganhei respeito.
+They didn't like it. Your word means less now.	They didn't like it. Your word means less now.	No les gustó. Tu palabra significa menos ahora. Não lhes agradou. Sua palavra significa menos agora.
+You put a few rounds downrange. They nodded and asked you to keep it.	You put a few rounds downrange. They nodded and asked you to keep it.	Disparaste unas cuantas balas. Asintieron y te pidieron que lo guardaras. Você disparou algumas balas. Eles acenaram e pediram para você guardá-lo.
+I showed my crew what my gun can do.	I showed my crew what my gun can do.	Mostré a mi crew lo que mi gun puede hacer. Eu mostrei à minha crew o que meu gun pode fazer.
+I pulled my gun and the robber ran off. I lost nothing.	I pulled my gun and the robber ran off. I lost nothing.	Saqué mi gun y el ladrón se fue. Perdí nada. Saquei meu gun e o ladrão se fui. Perdi nada.
+We exchanged shots, but the police found my illegal gun.	We exchanged shots, but the police found my illegal gun.	Intercambié shots, pero la police encontró mi gun ilegal. Trocamos tiros, mas a police encontrou meu gun ilegal.
+We exchanged shots. It was self-defense and I was cleared of any charges.	We exchanged shots. It was self-defense and I was cleared of any charges.	Intercambié shots. Fue defensa propia y fui cleared de cualquier charge. Trocamos tiros. Era defesa própria e fui limpo de qualquer charge.
+I pulled my gun but he was faster. I was shot.	I pulled my gun but he was faster. I was shot.	Saqué mi gun pero él fue más rápido. Fui shot. Saquei meu gun mas ele foi mais rápido. Fui shoot.
+I pulled my gun but he was faster. I got hurt and he got away.	I pulled my gun but he was faster. I got hurt and he got away.	Saqué mi gun pero él fue más rápido. I got hurt and he got away. Saquei meu gun mas ele foi mais rápido. Eu fiquei ferido e ele se foi.
+Kills the cameras for 8 seconds.	Cameras spot you 25% slower.	Cameras te ven 25% slower. As cameras te vêem 25% slower.
+Cameras spot you 25% slower.	Cameras spot you 25% slower.	Las cámaras te detectan 25% más lento. As cameras te detectam 25% mais lento.
+Knocks out the closest guard, silently.	Knocks out the closest guard, silently.	Derrota al guard más cercano, silenciosamente. Derrota o guard mais próximo, silenciosamente.
+Tougher crew, +5% escape.	Tougher crew, +5% escape.	crew más tough, +5% escape. crew mais forte, +5% escape.
+Takes one guard out from a distance.	Takes one guard out from a distance.	Toma un guard a distancia. Toma um guard à distância.
+Overwatch, +5% escape.	Overwatch, +5% escape.	Overwatch, +5% escape. Overwatch, +5% escape.
+Knows the bank, so you see every guard from the start.	Knows the bank, so you see every guard from the start.	Sabe el bank, así que ves every guard desde el start. Sabe o bank, assim que vê every guard desde o start.
+Kills the silent vault alarm that threatens a clean job.	Kills the silent vault alarm that threatens a clean job.	Elimina la silent alarm del vault que amenaza un job limpio. Elimina a silent alarm do vault que ameaça um job limpo.
+Waits with the engine running.	Waits with the engine running.	Espera con el engine encendido. Espera com o engine ligado.
+Can bring the car to the door early for an easier exit.	Can bring the car to the door early for an easier exit.	Puede llevar el coche a la puerta para una salida más fácil. Pode levar o carro para a porta para uma saída mais fácil.
+Talks to the police for you.	Talks to the police for you.	Habla con la police por ti. Fala com a police por ti.
+Talks a hunting guard down and clears the heat on you.	Talks a hunting guard down and clears the heat on you.	Habla un hunting guard down y limpia el heat en ti. Fala um hunting guard down e limpa o heat em ti.
+Nobody sees your face on the news.	Nobody sees your face on the news.	Ninguno ve tu face en las news. Ninguém vê seu face nas notícias.
+No fingerprints. Less heat after every job.	No fingerprints. Less heat after every job.	No huellas dactilares. Less heat después de cada job. Não huellas dactilares. Menos heat após cada job.
+Take hostages and win the shootout when the police react.	Take hostages and win the shootout when the police react.	Toma rehenes y gana el shootout cuando la police reacciona. Tome rehenes e ganhe o shootout quando a police reaja.
+The vault opens 30% faster.	The vault opens 30% faster.	El vault se abre 30% faster. O vault se abre 30% faster.
+Less chance of getting hurt in the escape.	Less chance of getting hurt in the escape.	Menos chance de lastimarte en el escape. Menor chance de se machucar no escape.
+Shows every guard on the floor from the first second.	Shows every guard on the floor from the first second.	Muestra every guard en el floor desde el primer segundo. Mostra every guard no floor desde o primeiro segundo.
+One blackout: no camera or guard sees anything for 10 seconds.	One blackout: no camera or guard sees anything for 10 seconds.	Un blackout: ninguna camera ni guard ve nada por 10 seconds. Um blackout: nenhuma camera nem guard vê nada por 10 seconds.
+One silenced shot that drops a guard without an alarm.	One silenced shot that drops a guard without an alarm.	Un shot silencioso que derriba un guard sin alarm. Um shot silencioso que derruba um guard sem alarm.
+You're too young to rob a bank.	You're too young to rob a bank.	Eres demasiado joven para robar un bank. Você é demasiado jovem para roubar um bank.
+Your crew is full. Fire somebody before hiring.	Your crew is full. Fire somebody before hiring.	Tu crew está full. Despide a alguien antes de hiring. Sua crew está full. Despida alguém antes de hiring.
+Skill makes them useful. Loyalty decides whether they sell you out.	Skill makes them useful. Loyalty decides whether they sell you out.	Skill los hace useful. Lealtad decide si te venden out. Skill os torna useful. Lealtad decide se eles te vendem out.
+Four is already a crowd. Fire somebody first.	Four is already a crowd. Fire somebody first.	Cuatro ya es una crowd. Despide a alguien primero. Quatro já é uma crowd. Despida alguém primeiro.
+One-time purchases. They stay with you for every job.	One-time purchases. They stay with you for every job.	Compras únicas. Se quedan contigo para cada job. Compras únicas. Se ficam contigo para cada job.
+Every member takes a 12% cut of the vault and has one ability you can use once per job.	Every member takes a 12% cut of the vault and has one ability you can use once per job.	Cada member toma un 12% cut del vault y tiene una ability que puedes usar una vez por job. Cada member toma um 12% do vault e tem uma ability que você pode usar uma vez por job.
+You have no crew. You can still rob a bank alone.	You have no crew. You can still rob a bank alone.	No tienes crew. Aún puedes robar un bank solo. Não tens crew. Ainda puedes roubar um bank solo.
+Bigger banks mean more money, more guards and faster police.	Bigger banks mean more money, more guards and faster police.	Bigger banks mean more money, more guards y faster police. Bigger banks mean more money, more guards e faster police.
+Bring up to three. Everyone you bring carries an extra bag and takes 12% of the vault.	Bring up to three. Everyone you bring carries an extra bag and takes 12% of the vault.	Lleva hasta tres. Todos los que brings lleva una bag extra y toma 12% del vault. Leve até três. Todos os que bring levam uma bag extra e toma 12% do vault.
+You can only bring three people.	You can only bring three people.	Sólo puedes traer tres personas. Só puedes traer três pessoas.
+One job only. The money is gone whether you make it out or not.	One job only. The money is gone whether you make it out or not.	Un job solo. El money se fue tanto si lo haces out como si no. Um job só. O money se foi quer você faça out quer não.
+You squeeze into the service tunnels.	You squeeze into the service tunnels.	Te aprietas en los tunnels de servicio. Você se aperta nos tunnels de serviço.
+You shove the vent cover open and climb into the restroom.	You shove the vent cover open and climb into the restroom.	Empujas el cover de vent abierta y escalas al restroom. Você empurra o cover de vent abierta e escala o restroom.
+You climb the ladder and come up inside the vault room.	You climb the ladder and come up inside the vault room.	Subes la escalera y subes inside el vault room. Suba a escada e suba inside a sala do vault.
+Go tonight, while the post is empty	Go tonight, while the post is empty.	Ve esta noche, mientras el post está vacío. Vá esta noite, enquanto o post está vazio.
+One less guard on the floor tonight.	One less guard on the floor tonight.	Un menos guard en el floor tonight. Um menos guard no floor tonight.
+Wait and watch the replacement	Wait and watch the replacement.	Espera y watches the replacement. Espere e watches a substituição.
+You spend the night timing the stand-in. His rounds are lazy.	You spend the night timing the stand-in. His rounds are lazy.	Gastas la noche timing al stand-in. Sus rounds son flojos. Você passa a noite timing o stand-in. Seus rounds são vagos.
+The van is parked around the corner with the keys in it.	The van is parked around the corner with the keys in it.	El van está parqueado alrededor de la esquina con las keys en él. O van está estacionado ao redor da esquina com as keys nele.
+You keep your hands clean and your route simple.	You keep your hands clean and your route simple.	Manten tus hands clean y tu route simple. Manten suas hands clean e sua route simple.
+Buy him a drink and listen	Buy him a drink and listen.	Compra una drink y listen. Compre uma drink e listen.
+He draws the cable runs on a napkin.	He draws the cable runs on a napkin.	Dibuja los cable runs en un napkin. Desenha os cable runs num napkin.
+A guy in a parking lot scammed me.	Un tipo en un estacionamiento me estafó.	Um cara no estacionamento me enganou.
+Got a Piece	Conseguí un arma	Consegui uma arma
+It's real and it works. It's also very illegal.	Es real y funciona. También es muy ilegal.	É real e funciona. Também é muito ilegal.
+I bought a gun off a guy in a parking lot.	Le compré un arma a un tipo en un estacionamiento.	Comprei uma arma de um cara no estacionamento.
+You didn't look back. It smelled like a setup anyway.	No te volviste a mirar. Olía a trampa de todos modos.	Você não olhou para trás. Cheirava a armadilha de qualquer jeito.
+Raffle Winner	Ganador del sorteo	Ganhador do sorteio
+You won a raffle at a charity BBQ. First prize is a gun from the local store.	Ganaste un sorteo en un asado benéfico. El primer premio es un arma de la tienda local.	Você ganhou um sorteio num churrasco beneficente. O primeiro prêmio é uma arma da loja local.
+Take the gun	Acepta el arma	Aceite a arma
+A free gun and a pat on the back. Not bad for a Saturday.	Un arma gratis y una palmadita en la espalda. No está mal para un sábado.	Uma arma de graça e um tapinha nas costas. Nada mal para um sábado.
+I won a gun in a charity raffle.	Gané un arma en un sorteo benéfico.	Ganhei uma arma num sorteio beneficente.
+Sell the prize	Vende el premio	Venda o prêmio
+Quick Cash	Dinero rápido	Dinheiro rápido
+A guy at the BBQ bought the voucher on the spot.	Un tipo en el asado compró el vale en el acto.	Um cara no churrasco comprou o vale na hora.
+I sold the prize from a charity raffle.	Vendí el premio de un sorteo benéfico.	Vendi o prêmio de um sorteio beneficente.
+Donate it	Dónalo	Doe
+People clapped. The next raffle is on you.	La gente aplaudió. El próximo sorteo corre por tu cuenta.	O pessoal bateu palma. O próximo sorteio é por sua conta.
+I donated a raffle prize to charity.	Doné un premio del sorteo a una obra benéfica.	Doei um prêmio de sorteio à caridade.
+Shooting Tournament	Torneo de tiro	Torneio de tiro
+The local club runs a tournament. Cash for the top three, bragging rights for the rest.	El club local organiza un torneo. Dinero para los tres primeros, derecho a presumir para los demás.	O clube local organiza um torneio. Dinheiro para os três primeiros, direito de se gabar para o resto.
+You placed top three. They handed you an envelope and a medal.	Quedaste entre los tres primeros. Te dieron un sobre y una medalla.	Você ficou entre os três primeiros. Te entregaram um envelope e uma medalha.
+I placed in a shooting tournament.	Quedé en un torneo de tiro.	Fiquei num torneio de tiro.
+Mid Table	Mitad de tabla	Meio da tabela
+You shot okay but not great. At least the burgers were free.	Disparaste bien pero no excelente. Al menos las hamburguesas eran gratis.	Você atirou bem mas não muito. Pelo menos os hambúrgueres eram de graça.
+Watch from the stands	Mira desde la tribuna	Assista das arquibancadas
+Good Show	Buen espectáculo	Bom show
+Some of those shooters are unreal.	Algunos de esos tiradores son una locura.	Alguns desses atiradores são insanos.
+Gunsmith Offer	Oferta del armero	Oferta do armeiro
+A local gunsmith likes how you take care of your gun. He has an upgrade for you.	A un armero local le gusta cómo cuidas tu arma. Tiene una mejora para ti.	Um armeiro local gosta de como você cuida da sua arma. Ele tem uma melhoria para você.
+Take the red dot	Acepta la mira de punto rojo	Aceite a mira de ponto vermelho
+Free Upgrade	Mejora gratis	Melhoria grátis
+A red dot sight is now in your parts box.	Una mira de punto rojo ya está en tu caja de repuestos.	Uma mira de ponto vermelho já está na sua caixa de peças.
+A gunsmith gave me a red dot sight.	Un armero me dio una mira de punto rojo.	Um armeiro me deu uma mira de ponto vermelho.
+Buy the suppressor	Compra el silenciador	Compre o silenciador
+Quiet Upgrade	Mejora silenciosa	Melhoria silenciosa
+I bought a suppressor from a gunsmith.	Le compré un silenciador a un armero.	Comprei um silenciador de um armeiro.
+Bear in the Woods	Oso en el bosque	Urso no bosque
+Bear Attack	Ataque de oso	Ataque de urso
+Family Worried	Familia preocupada	Família preocupada
+Promise to be careful	Promete tener cuidado	Prometa ter cuidado
+Tell them to back off	Diles que se alejen	Diga pra eles recuarem
+Cold Dinner	Cena fría	Jantar frio
+Ex-Military Coach	Entrenador exmilitar	Treinador ex-militar
+Spar a little	Haz sparring un rato	Faça sparring um pouco
+Good Practice	Buen entrenamiento	Bom treino
+Crew Wants Your Strap	Tu equipo quiere tu arma	Sua equipe quer sua arma
+It Got Burned	Se quemó	Queimou
+You're Solid	Eres sólido	Você é sólido
+Cold Looks	Miradas frías	Olhares frios
+Show them what it can do	Muéstrales lo que puede hacer	Mostre pra eles o que pode fazer
+I pulled my gun and they ran. I kept my {item}.	Saqué mi arma y salieron corriendo. Me quedé con mi {item}.	Saquei minha arma e eles fugiram. Fiquei com {item}.
+I pulled my gun but they were faster. They took my {item}.	Saqué mi arma pero eran más rápidos. Se llevaron mi {item}.	Saquei minha arma mas eles foram mais rápidos. Eles levaram {item}.
+Victor Hale	Victor Hale	Victor Hale
+Madame Orlov	Madame Orlov	Madame Orlov
+Dax "Flip" Moreno	Dax "Flip" Moreno	Dax "Flip" Moreno
+Prof. Ingram	Prof. Ingram	Prof. Ingram
+Kenji Aoki	Kenji Aoki	Kenji Aoki
+Rosa Delgado	Rosa Delgado	Rosa Delgado
+Luca Ferrante	Luca Ferrante	Luca Ferrante
+18K Gold	Oro 18K	Ouro 18K
+Diamond Pave Watch	Reloj con pavé de diamantes	Relógio com pavê de diamantes
+Ancient Falcon Collar	Collar de halcón antiguo	Colar de falcão antigo
+24K Gold	Oro 24K	Ouro 24K
+Royal Pearl Crown	Corona real de perlas	Coroa real de pérolas
+22K Gold	Oro 22K	Ouro 22K
+Dragon Cuff	Pulsera de dragón	Pulseira de dragão
+Elena Voss	Elena Voss	Elena Voss
+Tomás Arriaga	Tomás Arriaga	Tomás Arriaga
+Mireille Castaigne	Mireille Castaigne	Mireille Castaigne
+Haruto Sen	Haruto Sen	Haruto Sen
+Okonkwo Adeyemi	Okonkwo Adeyemi	Okonkwo Adeyemi
+Inés Valverde	Inés Valverde	Inés Valverde
+Bastian Krol	Bastian Krol	Bastian Krol
+Priya Raman	Priya Raman	Priya Raman
+Blue Study No.	Blue Study No.	Blue Study No.
+Harbor at Dusk	Harbor at Dusk	Harbor at Dusk
+The Quiet Hour	The Quiet Hour	The Quiet Hour
+Red Field	Red Field	Red Field
+Portrait of a Stranger	Portrait of a Stranger	Portrait of a Stranger
+Nocturne in Gold	Nocturne in Gold	Nocturne in Gold
+Fault Lines	Fault Lines	Fault Lines
+Pixel Primates #	Pixel Primates #	Pixel Primates #
+Cosmic Cats #	Cosmic Cats #	Cosmic Cats #
+Moon Punks #	Moon Punks #	Moon Punks #
+Ghost Pandas #	Ghost Pandas #	Ghost Pandas #
+Notorious provenance: macabre-memorabilia collectors are circling (x{1}).	Procedencia notoria: los coleccionistas de recuerdos macabros están rondando (x{1}).	Procedência notória: colecionadores de lembranças macabras estão rondando (x{1}).
+"Owned by {1}" - fame multiplies the price (x{2}).	"Propiedad de {1}" - la fama multiplica el precio (x{2}).	"Pertence a {1}" - a fama multiplica o preço (x{2}).
+Oil on canvas by {1}	Óleo sobre lienzo de {1}	Óleo sobre tela de {1}
+Jump bid {1}	Puja {1}	Dê lance de {1}
+Statement bid {1}	Gran puja {1}	Grande lance {1}
+Shell company: {1}	Empresa fantasma: {1}	Empresa de fachada: {1}
+Pay for authentication ({1})	Paga por la autenticación ({1})	Pague pela autenticação ({1})
+The experts say the {1} is a fake. The house withdraws the lot. Your {2} fee bought you a good escape.	Los expertos dicen que el {1} es falso. La casa retira el lote. Tu pago de {2} te compró una buena salida.	Os especialistas dizem que {1} é falso. A casa retira o lote. Seu pagamento de {2} lhe rendeu uma boa escapada.
+You bid {1}.	Pujaste {1}.	Você deu lance de {1}.
+The {1} didn't reach its reserve and was withdrawn.	El {1} no alcanzó su precio reserva y fue retirado.	{1} não atingiu o preço reserva e foi retirado.
+The shell company washed the money: police heat -{1}.	La empresa fantasma lavó el dinero: presión policial -{1}.	A empresa de fachada lavou o dinheiro: pressão policial -{1}.
+I won the {1} at auction for {2}.	Gané el {1} en subasta por {2}.	Ganhei {1} no leilão por {2}.
+The {1} is yours for {2} + {3} premium + {4} shell fee = {5}.	El {1} es tuyo por {2} + {3} recargo + {4} comisión = {5}.	{1} é seu por {2} + {3} acréscimo + {4} taxa = {5}.
+The {1} is yours for {2} + {3} premium = {4}.	El {1} es tuyo por {2} + {3} recargo = {4}.	{1} é seu por {2} + {3} acréscimo = {4}.
+I lost the {1} at auction.	Perdí el {1} en subasta.	Perdi {1} no leilão.
+{1} ({2}) took the {3} for {4}.	{1} ({2}) se llevó el {3} por {4}.	{1} ({2}) levou {3} por {4}.
+{1}: nobody reached the reserve. You keep it.	{1}: nadie alcanzó el precio reserva. Te lo quedas.	{1}: ninguém atingiu o preço reserva. Fica com você.
+I sold my {1} at auction for {2}.	Vendí mi {1} en subasta por {2}.	Vendi meu {1} no leilão por {2}.
+{1} took the {2} for {3}. After the 12% commission you receive {4}.	{1} se llevó el {2} por {3}. Después de la comisión del 12% recibes {4}.	{1} levou {2} por {3}. Depois da comissão de 12% você recebe {4}.
+I paid {1} at a charity gala auction.	Pagué {1} en una subasta de gala benéfica.	Paguei {1} num leilão de gala beneficente.
+Ape in with {1}	Invierte {1}	Invista {1}
+I invested {1} in $SILLY.	Invertí {1} en $SILLY.	Investi {1} em $SILLY.
+You bought {1} of $SILLY. The chart is vertical and the group chat is losing it. To the moon.	Compraste {1} de $SILLY. El gráfico está vertical y el grupo de chat se vuelve loco. Hacia la luna.	Você comprou {1} de $SILLY. O gráfico está vertical e o grupo de chat tá pirando. Rumo à lua.
+You invested {1} in $SILLY. The developer stopped updating it on {2}. Your investment is now worth $0.00.	Invertiste {1} en $SILLY. El desarrollador dejó de actualizarlo el {2}. Tu inversión ahora vale $0.00.	Você investiu {1} em $SILLY. O desenvolvedor parou de atualizar em {2}. Sua inversão agora vale $0.00.
+Community bank	Banco comunitario	Banco comunitário
+Private bank	Banco privado	Banco privado
+{1} & Sons Private Bank	Banco privado {1} & Sons	Banco privado {1} & Sons
+the United States	the United States	the United States
+Inside man	Informante	Informante
+Hack cameras	Hackea las cámaras	Hackee as câmeras
+Knock out guard	Noquea al guardia	Nocauteie o guarda
+Sniper shot	Tiro de francotirador	Tiro de francotirador
+Kill the silent alarm	Desactiva la alarma silenciosa	Desative o alarme silencioso
+Call the getaway car	Llama al carro de escape	Chame o carro de fuga
+Talk the guard down	Convence al guardia	Convença o guarda
+Ski masks	Pasamontañas	Passa-montanhas
+Diamond drill	Taladro diamantado	Broca diamantada
+Kevlar vests	Chalecos de Kevlar	Coletes de Kevlar
+Guard schedules	Horarios de los guardias	Escala dos guardas
+Power cut kit	Kit para cortar la luz	Kit para cortar a luz
+Sniper support	Apoyo de francotirador	Apoio de francotirador
+You need {1} for {2}.	Necesitas {1} para {2}.	Você precisa de {1} para {2}.
+Owned gear	Equipo obtenido	Equipamento obtido
+Banks robbed	Bancos robados	Bancos assaltados
+Plan a job	Planea el golpe	Planeje o golpe
+Recruit crew ({1}/{2})	Recluta equipo ({1}/{2})	Recrute equipe ({1}/{2})
+Gear shop	Tienda de equipo	Loja de equipamento
+Your crew	Tu equipo	Sua equipe
+{1} wants {2} up front.	{1} quiere {2} por adelantado.	{1} quer {2} adiantado.
+I hired {1}, a {2}, for {3}.	Contraté a {1}, un {2}, por {3}.	Contratei {1}, um {2}, por {3}.
+Crew hired	Equipo contratado	Equipe contratada
+{1} joined the crew.	{1} se unió al equipo.	{1} entrou na equipe.
+I fired {1} from the crew.	Despedí a {1} del equipo.	Demiti {1} da equipe.
+Pick a bank	Elige un banco	Escolha um banco
+Front door	Puerta principal	Porta da frente
+Rooftop skylight	Claraboya en la azotea	Claraboia no telhado
+Service tunnels	Túneles de servicio	Túneis de serviço
+{1} has replaced every camera since your last visit.	{1} ha reemplazado todas las cámaras desde tu última visita.	{1} substituiu todas as câmeras desde sua última visita.
+{1} on site	{1} en el lugar	{1} no local
+Police response	Respuesta policial	Resposta policial
+{1}s after the alarm	{1}s después de la alarma	{1}s depois do alarme
+Change entry	Cambia la entrada	Mude a entrada
+Choose crew	Elige equipo	Escolha a equipe
+Buy support	Compra apoyo	Compre apoio
+Who's coming?	¿Quién viene?	Quem vem?
+Crew is full	Equipo completo	Equipe completa
+Main Hall	Salón principal	Salão principal
+teller drawer	cajón de cajero	gaveta de caixa
+Teller Line	Fila de cajeros	Fila dos caixas
+cash drawer	cajón de efectivo	gaveta de dinheiro
+head teller's drawer	cajón del cajero principal	gaveta do caixa principal
+Vault Room	Sala de la bóveda	Sala do cofre
+The Vault	La bóveda	O cofre
+cash pallet	paleta de efectivo	palete de dinheiro
+gold bars	lingotes de oro	barras de ouro
+jewelry trays	bandejas de joyas	bandejas de joias
+bearer bonds	bonos al portador	títulos ao portador
+safety deposit boxes	cajas de seguridad	caixas de segurança
+restroom window	ventana del baño	janela do banheiro
+office safe	caja fuerte de la oficina	cofre do escritório
+A Guard Calls In Sick	Un guardia avisa que está enfermo	Um guarda avisa que está doente
+The man who watches the vault door tonight just phoned in with a fever. The shift board has a gap in it.	El hombre que vigila la puerta de la bóveda esta noche acaba de llamar con fiebre. En el cuadro de turnos hay un hueco.	O homem que vigia a porta do cofre hoje à noite acabou de ligar dizendo que está com febre. No quadro de turnos há uma vaga.
+A Van With No Plates	Una camioneta sin placas	Uma van sem placas
+A kid from the block offers you a van with the plates already swapped. He wants to be paid either way.	Un chico del barrio te ofrece una camioneta con las placas ya cambiadas. Quiere que le pagues de todos modos.	Um moleque da rua oferece uma van com as placas já trocadas. Ele quer ser pago de qualquer jeito.
+Take the van	Acepta la camioneta	Aceite a van
+The Tipster In The Alley	El informante del callejón	O informante no beco
+Tell him to forget your face	Dile que olvide tu cara	Mande ele esquecer a sua cara
+The trunk was full of toys. He took your cash and left.	El maletero estaba lleno de juguetes. Él se llevó tu dinero y se fue.	O porta-malas estava cheio de brinquedos. Ele pegou seu dinheiro e foi embora.
+A man who used to lay the bank's floors says he knows where every camera cable runs.	Un hombre que solía colocar los pisos del banco dice que sabe dónde pasa cada cable de cámara.	Um homem que costumava colocar os pisos do banco diz que sabe onde cada cabo de câmera passa.

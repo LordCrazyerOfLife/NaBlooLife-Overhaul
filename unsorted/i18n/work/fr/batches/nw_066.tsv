@@ -1,0 +1,250 @@
+1	Improvise on the entry
+2	Your improvisation worked.
+3	It did not.
+4	Maritime interdiction
+5	Board a moving ship at night from a fast boat.
+6	Time the swell and go
+7	You were aboard in seconds.
+8	You fell in the gap.
+9	Wait for a calmer window
+10	The window came.
+11	The ship moved away.
+12	You are given the Team Six crest. Officially you do not exist.
+13	Counter-terror and maritime missions go better
+14	Operation Neptune Spear
+15	A night raid by helicopter on a compound in Abbottabad, Pakistan. One helicopter will go down.
+16	Abbottabad, Pakistan
+17	the compound
+18	Fast-rope in and clear the compound
+19	The raid took 38 minutes and you flew home with the target.
+20	The helicopter crashed and the raid went off script.
+21	Land outside the wall and breach
+22	You blew the gate and went through.
+23	Locals started to wake.
+24	Maersk Alabama
+25	Pirates hold a US captain in a lifeboat off Somalia. Three SEAL snipers jump on to the fantail of a ship.
+26	Indian Ocean
+27	Take the shot from the fantail at night
+28	Three shots, three pirates, one captain freed.
+29	The sea state made the shot impossible.
+30	The negotiator bought time.
+31	The pirates moved the captain.
+32	Hostage rescue, Somalia
+33	A US aid worker is held by a gang in Somalia. You jump from helicopters at night.
+34	Parachute and walk in for 3 km
+35	You took the camp with no casualties.
+36	The camp was warned.
+37	You landed on top of them.
+38	Force Recon
+39	Force Reconnaissance (USMC)
+40	Marines only. The emphasis is reconnaissance and combat swimming: get close, watch, report. Not direct action.
+41	Basic Reconnaissance Course
+42	Reconnaissance and surveillance, patrol planning and calling for fire.
+43	Plan, then plan again
+44	Your patrol plan was perfect.
+45	You forgot an exfil.
+46	Your simple plan held.
+47	It was too simple.
+48	Combat swimmer
+49	Open-water surface swims and diving in full kit.
+50	Stay relaxed and steady
+51	You passed the swim.
+52	You swallowed water.
+53	Race the pool times
+54	You cramped.
+55	Survival & evasion
+56	A week in the high desert with a knife and a poncho liner.
+57	Ration and move at night
+58	You finished on weight.
+59	You got dehydrated.
+60	Hunt for food
+61	You ate and held strength.
+62	You lost two days chasing a rabbit.
+63	You are given the Force Recon crest and the jump wings. Swift, silent, deadly.
+64	Fallujah deep recon
+65	A six-man team goes to the edge of the city before the main attack to watch the approaches.
+66	Fallujah, Iraq
+67	Hide on a rooftop and observe
+68	You called in the fires.
+69	A civilian spotted you.
+70	Move through the alleys at night
+71	You mapped the defences.
+72	A sentry heard you.
+73	A 30-man amphibious landing needs to know the beach is safe. You swim in the night before.
+74	Persian Gulf
+75	Swim in with a hydrographic line
+76	You sent the data and left.
+77	The surf was too heavy.
+78	Land by boat and hurry
+79	You took the readings.
+80	A patrol boat found you.
+81	a man at an embassy party who knows your regiment
+82	an Israeli handler
+83	a quiet man from MI6
+84	a Russian attache
+85	an SVR officer posing as a businessman
+86	a Russian trade attache
+87	a Russian consular officer
+88	a Russian cultural attache
+89	a Russian trade envoy
+90	Marek Novak
+91	Julien Marchand
+92	Dmitri Sokolov
+93	Andrei Petrescu
+94	Tomas Alvarez
+95	Jan Kowalski
+96	Luca Moretti
+97	Open to any nationality
+98	unit of {1}; you are in {2}
+99	Not blacklisted by that country
+100	you were burned there
+101	you are in the {1}
+102	you're {1}
+103	{1}+ years in service
+104	yours is {1}
+105	Clean record
+106	you have a criminal record
+107	Haven't tried this year
+108	you already tried
+109	I volunteered to try out for the {1}.
+110	I died during {1} for the {2}.
+111	{1} during {2} selection
+112	I was returned to my unit (RTU) during {1}.
+113	I was dropped during {1}.
+114	Returned to Unit (RTU)
+115	I withdrew from {1} selection.
+116	You handed in your name and returned to your unit.
+117	I enlisted in the Foreign Legion under the declared identity {1}.
+118	I made it through selection and joined the {1}.
+119	Welcome to the
+120	(credited to {1})
+121	{1}: the mission succeeded.
+122	Mission accomplished
+123	{1}: the mission went wrong and I was wounded.
+124	Mission went wrong
+125	I took part in the Camerone parade.
+126	Camerone Day
+127	Another 30 April. The wooden hand is carried out, the Legion stands to attention, and for one day nobody works. Morale up.
+128	Camerone Day, 30 April
+129	On 30 April 1863 sixty-two legionnaires held an abandoned farm at Camerone, Mexico, against two thousand men. Every year the whole Legion stops. The captain's wooden hand is brought out and you stand at attention in front of it. For one day the Legion drinks and sings and does not work.
+130	You marched, you sang, and you felt like part of something. Morale +.
+131	Contract complete
+132	Years served
+133	Standing with France
+134	Re-enlist for five more years
+135	Request French citizenship (and re-enlist)
+136	I became a French citizen after five years in the Legion.
+137	Your citizenship papers arrive in the post. The Legion renews your contract.
+138	Re-enlist, keep the declared identity
+139	I re-enlisted in the Legion.
+140	I left the Legion after my contract.
+141	A quiet offer
+142	{1} ({2}) offers you ${3} for a few details about your unit's work. It would be easy. No one would ever know.
+143	I sold details of my work to {1}.
+144	Report the approach to security
+145	I reported an approach by {1}.
+146	Your commanding officer thanks you. Your file now carries a note: reliable.
+147	Under suspicion
+148	You have worked for {1} and for {2}. Both of their services know it. Security officers in {3} ask you into a room with no windows and say they have a few questions.
+149	Cleared, barely
+150	They did not find a thing they could prove. Your file is marked and your career has stalled.
+151	I was dismissed as a security risk after working for {1} and {2}.
+152	Security risk
+153	You were dishonourably discharged as a security risk. A letter is sent to both services.
+154	I fled before they could question me.
+155	a targeted killing by a foreign service
+156	You vanished before dawn. You can never serve that country again.
+157	For now.
+158	Standing & cover
+159	Every mission earns you standing with the country it was for. Work for two sides that hate each other and it will catch up with you. The Legion credits your missions to France instead.
+160	no foreign work yet
+161	declared as {1}
+162	your own
+163	French citizenship
+164	Blacklisted by
+165	INTERNATIONAL UNITS
+166	You are already in the {1}.
+167	Unknown car
+168	Street Rookie
+169	Midnight Racer
+170	Highway Menace
+171	National Outlaw
+172	Road Legend
+173	Race bought cars on the underground circuit
+174	You must be 18 to race on the street circuit.
+175	Illegal Street Racer
+176	{1} wins · {2} losses · Rep {3}
+177	Wanted nationwide
+178	Heat {1}% · Police risk {2}% a year
+179	Already raced this year
+180	Take a car to the line
+181	Condition {1}% · Class {2}
+182	You need a car for this
+183	Underground auction
+184	Exotic cars that never touch a normal dealership
+185	Already laid low
+186	Cool the heat down
+187	Leave the circuit
+188	Walk away from the racing life
+189	Start racing
+190	Find a car first
+191	Buy a car or visit the underground auction
+192	Exotic cars, no paperwork, no normal dealership
+193	You need a car before you can race.
+194	Underground circuit
+195	I joined the illegal street racing circuit.
+196	The underground auction has exotics
+197	Your Garage
+198	Choose a car from your garage first.
+199	I won an illegal street race in my {1} and made {2}.
+200	I lost an illegal street race and wrecked my {1} a little.
+201	Lost the run
+202	I walked away from illegal street racing.
+203	Street Racing
+204	National Roadblock
+205	Police Roadblock
+206	A line of cruisers cuts off the highway. {1}
+207	{1}% this year
+208	You lost them between the exits. The heat just went up.
+209	The police caught me street racing.
+210	illegal street racing
+211	Bribe the cop
+212	You need {1} for that bribe.
+213	I tried to bribe a cop during a street racing stop.
+214	bribery and illegal street racing
+215	I surrendered at a police roadblock.
+216	The auction doesn't sell to minors.
+217	No Paperwork
+218	On the Block
+219	You need {1} for the {2}.
+220	I bought a {1} at an underground auction.
+221	Keys in hand
+222	The {1} is yours. It will never show up in a normal dealership.
+223	Municipal Judge
+224	State Judge
+225	Federal Judge
+226	Supreme Court Justice
+227	Security video
+228	Phone messages
+229	News reports
+230	Witness statement
+231	You need to be at least 25 to become a judge.
+232	The Court
+233	Approval {1}% · Integrity {2}%
+234	This Year's Case
+235	The People v. {1}
+236	Case closed. New case next year.
+237	{1} · {2}/4 evidence reviewed
+238	Take a bribe
+239	{1} already in your pocket
+240	Money now, a verdict later
+241	Resign from the bench
+242	Leave the judge career
+243	You need more Smarts
+244	Smarts {1} · Age 25+
+245	Study and come back when your Smarts are 55+
+246	You need at least 55 Smarts to become a judge.
+247	I became a judge.
+248	Investigate ({1} action{2} left)
+249	Reach a verdict
+250	You can still investigate

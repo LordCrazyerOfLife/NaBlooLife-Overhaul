@@ -1,0 +1,40 @@
+$ opencode run -m opencode/iceman-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r1.tsv: 40 in, 40 out
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/ru_004.r1.tsv 
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/ru_004.r1.tsv [90m[offset=41, limit=60][0m
+[0m$ [0mGet-Content "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r1.tsv" | Measure-Object -Line | Select-Object -ExpandProperty Lines
+/usr/bin/bash: line 1: Get-Content: command not found
+/usr/bin/bash: line 1: Measure-Object: command not found
+/usr/bin/bash: line 1: Select-Object: command not found
+> build · iceman-free
+[0m$ [0mpython -c "p=r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r1.tsv'; print(len(open(p,encoding='utf-8').readlines()))"
+40
+> build · iceman-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/ru_004.r1.out.tsv
+Created file successfully: ../fr/batches/ru_004.r1.out.tsv
+> build · iceman-free
+[0m$ [0mpython -c "
+inp=r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r1.tsv'
+out=r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ru_004.r1.out.tsv'
+i=open(inp,encoding='utf-8').readlines()
+o=open(out,encoding='utf-8').readlines()
+print(len(i),len(o))
+for a,b in zip(i,o):
+    ia=a.rstrip('\n').split('\t')[0]
+    ib=b.rstrip('\n').split('\t')[0]
+    if ia!=ib: print('MISMATCH',ia,ib)
+    if len(b.rstrip('\n').split('\t'))!=2: print('COLS',ib,len(b.rstrip('\n').split('\t')))
+print('ok')
+"
+40 40
+ok
+> build · iceman-free
+

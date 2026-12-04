@@ -12,7 +12,7 @@
  * - in re rules, each captured group is translated too when it is an exact key.
  */
 (() => {
-  const LANGS = { en: "English", es: "Español", pt: "Português (Brasil)" };
+  const LANGS = { en: "English", es: "Español", pt: "Português (Brasil)", fr: "Français", id: "Bahasa Indonesia" };
   let lang = "en";
   try {
     lang = JSON.parse(localStorage.getItem("bitlifepp-settings") || "{}").lang || "en";
@@ -36,6 +36,12 @@
         if (!idx.has(word)) idx.set(word, []);
         idx.get(word).push({ en, tr, rx: null, toks: null });
       }
+    },
+    setLang(code) {
+      if (!LANGS[code]) return false;
+      lang = code;
+      I18N.lang = code;
+      return true;
     },
     t: (s) => translate(s) ?? s,
   });
@@ -67,6 +73,13 @@
   }
   // ---- plurales y articulos: "audición{2}" con {2}="s" -> "audiciones"; "the cop" -> "el policía" ----
   const plural = (w) => {
+    if (lang === "id") return w; // Bahasa Indonesia does not inflect plurals
+    if (lang === "fr") {
+      if (/(s|x|z)$/i.test(w)) return w;
+      if (/(eau|eu)$/i.test(w)) return w + "x";
+      if (/al$/i.test(w)) return w.slice(0, -2) + "aux";
+      return w + "s";
+    }
     if (lang === "pt") {
       if (/ão$/i.test(w)) return w.slice(0, -2) + "ões";
       if (/m$/i.test(w)) return w.slice(0, -1) + "ns";

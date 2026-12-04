@@ -1,0 +1,250 @@
+1	Your read of the file
+2	It leans toward the plaintiff
+3	It leans toward the defense
+4	Rule for the plaintiff
+5	Rule for the defense
+6	Take it under advisement
+7	for the plaintiff
+8	for the defense
+9	, and was reversed.
+10	The ruling stands
+11	The ruling is overturned
+12	The appeals court leaves your ruling alone. The lawyers shake your hand on the way out.
+13	The appeals court reverses you. The dissent is longer than your ruling.
+14	Back to chambers
+15	Prosecutor's office
+16	The DA wants you. You would prosecute instead of defend, and every conviction puts your name in the paper.
+17	Current rank
+18	Join the DA's office
+19	I joined the District Attorney's office as a prosecutor.
+20	I joined the DA's office. I prosecute now.
+21	Stay in private practice
+22	Your firm
+23	The firm is yours. Every case adds to the name on the door.
+24	Build your legacy
+25	You need to make Partner before you can open your own firm.
+26	Open your own firm
+27	A lease, two paralegals, a conference room and your name on the glass. It is expensive and it is yours.
+28	+4% case odds, +15% fees
+29	Sign the lease
+30	You cannot cover the lease right now.
+31	I opened
+32	I opened my own firm:
+33	I built a legacy at
+34	A name that outlasts you
+35	The firm now has a waiting list, a scholarship and a corner office with your name on it. You built something that will still be here when you are not.
+36	Legacy bonus
+37	Take the bench
+38	The governor's office calls. They want your name on a judicial nomination. You would stop arguing cases and start deciding them.
+39	This ends
+40	Your private practice
+41	Accept the nomination
+42	I accepted a judgeship.
+43	I accepted a judgeship. I sit on the bench now.
+44	Stay a lawyer
+45	won on appeal
+46	lost, appeal denied
+47	Every file you touched, in the order it came back to you.
+48	Your docket
+49	Every case you took, newest first.
+50	Lost on appeal
+51	Leave the bench?
+52	Walk away from your legal career?
+53	I left my legal career.
+54	I left the legal career behind.
+55	Start as a law student
+56	Specter & Associates
+57	Vance Legal Group
+58	Hollis Law Offices
+59	Reyes & Partners
+60	Goodman & McGill
+61	Florrick Legal
+62	Crane & Crane
+63	Weiss & Weiss
+64	Haddad Law
+65	Lockhart Gardner
+66	Boone & Boone
+67	Kessler Legal
+68	Mercer & Sons
+69	Nair Law Group
+70	Cole & Bailey
+71	Petrov & Associates
+72	Bell, Ross & Bell
+73	Duarte Legal
+74	Moretti Law Offices
+75	Sloan & Hart
+76	criminal defense
+77	civil litigation
+78	personal injury
+79	Keeps a framed photo of a not-guilty verdict on the wall behind the desk.
+80	Talks fast, bills faster, and has never lost a case he actually wanted.
+81	Started as a public defender and never forgot what a bad deal looks like.
+82	Has a judge on speed dial and a tailor on standby.
+83	Reads the whole file twice before saying a word in court.
+84	Known for finding the one paragraph the prosecution hoped nobody would read.
+85	Charges by the hour, wins by the year.
+86	Once got a confession thrown out because the coffee was cold.
+87	You need {1} to put {2} on retainer.
+88	I retained {1} of {2} for {3} a year.
+89	On retainer
+90	{1} will handle your cases for the next year.
+91	Off retainer
+92	{1} is no longer representing you.
+93	{1} a year
+94	{1}W – {2}L
+95	In court
+96	+{1}% to win · shorter sentences
+97	Release from retainer
+98	Retain for {1}
+99	I couldn't pay {1}'s {2} retainer, so {3} dropped me as a client.
+100	I paid {1} {2} to stay on retainer for another year.
+101	{1} on retainer · Skill {2}/100 · {3}/yr
+102	Five local firms · no lawyer on retainer
+103	Wilhelm II
+104	Kaiser; militarismo y censura moderada
+105	Adolf Hitler
+106	Partido nazi, persecucion, guerra y Holocausto
+107	Walter Ulbricht
+108	Erich Honecker
+109	RDA; vigilancia masiva de la Stasi
+110	Benito Mussolini
+111	Fascismo; partido unico, guerra de Etiopia
+112	Miguel Primo de Rivera
+113	Francisco Franco
+114	Tras la Guerra Civil; censura, represion y partido unico
+115	Antonio de Oliveira Salazar
+116	Estado Novo; policia politica PIDE y guerras coloniales
+117	Marcelo Caetano
+118	Nicolas I
+119	Autocracia zarista, censura y policia secreta
+120	Alejandro III
+121	Autocracia; persecucion de minorias y pogromos
+122	Nicolas II
+123	Vladimir Lenin
+124	Revolucion, guerra civil y Terror Rojo
+125	Josef Stalin
+126	Gulag, hambrunas, Gran Purga y la guerra contra Alemania
+127	Nikita Jruschov
+128	Leonid Brezhnev
+129	Estancamiento; invasion de Checoslovaquia y de Afganistan
+130	Klement Gottwald
+131	Golpe comunista; juicios politicos
+132	Antonin Novotny
+133	Linea dura hasta la Primavera de Praga
+134	Gustav Husak
+135	Normalizacion tras la invasion soviética
+136	Miklos Horthy
+137	Regente; leyes antijudias y alianza con el Eje
+138	Matyas Rakosi
+139	Estalinismo, purgas y policia secreta AVH
+140	Janos Kadar
+141	Tras aplastar la revolucion de 1956
+142	Boleslaw Bierut
+143	Estalinismo polaco
+144	Wladyslaw Gomulka
+145	Liderazgo comunista; protestas reprimidas en 1968 y 1970
+146	Edward Gierek
+147	Endeudamiento y huelgas obreras
+148	Carol II
+149	Dictadura real desde 1938
+150	Ion Antonescu
+151	Aliado del Eje; persecucion de judios y romanies
+152	Gheorghe Gheorghiu-Dej
+153	Comunismo estalinista
+154	Nicolae Ceausescu
+155	Culto a la personalidad, racionamiento y la Securitate
+156	Georgi Dimitrov
+157	Primer lider comunista
+158	Todor Yivkov
+159	Aliado cercano de la URSS
+160	Rey autoritario hasta la invasion italiana
+161	Enver Hoxha
+162	Aislamiento total, bunkeres y persecucion religiosa
+163	Alejandro I de Yugoslavia
+164	Dictadura real desde 1929
+165	Josip Broz Tito
+166	Yugoslavia comunista, fuera del bloque sovietico
+167	Ioannis Metaxas
+168	Georgios Papadopoulos
+169	Junta de los coroneles; torturas y exilios
+170	Dimitrios Ioannidis
+171	Cae tras el golpe en Chipre
+172	Engelbert Dollfuss
+173	Austrofascismo; asesinado por nazis
+174	Napoleon Bonaparte
+175	Imperio; guerras por toda Europa
+176	Napoleon III
+177	Segundo Imperio; autoritario al inicio
+178	Philippe Petain
+179	Regimen de Vichy, colaboracion con Alemania
+180	Vidkun Quisling
+181	Gobierno titere bajo ocupacion alemana
+182	Konstantin Pats
+183	Karlis Ulmanis
+184	Golpe de 1934 hasta la ocupacion sovietica
+185	Antanas Smetona
+186	Regimen nacionalista hasta la ocupacion sovietica
+187	Abdulhamid II
+188	Sultan; espionaje, censura y masacres de armenios
+189	Mustafa Kemal Ataturk
+190	Republica de partido unico y reformas laicas
+191	Ismet Inonu
+192	Hideki Tojo
+193	Emperatriz viuda con el poder real
+194	Yuan Shikai
+195	Chiang Kai-shek
+196	Mao Zedong
+197	Gran Salto Adelante y Revolucion Cultural
+198	Hua Guofeng
+199	Transicion tras Mao
+200	Ley marcial en Taiwan (Terror Blanco)
+201	Chiang Ching-kuo
+202	Ley marcial hasta 1987
+203	Kim Il-sung
+204	Culto a la personalidad, campos y la guerra de Corea
+205	Syngman Rhee
+206	Primer presidente; cae por protestas
+207	Park Chung-hee
+208	Golpe militar, desarrollo economico y represion
+209	Ho Chi Minh
+210	Vietnam del Norte
+211	Ngo Dinh Diem
+212	Vietnam del Sur; crisis budista
+213	Nguyen Van Thieu
+214	Norodom Sihanouk
+215	Principe jefe de Estado
+216	Golpe militar y guerra civil
+217	Khmer Rojo; genocidio camboyano
+218	Via birmana al socialismo; aislamiento
+219	Democracia guiada desde 1959
+220	Orden Nuevo; matanzas de 1965-66 al subir
+221	Ferdinand Marcos
+222	Ley marcial desde 1972; corrupcion y desapariciones
+223	Plaek Phibunsongkhram
+224	Sarit Thanarat
+225	Golpe y gobierno militar paternalista
+226	Ayub Khan
+227	Primer golpe militar de Pakistan
+228	Yahya Khan
+229	Guerra de 1971 y masacres en Pakistan Oriental
+230	Muhammad Zia-ul-Haq
+231	Ley marcial e islamizacion
+232	Abdur Rahman Khan
+233	El Emir de Hierro
+234	Mohammad Daoud Khan
+235	Khorloogiin Choibalsan
+236	Purgas estalinistas en Mongolia
+237	Yumjaagiin Tsedenbal
+238	Reza Shah Pahlavi
+239	Modernizacion forzada y autoritarismo
+240	Mohammad Reza Pahlavi
+241	Abd al-Karim Qasim
+242	Golpe contra la monarquia; cae asesinado
+243	Ahmed Hassan al-Bakr
+244	Partido Baaz
+245	Saddam Hussein
+246	Guerra con Iran, gas contra kurdos y Kuwait
+247	Hafez al-Assad
+248	Abdulaziz Ibn Saud
+249	Fundador del reino
+250	Said bin Taimur

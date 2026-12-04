@@ -1,0 +1,400 @@
+34801	My {petSpecies}, {petName}, has been drooling and foaming at the mouth.
+34802	My {petSpecies}, {petName}, keeps straining in the litter box.
+34803	My {petSpecies}, {petName}'s fins look ragged and torn.
+34804	My {petSpecies}, {petName}, has tiny white spots all over {his} scales.
+34805	My {petSpecies}, {petName}, keeps floating sideways near the top of the tank.
+34806	My {petSpecies}, {petName}, has soft, discolored patches on {his} shell.
+34807	My {petSpecies}, {petName}, can't shed {his} old skin properly.
+34808	My {petSpecies}, {petName}, has been plucking out {his} own feathers.
+34809	My {petSpecies}, {petName}, is reluctant to put weight on {his} hooves.
+34810	The veterinarian examined your {petSpecies}, {petName}, and found no signs of illness.
+34811	The vet gave {petName} a full checkup and declared {him} perfectly healthy.
+34812	{petName} got a clean bill of health. The vet says to keep doing what you're doing.
+34813	The vet listened to {petName}'s heart, checked {his} teeth and found nothing wrong.
+34814	The veterinarian examined your {petSpecies}, {petName}, and diagnosed {him} with {diseaseName}.
+34815	After running some tests, the vet told you that {petName} has {diseaseName}.
+34816	The vet's face fell as {he2} looked at the results: {petName} has {diseaseName}.
+34817	Blood work confirmed what the vet suspected: {petName} is suffering from {diseaseName}.
+34818	The veterinarian successfully treated {petName}'s {diseaseName}, and {he} is beginning to recover.
+34819	The treatment worked! {petName} is already looking much brighter.
+34820	{petName} responded well to treatment for {diseaseName} and should make a full recovery.
+34821	The vet is confident that {petName}'s {diseaseName} has been dealt with.
+34822	Despite treatment, {petName} continues to suffer from {diseaseName}.
+34823	The treatment for {diseaseName} didn't work. {petName} is still unwell.
+34824	The vet did everything {he2} could, but {petName}'s {diseaseName} hasn't improved.
+34825	Unfortunately, {petName} didn't respond to the treatment for {diseaseName}.
+34826	The treatment helped a little. {petName}'s {diseaseName} is better, but not gone.
+34827	{petName} is more comfortable after treatment, though the vet wants to see {him} again.
+34828	The vet says {petName}'s {diseaseName} has improved, but it will take more care.
+34829	The vet put {petName} on a long-term plan for {diseaseName}. It can be managed, but not cured.
+34830	{petName}'s {diseaseName} is under control for now. {He} will need regular checkups.
+34831	With medication, {petName} should be able to live comfortably with {diseaseName}.
+34832	The veterinarian has determined that {petName}'s condition is severe and that further treatment is unlikely to help.
+34833	The vet gently explained that {petName}'s {diseaseName} has reached a stage where it can no longer be treated.
+34834	The veterinarian believes that {petName} is suffering and recommends euthanasia.
+34835	The vet quietly suggests that it may be kindest to let {petName} go.
+34836	The vet can tell something is wrong with {petName}, but can't work out what it is yet.
+34837	The test results were inconclusive. The vet suspects {petName} has an unknown illness.
+34838	You can't afford the {treatmentCost} treatment for {petName}'s {diseaseName}.
+34839	The treatment costs {treatmentCost}, which is more than you have.
+34840	My {petSpecies}, {petName}'s {diseaseName} has gotten worse.
+34841	My {petSpecies}, {petName}, is getting sicker every day.
+34842	My {petSpecies}, {petName}'s health is going downhill fast.
+34843	My {petSpecies}, {petName}, can barely get up anymore.
+34844	My {petSpecies}, {petName}'s untreated {diseaseName} keeps getting worse.
+34845	My {petSpecies}, {petName}, is clearly in pain.
+34846	My {petSpecies}, {petName}, seems to be feeling a little better.
+34847	My {petSpecies}, {petName}, has some of {his} old energy back.
+34848	My {petSpecies}, {petName}, is eating properly again.
+34849	My {petSpecies}, {petName}'s {diseaseName} is slowly improving.
+34850	My {petSpecies}, {petName}, is on the mend.
+34851	My {petSpecies}, {petName}'s cancer has gone into remission.
+34852	My {petSpecies}, {petName}'s {diseaseName} is in remission for now.
+34853	The vet called: there's no sign of {petName}'s {diseaseName} on the latest scans.
+34854	My {petSpecies}, {petName}, has fully recovered from {diseaseName}.
+34855	My {petSpecies}, {petName}, is back to {his} old self after {diseaseName}.
+34856	My {petSpecies}, {petName}, recovered from {diseaseName} all on {his} own.
+34857	My {petSpecies}, {petName}'s {diseaseName} has stayed stable this year.
+34858	My {petSpecies}, {petName}, is coping well with {his} {diseaseName}.
+34859	Your {petSpecies}, {petName}, has passed away at the age of {petAge} after living a long life.
+34860	Your {petSpecies}, {petName}, died peacefully in {his} sleep at the age of {petAge}.
+34861	{petName} quietly passed away of old age at {petAge}, curled up in {his} favorite spot.
+34862	Your {petSpecies}, {petName}, has died at the age of {petAge} after suffering from {causeOfDeath}.
+34863	{petName} lost {his} fight against {causeOfDeath} at the age of {petAge}.
+34864	Your beloved {petSpecies}, {petName}, has passed away following a long battle with {causeOfDeath}.
+34865	{petName}'s {causeOfDeath} finally took {him} at the age of {petAge}.
+34866	Your {petSpecies}, {petName}, has died after {his} untreated {causeOfDeath} continued to worsen.
+34867	{petName} died of {causeOfDeath} that was never treated.
+34868	Your {petSpecies}, {petName}, was found dead this morning.
+34869	Your {petSpecies}, {petName}, collapsed and died of a sudden heart attack.
+34870	Your {petSpecies}, {petName}, choked on a toy and died before you could help {him}.
+34871	Your {petSpecies}, {petName}, got into a box of chocolates and died of chocolate poisoning.
+34872	Your {petSpecies}, {petName}, swallowed something dangerous and died.
+34873	You came home to discover that your {attackerSpecies}, {attackerName}, had attacked and killed {petName}.
+34874	Your {petSpecies}, {petName}, was killed in a fight with your {attackerSpecies}, {attackerName}.
+34875	Your {petSpecies}, {petName}, who ran away, was found dead after an accident.
+34876	Your {petSpecies}, {petName}, was hit by a car and killed.
+34877	Your {petSpecies}, {petName}, died of dehydration.
+34878	Your {petSpecies}, {petName}, died after being left in a hot car.
+34879	Your {petSpecies}, {petName}, was peacefully euthanized after {his} condition became terminal.
+34880	You held {petName} as {he} was put to sleep. It was the kindest thing you could do.
+34881	Your {petSpecies}, {petName}, died from {causeOfDeath} before you could get help.
+34882	Your {petSpecies}, {petName}, has died of rabies.
+34883	You've been begging your {familyMemberName} for a pet of your own.
+34884	Your best friend just got a puppy, and now you want one too.
+34885	Your {familyMemberName} gave in and brought home {petName}, a {petBreed}, just for you!
+34886	Surprise! Your {familyMemberName} picked out {petName}, a {petBreed}, for you.
+34887	Your {familyMemberName} said a pet is too much responsibility.
+34888	Your {familyMemberName} said "absolutely not" and changed the subject.
+34889	Your parents adopted a {petBreed} named {petName}. {He} is the new family pet.
+34890	Your {familyMemberName} came home with a {petBreed} named {petName} for the whole family.
+34891	Your {familyMemberName} is horrified that you own a {petBreed} and wants it gone.
+34892	Your {familyMemberName} refuses to visit while {petName} the {petBreed} lives with you.
+34893	Your {familyMemberName} is terrified of {petName} the {petBreed} and won't sleep in the same room.
+34894	Your {familyMemberName} has grown really attached to {petName} and wants to take {him} for walks.
+34895	Your {familyMemberName} has been begging you for a puppy.
+34896	Your {familyMemberName} keeps leaving pictures of puppies on your pillow.
+34897	Your {familyMemberName} forgot to feed {petName} for two whole days.
+34898	{petName} bit your {familyMemberName}, who needed stitches.
+34899	Your {familyMemberName} cried for days after {petName} passed away.
+34900	The whole family held a little funeral in the backyard for {petName}.
+34901	A scruffy, lost {petBreed} has been following you around for days.
+34902	You found a shivering {petBreed} hiding under your porch.
+34903	A stranger named {familyMemberName} found {petName}, the {petSpecies} you released, and wants to give {him} back.
+34904	{familyMemberName} recognized {petName} from the old microchip and called you.
+34905	a piece of chicken
+34906	a chew stick
+34907	a spoonful of tuna
+34908	a salmon treat
+34909	a freeze-dried chicken bite
+34910	some sunflower seeds
+34911	a pinch of brine shrimp
+34912	a timothy hay cube
+34913	a few seeds
+34914	a carrot top
+34915	a sprig of parsley
+34916	a handful of fresh hay
+34917	a sugar cube
+34918	a handful of alfalfa
+34919	a bowl of mealworms
+34920	some fresh leaves
+34921	weight
+34922	appetite
+34923	lump
+34924	parasite
+34925	cough
+34926	breathing
+34927	incurable
+34928	sneeze
+34929	organ
+34930	thirst
+34931	vomit
+34932	rabies
+34933	aggression
+34934	drool
+34935	infection
+34936	diarrhea
+34937	seizure
+34938	arthritis
+34939	chronic
+34940	limp
+34941	stairs
+34942	liver
+34943	Congestive Heart Failure
+34944	weak
+34945	diabetes
+34946	ears
+34947	condition
+34948	breath
+34949	teeth
+34950	itch
+34951	fleas
+34952	ticks
+34953	Gastric Dilatation-Volvulus (Bloat)
+34954	emergency
+34955	swelling
+34956	Urinary Tract Infection
+34957	urine
+34958	cataracts
+34959	epilepsy
+34960	obesity
+34961	dehydration
+34962	Feline Leukemia Virus (FeLV)
+34963	Feline Infectious Peritonitis (FIP)
+34964	Upper Respiratory Infection
+34965	blockage
+34966	asthma
+34967	Rabbit Hemorrhagic Disease
+34968	parasites
+34969	tumors
+34970	nutrition
+34971	Psittacine Beak and Feather Disease
+34972	plucking
+34973	quiet
+34974	behavior
+34975	Vitamin A Deficiency
+34976	Metabolic Bone Disease
+34977	Inclusion Body Disease
+34978	shedding
+34979	shed
+34980	fungal
+34981	fins
+34982	Swim Bladder Disorder
+34983	float
+34984	ammonia
+34985	hoof
+34986	Equine Infectious Anemia
+34987	Equine Metabolic Syndrome
+34988	Equine Cushing's Disease (PPID)
+34989	Herpes B Virus
+34990	mammal
+34991	West Nile Virus
+34992	Chronic (managed)
+34993	myself
+34994	I was bitten by my rabid {1}, {2}.
+34995	I caught {1} from my {2}, {3}.
+34996	{1} died peacefully of old age.
+34997	{1} was put to sleep because of {2}.
+34998	{1} died from {2} untreated {3}.
+34999	Your {1}, {2}, died at the age of {3}.
+35000	Mourn {1} death
+35001	I mourned the death of my {1}, {2}.
+35002	I had my {1}, {2}, taxidermied.
+35003	I left our family {1}, {2}, with my parents when I moved out.
+35004	recovered
+35005	untreated
+35006	released
+35007	sounds/a16_sndPetDog.wav
+35008	sounds/a16_sndPetCat.wav
+35009	sounds/a16_sndPetBigCat.wav
+35010	sounds/a16_sndPetPrimate.wav
+35011	sounds/a16_sndPetSnake.wav
+35012	Get rid of the pet
+35013	I got rid of my {1}, {2}.
+35014	You found {1} a new home far away from your other animals.
+35015	I ignored my {1}'s bad behavior.
+35016	You ignored it. {1} will probably do it again.
+35017	I yelled at my {1}, {2}, who attacked me.
+35018	{1} didn't take kindly to being yelled at and attacked you!
+35019	I trained my {1}, {2}, to behave.
+35020	Good boy
+35021	I tried to train my {1}, {2}, but it didn't work.
+35022	{1} ignored every single command.
+35023	I rewarded my {1}, {2}, for misbehaving.
+35024	Positive reinforcement?
+35025	Killed by {1}
+35026	My {1}, {2}, killed my {3}, {4}.
+35027	Your {1}, {2}, attacked and killed your {3}, {4}!
+35028	My {1}, {2}, and my {3}, {4}, got into a scuffle.
+35029	{1} and {2} got into a noisy fight. Luckily, nobody was badly hurt.
+35030	My {1}, {2}, ran away.
+35031	{1} is missing!
+35032	Welcome home
+35033	Animal control returned my {1}, {2}.
+35034	I gave up hope of ever finding my {1}, {2}.
+35035	Take {1} back
+35036	A stranger returned my {1}, {2}, whom I had released.
+35037	{1} is home again.
+35038	adopted by a stranger
+35039	I let a stranger keep my old {1}, {2}.
+35040	New home
+35041	{1} will take good care of {2}.
+35042	New family pet
+35043	Who will you ask?
+35044	Ask my
+35045	Best day ever
+35046	My {1} said no to getting me a pet.
+35047	No pets
+35048	that I own
+35049	Not under my roof
+35050	Too many pets
+35051	scared
+35052	Scaredy cat
+35053	Best friends
+35054	Get a puppy
+35055	You can't afford a puppy right now.
+35056	I got my {1}, {2}, a puppy named {3}.
+35057	Puppy love
+35058	{1} is over the moon about {2}!
+35059	I told my {1}, {2}, that we can't get a puppy.
+35060	neglect
+35061	My {1}, {2}, bit my {3}, {4}.
+35062	Take {1} in
+35063	I took in a stray {1}{2}.
+35064	You took the stray {1} home.
+35065	Take it to the shelter
+35066	I took a stray {1} to the animal shelter.
+35067	You dropped the stray {1} off at the animal shelter.
+35068	I shooed away a stray {1}.
+35069	The stray {1} slunk away.
+35070	Take your {1}, {2}, to the local vet today!
+35071	I took my {1}, {2}, to the vet for a checkup.
+35072	I took my {1}, {2}, to the vet.
+35073	Paid by your parents
+35074	I refused to have my {1}, {2}, put down.
+35075	Not giving up
+35076	There is no treatment for symptomatic rabies.
+35077	Hear the vet out
+35078	Continue caring for my pet
+35079	I chose to keep caring for my {1}, {2}, through {3} {4}.
+35080	Comfort care
+35081	Consider euthanasia
+35082	Manage it
+35083	I decided not to treat my {1}, {2}'s {3}.
+35084	No treatment
+35085	You took {1} home without treatment.
+35086	Already treated
+35087	I couldn't afford treatment for my {1}, {2}.
+35088	My {1}, {2}, started long-term treatment for {3}.
+35089	Under control
+35090	Treatment for my {1}, {2}'s {3} didn't help.
+35091	My {1}, {2}'s {3} went into remission after treatment.
+35092	remission
+35093	Treatment slowed my {1}, {2}'s {3}.
+35094	partial
+35095	Some progress
+35096	Treatment for my {1}, {2}'s {3} failed.
+35097	The vet treated my {1}, {2}'s {3}.
+35098	Treatment improved my {1}, {2}'s {3}.
+35099	Treatment for my {1}, {2}'s {3} didn't work.
+35100	Still sick
+35101	, Family Pet
+35102	records
+35103	{1}'s health history
+35104	Give {1} a new name
+35105	Return to Shelter
+35106	Take {1} back to the shelter
+35107	Go for a ride on {1}
+35108	Family pets can't be sold
+35109	Unknown illness
+35110	Recovered (age {1})
+35111	{1} has no known health conditions.
+35112	irritated
+35113	bite
+35114	{1} attacked me.
+35115	{1} escaped halfway through.
+35116	I gave my {1}, {2}, a bath.{3}
+35117	Bath time
+35118	a golden retriever
+35119	an old tennis ball
+35120	a dead bird
+35121	a chicken bone
+35122	a lost wallet
+35123	a rusty key
+35124	a single shoe
+35125	tired
+35126	attack
+35127	My {1}, {2}, escaped during a walk.
+35128	My {1}, {2}, attacked another animal during our walk.
+35129	I took my {1}, {2}, for a walk through {3}.
+35130	Slowing down
+35131	a forest trail
+35132	a mountain path
+35133	{1} threw me off.
+35134	I went for a ride on my {1}, {2}.{3}
+35135	Giddy up
+35136	Thrown off
+35137	agitated
+35138	You spent time with {1}, but something seems off.
+35139	I spent time with my {1}, {2}.
+35140	neutral
+35141	I gave my {1}, {2}, {3}.
+35142	Are you sure you want to release your {1}, {2}, into the wild?
+35143	I released my {1}, {2}, into the wild.
+35144	Be free
+35145	You released {1} into the wild.
+35146	Are you sure you want to return {1} to the animal shelter?
+35147	returned
+35148	I returned my {1}, {2}, to the animal shelter.
+35149	You returned {1} to the animal shelter.
+35150	Not yours
+35151	A {1} named {2} responds to your ad and offers to give you {3} for your {4}, {5}.
+35152	I sold my {1}, {2}, to a {3} named {4} for {5}.
+35153	You sold {1} to a {2} named {3} for {4}.
+35154	I decided not to sell my {1}, {2}.
+35155	Family pet
+35156	None known
+35157	The animal shelter has you on file for returning an animal. They refuse to let you adopt again.
+35158	You need a farm house
+35159	You need a farm house to keep a horse. Buy a farm first!
+35160	Buy a horse or a llama
+35161	Missing for {1} year{2}
+35162	Australian Cattle Dog
+35163	Bernese Mountain Dog
+35164	Cavalier King Charles Spaniel
+35165	Jack Russell Terrier
+35166	Staffordshire Bull Terrier
+35167	West Highland Terrier
+35168	American Shorthair Cat
+35169	Maine Coon Cat
+35170	Green Tree Python
+35171	Cops called
+35172	The police are on their way!
+35173	Your neighbor is banging on your door, screaming that your music is too loud.
+35174	I turned my music down after my neighbor complained.
+35175	Peace and quiet
+35176	You turned the music down. Your neighbor stormed off.
+35177	Tell them to get lost
+35178	disturbing the peace
+35179	Your neighbor called the police about the noise.
+35180	I told my neighbor to get lost. They called the cops.
+35181	I told my neighbor to get lost.
+35182	Get lost
+35183	You slammed the door in their face. They grumbled and went home.
+35184	Crank it up louder
+35185	I cranked my music up louder. My neighbor called the cops.
+35186	I cranked my music up even louder.
+35187	Party on
+35188	You cranked the volume to the max. Your neighbor gave up.
+35189	Another driver cut you off and flipped you the bird.
+35190	Someone cut me off in traffic. I let it go.
+35191	Zen master
+35192	You took a deep breath and let it go.
+35193	Tailgate them
+35194	A witness reported your license plate to the police.
+35195	I tailgated a driver who cut me off. Someone reported me.
+35196	I tailgated a driver who cut me off.
+35197	You rode their bumper for a mile until they turned off.
+35198	Get out and confront them
+35199	The confrontation got physical and a bystander called 911.
+35200	I got out of my car to confront another driver. It got physical.

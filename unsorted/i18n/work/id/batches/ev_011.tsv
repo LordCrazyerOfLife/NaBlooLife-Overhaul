@@ -1,0 +1,400 @@
+4001	events
+4002	Organize Religious Events
+4003	Lead a celebration
+4004	recommend
+4005	Put someone forward for leadership
+4006	conference
+4007	Bishops' Conference
+4008	Meet the bishops of your country
+4009	Lead the Archdiocese
+4010	Govern your archdiocese
+4011	Meet Church leaders abroad
+4012	advise
+4013	Advise Vatican Officials
+4014	Share your experience with Rome
+4015	seniors
+4016	Meet Senior Cardinals
+4017	Build friendships in Rome
+4018	ceremony
+4019	Represent the Church
+4020	Lead a major ceremony
+4021	meeting
+4022	Attend Vatican Meetings
+4023	Help govern the Church
+4024	discuss
+4025	Debate the future of the Church
+4026	abroad
+4027	Visit Other Countries
+4028	Travel on Church business
+4029	Preach to the world
+4030	Meet the other cardinals
+4031	Advise the Pope
+4032	Request an audience
+4033	Take part in a great celebration
+4034	Discuss how the Curia works
+4035	decree
+4036	Issue a Decree
+4037	Make official Church decisions
+4038	address
+4039	Address the Public
+4040	Give speeches to the world
+4041	cardinals
+4042	Choose new cardinals
+4043	Canonize a Saint
+4044	Declare someone a saint
+4045	trip
+4046	Visit countries and meet followers
+4047	leaders
+4048	Meet World Leaders
+4049	Have diplomatic meetings
+4050	manage
+4051	Manage the Vatican
+4052	Oversee Vatican City and finances
+4053	scandals
+4054	Deal with internal Church issues
+4055	Step down from the papacy
+4056	blessing
+4057	Deliver a Papal Blessing
+4058	Bless the city and the world
+4059	bishops
+4060	Fill vacant dioceses
+4061	audience
+4062	Hold a Papal Audience
+4063	Meet pilgrims
+4064	Publish an Encyclical
+4065	Teach the whole Church
+4066	Discuss Church Reform
+4067	Change how the Church works
+4068	officials
+4069	Meet Church Officials
+4070	Run the Curia
+4071	Bring comfort to a hospital
+4072	missions
+4073	Support Charitable Missions
+4074	Fund the Church's charities
+4075	crisis
+4076	Address a Crisis
+4077	Respond to world events
+4078	Hold a Religious Ceremony
+4079	Celebrate a great feast
+4080	diplomats
+4081	Welcome ambassadors
+4082	pray
+4083	A quiet life of prayer
+4084	write
+4085	Work on your memoirs
+4086	visitors
+4087	Welcome old friends
+4088	Papal Career Expansion is turned off (Settings → Mod Workshop). Your career is saved and will continue when you turn it back on.
+4089	The papacy is vacant. The conclave is in session.
+4090	info
+4091	The Holy See
+4092	{1} · Age {2} · Pope since {3}
+4093	The papacy is vacant
+4094	path
+4095	See the path to becoming Pope
+4096	{1} cardinal electors
+4097	You are taking time away from ministry this year
+4098	Submit your resignation (75+)
+4099	Leave the Seminary
+4100	Leave the Priesthood
+4101	Give up your studies
+4102	Return to lay life
+4103	None (your needs are provided for)
+4104	{1} of about 6
+4105	No (over 80)
+4106	The Holy See is vacant. The cardinals are preparing to elect a new Pope.
+4107	Leave the seminary and give up on becoming a priest?
+4108	Leave the priesthood and return to lay life? This ends your career in the Church.
+4109	You spent long nights with Aquinas and Augustine. Your understanding of theology deepened.
+4110	You studied theology again, but you are running out of steam.
+4111	I studied theology.
+4112	Council of Trent
+4113	Second Vatican Council
+4114	You studied the history of the Church, from the early martyrs to the {1}.
+4115	I studied Church history.
+4116	disc
+4117	I attended religious services.
+4118	You spent the weekend helping at {1} Parish.
+4119	thinks highly of you and
+4120	{1} {2} encouraged you to keep growing in prayer and humility.
+4121	I met with my spiritual director, {1}.
+4122	Your practice homily held the room. Your instructors were impressed.
+4123	You practiced preaching. You still stumble over your words, but you are improving.
+4124	I practiced public speaking.
+4125	Augustine's Confessions
+4126	You translated a passage of the {1}. Ecclesiastical Latin is starting to make sense.
+4127	I studied Latin.
+4128	You served meals at a {1} with the other seminarians.
+4129	I did charitable work.
+4130	Your homily moved the congregation. Several people thanked you afterwards.
+4131	Your homily was forgettable. Someone in the front row fell asleep.
+4132	I preached a homily.
+4133	You baptized a baby girl. Her family cried with joy.
+4134	I conducted a baptism.
+4135	You organized a clothing drive for families in need.
+4136	You prepared for ordination with your bishop's reading list.
+4137	You must be at least 25 years old to be ordained a priest. You are {1}.
+4138	Transitional deacons serve at least a year before priestly ordination.
+4139	The church was packed.
+4140	Only the regulars came, but they were grateful.
+4141	A choir from another parish sang.
+4142	You celebrated Mass at {1}. {2}
+4143	I celebrated Mass.
+4144	Your sermon was powerful. People were still talking about it after Mass.
+4145	Your sermon fell flat. People checked their watches.
+4146	Your sermon was solid, if not memorable.
+4147	I delivered a sermon.
+4148	You heard confessions for {1} hours. What was said stays between the penitents and God.
+4149	I heard confessions.
+4150	You baptized {1} babies this weekend.
+4151	I conducted baptisms.
+4152	a young couple
+4153	two high school sweethearts
+4154	an elderly widow and widower
+4155	You married {1} in front of {2} guests.
+4156	I officiated a wedding.
+4157	a beloved parishioner
+4158	a local war veteran
+4159	a young man who died far too soon
+4160	You conducted the funeral of {1}.
+4161	I conducted a funeral.
+4162	Visiting the Sick
+4163	You brought communion to patients at the local hospital.
+4164	I visited the sick.
+4165	Your parish {1} raised {2} for families in need.
+4166	Your charity event was poorly attended and barely covered its costs.
+4167	I organized a charity event.
+4168	a painful divorce
+4169	the loss of a child
+4170	a crisis of faith
+4171	You helped a parishioner through {1}.
+4172	Your advice to a struggling parishioner backfired, and they stopped coming to Mass.
+4173	I counseled parishioners.
+4174	You already asked for a transfer this year.
+4175	Your bishop
+4176	{1} wants you to stay where you are.
+4177	I was transferred from {1} to {2}.
+4178	You have been transferred to {1}.
+4179	Meeting the Bishop
+4180	praised your work and said he is keeping an eye on you
+4181	listened to your concerns about the parish
+4182	You attended the yearly gathering of the diocese's priests and made some useful friends.
+4183	I attended a diocesan gathering.
+4184	You visited {1} parishes across your diocese.
+4185	I visited the parishes of my diocese.
+4186	{1} Parish in {2} needs a new pastor. Who will you appoint?
+4187	I appointed {1} as a parish priest.
+4188	Poor choice
+4189	{1} is thriving in his new parish.
+4190	{1} has struggled, and parishioners are complaining.
+4191	You listened to your priests' worries about overwork and shrinking congregations.
+4192	I met with my clergy.
+4193	You found savings in the diocese budget without cutting any charitable work.
+4194	The numbers did not add up. The diocese is spending more than it takes in.
+4195	I reviewed the diocese finances.
+4196	a church closure
+4197	a parish school
+4198	You settled a bitter dispute over {1}.
+4199	Your ruling in a local dispute angered both sides.
+4200	I addressed a local dispute.
+4201	Corpus Christi procession
+4202	Marian pilgrimage
+4203	diocesan youth day
+4204	Easter vigil
+4205	You led a {1} attended by thousands.
+4206	I organized a religious event.
+4207	You recommended Father {1} to Rome as a future bishop.
+4208	You attended the national bishops' conference and spoke about {1}.
+4209	I attended the bishops' conference.
+4210	You presided over the archdiocese's {1}.
+4211	I led my archdiocese.
+4212	You traveled to {1} for a gathering of Church leaders.
+4213	I attended an international gathering.
+4214	You shared your experience with a Vatican dicastery.
+4215	I advised Vatican officials.
+4216	You had dinner with {1} of {2}.
+4217	a national day of mourning
+4218	the consecration of a cathedral
+4219	a state funeral
+4220	a centennial celebration
+4221	You represented the Church at {1}.
+4222	I represented the Church at a ceremony.
+4223	Dicastery for Bishops
+4224	Council of Cardinals
+4225	Dicastery for Evangelization
+4226	Secretariat for the Economy
+4227	You attended a meeting of the {1}.
+4228	I attended a Vatican meeting.
+4229	You found a lot of common ground.
+4230	You did not agree on much.
+4231	You debated {1} with {2}. {3}
+4232	I took part in Church discussions.
+4233	You visited the Church in {1}.
+4234	Your sermon was broadcast around the world and widely praised.
+4235	Your sermon was translated into a dozen languages, but it did not make much of an impression.
+4236	I delivered an international sermon.
+4237	There is no Pope to advise right now.
+4238	{1} listened carefully to your advice on {2}.
+4239	Easter Mass in St. Peter's Square
+4240	the canonization of two new saints
+4241	Christmas Mass at the Vatican
+4242	You concelebrated {1}.
+4243	I took part in a major ceremony.
+4244	You argued for a simpler, more transparent Curia.
+4245	I discussed Church administration.
+4246	You spent the day in quiet prayer in the Vatican Gardens.
+4247	You worked on a book about your years as Pope.
+4248	I worked on my memoirs.
+4249	An old friend
+4250	{1} came to visit you.
+4251	I received visitors.
+4252	Professor of Theology
+4253	Secretary of State
+4254	Study and prepare for priesthood
+4255	One step from ordination
+4256	Serve your community
+4257	Lead a diocese
+4258	Oversee multiple dioceses
+4259	Member of the College of Cardinals
+4260	Leader of the Catholic Church
+4261	Skipped (optional)
+4262	summons
+4263	Have a conversation
+4264	I had a long conversation with {1}.
+4265	You and {1} talked about {2}.
+4266	Discuss the future of the Church
+4267	I discussed the future of the Church with {1}.
+4268	Common ground
+4269	Different views
+4270	{1} found a lot to agree with in your ideas.
+4271	{1} politely made it clear he sees things differently.
+4272	Left the Church's ministry as {1} ({2})
+4273	I left the seminary.
+4274	I left the priesthood after serving as {1}.
+4275	Left the Seminary
+4276	You left the seminary and returned to ordinary life.
+4277	You were released from your clerical duties and returned to lay life.
+4278	Submit your resignation to the Pope and retire from active office?
+4279	{1} Emeritus of {2}
+4280	Retired from active office ({1})
+4281	I retired from active office.
+4282	{1} accepted your resignation. You are now {2}.
+4283	After years of religious study and spiritual preparation, you have completed the required seminary training and are ready to advance toward ordination.
+4284	Continue toward ordination
+4285	I completed my seminary training at {1}.
+4286	You finished seminary, but transitional deacons must be at least 23. You'll be ordained a deacon at 23.
+4287	Request additional training
+4288	I asked for another year of seminary training.
+4289	The rector agreed to give you another year of formation.
+4290	Leave religious service
+4291	theology
+4292	I graduated from {1} with a B.A. in Philosophy.
+4293	I completed pre-theology at {1}.
+4294	College Seminary Graduation
+4295	After four years of philosophy, prayer and community life, you received your B.A. in Philosophy from {1}.
+4296	This fall you move to {1} to begin four years of theology.
+4297	You finished two years of philosophy and spiritual formation at {1}.
+4298	Now the real study begins: four years of theology at {1}.
+4299	I was ordained a transitional deacon for the Diocese of {1}.
+4300	{1} ordained you a transitional deacon. Ordination to the priesthood is the next step.
+4301	Ordained a Deacon
+4302	In the seminary chapel, {1} laid his hands on you and ordained you a transitional deacon. Your family watched from the front pew.
+4303	One more step, and you will be a priest.
+4304	You have completed your studies and are ready to be ordained a priest!
+4305	{1} asks if you are prepared to dedicate your life to God and the Church.
+4306	Yes, I am ready
+4307	I was ordained a Catholic priest by {1}.
+4308	You are now Father {1}, a Catholic priest.
+4309	The day after your ordination you celebrated your first Mass at {1} Parish in the Diocese of {2}. The church was full, and your family could not stop smiling.
+4310	I need more time
+4311	I asked for more time before my ordination.
+4312	{1} agreed to wait. You can request ordination again when you are ready.
+4313	A Letter from Rome
+4314	the Holy See
+4315	the Holy Father, {1},
+4316	You have received an official letter informing you that {1} has appointed you Bishop of {2}. Your years of service have attracted the attention of Church leadership.
+4317	Accept the appointment
+4318	I was ordained Bishop of {1}.
+4319	You were ordained a bishop and installed as Bishop of {1}. You now lead the diocese.
+4320	Installed as Bishop
+4321	In a packed cathedral you were ordained a bishop and given the mitre, the crozier and the ring.
+4322	The people of {1} applauded as you walked to the bishop's chair for the first time.
+4323	Request time for reflection
+4324	I asked for time to reflect before accepting appointment as a bishop.
+4325	Time to Reflect
+4326	The nuncio agreed to give you time. The offer may not stay open forever.
+4327	Decline the appointment
+4328	I declined appointment as a bishop.
+4329	You declined the appointment and remain a parish priest.
+4330	The Vatican has announced that you have been selected to lead the Archdiocese of {1}, one of the region's most important ecclesiastical jurisdictions.
+4331	Metropolitan of the province, oversees neighboring dioceses
+4332	About {1} million
+4333	I was installed as Archbishop of {1}.
+4334	In St. Peter's Basilica the Pope placed the pallium, the woolen band worn by archbishops, on your shoulders.
+4335	Back home, the Archdiocese of {1} gave you a hero's welcome.
+4336	I declined appointment as an archbishop.
+4337	You chose to remain bishop of your diocese.
+4338	Request more information
+4339	Elevated to Cardinal
+4340	Pope {1} has announced that you will be created a Cardinal of the Roman Catholic Church in recognition of your distinguished years of service.
+4341	Accept with gratitude
+4342	Request a private audience
+4343	I had a private audience with {1} before my elevation.
+4344	{1} spoke with you warmly about what the red hat means: a willingness to serve "even to the shedding of blood".
+4345	I declined to be made a cardinal.
+4346	You asked the Pope to give the red hat to someone else. You remain in your current office.
+4347	I was created a cardinal by {1}.
+4348	The Pope has appointed you as a Cardinal!
+4349	You are now a member of the College of Cardinals and will have a say in the next papal conclave.
+4350	Arrival in Rome
+4351	You arrived in Vatican City for the consistory. In St. Peter's Basilica, {1} placed the red biretta on your head and gave you your cardinal's ring.
+4352	You are now a member of the College of Cardinals.
+4353	dismissed
+4354	I was dismissed from {1}.
+4355	studies
+4356	discipline
+4357	After repeated warnings about your {1}, the rector of {2} has dismissed you from the seminary.
+4358	I received a formal warning from the rector of {1}.
+4359	academic progress is too slow
+4360	discipline is not acceptable
+4361	This is your final warning.
+4362	The rector warned you that your {1}. {2}
+4363	I was named pastor of {1} Parish.
+4364	{1} has named you pastor of {2} Parish. The parish is now yours to lead.
+4365	{1} was named a bishop instead of me.
+4366	{1}, a priest from another parish, was appointed Bishop of {2}. Your time may still come.
+4367	unity
+4368	approval
+4369	{1} of {2} died at {3}.
+4370	deceased
+4371	vacant
+4372	Pope {1} died at the age of {2}.
+4373	Pope {1} resigned from the papacy.
+4374	After {1} ballot{2}, Cardinal {3} {4} of {5} was elected Pope and took the name {6}.
+4375	A New Pope
+4376	{1}After {2} rounds of voting, Cardinal {3} {4} of {5} has received the necessary majority and accepted his election as Pope {6}.
+4377	The Pope Has Died
+4378	The Pope Has Resigned
+4379	Pope {1} has passed away at the age of {2}, bringing an end to his {3}-year pontificate.
+4380	Pope {1} has stepped down from the papacy at the age of {2}, after {3} years as Pope.
+4381	{1}{2} Cardinals from around the world gathered in Vatican City to elect his successor.
+4382	Because you are over 80, you could not vote in the conclave.
+4383	Pope {1} has announced his resignation at the age of {2}, after {3} years as Pope.
+4384	{1}{2} Cardinals from around the world are preparing to gather in Vatican City to elect his successor.
+4385	Participate in the Conclave
+4386	I chose not to take part in the conclave.
+4387	Summoned to the Vatican
+4388	You have received an official summons to Vatican City following the vacancy of the Holy See. As a cardinal elector, you are expected to participate in the upcoming papal conclave inside the Sistine Chapel.
+4389	Travel to Vatican City
+4390	I traveled to Vatican City for the conclave.
+4391	Review the other cardinals
+4392	Request medical assistance
+4393	Vatican doctors treated me before the conclave.
+4394	The Vatican's doctors treated you. You are well enough to take part.
+4395	enter
+4396	In the days before the conclave, the cardinals meet every morning. {1} of {2} asks what you think the Church needs most right now.
+4397	Discuss Church priorities
+4398	I discussed the Church's priorities with the other cardinals.
+4399	You and {1} talked late into the evening about {2}.
+4400	Listen to the other cardinals

@@ -1,0 +1,400 @@
+45201	You handed over {1}.
+45202	I paid the {1} {2} I skimmed.
+45203	Claim it was a mistake
+45204	{1} let it go. This time.
+45205	I convinced {1} the missing money was a mistake.
+45206	The Family roughed you up to make a point.
+45207	The family roughed me up over missing money.
+45208	being whacked by the {1} for skimming
+45209	The Family taught you a painful lesson about respect.
+45210	The {1} beat me for skimming.
+45211	A Quiet Conversation
+45212	{1} believes someone in the crew has been talking to the cops, and asks if you know anything.
+45213	Good instincts
+45214	You were right about {1}. The Family took care of {2}.
+45215	I named {1} as the rat. I was right.
+45216	Wrong guy
+45217	{1} checked out clean, and now {2} hates you.
+45218	I wrongly named {1} as a rat.
+45219	Say I know nothing
+45220	You told {1} you don't know anything.
+45221	I told {1} I don't know anything about a rat.
+45222	{1} found out you tipped off {2}.
+45223	I got caught warning {1}.
+45224	You quietly warned {1}.
+45225	I warned {1} that the family suspects a rat.
+45226	dinner at a family restaurant
+45227	a cigar lounge
+45228	a boxing match
+45229	a poker game
+45230	{1} invited you to {2}.
+45231	You had a great time with {1}.
+45232	I went out with {1} from the {2}.
+45233	I turned down an invitation from {1}.
+45234	{1} disrespected you in front of the whole crew.
+45235	You let it slide.
+45236	I let it slide when {1} disrespected me.
+45237	{1} backed down.
+45238	I confronted {1} and {2} backed down.
+45239	{1} is opening a {2} to launder money and wants your input on a name.
+45240	What should it be called?
+45241	The Family opened {1} {2}.
+45242	I helped name the {1}'s new front business, {2} {3}.
+45243	Heavy Is the Head
+45244	{1} confides in you that {2} has been feeling guilty about the life lately.
+45245	Tell them it comes with the job
+45246	{1} appreciated your honesty.
+45247	Suggest they go to confession
+45248	{1} said {2}'d think about it.
+45249	I suggested {1} go to confession.
+45250	Suggest they retire
+45251	{1} thinks you're angling for {2} job.
+45252	I suggested {1} retire. {2} didn't take it well.
+45253	{1} laughed it off.
+45254	I suggested {1} retire.
+45255	the social club
+45256	a back-room table at the restaurant
+45257	a parking garage
+45258	{1} has summoned you to a meeting at {2}.
+45259	Report to the Family
+45260	The Family had some concerns about your loyalty. They made their point with their fists.
+45261	I was disciplined by the {1}.
+45262	{1} just wanted to make sure you're keeping busy.
+45263	Ignore the summons
+45264	You ignored {1}'s summons. That won't be forgotten.
+45265	I ignored a summons from {1}.
+45266	was killed by a rival family
+45267	arrested
+45268	An FBI raid took down {1} members of the {2}. Someone has been talking.
+45269	{1} is now the {2} of the {3}.
+45270	The {1} cut me loose.
+45271	The {1} has no more use for you and cut you loose.
+45272	the player's {1}
+45273	the player's parent
+45274	the player's
+45275	the player's friend
+45276	close
+45277	okay, not especially close
+45278	strained
+45279	terrible
+45280	At age {1}: {2}
+45281	This year: {1}
+45282	At age {1}, "{2}"{3}: {4} The player chose: "{5}".
+45283	, {1} {2}% over the last year
+45284	You are married to the player and share a joint bank account, so you can see their balance any time.
+45285	You locked the player's bank account, so you can see exactly what is in it.
+45286	The player is a minor, so their bank account is linked to yours and you can see the balance.
+45287	Bank balance right now: {1}.
+45288	Investments worth {1} in total. Overall profit from investing: {2}. From crypto: {3}. From stocks and funds: {4}.
+45289	, and it has collapsed
+45290	- {1} {2}{3}{4}: worth {5} now, they paid {6} ({7}){8}.
+45291	They have no investments at all: no stocks and no crypto.
+45292	bloodshot red eyes
+45293	heavy, dark
+45294	bags under their eyes
+45295	hollow, sunken cheeks
+45296	sores on their face
+45297	Drug use has visibly changed how they look: {1}. Anyone who sees them can tell something is wrong.
+45298	@{1} on {2} ({3} followers)
+45299	"{1}" tattooed on their forehead
+45300	a "{1}" tattoo on their left cheek
+45301	a "{1}" tattoo on their right cheek
+45302	s under both eyes
+45303	under one eye
+45304	stunning
+45305	Their looks: {1}.
+45306	They have face tattoos: {1}.
+45307	They have a big "{1}" face tattoo.
+45308	They have a beard.
+45309	Their hair is dyed an unusual color.
+45310	sickly
+45311	okay
+45312	unhappy
+45313	miserable
+45314	brilliant
+45315	average
+45316	not very bright
+45317	struggles a lot
+45318	Health: {1}. Mood lately: {2}. Smarts: {3}.
+45319	broke
+45320	comfortable
+45321	Money: {1} (net worth about {2}).
+45322	They are in {1} right now for {2}.
+45323	({1} year{2} there)
+45324	(they just started)
+45325	They work as {1} {2}{3}{4}.
+45326	They go to {1}.
+45327	They are unemployed.
+45328	They have a criminal record (convicted of {1} at age {2}).
+45329	They have had trouble with the police.
+45330	unknown
+45331	Where they live: {1}.
+45332	They have about {1} invested
+45333	and have made
+45334	and have lost
+45335	{1} about {2} from investing overall
+45336	of profit from crypto
+45337	and lost about
+45338	look
+45339	Word about this has spread around the family.
+45340	HOW THEY LOOK NOW: {1} React to this the way your character would: a parent is scared, heartbroken or furious and may beg them to get help, a sibling might be blunt or worried, a partner may feel lied to, a close friend may stage an intervention or slowly pull away. It changes how warm you are with them.
+45341	They are addicted to {1}.
+45342	and took the money in it
+45343	The player's {1} locked them out of their bank account because of their drug use{2}.
+45344	They are famous (fame {1}/100).
+45345	Their social media: {1}.
+45346	They have a degree in {1}.
+45347	They are {1}.
+45348	THIS IS YOU. Your relationship with the player is {1}.
+45349	the player's relationship with them is {1}.
+45350	Ex: {1} {2} (broke up at age {3}).
+45351	Closest friends: {1}.
+45352	YOUR OWN HISTORY WITH THE PLAYER (from the player's life story, written by the player as "I"; "{1}" is you): {2}
+45353	, the player wrote
+45354	, you wrote
+45355	You have NOT seen any emails the player sent to anyone else. Only this thread and your own earlier emails with them are yours, plus anything listed under THINGS YOU HEARD SECONDHAND.
+45356	THINGS YOU HEARD SECONDHAND (other people told you what the player emailed them. You only know this because they told you. React the way your character would: shocked, proud, worried, mad, amused or gossipy):
+45357	recently
+45358	when the player was {1}
+45359	{1} told you that {2} the player emailed {3} saying: "{4}"{5}
+45360	[you already brought this up with the player before]
+45361	[NEW: you haven't said anything to the player about this yet. Bring it up in this email.]
+45362	[already talked about]
+45363	[NEW: you haven't mentioned this to the player yet. React to it in this email.]
+45364	BIG NEWS THAT GOT AROUND (you definitely heard about this): {1}
+45365	Pets they have now: {1}.
+45366	They have no pets right now.
+45367	at age {1}
+45368	Pets they used to have: {1}.
+45369	Any pets that died are mentioned in their life story.
+45370	TIMES THE PLAYER MET OR SPENT TIME WITH YOUR FAMILY (you were there or your family told you how it went. These descriptions were written to the player: "you" means the player, and "{1}'s" or "her/his" family, mom, dad or grandma means YOUR family, mom, dad or grandma): {2}
+45371	The player has never met your family. If it comes up, you know they haven't met them yet.
+45372	As family you know all of this.
+45373	As a friend you know most of the recent years and the big things from before.
+45374	THE PLAYER'S WHOLE LIFE STORY, YEAR BY YEAR (their own diary, written as "I". {1} Read it carefully so you understand their life: jobs they got or quit, pets they got or lost, moves, relationships, fights, crimes, money. The newest year is last. Use it naturally, don't recite it): {2}
+45375	The player is famous (fame {1}/100). You may know them from that.
+45376	Their public social media: {1}.
+45377	You are a stranger. You only know what is public or what they tell you.
+45378	They are broke.
+45379	They get by.
+45380	They are well off.
+45381	They are rich.
+45382	they are homeless
+45383	they are broke
+45384	their health is very bad
+45385	they seem really down
+45386	they are in prison
+45387	they have no job
+45388	The player seems to be going through a hard time: {1}.
+45389	The player is rich and doesn't really need money.
+45390	married to {1}
+45391	single
+45392	You are married.
+45393	Your sexuality: {1}. You are {2}, age {3}. The player is {4}, age {5}, and is currently {6}. {7}
+45394	Dating the player is NOT possible for you (wrong sexuality match or an age gap that isn't allowed), so you must say no.
+45395	gorgeous
+45396	not very smart
+45397	struggles to understand things
+45398	You are {1}.
+45399	excellent
+45400	Your health: {1}.
+45401	You are emotionally unpredictable and dramatic.
+45402	Your money: {1} (about {2}).
+45403	Your job: {1}.
+45404	Where you live: {1}.
+45405	Your education: {1}.
+45406	You are very religious.
+45407	Marital status: {1}.
+45408	You are a celebrity.
+45409	buyer
+45410	stranger
+45411	They are in prison right now.
+45412	They work as {1} {2}.
+45413	The player's {1}, {2},
+45414	{1} locked the player out of their bank account at age {2} because of their drug addiction.
+45415	{1} took the {2} that was in it.
+45416	The {1} in it is frozen.
+45417	It unlocks automatically when they turn 18 (they're {1} now).
+45418	You are still upset because the player was rude to you recently.
+45419	someone who wants to buy a username from the player
+45420	the person who sent the first email in this thread
+45421	{1} ({2}) wallet address: {3}
+45422	You paid, the player sent you the login, you logged in to @{1} and it worked. The account is yours now. The deal is done and you're happy.
+45423	You paid and the player transferred @{1} to you. The deal is done.
+45424	They just sent login details but when you tried them it said wrong username or password. Tell them it didn't work and ask what's wrong.
+45425	They have NOT sent a working login yet.
+45426	You ALREADY SENT {1} in {2} to the player's wallet. You're waiting for them to email you the login to @{3} (username and password). {4}
+45427	the player was talking about committing {1} over email
+45428	I emailed {1} about {2}.
+45429	{1} sent my email to the police.
+45430	{1} sent your email to the police. They're treating it as evidence of {2}.
+45431	My {1}, {2}, sent me {3} after I asked by email.
+45432	Money received
+45433	{1} sent you {2}. It's in your bank account.
+45434	{1} talked {2} into it, and
+45435	{1} unlocked your bank account.{2}
+45436	I asked {1} out by email and {2} said yes. We're dating now.
+45437	It's official
+45438	{1} said yes! You two are dating now. {2}'s in your Relationships now.{3}
+45439	I asked {1} out by email, but {2} turned me down.
+45440	it really upset them
+45441	it made them really happy
+45442	{1} gave up on buying my username @{2}.
+45443	🪙 You received {1} {2}
+45444	{1} sent {2} {3} ({4}) to your wallet {5}... It's in your crypto (Assets → Investments).
+45445	no-reply@{1}wallet.com
+45446	{1} sent me {2} in {3} for my {4} username @{5}.
+45447	Payment received
+45448	{1} sent {2} {3} ({4}) to your wallet. It's in your crypto now.
+45449	They're waiting for the login to @{1}. Reply with it as username:password. If you go quiet, they'll start to worry.
+45450	blackmail
+45451	robbery
+45452	bribery
+45453	solicitation of murder
+45454	New email: {1}
+45455	I sent you {1} in {2} and you never sent @{3}. I filed a police report with the transaction and your wallet address. Good luck.
+45456	{1} reported me to the police after I took {2} in {3} and never sent the username.
+45457	Police froze and seized {1} of your {2}.
+45458	{1} gave the police the transaction and your wallet address. You took {2} in {3} and never sent @{4}.{5}
+45459	wow. you really just took {1} and ghosted. scammer
+45460	I can't believe I trusted you. enjoy the money I guess
+45461	blocked. you're a scammer and everyone in the trading groups will know
+45462	I kept the {1} in {2} that {3} sent me and never gave them @{4}.
+45463	Sent {1}. Send the login over.
+45464	I convinced {1} to pay {2} for my banned {3} account @{4}.
+45465	{1} believed you and sent {2}. You gave them the login for your banned {3} account @{4}.
+45466	Let's hope they don't report you.
+45467	You need to be at least 10 to email people.
+45468	I emailed my {1} seed phrase to {2}.
+45469	{1} took control of my {2} wallet with the seed phrase I sent.
+45470	{1} used the {2} seed phrase I emailed them to empty my wallet.
+45471	Soon after you emailed your seed phrase to {1}, every {2} in your {3} wallet was sent to an address you don't own:
+45472	Crypto transfers can't be reversed.
+45473	I gave {1} the login to my {2} account @{3} after they paid me {4} in {5}.
+45474	{1} logged in to @{2}. The {3} account is theirs now, and the {4} in {5} is yours to keep.
+45475	I logged in and @{1} is BANNED. You took {2} in {3} for a dead account. I've reported you to the police with the transaction and your wallet address.
+45476	{1} reported me to the police for selling them a banned {2} account for {3} in {4}.
+45477	{1} logged in, saw @{2} was banned, and went to the police with the transaction and your wallet address.{3}
+45478	{1} found out the {2} account I sold them was banned.
+45479	making terroristic threats
+45480	the player threatened them and they reported it to the police
+45481	I sent {1} a threatening email.
+45482	{1} forwarded your email to the police.
+45483	I insulted {1} in an email.
+45484	the player was insulting and rude to them
+45485	You already tried this year. Support is ignoring you until next year.
+45486	You sold @{1} on {2} to {3}{4}. They changed the login, so it's unavailable to you now.
+45487	You could tell {1} support it was hacked and try to get it back.{2}
+45488	Sold to
+45489	Sold at age
+45490	Tell {1} it was hacked
+45491	I tried to get my old {1} account @{2} back from support, but they didn't believe me.
+45492	{1} support couldn't verify the account was yours. @{2} stays with {3}.
+45493	{1} support gave me back @{2} after I said it was hacked, even though I sold it to {3}.
+45494	{1} support believed you and gave @{2} back. {3} just lost the account they paid for.
+45495	I paid you {1}{2} for @{3} and you pulled it back through support. I've reported you to the police.
+45496	{1} reported me to the police for taking back the {2} account I sold them.
+45497	Police seized {1} of your {2}.
+45498	{1} went to the police after you pulled back @{2}.{3}
+45499	you pulled the account back after I paid you. unbelievable
+45500	the account got "recovered" the day after I bought it. I know it was you
+45501	scammer. I paid {1} for @{2} and you took it back
+45502	you sold me a banned account. you know exactly what you did. scammer
+45503	still waiting on a refund for @{1}. it was banned the whole time and you lied to me
+45504	the account never came back. i want my money back
+45505	enjoy the money i guess. hope it was worth it
+45506	{1} reported me to the police for selling them a banned {2} account.
+45507	I filed a police report about the {1} I sent you for @{2}. You knew it was banned. Good luck.
+45508	{1} reported you to the police for selling them a banned {2} account (@{3}) for {4}.
+45509	The police finally acted on the email I sent {1} about {2}.
+45510	Police showed up about the email you sent {1} at age {2}. It's being used as evidence of {3}.
+45511	types in all lowercase with barely any punctuation
+45512	uses lots of abbreviations like u, ur, rn, pls, tho, idk
+45513	misspells words a lot
+45514	uses CAPS when excited
+45515	puts lol or lmao in most sentences
+45516	writes really short one-line emails
+45517	sends "??" or "hello??" if they feel ignored
+45518	calls people bro or dude
+45519	mentions their mom, their allowance or saving up
+45520	uses emoji a lot
+45521	is way too excited and uses lots of !!!
+45522	gets distracted and goes off topic
+45523	short and blunt, skips greetings
+45524	writes proper full sentences
+45525	a bit stiff and formal
+45526	rambles a little about why they want it
+45527	uses "..." between thoughts
+45528	signs off with just their first initial
+45529	friendly and chatty
+45530	all business and wants it done fast
+45531	types in lowercase but is otherwise normal
+45532	makes small typos because they type on their phone
+45533	impatient
+45534	very suspicious of scams
+45535	chill and easygoing
+45536	a stubborn haggler who hates paying full price
+45537	desperate for this exact name
+45538	a little rude
+45539	nervous and overly polite
+45540	braggy about their other usernames
+45541	sarcastic
+45542	dramatic
+45543	awkward
+45544	hi!! i really really want ur {n} name @{h}. i can pay {amt} its all my savings lol
+45545	bro sell me @{h} pls. {amt}?
+45546	Hello, I would like to buy your username @{h}. I can pay {amt}. Thank you very much.
+45547	heyyy is ur {n} account @{h} for sale. i have {amt} rn
+45548	i NEED @{h} its literally my name lol. {amt}??
+45549	hi im {first}!! i saw ur name @{h} on {n} and its so cool. would u sell it for {amt}?
+45550	is @{h} taken by u or is it inactive? ill pay {amt} for it
+45551	is @{h} for sale
+45552	hey, any chance you'd sell @{h}? I could do {amt}.
+45553	Is @{h} on {n} for sale? {amt}, can pay today.
+45554	@{h} - would you take {amt} for it?
+45555	Hi there. I've been looking for a name like @{h} for a while. Would {amt} work for you?
+45556	You are a kid or teenager, not a professional, and you write like one.
+45557	You are {1} years old. You are {2}. How you write emails: {3}.{4}
+45558	writes full sentences and signs off with Mom or Dad
+45559	types in ALL CAPS sometimes by accident
+45560	uses way too many exclamation points
+45561	keeps it to one or two lines
+45562	writes long updates about relatives and neighbors
+45563	puts "..." between every thought
+45564	is bad with technology and mentions it
+45565	is warm and a little nosy
+45566	is strict and to the point
+45567	You are {1}. How you write emails: {2}.
+45568	(no subject)
+45569	On {1}{2}, {3}{4} wrote:
+45570	{1} sent you {2} in {3}. They're waiting for the login to @{4}.
+45571	Reply with it as
+45572	Sold for {1}{2}.
+45573	No one to email
+45574	You don't have anyone old enough to email right now. People need to be at least 10.
+45575	Who do you want to email from {1}?
+45576	I emailed my {1}, {2}.
+45577	Hey, saw @{h} on {n}. I'll give you {amt} right now. Bet you could use the cash.
+45578	I'll pay {amt} for @{h}. Rent's due soon, right? Easy money.
+45579	{amt} for @{h}. Payment app ready. Don't overthink it.
+45580	Quick money: {amt} for @{h}. You won't get a better offer.
+45581	bro I'll give {amt} for @{h}. its just a name lol
+45582	Selling @{h} for {amt} could cover your bills this month. Just saying.
+45583	I know times are tough. {amt} for @{h}, today only.
+45584	Someone like you doesn't need a name like @{h}. {amt}, final offer.
+45585	I represent a private buyer interested in @{h} on {n}. Opening offer: {amt}. Name your price.
+45586	You're clearly doing well for yourself. Would {amt} move @{h}?
+45587	My client would like @{h} for a new brand. {amt}, plus a signed NDA.
+45588	Hello, family office here. We acquire digital assets. {amt} for @{h}.
+45589	I know money isn't an issue for you, so I'll be direct: {amt} for @{h}.
+45590	Our agency is launching a campaign and needs @{h}. Budget is {amt}.
+45591	Consider this a courtesy offer of {amt} for @{h} before my client goes to {n} directly.
+45592	We'll pay {amt} through escrow for @{h} on {n}. Our lawyers handle everything.
+45593	Hi! Long shot, but would you sell @{h} for {amt}?
+45594	Love the name @{h}. I'd pay {amt} for it.
+45595	Been looking for a name like @{h} for years. {amt}?
+45596	Hey, I'm a small streamer and @{h} would be perfect. {amt} is all I have.
+45597	Would you sell @{h} for {amt}? Serious buyer.
+45598	Hey, is @{h} for sale? I can do {amt}.
+45599	I'll buy your whole account @{h}, followers and all, for {amt}.
+45600	Want to sell @{h} with all {subs} followers? {amt}, I take everything.

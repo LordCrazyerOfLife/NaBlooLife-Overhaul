@@ -1,0 +1,250 @@
+1	Buy a farm, breed and race horses
+2	Train horses for owners and take a share of the prizes
+3	Buy a farm, train racehorses or work as a trainer
+4	assets hook
+5	special hook
+6	year tick
+7	Skyline Coupe
+8	Skyline R34
+9	Impreza WRX
+10	Lancer Evolution
+11	Impreza WRX STI
+12	Skyline R33
+13	JDM Mods
+14	{1} car{2} in your garage
+15	{1} car{2} · tap to {3} the list
+16	A used one in {1}: {2}% condition, so it is cheaper and needs some love.
+17	A clean {1} one straight off the boat. Perfect for sliding.
+18	Buy it · {1}
+19	You need {1} for the {2} {3}.
+20	I bought a {1}{2} {3} at JDM Mods.
+21	The {1} {2} is in your garage.
+22	Slot: {1}. A new part in this slot replaces the old one. +{2} drift rating{3}.
+23	Fit on {1}{2}
+24	This part costs {1}.
+25	I fitted {1} on my {2}.
+26	{1} is on the {2}.
+27	robbery proceeds
+28	SIM swapping
+29	selling stolen art
+30	cartel business
+31	unexplained cash
+32	I put {1} of dirty money from {2} aside. It has to be laundered (Crime, Money Laundering) before I can spend it.
+33	Car Wash
+34	Cash business, lots of soap, very few actual customers.
+35	Coin machines and no receipts. The classic for a reason.
+36	Neighborhood Bar
+37	Nobody can prove how many drinks you actually sold.
+38	Construction Firm
+39	Subcontractors, materials and invoices that never quite match.
+40	Casino Chips
+41	Walk in with cash, walk out with a winning ticket.
+42	Offshore Shell Company
+43	Slow, expensive, and the paper trail ends on an island.
+44	Crypto Mixer
+45	Your Film Studio
+46	Film budgets are enormous and nobody can prove what a shoot really cost.
+47	Your Record Label
+48	Advance payments, royalties and tour cash are impossible to audit line by line.
+49	Your Pro Contract
+50	Signing bonuses and endorsements, all paid in a currency nobody questions.
+51	You cannot launder money right now.
+52	{1} (Not owned · {2})
+53	{1} cut · {2} · {3} audit risk
+54	Buy business for {1} to launder money through it
+55	{1} cut · up to {2} a year · only {3} base risk
+56	Not Owned
+57	Laundering Cut
+58	Yearly Capacity
+59	No limit
+60	You need {1} to purchase this business front.
+61	I purchased {1} for {2} to use as a business front.
+62	Business Acquired
+63	You are now the owner of {1}! You can now use it to launder dirty money.
+64	Dirty cash
+65	Capacity this year
+66	Left this year
+67	Chance of an audit
+68	Nothing to declare
+69	{1} cannot take any more money right now.
+70	I laundered {1} through {2} and banked {3} in clean money.
+71	Clean money
+72	{1} books the money as ordinary income. It comes out the other side looking like a very good year.
+73	BREAKING NEWS: authorities seized {1} from {2} and named me in a money laundering investigation.
+74	Breaking News: Money Seized
+75	Face the music
+76	Investigators tied me to {1} from {2} years ago.
+77	Cold case reopened
+78	Age of the case
+79	Charge they are building
+80	Lawyer's fee
+81	Hire a lawyer
+82	Bribe the detective
+83	Say nothing and wait
+84	No clean money
+85	The lawyer wants to be paid up front.
+86	I paid {1} to a lawyer to deal with a case from {2} years ago.
+87	Your lawyer finds a hole in the file and gets the case thrown out. The money paid for silence, not justice.
+88	Your lawyer tried to explain the money, but the {1} records say otherwise.
+89	You cannot cover that bribe right now.
+90	I paid {1} to a detective to make an old case go away.
+91	The detective takes the envelope, files the case in a drawer and forgets it exists.
+92	The detective took your money, wrote it down, and handed the whole thing to the prosecutor.
+93	You keep your mouth shut. Without a witness, the case runs out of steam.
+94	You refused to answer questions, so they built the case without you.
+95	street crime
+96	guard install
+97	Law Student
+98	Legal Intern
+99	Junior Associate
+100	Associate Attorney
+101	Senior Associate
+102	Senior Partner
+103	Managing Partner
+104	Criminal Law
+105	Derecho Penal
+106	Direito Penal
+107	Defend the accused, or switch sides and prosecute for the DA.
+108	Defiende a los acusados o cambia de lado y acusa para la fiscalía.
+109	Defenda os acusados ou mude de lado e acuse pelo promotor.
+110	The State v. Marcus Reed
+111	Marcus Reed
+112	Accused of armed robbery at a convenience store. He says the eyewitness picked him out of a lineup after the police showed her his photo.
+113	The State v. Elena Ortiz
+114	Elena Ortiz
+115	Charged with assault after a bar fight. Three witnesses agree she threw the first punch, but the security footage has a twelve-second gap.
+116	The State v. Devon Price
+117	Devon Price
+118	A first-time defendant caught with a stolen car. The stop that found the car may not have had probable cause.
+119	Family Law
+120	Derecho Familiar
+121	Direito de Família
+122	Custody, divorce and the cases where nobody really wins.
+123	Custodia, divorcio y los casos donde nadie gana de verdad.
+124	Custódia, divórcio e os casos em que ninguém realmente ganha.
+125	Custody of the Harper children
+126	Nina Harper
+127	A mother fighting for full custody after her ex moved the children across state lines without telling her.
+128	The Alvarez divorce
+129	Luis Alvarez
+130	A messy divorce with a hidden business, a prenup signed on a napkin and a house neither side wants to give up.
+131	Guardianship of Theo Marsh
+132	Ruth Marsh
+133	An elderly grandmother wants guardianship of her grandson while his parents are in rehab.
+134	Corporate Law
+135	Derecho Corporativo
+136	Direito Corporativo
+137	Mergers, boards and people in suits who pay by the hour.
+138	Halcyon Systems v. Brightline
+139	Halcyon Systems
+140	A tech company suing its former partner over source code that walked out the door with two engineers.
+141	The Meridian merger
+142	Meridian Group
+143	A last-minute merger threatened by a shareholder who says the board hid a toxic asset.
+144	Ridgeway whistleblower
+145	Dana Cole
+146	A junior accountant says her employer cooked the books. The company says she stole the files.
+147	Civil Law
+148	Derecho Civil
+149	Direito Civil
+150	Injuries, contracts and every dispute that ends in a number.
+151	Lesiones, contratos y toda disputa que termina en un número.
+152	The Riverside collapse
+153	Owen Park
+154	A construction worker injured when a scaffold failed. The contractor blames the supplier; the supplier blames the site.
+155	Hale v. Northstar Insurance
+156	Maya Hale
+157	An insurer denied a cancer claim over a one-word error on the form. Her treatment stopped for three weeks.
+158	The Bellweather contract
+159	Sam Bellweather
+160	A contractor finished the job six months late and now wants to keep the full payment.
+161	Constitutional Law
+162	Derecho Constitucional
+163	Direito Constitucional
+164	Civil rights, free speech and cases that end up in the headlines.
+165	The Harbor protest
+166	Amara Okafor
+167	A city banned a protest outside a courthouse. The organizers say the permit rules were applied only to them.
+168	Student Press v. Redwood High
+169	The Redwood Voice
+170	A school pulled a student newspaper story about a cafeteria contract. The editors say it was censorship.
+171	The Lantern app
+172	Noah Kim
+173	A messaging app is fighting a demand to hand over every user's private messages.
+174	Immigration Law
+175	Derecho Migratorio
+176	Direito Migratório
+177	Visas, asylum and families split across borders.
+178	Visas, asilo y familias separadas por fronteras.
+179	Vistos, asilo e famílias separadas por fronteiras.
+180	The Asante asylum appeal
+181	Kofi Asante
+182	An asylum seeker whose hearing was conducted without an interpreter he could understand.
+183	Marisol's visa
+184	Marisol Vega
+185	A mother separated from her children by a visa error that should have been fixed years ago.
+186	The detention review
+187	Yusuf Rahman
+188	A lawful resident held in detention for eight months without a hearing.
+189	a convenience store on Route 9
+190	uma loja na Rota 9
+191	a bar on the east side
+192	un bar del lado este
+193	um bar na zona leste
+194	a parking lot behind the mall
+195	un estacionamiento detrás del centro comercial
+196	um estacionamento atrás do shopping
+197	a warehouse near the docks
+198	un almacén cerca del muelle
+199	a house in Northgate
+200	una casa en Northgate
+201	uma casa em Northgate
+202	the county fairgrounds
+203	el recinto ferial del condado
+204	a construction site downtown
+205	uma obra no centro
+206	an office tower on Fifth
+207	uma torre de escritórios na Quinta
+208	{client} is facing {charge} over what happened at {place}. {opponent} calls the file airtight.
+209	{client} is facing {charge} over what happened at {place}. The only witness has changed their story twice.
+210	{client} is facing {charge} over what happened at {place}. {opponent} wants it resolved before the evidence is tested.
+211	{client} is facing {charge} over what happened at {place}. The other side has been building this file for a year.
+212	The State v. {client}
+213	El Estado contra {client}
+214	O Estado contra {client}
+215	robo a mano armada
+216	aggravated assault
+217	agresión agravada
+218	possession of a stolen vehicle
+219	posesión de un vehículo robado
+220	posse de veículo roubado
+221	drug possession with intent
+222	posesión de drogas con intención
+223	incendio provocado
+224	incêndio criminoso
+225	the security footage
+226	la grabación de seguridad
+227	the lineup photo
+228	the bodycam video
+229	o vídeo da câmera corporal
+230	the till receipt
+231	o recibo do caixa
+232	the eyewitness ID
+233	la identificación del testigo
+234	o reconhecimento da testemunha
+235	the recovered weapon
+236	el arma recuperada
+237	a arma recuperada
+238	the informant's statement
+239	la declaración del informante
+240	the pawn shop slip
+241	o recibo da casa de penhores
+242	ADA {opp}
+243	el fiscal {opp}
+244	o promotor {opp}
+245	In re {client}
+246	No caso de {client}
+247	a custody dispute
+248	una disputa de custodia
+249	uma disputa de custódia
+250	a contested divorce

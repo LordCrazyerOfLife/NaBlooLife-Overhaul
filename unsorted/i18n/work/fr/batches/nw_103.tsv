@@ -1,0 +1,250 @@
+1	Retail Salesperson
+2	Roadkill Remover
+3	Runway Model
+4	Silent Mourner
+5	Sous Chef
+6	Spiritual Medium
+7	Investment Bank
+8	Superstar Model
+9	Tarot Specialist
+10	Tech Teacher
+11	Travel Agent
+12	Triangle Player
+13	Violin Player
+14	Voiceover Actor
+15	Waste Collector
+16	Water Park
+17	Worm Picker
+18	Bait Shop
+19	Crew Member
+20	Fitness Instructor
+21	Mystery Shopper
+22	Moving Company
+23	Brand Ambassador
+24	Swim Instructor
+25	Research Assistant
+26	Lab Assistant
+27	Pool Cleaner
+28	Swimming Pool
+29	Window Cleaner
+30	Flower Shop
+31	Grocery Bagger
+32	Collections Specialist
+33	Resident Assistant
+34	Street Sweeper
+35	Arcade Assistant
+36	Coffee Shop
+37	Concessions Attendant
+38	Library Assistant
+39	Cafeteria Worker
+40	Admissions Assistant
+41	Sign Holder
+42	Gym Receptionist
+43	Yoga Receptionist
+44	Boutique Associate
+45	Donut Maker
+46	Donut Shop
+47	Camp Counselor
+48	Office Assistant
+49	Armpit Sniffer
+50	Deodorant Lab
+51	Sandwich Maker
+52	Sandwich Shop
+53	Pizza Maker
+54	Mall Santa
+55	Chicken Sexer
+56	Amusement Park
+57	Bowling Alley
+58	Tour Guide
+59	Fish Monger
+60	Product Tester
+61	Lawn Mower
+62	Dog Walker
+63	Pet Sitter
+64	Voice Actor
+65	Movie Actor
+66	Television Actor
+67	Space Agency
+68	Astronaut Cadet
+69	Astronaut Captain
+70	Astronaut Major
+71	Astronaut General
+72	Solo Artist
+73	Band Member
+74	Music Producer
+75	Own Business
+76	Business Founder
+77	CEO (Business)
+78	Prime Minister
+79	Mafia Associate
+80	Mafia Soldier
+81	Mafia Caporegime
+82	Mafia Underboss
+83	Mafia Godfather
+84	Mafia Godmother
+85	Cartel Dealer
+86	Cartel Runner
+87	Cartel Manufacturer
+88	Cartel Lieutenant
+89	Cartel Kingpin
+90	Cartel Queenpin
+91	Street Hustler
+92	Scam Artist
+93	Street Performer
+94	Army Enlisted
+95	Staff Sergeant
+96	Master Sergeant
+97	Sergeant Major
+98	Army Officer
+99	Second Lieutenant
+100	First Lieutenant
+101	Lieutenant Colonel
+102	Brigadier General
+103	Major General
+104	Lieutenant General
+105	Airman Basic
+106	Senior Airman
+107	Technical Sergeant
+108	Navy Enlisted
+109	Seaman Recruit
+110	Seaman Apprentice
+111	Navy Officer
+112	Lieutenant Commander
+113	Rear Admiral
+114	Vice Admiral
+115	Marines Enlisted
+116	Lance Corporal
+117	Gunnery Sergeant
+118	Marines Officer
+119	color .2s
+120	{1} win the {2}
+121	{1} clinch the {2} title
+122	{1} win the NBA championship
+123	Stocks tumble {1}% as investors panic
+124	Stocks rally {1}% to a record high
+125	{1} crashes to $0, holders in shock
+126	{1} surges {2}% after a viral post
+127	Gas prices {1} {2}% overnight
+128	Call your mother. She worries. So do I, I guess.
+129	My ex {1} texted me and I answered politely.
+130	{1} texted me and I wrote back.
+131	I left {1}'s message on read.
+132	I blocked my ex {1}.
+133	{1} and I made plans.
+134	Mashed Peas
+135	First Steps
+136	First Words
+137	Electrical Outlet
+138	Wiggly Worm
+139	Neighborhood Cat
+140	Meeting Santa
+141	Juice Spill
+142	Push {him}
+143	Cookie Jar
+144	Tooth Fairy
+145	Lost Tooth
+146	Lemonade Stand
+147	Finger Painting
+148	Class Hamster
+149	Duck Pond
+150	Cartoon Marathon
+151	Training Wheels
+152	Pop Quiz
+153	Recess Soccer
+154	I declined {first}'s race.
+155	Lunch Trade
+156	Library Card
+157	Halloween Costume
+158	A superhero
+159	Candy Haul
+160	Beach Day
+161	Swim Lessons
+162	Summer Camp
+163	Piano Lessons
+164	Little League
+165	Messy Room
+166	Growling Dog
+167	Scraped Knee
+168	Camping Trip
+169	Theme Park
+170	I skipped {first}'s sleepover.
+171	Pinky Promise
+172	I kept {first}'s secret.
+173	Pillow Fort
+174	School Bus
+175	Sit with {him}
+176	Food Fight
+177	Home Haircut
+178	Giant Tree
+179	Windy Day
+180	Water Balloons
+181	Rainy Day
+182	Mud Puddle
+183	Broken Window
+184	Couch Coins
+185	Checkout Candy
+186	Toy Store
+187	Gym Class
+188	Mile Run
+189	Lice Outbreak
+190	Monkey Bars
+191	Past Bedtime
+192	Night Sky
+193	Shooting Star
+194	Name Calling
+195	I ignored {first}'s name-calling.
+196	Tease {him}
+197	Chess Club
+198	Old Guitar
+199	Chemistry Set
+200	Giant Puzzle
+201	Reading Challenge
+202	Martial Arts
+203	Karate Lessons
+204	First Phone
+205	Coding Tutorial
+206	Bake Sale
+207	Hidden Presents
+208	Ghost Pepper
+209	Give it to {him}
+210	Growing Up
+211	Giant Pimple
+212	First Day
+213	Basketball Tryouts
+214	Spelling Test
+215	Yard Work
+216	Raking Leaves
+217	Toy Time
+218	Wet Pants
+219	Free Rein
+220	Free Samples
+221	Swear Club
+222	10th Birthday
+223	Mailbox Mischief
+224	Answer Key
+225	Pep Rally
+226	School Dance
+227	Sandbox Buddy
+228	I stole {first}'s shovel.
+229	Swing Set
+230	Push {him} high
+231	Same Book
+232	High five {him}
+233	Camp Bunkmate
+234	Prank {him}
+235	Bus Seat
+236	Lemonade Rival
+237	Lost Hamster
+238	Lab Partner
+239	Same Game
+240	Encourage {him}
+241	Splash {him}
+242	Stick Fort
+243	Comic Swap
+244	Skate Park
+245	Heckle {him}
+246	Band Class
+247	Detention Buddy
+248	Scene Partner
+249	Online Lobby
+250	Trash talk {him}

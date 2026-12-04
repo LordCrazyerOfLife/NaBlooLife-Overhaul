@@ -1,0 +1,400 @@
+4401	I listened carefully to the other cardinals.
+4402	You said little and listened a great deal. Several cardinals noticed your humility.
+4403	Support diplomatic cooperation
+4404	I spoke in favor of diplomatic cooperation.
+4405	Your call for a Church that builds bridges was well received.
+4406	Express a reform-oriented outlook
+4407	I argued that the Church needs reform.
+4408	Reform-minded cardinals nodded along. Traditionalists exchanged worried glances.
+4409	Express a tradition-oriented outlook
+4410	I spoke about the importance of tradition.
+4411	Traditional cardinals were reassured. Some reformers looked disappointed.
+4412	Avoid expressing a preference
+4413	I kept my views to myself before the conclave.
+4414	You kept your own counsel. Nobody can accuse you of campaigning.
+4415	The Conclave Begins
+4416	{1}You have entered the Sistine Chapel alongside the other cardinal electors. The doors have been closed, and the sacred task of choosing the next Pope is about to begin.
+4417	Pray silently
+4418	sealed
+4419	Reflect on the candidates
+4420	The names most often mentioned in the corridors: {1}.
+4421	Prepare to cast your vote
+4422	Inside the Conclave
+4423	{1}You have entered the Sistine Chapel with the other cardinals. The doors have been sealed and voting will begin. "Extra omnes!"
+4424	ballot
+4425	I cast my secret ballot in round {1} of the conclave.
+4426	Voting (Ballot {1})
+4427	Round {1} of voting has begun.
+4428	The first round of voting has begun.
+4429	Who will you vote for?
+4430	You must cast your secret ballot for the next Pope. Several respected cardinals are being discussed as possible successors.
+4431	Vote for Myself
+4432	Vote for Cardinal {1} ({2})
+4433	Choose from the candidate list
+4434	Eligo in Summum Pontificem… Write the name of the cardinal you are voting for.
+4435	Pick a candidate:
+4436	Cast your ballot
+4437	I abstained in round {1} of the conclave.
+4438	Some cardinals have begun writing your name on their ballots.
+4439	Talk among the electors suggests {1} has the most support, though well short of two-thirds.
+4440	Another Failed Ballot
+4441	Black smoke has risen above the Sistine Chapel. The cardinals have failed to elect a new Pope, and another round of voting will be required.
+4442	The latest ballot has ended without a successful election. Black smoke rises over Vatican City as the cardinals prepare to continue their deliberations.
+4443	Ballots So Far
+4444	In the Chapel
+4445	Continue to the next ballot
+4446	Reflect on the result
+4447	consensus
+4448	A Growing Consensus
+4449	During private discussions, several cardinals have expressed admiration for your years of service and believe you may be capable of leading the Catholic Church.
+4450	Respond with humility
+4451	Emphasize Church unity
+4452	Express uncertainty about leadership
+4453	reflect
+4454	A Moment of Reflection
+4455	Several cardinals appear to be taking your leadership qualities increasingly seriously. You begin to realize that you could be asked to assume responsibility for the entire Catholic Church.
+4456	Remain humble
+4457	Seek spiritual guidance
+4458	Reflect privately
+4459	Express willingness to serve
+4460	{1} {2} and asks what qualities you believe the next Pope should possess.
+4461	Diplomatic leadership
+4462	Dedication to tradition
+4463	Commitment to reform
+4464	campaign
+4465	Other cardinals are asking for your support. {1} offers to back you in exchange for a future position in the Vatican.
+4466	Agree to support him
+4467	Word Got Out
+4468	Other electors heard about your arrangement with {1}. Some think less of you for it.
+4469	You and {1} reached a quiet understanding.
+4470	You refused to make deals in the conclave. A few electors admire your integrity.
+4471	{1} promised to speak well of you to the electors who trust him.
+4472	{1} was offended. "This is a conclave, not a marketplace."
+4473	break
+4474	A Day of Prayer
+4475	After so many inconclusive ballots, the voting pauses for a day of prayer, free discussion among the electors and a spiritual exhortation from the senior cardinal deacon.
+4476	final
+4477	You Have Been Elected Pope!
+4478	After {1} round{2} of voting, the College of Cardinals has reached a decision. You have received the necessary two-thirds majority and have been canonically elected as the next Supreme Pontiff of the Roman Catholic Church.
+4479	The senior cardinal asks whether you accept your canonical election as Supreme Pontiff. The other electors wait silently for your answer.
+4480	Accept the election
+4481	I accepted my election as Pope.
+4482	name
+4483	Decline the election
+4484	I declined my election as Pope.
+4485	You declined. The ballot is void, and the cardinals will vote again.
+4486	Choose Your Papal Name
+4487	You have accepted your election as Pope. Before the world is informed, you must choose the name by which you will be known throughout your pontificate.
+4488	Pick your papal name:
+4489	Custom papal name…
+4490	Take this name
+4491	{1}After {2} rounds of voting, white smoke rises from the Sistine Chapel. A new Pope has been elected!
+4492	White Smoke!
+4493	{1}White smoke rises from the chimney of the Sistine Chapel as bells ring across Vatican City. Crowds gathered in St. Peter's Square erupt in celebration. The world now knows that a new Pope has been elected.
+4494	Habemus Papam!
+4495	You have been elected as the next Pope of the Catholic Church!
+4496	You are now the spiritual leader of over 1.3 billion Catholics worldwide. The announcement has been made from the central balcony of St. Peter's Basilica, and you step forward before thousands of cheering people as Pope {1}.
+4497	Deliver your first blessing
+4498	I gave my first blessing as Pope {1} from the balcony of St. Peter's.
+4499	Address the crowd
+4500	I addressed the crowd in St. Peter's Square as Pope {1}.
+4501	Offer a prayer for peace
+4502	I offered a prayer for peace as Pope {1}.
+4503	Cardinal {1} {2} was elected Pope after {3} ballots and took the name {4}.
+4504	Another cardinal has been elected as the new Pope.
+4505	You will continue to serve as a Cardinal and may have another chance in the next conclave.
+4506	After {1} rounds of voting, Cardinal {2} {3} of {4} has received the necessary majority and accepted his election as the new Pope. He has taken the name {5}.
+4507	Congratulate the new Pope
+4508	I congratulated Pope {1}.
+4509	Pray for his pontificate
+4510	I prayed for Pope {1}'s pontificate.
+4511	Return to your duties
+4512	Your First Address
+4513	You are preparing to deliver your first major address as Pope {1}. Millions of Catholics and observers around the world are waiting to hear your message.
+4514	Emphasize peace
+4515	You called on the nations to lay down their arms. World leaders praised your words.
+4516	Emphasize charity
+4517	You asked the Church to be "poor and for the poor". The crowd erupted in applause.
+4518	Emphasize Church tradition
+4519	You spoke of continuity with the Church's long tradition. Traditional Catholics were delighted.
+4520	Emphasize unity
+4521	You asked Catholics of every outlook to walk together. Even your critics found it hard to object.
+4522	Urbi et Orbi
+4523	You blessed the city and the world from the loggia of St. Peter's.
+4524	I delivered a papal blessing.
+4525	St. Peter's Square
+4526	Your Angelus address on {1} was quoted around the world.
+4527	A line in your address was taken out of context and sparked an uproar.
+4528	I addressed St. Peter's Square.
+4529	You already held a consistory this year.
+4530	You created {1} new cardinals from {2} countries.
+4531	I created {1} new cardinals.
+4532	You appointed {1} new bishops to dioceses around the world.
+4533	I appointed new bishops.
+4534	refugees
+4535	Your meeting with the leader of {1} produced a joint statement on {2}.
+4536	Your meeting with the leader of {1} was awkward and produced nothing.
+4537	I met the leader of {1}.
+4538	You traveled to {1}. Your open-air Mass drew {2} people.
+4539	I made an apostolic visit to {1}.
+4540	You greeted {1} pilgrims in St. Peter's Square.
+4541	I held a general audience.
+4542	You are still working on your next encyclical.
+4543	You published the encyclical "{1}" on {2}.
+4544	I published the encyclical "{1}".
+4545	Your reform of the Curia passed with broad support.
+4546	Your reform plans have divided the cardinals.
+4547	I discussed Church reform.
+4548	You met the heads of the dicasteries and set the priorities for the year.
+4549	I met Church officials.
+4550	Bambino Gesù Hospital
+4551	a hospital in a poor neighborhood of Rome
+4552	You visited the children's ward of {1}.
+4553	orphans
+4554	You directed {1} to Church charities working with {2}.
+4555	I supported charitable missions.
+4556	A World Crisis
+4557	Your appeal helped bring both sides to the negotiating table.
+4558	Your appeal for peace was ignored by the warring parties.
+4559	I addressed an international crisis.
+4560	Christmas Midnight Mass
+4561	the canonization of three new saints
+4562	the opening of a Jubilee Year
+4563	You celebrated {1} at St. Peter's.
+4564	I held a religious ceremony.
+4565	You received the new ambassador of {1} to the Holy See.
+4566	I received diplomats.
+4567	a motu proprio reorganizing the Curia
+4568	a decree on the liturgy
+4569	a decree opening a Jubilee
+4570	new rules for electing the Pope
+4571	a decree protecting minors
+4572	It was well received.
+4573	Some bishops openly questioned it.
+4574	You issued {1}. {2}
+4575	a nun who ran an orphanage for 50 years
+4576	a martyred missionary
+4577	a teenage computer programmer
+4578	a 19th-century doctor to the poor
+4579	a farmer who hid refugees
+4580	You declared {1} a saint before a crowd of {2} in St. Peter's Square.
+4581	You reviewed the Vatican's budget, the Swiss Guard and the Museums. Everything is running smoothly.
+4582	The Vatican Museums are running a deficit and the Governorate is behind on repairs.
+4583	I managed the affairs of Vatican City.
+4584	a cardinal accused of mismanaging funds
+4585	leaked documents from the Secretariat of State
+4586	a bishop who covered up abuse
+4587	a money-laundering probe at the Vatican Bank
+4588	Handling a Scandal
+4589	You dealt firmly with {1}. The press praised your transparency.
+4590	Your handling of {1} satisfied no one.
+4591	Retirement from the Papacy
+4592	After reflecting on your age, health, and responsibilities, you are considering resigning from the papacy. Such a decision would end your pontificate and begin the process of electing your successor.
+4593	Announce your resignation
+4594	Are you sure? Your pontificate will end and a conclave will elect your successor.
+4595	less than a year
+4596	I resigned the papacy after {1} as Pope {2}.
+4597	You resigned the papacy after {1}. You will now be known as Pope Emeritus {2}.
+4598	You decided to carry on as Pope.
+4599	Delay the decision
+4600	string
+4601	He was succeeded by Pope {1}.
+4602	.grave .txt
+4603	History will remember a great and beloved pontiff.
+4604	His pontificate will be remembered for steady leadership.
+4605	His pontificate was marked by division.
+4606	He served as Pope {1} for {2} year{3}, from {4} to {5}. {6}{7}
+4607	exam
+4608	A Difficult Examination
+4609	Your seminary professor has announced a difficult theology examination, and several classmates are desperately searching for the answers.
+4610	Study all night
+4611	I studied all night for my theology exam and passed with high marks.
+4612	Ask a classmate for help
+4613	A classmate helped me study, and I did well on my theology exam.
+4614	I studied with a classmate, but we mostly talked. I barely passed.
+4615	Cheat on the examination
+4616	I cheated on my theology exam and got away with it. My conscience did not.
+4617	I was caught cheating on my theology exam and received a formal warning.
+4618	Accept whatever grade you receive
+4619	I took my theology exam without any special preparation and got an average grade.
+4620	faith
+4621	A Question of Faith
+4622	During a private meeting, your spiritual advisor, {1}, asks whether you truly believe you are prepared to dedicate your life to the priesthood.
+4623	Express complete confidence
+4624	I told {1} I am certain of my vocation.
+4625	Admit your doubts
+4626	I admitted my doubts to {1}. He thanked me for my honesty.
+4627	Ask for more time
+4628	I asked {1} for more time to discern my vocation.
+4629	Leave the seminary
+4630	rival
+4631	Another seminarian, {1}, has accused you of receiving special treatment from the instructors and claims that you are unworthy of ordination.
+4632	I ignored {1}'s accusations.
+4633	Confront him privately
+4634	I confronted {1} privately and we cleared the air.
+4635	I confronted {1}, and our argument was overheard by half the seminary.
+4636	Report his behavior
+4637	I reported {1}'s behavior to the rector.
+4638	Insult him publicly
+4639	I insulted {1} in front of the other seminarians. The rector was not impressed.
+4640	notes
+4641	You discover that another student has hidden unauthorized notes before an important examination.
+4642	I reported a classmate for hiding notes before an exam.
+4643	Warn him privately
+4644	I quietly warned a classmate to get rid of his hidden notes.
+4645	I ignored a classmate's hidden notes.
+4646	Use the notes yourself
+4647	I used a classmate's hidden notes on my exam.
+4648	I was caught using hidden notes on an exam.
+4649	silence
+4650	A Week of Silence
+4651	The seminary is holding a silent retreat. For seven days no one may speak, read the news or use a phone.
+4652	Keep the silence perfectly
+4653	I kept perfect silence for a week-long retreat. It changed something in me.
+4654	Break it to comfort a struggling brother
+4655	I broke the retreat's silence to comfort a seminarian who was falling apart.
+4656	Sneak your phone
+4657	I secretly used my phone during the silent retreat.
+4658	I was caught using my phone during the silent retreat.
+4659	Leave the retreat early
+4660	I left the silent retreat early.
+4661	curfew
+4662	The Rector's Rules
+4663	{1} has ordered a strict 10 p.m. curfew after some seminarians came back late from a party.
+4664	Obey without complaint
+4665	I followed the new seminary curfew without complaint.
+4666	Respectfully object
+4667	I respectfully objected to the new curfew, and the rector relaxed it a little.
+4668	I objected to the new curfew. The rector did not appreciate it.
+4669	Break curfew anyway
+4670	I broke the seminary curfew to see a movie in town.
+4671	I was caught breaking the seminary curfew.
+4672	homesick
+4673	Your family calls to say how much they miss you. Your mother is struggling, and your old friends keep asking when you'll come home.
+4674	Visit home for a weekend
+4675	I went home to visit my family for a weekend.
+4676	Write them long letters
+4677	I wrote long letters to my family.
+4678	Stay focused on formation
+4679	I stayed at the seminary even though I was homesick.
+4680	Consider leaving
+4681	I seriously considered leaving the seminary.
+4682	An Old Flame
+4683	{1}, someone you dated years ago, sends you a message saying she still thinks about you and asks to meet for coffee.
+4684	I politely declined to meet {1}.
+4685	Meet as friends
+4686	I met {1} for coffee as friends.
+4687	I met {1} for coffee and old feelings came back.
+4688	Ignore the message
+4689	I ignored {1}'s message.
+4690	Tell your spiritual director
+4691	I told my spiritual director about the message from my old girlfriend.
+4692	summer
+4693	The rector assigns you to spend the summer serving either in a remote rural parish or as a chaplain's assistant in a city hospital.
+4694	The rural parish
+4695	I spent the summer serving a remote rural parish.
+4696	I spent the summer as a hospital chaplain's assistant.
+4697	Ask to stay and study
+4698	I asked to spend the summer studying instead of serving.
+4699	Latin Oral Exam
+4700	Your Latin professor asks you to translate a passage of Saint Augustine aloud, in front of the whole class.
+4701	Translate carefully
+4702	I translated a passage of Saint Augustine flawlessly in Latin class.
+4703	I stumbled through a Latin translation in front of the class.
+4704	Admit you are unprepared
+4705	I admitted I hadn't prepared for my Latin oral exam.
+4706	Make a joke in Latin
+4707	I made a joke in Latin and the whole class laughed, even the professor.
+4708	My Latin joke fell flat with the professor.
+4709	A Brother Leaves
+4710	{1}, your closest friend in the seminary, tells you he is leaving. He has fallen in love and no longer believes he is called to the priesthood.
+4711	Support his decision
+4712	I supported my friend {1} when he left the seminary.
+4713	Try to change his mind
+4714	I convinced {1} to stay at the seminary.
+4715	I tried to talk {1} out of leaving. He left anyway.
+4716	Question your own vocation
+4717	When {1} left the seminary, I began to question my own vocation.
+4718	A Suspicious Essay
+4719	Your professor believes parts of your essay on the Church Fathers were copied from the internet. You did write it yourself, though you leaned heavily on one source.
+4720	Show your notes and drafts
+4721	I proved my essay was my own work.
+4722	Even with my notes, the professor docked my grade.
+4723	Rewrite the essay
+4724	I rewrote my essay on the Church Fathers from scratch.
+4725	Argue angrily
+4726	I argued angrily with my professor about my essay.
+4727	mission
+4728	The seminary is sending a few students on a mission trip to {1} to help build a school.
+4729	Volunteer to go
+4730	I went on a mission trip and helped build a school.
+4731	I went on a mission trip and came back with a nasty tropical fever.
+4732	Stay behind and study
+4733	I stayed behind to study instead of going on the mission trip.
+4734	Raise money for it
+4735	I raised money for the seminary's mission trip.
+4736	nerves
+4737	First Homily Nerves
+4738	You are preaching your first homily this Sunday. Your hands are already shaking.
+4739	Write it out word for word
+4740	I wrote my first homily out word for word and read it carefully.
+4741	Speak from the heart
+4742	I preached my first homily from the heart. People loved it.
+4743	I tried to preach from the heart and lost my train of thought.
+4744	Ask the pastor for advice
+4745	I asked my pastor for advice before my first homily.
+4746	A Baptism Mix-Up
+4747	Two families arrive for baptisms at the same time, both insisting they booked the church for 11 a.m.
+4748	Baptize both babies together
+4749	I baptized two babies in one joyful ceremony.
+4750	Honor the first booking
+4751	I honored the first booking and rescheduled the other baptism.
+4752	Blame the parish office
+4753	I blamed the parish office for a baptism double booking.
+4754	rehearsal
+4755	A couple wants their wedding Mass to include their favorite pop song and their dog as ring bearer.
+4756	Allow the dog, not the song
+4757	I let a couple's dog be the ring bearer at their wedding.
+4758	Allow both
+4759	I let a couple have both their pop song and their dog at their wedding.
+4760	My bishop heard about the pop song at a wedding Mass and was not pleased.
+4761	Refuse both
+4762	I refused a couple's unusual wedding requests.
+4763	An Unforgettable Sermon
+4764	Your Sunday sermon has drawn an unusually large congregation. Several parishioners approach you afterward to praise your message.
+4765	Thank them humbly
+4766	I humbly thanked parishioners who praised my sermon.
+4767	Take personal credit
+4768	I took personal credit for my sermon's success.
+4769	Invite them to volunteer
+4770	I invited parishioners who liked my sermon to volunteer.
+4771	Dismiss the compliments
+4772	I brushed off compliments about my sermon.
+4773	donation
+4774	A Generous Donation
+4775	A wealthy parishioner has offered {1} to your church, but insists that the money be spent on a decorative renovation rather than helping struggling families.
+4776	Accept the conditions
+4777	I accepted a donation that could only be spent on decorations.
+4778	Request a charitable allocation
+4779	The donor agreed to give part of the money to struggling families.
+4780	The donor refused to give anything to charity and withdrew the offer.
+4781	Refuse the donation
+4782	I refused a donation with conditions I couldn't accept.
+4783	Ask the bishop for advice
+4784	I asked {1} for advice about a donation.
+4785	An Angry Parishioner
+4786	A parishioner confronts you after Mass, claiming that your latest sermon was offensive and demanding a public apology.
+4787	Apologize sincerely
+4788	I apologized to a parishioner who was offended by my sermon.
+4789	Explain your position
+4790	I explained my sermon, and the parishioner understood.
+4791	I tried to explain my sermon, but it only made things worse.
+4792	Refuse to apologize
+4793	I refused to apologize for my sermon.
+4794	Ask them to leave
+4795	I asked an angry parishioner to leave the church. They wrote to the bishop.
+4796	A Hospital Visit
+4797	A local hospital has requested your presence to offer spiritual comfort to a seriously ill patient who has asked to speak with a priest.
+4798	Visit immediately
+4799	I rushed to the hospital to comfort a dying patient.
+4800	Arrange a later visit

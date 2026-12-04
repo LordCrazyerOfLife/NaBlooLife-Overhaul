@@ -1,0 +1,250 @@
+1	Toyota Sienna
+2	Toyota GR Corolla
+3	Toyota Yaris
+4	Tesla Cybertruck
+5	Tesla Model 3
+6	Tesla Model Y
+7	Rivian R1T
+8	Ford F-150 Lightning
+9	Hyundai Ioniq 5
+10	Volkswagen ID.4
+11	Nissan Ariya
+12	Mercedes-Benz EQE
+13	Porsche Taycan
+14	Ferrari SF90 Stradale
+15	Lamborghini Revuelto
+16	McLaren 750S
+17	Rolls-Royce Ghost
+18	Bentley Bentayga
+19	Toyota Land Cruiser
+20	Ford Ranger Raptor
+21	Honda Civic Type R
+22	Jeep Grand Cherokee
+23	Cadillac CT5-V
+24	Lexus IS 500
+25	Subaru WRX
+26	Hyundai Elantra N
+27	Mazda CX-5
+28	Rolls-Royce Phantom Limousine
+29	Mercedes-Benz S-Class Limousine
+30	Cadillac CTS Limousine
+31	Chrysler 300 Limousine
+32	Cadillac Escalade Limousine
+33	Hummer H2 Limousine
+34	Lincoln Town Car Limousine
+35	Tesla Model S Limousine
+36	Curved Dash
+37	Silver Ghost
+38	Jeep CJ-2A
+39	Patent-Motorwagen
+40	Motor Wagon
+41	et Levassor
+42	Motor Carriage
+43	Model T Touring
+44	Model 30 Touring
+45	Series 490 Touring
+46	Bearcat Roadster
+47	Twin Six
+48	Model T Runabout
+49	Bearcat Speedster
+50	Brothers Touring
+51	Series 490 Sedan
+52	Model A Coupe
+53	Eight Sedan
+54	Airflow Imperial
+55	Deluxe Coupe
+56	Special Deluxe
+57	Police Cruiser
+58	Eldorado Biarritz
+59	Bel Air Sport Coupe
+60	Bel Air Convertible
+61	Bel Air Convertible '57
+62	Fairlane Victoria
+63	Thunderbird Hardtop
+64	Bel Air Sedan
+65	Mustang Coupe
+66	Camaro Coupe
+67	Mustang Convertible
+68	Camaro SS
+69	Mustang Mach 1
+70	Mustang Boss 429
+71	Corolla AE86
+72	Skyline R32
+73	Supra Turbo
+74	Impreza 22B
+75	RX-7 Spirit R
+76	Lancer Evolution VI
+77	Mustang GT
+78	Skyline R34 V-Spec
+79	SLR McLaren
+80	Carrera GT
+81	Corvette C1
+82	Corvette C2
+83	Corvette C3
+84	Corvette C4
+85	Ferrari LaFerrari
+86	Ferrari Enzo
+87	Koenigsegg Jesko
+88	Koenigsegg Regera
+89	Koenigsegg Agera RS
+90	Koenigsegg CCX
+91	Koenigsegg One:1
+92	Koenigsegg Gemera
+93	Koenigsegg Jesko Absolut
+94	Koenigsegg CCXR
+95	Koenigsegg CC850
+96	Koenigsegg Agera R
+97	Koenigsegg Jesko Attack
+98	Koenigsegg Regera RS
+99	Pagani Zonda Cinque
+100	Pagani Huayra BC
+101	Pagani Huayra Codalunga
+102	Pagani Huayra R
+103	Pagani Zonda Revolución
+104	Pagani Huayra Tricolore
+105	Pagani Zonda R
+106	Pagani Huayra R Evolution
+107	Mercedes-Benz SLR McLaren
+108	Lamborghini Murcielago
+109	Bugatti Veyron
+110	Porsche Carrera GT
+111	Ferrari FXX
+112	Ferrari F50
+113	Los Halcones
+114	Pacific Cartel
+115	El Flaco
+116	El Chino
+117	El Diablo
+118	El Compa
+119	El Tigre
+120	El Zurdo
+121	El Cholo
+122	El Cuervo
+123	El Gordo
+124	El Brujo
+125	El Primo
+126	La Reina
+127	La Flaca
+128	La Chata
+129	La Patrona
+130	Magic Mushrooms
+131	Ecstasy Pills
+132	Crystal Meth
+133	Beat-Up Pickup
+134	Go-Fast Boat
+135	Private Plane
+136	canvas.ev-av
+137	I {1} for {2}.
+138	Supply Network
+139	Collect Debts
+140	Territory Control
+141	Secret Meetings
+142	Law Enforcement
+143	Bribe Taken
+144	Pulled Over
+145	Your Debt
+146	Partial Payment
+147	A Reminder
+148	Rat Exposed
+149	No Proof
+150	Found Out
+151	Coup Failed
+152	No Openings
+153	Secret Meeting
+154	slashed {n}'s tires
+155	broke {n}'s fingers
+156	Pistol-whip them
+157	gave {n} a beating
+158	shot {n}
+159	Drive-by
+160	stabbed {n}
+161	made {n} disappear
+162	Message Sent
+163	Permission Granted
+164	Permission Denied
+165	Taco Stand
+166	Auto Shop
+167	Pawn Shop
+168	Business Owner
+169	Still No
+170	Files Lost
+171	Witness Silenced
+172	Los Zetas
+173	Los Rojos
+174	Los Viagras
+175	Cartel Nuevo
+176	Ground Taken
+177	Pushed Back
+178	paid off the local police in {c}
+179	cut a deal with a gang in {c}
+180	sent sicarios after {r} in {c}
+181	raided {r}'s stash houses in {c}
+182	A Lesson
+183	cartel violence
+184	DEA Raid
+185	Cartel News
+186	i.bj-face
+187	I won {1} at {2} at {3}.
+188	I lost {1} at {2} at {3}.
+189	I broke even at {1} at {2}.
+190	You won {1} at {2}!
+191	You lost {1} at {2}.
+192	You broke even at {1}.
+193	You have {1} on the line.
+194	Three {1}s!
+195	Higher (x{1})
+196	Lower (x{1})
+197	Cash out {1}
+198	{1} hits! x{2}
+199	{1} hit{2}. No prize
+200	Which local casino will you visit to play {1}?
+201	img.seal
+202	img.free-badge
+203	Family Guy
+204	Model Bitizen
+205	Cat Lady
+206	Gold Digger
+207	Movie Buff
+208	Barbie Girl
+209	Big Boss
+210	Primary School
+211	Date Played
+212	Giuseppe Sarto
+213	Achille Ratti
+214	Eugenio Pacelli
+215	John Paul
+216	Albino Luciani
+217	Joseph Ratzinger
+218	O'Malley
+219	Stanisław
+220	Wiśniewski
+221	Jean-Marc
+222	Juan Luis
+223	defending tradition
+224	the family
+225	world peace
+226	the environment
+227	the young
+228	Reform-minded
+229	Transitional Deacon
+230	Catholic Priest
+231	Pope Emeritus
+232	Holy Family
+233	Sacred Heart
+234	Holy Trinity
+235	Immaculate Conception
+236	Parish Priest
+237	Holy See
+238	Catholic Church
+239	College Seminary
+240	Pre-Theology
+241	Your Degree
+242	Already Applied
+243	Study Theology
+244	Public Speaking
+245	Study Latin
+246	Charitable Work
+247	Request Ordination
+248	Celebrate Mass
+249	Hear Confessions
+250	Conduct Baptisms

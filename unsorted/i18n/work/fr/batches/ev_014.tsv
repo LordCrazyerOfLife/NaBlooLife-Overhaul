@@ -1,0 +1,400 @@
+5201	I reduced my public schedule on my doctor's advice.
+5202	I ignored my doctor and kept up my full schedule.
+5203	Receive additional treatment
+5204	I went to see a doctor about my health.
+5205	Consider resignation
+5206	A Letter from a Child
+5207	You receive a handwritten letter from a child who says their family is struggling financially. The letter asks whether you can offer any help.
+5208	Arrange charitable support
+5209	I arranged help for a struggling family who wrote to me.
+5210	Send a personal reply
+5211	I wrote a personal reply to a child's letter. It went viral.
+5212	Forward it to a local charity
+5213	I forwarded a child's letter to a local charity.
+5214	Offer a prayer
+5215	I prayed for the family of a child who wrote to me.
+5216	A Cause for Sainthood
+5217	a nun who ran an orphanage
+5218	a teenage boy who died of leukemia
+5219	a 19th-century doctor
+5220	The Dicastery for the Causes of Saints asks you to approve a second miracle attributed to {1}.
+5221	Approve the canonization
+5222	Ask for more evidence
+5223	I asked for more evidence before approving a canonization.
+5224	Hold it back
+5225	I held back a canonization.
+5226	Italian newspapers report that you are secretly gravely ill. The rumors are spreading fast.
+5227	Appear in public to end the rumors
+5228	I appeared in public to put an end to rumors about my health.
+5229	Release a medical statement
+5230	The Vatican released a statement about my health.
+5231	I ignored the rumors about my health.
+5232	historic
+5233	A Historic Visit
+5234	For the first time ever, the government of {1} has invited a Pope to visit.
+5235	I made a historic visit to {1}.
+5236	My historic visit to {1} was overshadowed by protests.
+5237	Send the Secretary of State first
+5238	I sent the Secretary of State to {1} to prepare a future visit.
+5239	I declined an invitation to visit {1}.
+5240	A Letter of Doubts
+5241	{1} and three other cardinals have published an open letter asking you to clarify a passage in your teaching that they say is confusing.
+5242	Answer them publicly
+5243	I publicly answered the cardinals' letter of doubts.
+5244	Meet them privately
+5245	I met privately with the cardinals who wrote to me.
+5246	Ignore the letter
+5247	I ignored the cardinals' letter of doubts.
+5248	A Jubilee Year
+5249	Your advisors suggest declaring a special Jubilee Year. Millions of pilgrims would come to Rome.
+5250	Declare a Jubilee
+5251	I declared a Jubilee Year.
+5252	Wait for the next scheduled one
+5253	I decided to wait for the next scheduled Jubilee.
+5254	Hold a smaller celebration
+5255	I held a smaller celebration instead of a Jubilee.
+5256	threat
+5257	A Security Threat
+5258	The Swiss Guard has received credible information about a threat against you during tomorrow's audience.
+5259	Cancel the audience
+5260	I canceled an audience after a security threat.
+5261	Go ahead in the bulletproof Popemobile
+5262	I held my audience from inside the bulletproof Popemobile.
+5263	Go ahead as normal
+5264	I held my audience as normal despite a security threat. Nothing happened.
+5265	A man attacked me during an audience. I survived and forgave him.
+5266	A Book-Length Interview
+5267	A famous journalist wants to spend a week with you for a book-length interview.
+5268	My book-length interview became a worldwide bestseller.
+5269	A remark in my book-length interview was misquoted around the world.
+5270	Answer only written questions
+5271	I answered a journalist's questions in writing.
+5272	I declined a book-length interview.
+5273	Threat of Schism
+5274	A group of bishops in one country is threatening to break with Rome over your decisions.
+5275	Invite them to Rome
+5276	I invited the rebellious bishops to Rome and we reached an understanding.
+5277	Talks with the rebellious bishops broke down.
+5278	Warn them firmly
+5279	I firmly warned the rebellious bishops.
+5280	Give them what they want
+5281	I gave in to the rebellious bishops' demands.
+5282	Advice for the Pope
+5283	The new Pope
+5284	{1} quietly visits you and asks for advice on a difficult decision.
+5285	Give your honest advice
+5286	I gave the new Pope my honest advice.
+5287	Say it is his decision now
+5288	I told the new Pope that the decision was his to make.
+5289	A Publisher Calls
+5290	A publisher offers a fortune for your memoirs, as long as you include "the real story" of your pontificate.
+5291	Write an honest memoir
+5292	I wrote an honest memoir of my years as Pope.
+5293	I refused to write a tell-all memoir.
+5294	An Unexpected Conversation
+5295	approaches you during an authorized period of discussion
+5296	A Walk in the Courtyard
+5297	falls into step beside you in the courtyard between ballots
+5298	Dinner at Santa Marta
+5299	sits beside you at dinner in the Casa Santa Marta
+5300	A Quiet Word in the Sacristy
+5301	finds you alone in the sacristy
+5302	temptation
+5303	A member of your congregation is showing romantic interest in you. How will you respond?
+5304	Maintain your celibacy
+5305	I kept my vow of celibacy when a parishioner showed interest in me.
+5306	Encourage them to stop
+5307	I gently asked a parishioner to stop pursuing me.
+5308	Give in to temptation
+5309	I gave in to temptation with a parishioner. Nobody found out.
+5310	I gave in to temptation with a parishioner, and it became a public scandal.
+5311	A parishioner is upset with your sermon and confronts you after Mass.
+5312	I stayed calm when an upset parishioner confronted me.
+5313	Defend your beliefs
+5314	I defended my beliefs and won the parishioner over.
+5315	I defended my beliefs, and the argument got heated.
+5316	I ignored an upset parishioner.
+5317	Rumors are spreading that you have been involved in financial misconduct.
+5318	Denounce the rumors
+5319	I publicly denounced false rumors of financial misconduct.
+5320	I denounced the rumors, but many people still believe them.
+5321	I ignored the rumors and they faded away.
+5322	I ignored the rumors and they kept spreading.
+5323	Pay for them to stop
+5324	I paid to make the rumors go away.
+5325	I paid to make the rumors stop. The payment leaked and made everything worse.
+5326	A wealthy donor offers a large donation, but they want special favors in return.
+5327	Accept the donation
+5328	I accepted a donation with strings attached, and the favors came to light.
+5329	I accepted a large donation with strings attached.
+5330	I politely declined a donation that came with conditions.
+5331	Report them to the Vatican
+5332	I reported a donor who wanted favors to the Vatican.
+5333	The Vatican is considering transferring you to a different diocese. Do you accept?
+5334	Accept the transfer
+5335	I accepted a transfer to the Diocese of {1}.
+5336	Request to stay
+5337	I asked to stay where I am, and the Vatican agreed.
+5338	I asked to stay, but the Vatican transferred me anyway.
+5339	I refused a transfer from the Vatican.
+5340	A controversial issue is being discussed within the Church. Which side do you support?
+5341	Traditional stance
+5342	I took the traditional side in a debate within the Church.
+5343	Progressive stance
+5344	I took the progressive side in a debate within the Church.
+5345	Remain neutral
+5346	I stayed neutral in a debate within the Church.
+5347	You are feeling unwell and your health is affecting your duties.
+5348	Rest and recover
+5349	I took time off to recover my health.
+5350	I kept working even though I was unwell.
+5351	Seek medical treatment
+5352	I went to see a doctor.
+5353	political
+5354	A government official asks for your support on a political issue in exchange for benefits.
+5355	Support them
+5356	I backed a politician in exchange for favors to the Church.
+5357	I declined to get involved in politics.
+5358	Report to the Vatican
+5359	I reported political pressure to the Vatican.
+5360	media
+5361	A journalist wants to interview you about a recent controversy. How will you respond?
+5362	My interview about the controversy went well.
+5363	My interview about the controversy went badly.
+5364	I said "no comment" to a journalist.
+5365	I refused to be interviewed by a journalist.
+5366	Join the Catholic Church
+5367	Join a Christian denomination
+5368	Join the Islamic faith
+5369	Join the Jewish faith
+5370	Join the Buddhist faith
+5371	Join the Hindu faith
+5372	Explore other faiths
+5373	I joined the {1} faith.
+5374	A New Outlook
+5375	A New Faith
+5376	You embraced {1}.
+5377	converted
+5378	the Catholic Church
+5379	You {1} into {2}.
+5380	Leaving the Catholic faith means leaving your career in the Church. Join {1}?
+5381	(Your Faith)
+5382	Explore the many other faiths of the world.
+5383	You already follow {1}.
+5384	career
+5385	Your Church Career
+5386	Begin your journey as a seminarian
+5387	acts
+5388	Participate in church life
+5389	study
+5390	Improve your religious knowledge
+5391	the Gospel of John
+5392	the documents of Vatican II
+5393	You read {1}. Your knowledge of the faith grew.
+5394	You studied theology again, but you didn't learn much new this year.
+5395	Go to church this Sunday
+5396	Go to Confession
+5397	Confess your sins
+5398	rosary
+5399	Pray the Rosary
+5400	A quiet hour of prayer
+5401	donate
+5402	Donate to the Church
+5403	Give to your parish
+5404	Join the Choir
+5405	Sing at Sunday Mass
+5406	pilgrim
+5407	Pilgrimage to Rome
+5408	Visit the Vatican
+5409	You attended Mass at {1} Parish.
+5410	I went to Mass.
+5411	You went to confession and felt a weight lift off your shoulders.
+5412	I went to confession.
+5413	You prayed the rosary in a quiet chapel.
+5414	I prayed the rosary.
+5415	You helped hand out food at the parish food bank.
+5416	I volunteered at my parish.
+5417	You sang with the parish choir at Sunday Mass.
+5418	I sang in the church choir.
+5419	You need {1} to donate.
+5420	You donated {1} to your parish.
+5421	I donated {1} to my parish.
+5422	A pilgrimage to Rome costs {1}.
+5423	St. Peter's Basilica
+5424	You made a pilgrimage to Rome and saw {1} in St. Peter's Square.
+5425	I made a pilgrimage to Rome.
+5426	Join a religious life
+5427	Pope Career (Special)
+5428	Rise through the Catholic Church
+5429	artsy
+5430	An artsy clique
+5431	You must have an artistic flair to join this creative clique.
+5432	The Artsy Kids asked what you've ever created. You didn't have an answer.
+5433	band
+5434	A geeky clique
+5435	You must play an instrument to join this geeky clique.
+5436	The Band Geeks asked why you'd want to join if you don't play an instrument.
+5437	brainy
+5438	You must have high smarts and grades to join this special clique.
+5439	The Brainy Kids told you to study harder before asking again.
+5440	The leader refused because your academic performance was embarrassing.
+5441	drama
+5442	A thespian clique
+5443	You must love the stage to join this thespian clique.
+5444	dance
+5445	The Drama Kids said they only hang out with people who perform.
+5446	gamers
+5447	A gamer clique
+5448	You must live and breathe video games to join this gamer clique.
+5449	The Gamers quizzed you on video games and you failed miserably.
+5450	A gothic clique
+5451	You must embrace the darkness to join this gothic clique.
+5452	The Goths told you that your cheerful personality didn't fit their image.
+5453	The Goths said you were way too mainstream for them.
+5454	hipsters
+5455	A hipster clique
+5456	You must be into things before they were cool to join this hipster clique.
+5457	The leader said nobody at school even knows who you are.
+5458	The Hipsters said you seemed too mainstream.
+5459	jocks
+5460	An athletic clique
+5461	You must be a star athlete to join this athletic clique.
+5462	The Jocks told you their clique is for guys only.
+5463	The Jocks laughed when they learned you don't play any sports.
+5464	An undesirable clique
+5465	You must be a true lone wolf to join this undesirable clique.
+5466	The Loners told you that you wouldn't fit in with them.
+5467	An elite female clique
+5468	You must engage in gossip and crave popularity to join this elite clique.
+5469	The Mean Girls rolled their eyes. Their clique is for girls only.
+5470	Their leader laughed at you and said that you weren't nearly popular enough to hang around with them.
+5471	The Mean Girls looked you up and down and said you weren't pretty enough.
+5472	nerds
+5473	An intellectual clique
+5474	You must love learning to join this intellectual clique.
+5475	The Nerds said you were too cool to hang out with them.
+5476	astronomy
+5477	tutoring
+5478	language
+5479	The Nerds told you to study harder before asking again.
+5480	A non-clique clique
+5481	The leader said they don't want to be associated with someone everyone avoids.
+5482	The Normals said you're way too popular to be normal.
+5483	popular
+5484	A popular clique
+5485	You must be one of the most popular kids in school to join this popular clique.
+5486	skaters
+5487	A skateboarding clique
+5488	You must shred on a skateboard to join this skateboarding clique.
+5489	skate
+5490	The Skaters laughed when you couldn't even ollie.
+5491	A chameleon clique
+5492	You must demonstrate an uncanny ability to slip in with different groups to join this clique.
+5493	talented
+5494	A multi-talented clique
+5495	You must excel in class and in activities to join this multi-talented clique.
+5496	The Talented Kids asked what activities you do. You didn't have any.
+5497	troublemakers
+5498	An instigator clique
+5499	You must have a rebellious streak to join this instigator clique.
+5500	The Troublemakers called you a goody two-shoes and walked off.
+5501	A weeb clique
+5502	You must be obsessed with anime to join this weeb clique.
+5503	The Weebs asked you to name your favorite anime. You froze.
+5504	Interact with the {1} at your {2} today!
+5505	Ask for permission to join them
+5506	Start hanging out with them
+5507	hang
+5508	Compliment their leader
+5509	You complimented the leader of the {1}. They appreciated it so much that they invited you to join!
+5510	I complimented the leader of the {1}, but they ignored me.
+5511	You complimented the leader of the {1}, but they ignored the compliment.
+5512	Insult their leader
+5513	I insulted the leader of the {1}. They ignored me.
+5514	You insulted the leader of the {1}, but they didn't even look up.
+5515	I insulted the leader of the {1}, and they roasted me in front of everyone.
+5516	You insulted the leader of the {1}, and they insulted you right back in front of the whole cafeteria.
+5517	I insulted the leader of the {1}, and the whole clique jumped me.
+5518	You insulted the leader of the {1}, and the whole clique ganged up on you after school.
+5519	Leave the clique
+5520	I left the {1}.
+5521	Going solo
+5522	You left the {1}.
+5523	I joined the {1}.
+5524	You asked the leader of the {1} if you could join their clique.
+5525	The leader welcomed you into the group and told you that you could start hanging out with them!
+5526	By Association!
+5527	You started hanging out with the {1} during lunch and joined their clique!
+5528	tried to hang out with
+5529	asked to join
+5530	I {1} the {2}, but they rejected me.
+5531	You tried to start hanging out with the {1}.
+5532	You asked the {1} if you could join them.
+5533	The leader reminded you that you'd already been rejected.
+5534	The leader said they aren't taking new members right now.
+5535	The group refused because you'd been causing problems with their members.
+5536	The leader refused because of a previous argument between you.
+5537	Join a school clique
+5538	View your clique
+5539	street
+5540	offset
+5541	passing counterfeit money
+5542	cart
+5543	A bargain-bin home printer. Streaky, slow and the ink smears if you look at it wrong.
+5544	A photo printer with six inks. Better colors, still flat paper.
+5545	toner
+5546	An office laser printer. Toner fuses into the paper instead of bleeding.
+5547	A high-end color laser. Sharp fine lines, but no raised texture.
+5548	Used Offset Press
+5549	industrial
+5550	A tired old commercial press from a closed-down print shop. Still gets the job done.
+5551	Offset Printing Press
+5552	A brand new commercial press. Proper colors and crisp fine lines.
+5553	The kind of press a real mint uses. Raised ink you can feel with your thumb.
+5554	Ink Cartridge Pack
+5555	A black and a color cartridge. Fits inkjet printers.
+5556	XL Ink Cartridges
+5557	Extra-large cartridges that last three times as long. Fits inkjet printers.
+5558	Color Toner Set
+5559	Cyan, magenta, yellow and black toner. Fits laser printers.
+5560	High-Yield Toner Set
+5561	High-yield toner for big runs. Fits laser printers.
+5562	drums
+5563	Press Ink Drums
+5564	Commercial offset ink by the drum. Fits printing presses.
+5565	copy
+5566	Copy Paper Box
+5567	Ten reams of plain printer paper. Feels like a receipt and fails every pen test.
+5568	resume
+5569	Cotton Résumé Paper
+5570	cotton
+5571	Fancy cotton paper for job applications. Close to the feel of real money.
+5572	Cotton-Linen Paper Pallet
+5573	The same 75/25 cotton-linen blend real money is printed on, by the pallet.
+5574	bleach
+5575	Bleached $1 Blanks
+5576	Real $1 bills washed blank with bleach. Real paper, real thread, ready to reprint.
+5577	Detector pens react to the starch in normal paper. This coating hides it.
+5578	Makes the security strip glow under a UV light like the real thing.
+5579	thread
+5580	Security Thread Kit
+5581	Embeds a plastic strip with tiny printing inside each bill.
+5582	mark
+5583	Presses a faint portrait into the paper that shows up against the light.
+5584	Holographic Foil Stamper
+5585	Adds the color-shifting ink and foil found on big bills.
+5586	Copy paper
+5587	Feels like a receipt. Fails a detector pen every time.
+5588	Cotton paper
+5589	Close to the cotton-linen blend real money uses.
+5590	Bleached $1 bills
+5591	Washed real bills. Real paper, real thread.
+5592	{1} Office Supply
+5593	Inkjet printers, cartridges and paper
+5594	Laser printers and toner
+5595	{1} Printing Equipment
+5596	Printing presses, press ink and bulk paper
+5597	The Back Room
+5598	The Engraver's Den
+5599	The Paper Trail
+5600	Ask no questions. Security features and the good stuff

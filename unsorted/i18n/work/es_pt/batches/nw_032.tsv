@@ -1,0 +1,250 @@
+1	Neighbors and coworkers are recruited to report on each other.
+2	A network of informers made every friendship a risk.
+3	Loyalty Oaths
+4	Officials, teachers and officers must swear loyalty to you.
+5	Travel Restrictions
+6	Leaving the country or moving between regions needs a permit.
+7	Permits trapped people inside borders they wanted to leave.
+8	Seize Property
+9	Land and businesses of declared enemies are confiscated.
+10	Property was seized from families labeled enemies of the state.
+11	Price Controls
+12	The state fixes the price of bread, fuel and rent.
+13	Free Schooling
+14	Free education for every child.
+15	Public Healthcare
+16	Clinics and vaccination drives for everyone.
+17	Workers' Rights
+18	Limits on working hours and guaranteed wages.
+19	Free Press
+20	Raise soldiers' pay
+21	Better wages keep the barracks quiet.
+22	Expand the army by levy
+23	Call up thousands more young men.
+24	Young men were drafted in large numbers whether they wished to serve or not.
+25	Purge disloyal officers
+26	Remove commanders you do not trust. It buys safety, at a price.
+27	Officers suspected of disloyalty were dismissed, imprisoned or disappeared.
+28	Deploy troops against protests
+29	Break up demonstrations by force.
+30	Troops were sent against demonstrators; people were injured and arrested.
+31	Modernize the army
+32	New equipment and training. Expensive.
+33	Hold a military parade
+34	Show strength to your people and your neighbors.
+35	Road to Power
+36	Army loyalty
+37	Elite support
+38	Popular support
+39	Foreign standing
+40	You were not born into a ruling family.
+41	No foreign power is installing rulers here right now.
+42	This career is not ready yet.
+43	You need to be at least 25 to chase power.
+44	Nobody takes power from a cell.
+45	I decided to chase power: {1}.
+46	You have done all you can this year. Time must pass.
+47	There is nothing left to prepare. The moment is yours to choose.
+48	a plot against the state
+49	My plot was discovered and I was arrested.
+50	plotting against the state
+51	Not again so soon. Wait until next year.
+52	I lost my bid for power at the polls.
+53	The succession went to someone else, for now.
+54	Your bid failed. Rebuild your support and try again.
+55	The succession was blocked. Rebuild your position and try again.
+56	My chance at power passed and never came back.
+57	After three failed attempts, your chance has passed. You can start over on another road.
+58	I tried to seize power and failed.
+59	a failed seizure of power
+60	I tried to seize power and failed. I was arrested.
+61	The attempt collapsed. You were arrested.
+62	attempting to overthrow the government
+63	I took power in {1}.
+64	You rule
+65	Your decrees for this year are issued.
+66	I issued a decree: {1}.
+67	Close the book
+68	My rule ended: {1}.
+69	I handed over power and withdrew from public life.
+70	the fall of my regime
+71	crimes against the state
+72	You fled the country with what you could carry. You are no longer in power.
+73	Nothing yet. That will change.
+74	Your record
+75	Hand over power?
+76	You can step down and leave office on your own terms. It cannot be undone.
+77	The generals have their orders for this year.
+78	The military
+79	I gave a military order: {1}.
+80	Civil rules and laws
+81	You already changed the laws this year.
+82	I repealed a law: {1}.
+83	I enacted a law: {1}.
+84	More laws
+85	First page
+86	Consolidate your rule before sending the army abroad.
+87	Declare war
+88	A war can unite a country or destroy a regime, and it will cost lives on both sides. Whom do you attack?
+89	You took your country to war against {1}.
+90	I declared war on {1}.
+91	Your country is at war with {1}. Their army looks {2} than yours. Keep the army paid and the treasury full.
+92	I made peace with {1}.
+93	You sued for peace with {1}. Some call it weakness; the fighting stops.
+94	The war with {1} dragged on for {2} years.
+95	We won the war against {1}.
+96	After {1} years your army prevailed over {2}. The streets celebrate; the families of the fallen do not.
+97	We lost the war against {1}.
+98	Your army was beaten by {1}. The country is humiliated and the regime is shaken.
+99	The war with {1} ended without a winner.
+100	The war with {1} ended without a winner after {2} years.
+101	Your rule ended in {1}: {2}. You can chase power again.
+102	Everything is in place. The moment is yours to choose.
+103	Keep building support. Every move carries risk.
+104	Advance the plan ({1} left this year)
+105	Seize power now
+106	Abandon the plan
+107	I abandoned my ambitions of power.
+108	Ruler of {1}
+109	Issue decrees ({1} left)
+110	Military (done this year)
+111	Command the military
+112	Civil rules (done this year)
+113	Sue for peace
+114	an assassination
+115	In the news: {1}.
+116	I died in office after {1} years in power. Legacy {2}/100.
+117	Ruler of {1} · {2} yrs
+118	Seize power. Rule. Face history.
+119	Love against the odds
+120	Man vs. machine
+121	The price of power
+122	No twist (play it straight)
+123	The mentor is the villain
+124	The hero was dead all along
+125	It was a simulation
+126	A secret twin
+127	The narrator lied
+128	A time loop
+129	The hero was the villain
+130	A fake ending, then the real one
+131	It was all a dream
+132	A retired courier gets one last job that goes wrong in a city that never sleeps.
+133	Two rival agents are forced to protect the same witness over one brutal weekend.
+134	A rescue pilot flies straight into a storm to save a stranded crew.
+135	A wedding planner accidentally books two weddings on the same day, in the same hall.
+136	Three roommates swap lives for a week and refuse to admit it is a disaster.
+137	A failing local news team stumbles into the biggest story of the decade.
+138	A family reunites for the last time at a lake house that is about to be sold.
+139	A teacher who gave up on everything meets one student who will not give up on her.
+140	Two brothers inherit a failing diner and a long list of old secrets.
+141	A family moves into a house where the walls remember everything.
+142	A night-shift nurse hears a voice on an empty ward.
+143	Four friends livestream a trip to an abandoned town and something starts answering the chat.
+144	A lone engineer wakes up on a ship that has been drifting for 70 years.
+145	An AI built to forecast the weather starts predicting people's last days.
+146	A signal from deep space repeats the name of someone on Earth.
+147	Two strangers keep missing each other in the same city for ten years.
+148	A chef and a food critic fall for each other before they ever meet.
+149	A long-distance couple has exactly one weekend a year.
+150	A detective realizes the case file has her own handwriting in it.
+151	A banker finds an account that was opened in his name, years ago, by someone else.
+152	A courtroom sketch artist draws the one face the jury must never see.
+153	A baker's apprentice finds a door that only opens at sunrise.
+154	An exiled princess has to learn the language of the dragons she was sent to hunt.
+155	A village is cursed to forget one person every night.
+156	A lonely robot builds a garden on a planet where nothing grows.
+157	A fox and a rabbit run a bakery on the edge of a haunted forest.
+158	A little cloud leaves its storm to find the sun.
+159	A small-town diner waitress finds out she can change the town with one song.
+160	Two rival street crews settle every fight with a dance battle.
+161	A retired stage star returns to the theatre that made her.
+162	Tom Hanks
+163	Meryl Streep
+164	Leonardo DiCaprio
+165	Brad Pitt
+166	Denzel Washington
+167	Scarlett Johansson
+168	Margot Robbie
+169	Ryan Gosling
+170	Timothée Chalamet
+171	Robert De Niro
+172	Al Pacino
+173	Jennifer Lawrence
+174	Emma Stone
+175	Dwayne Johnson
+176	Tom Cruise
+177	Keanu Reeves
+178	Cate Blanchett
+179	Morgan Freeman
+180	Samuel L. Jackson
+181	Robert Downey Jr.
+182	Chris Hemsworth
+183	Chris Evans
+184	Will Smith
+185	Natalie Portman
+186	Anne Hathaway
+187	Joaquin Phoenix
+188	Christian Bale
+189	Matt Damon
+190	Ben Affleck
+191	Jake Gyllenhaal
+192	Florence Pugh
+193	Anya Taylor-Joy
+194	Pedro Pascal
+195	Oscar Isaac
+196	Viola Davis
+197	Octavia Spencer
+198	Charlize Theron
+199	Nicole Kidman
+200	Julia Roberts
+201	Sandra Bullock
+202	Angelina Jolie
+203	Harrison Ford
+204	Clint Eastwood
+205	Anthony Hopkins
+206	Judi Dench
+207	Ian McKellen
+208	Jack Nicholson
+209	Jodie Foster
+210	Michelle Yeoh
+211	Jackie Chan
+212	Ken Watanabe
+213	Song Kang-ho
+214	Gael García Bernal
+215	Penélope Cruz
+216	Javier Bardem
+217	Salma Hayek
+218	Jason Momoa
+219	Idris Elba
+220	Michael B. Jordan
+221	Lupita Nyong'o
+222	Sydney Sweeney
+223	Jenna Ortega
+224	Tom Holland
+225	Austin Butler
+226	Paul Mescal
+227	Cillian Murphy
+228	Emily Blunt
+229	John Krasinski
+230	Adam Driver
+231	Daisy Ridley
+232	Hugh Jackman
+233	Ryan Reynolds
+234	Gal Gadot
+235	Henry Cavill
+236	Mahershala Ali
+237	Willem Dafoe
+238	Tilda Swinton
+239	Bill Murray
+240	Eddie Murphy
+241	Kevin Hart
+242	Jim Carrey
+243	Adam Sandler
+244	Steve Carell
+245	Melissa McCarthy
+246	Ana de Armas
+247	Jessica Chastain
+248	Amy Adams
+249	Saoirse Ronan
+250	Sony Pictures

@@ -1,0 +1,250 @@
+1	Study the aircraft layout from the airline
+2	The airline gave you the doors and the seats.
+3	Talk to the crew by radio
+4	The crew described the hijackers' positions.
+5	Rehearse on a similar aircraft nearby
+6	The teams rehearsed the doors until it was boring.
+7	The aircraft
+8	The hijackers have closed the blinds and the cabin is hot. The teams move up the runway in the dark.
+9	Move to the doors under the wings
+10	You reached the doors from under the wings.
+11	Use the crew's description to pick the doors
+12	The crew's description picked the right doors.
+13	Cut the lights on the runway
+14	The runway went dark.
+15	Take the cockpit first through the cargo hold
+16	The cockpit was taken from below.
+17	The cabin
+18	The doors are set and the teams are waiting for the word. The hijackers have started shouting at the passengers.
+19	Go in through every door at once
+20	Every door opened in the same second.
+21	Come in dark and use torches
+22	The torches found the hijackers first.
+23	Use the right doors from the crew's plan
+24	The right doors put you behind them.
+25	Talk them into releasing the passengers first
+26	The passengers walked down the steps.
+27	The aircraft is taken in minutes and the passengers walk down the steps into the lights. The hijackers are led away and the runway reopens.
+28	The aircraft is taken, but there is shooting in the cabin and passengers are killed. The governments call it a rescue and say little else.
+29	The assault goes in late and the hijackers start shooting in the cabin. The aircraft is taken, but the news is very bad.
+30	The crew's description of the doors was the reason the teams went in the right way.
+31	The cargo hold route was kept as the preferred approach for wide-body aircraft.
+32	Operation Still Air
+33	A long-range sniper campaign supporting an infantry battle
+34	A valley and a ridge above it
+35	an infantry force in the valley
+36	An infantry battle is being fought in a valley, and the ridge above it is empty. Your sniper teams are sent up there to make the valley expensive.
+37	The ridge
+38	The ridge is bare on top and the climb is long. The infantry below is waiting for the teams to be in place.
+39	Climb at night with light kit
+40	You climbed with water and one rifle each.
+41	Go up with the first patrol and stay behind
+42	The patrol drew attention while you set up.
+43	Use a local guide to find a hidden track
+44	The guide found a track up the north face.
+45	The positions
+46	The ridge has three good hides and no cover between them. The valley below is full of movement.
+47	Build one hide and stay in it
+48	The hide was invisible from the valley.
+49	Split into pairs along the ridge
+50	The pairs covered the whole valley.
+51	Use the track to move between hides
+52	Call in artillery on the valley first
+53	The guns softened the valley.
+54	The battle
+55	The infantry attack goes in at first light and the valley answers with everything it has. The ridge is the only advantage you have.
+56	Take the officers and the radios
+57	The officers fell and the radios stopped.
+58	Cover the infantry attack from the ridge
+59	The attack went in under your rifles.
+60	Move hides and keep shooting
+61	You moved and kept them guessing.
+62	Hold fire and watch for the counter-attack
+63	You saw the counter-attack forming.
+64	The infantry takes the valley and the sniper teams come down off the ridge at dusk. The ridge is empty again by nightfall.
+65	The valley is taken, but the teams are found on the ridge and one pair does not come down. The infantry still gets its victory.
+66	The teams are spotted on the ridge and the valley is warned. The infantry attack goes in without its cover and pays for it.
+67	The hide was left in place and used by the next rotation.
+68	The north track was marked on the maps and kept for supply runs.
+69	I was read into {1}.
+70	The operation moves on
+71	{1}: a clean success after three years.
+72	Silver Star
+73	Bronze Star
+74	Campaign complete
+75	{1}: it worked, at a cost.
+76	Purple Heart
+77	Campaign complete, at a cost
+78	I was killed during {1}.
+79	{1}: three years of work ended in failure.
+80	Campaign failed
+81	Shayetet 13 (naval commandos)
+82	spec ops
+83	Israeli naval commandos. Selection is a weeks-long sea-and-sand test with almost no sleep, and the cut is made by who keeps the team together, not who is fastest.
+84	Naval Gibbush
+85	Boat carrying, swim-and-run and sleepless nights, all in teams. The staff watch who holds the team together at 4 a.m.
+86	Carry the weak link's gear
+87	Your team carried on together. The staff wrote your name down.
+88	You carried too much and fell back.
+89	Keep your own pace
+90	You finished on time.
+91	The team left you behind and the staff saw it.
+92	Combat swimming
+93	Night swims of several kilometres in cold water, with a weapon bag towed behind you.
+94	Steady long strokes
+95	You touched the beach calm.
+96	You cramped halfway across.
+97	Swim hard to the front
+98	You hit the beach first.
+99	You ran out of strength.
+100	Silent diving & limpet
+101	A night dive on rebreathers to place a dummy charge on a hull, in zero visibility.
+102	Slow and exact on the bearing
+103	You placed the charge and slipped away.
+104	You got lost in the dark.
+105	Surface once to correct
+106	You came up unseen.
+107	You surfaced beside a guard boat.
+108	You are given the Shayetet 13 badge. The sea becomes your approach.
+109	Maritime operations go better
+110	Karine A
+111	A ship is carrying weapons toward Gaza. You board it in the Red Sea at night.
+112	arms smugglers
+113	Board from rigid boats and take the bridge
+114	You took the ship without losing anyone.
+115	The crew fought you on the deck.
+116	Wait for the ship to enter the exclusion zone
+117	The captain gave up.
+118	The ship scuttled its cargo.
+119	Port infiltration
+120	A foreign port hides a weapons depot. Your team swims in at night with charges.
+121	Beirut port
+122	Swim in with a limpet team
+123	The depot went up and you swam out.
+124	A patrol saw the swimmers.
+125	Come in on a fast boat
+126	You landed and left in 20 minutes.
+127	The boat took fire.
+128	Kommando Spezialkräfte
+129	Germany's special forces. Years of service first, then a psychological screening, a mountain march and a leadership phase.
+130	Psychological screening
+131	Interviews, questionnaires and long tests, with a psychologist watching how you handle uncertainty.
+132	Stay calm and honest
+133	The report was clean.
+134	They flagged you as unsuited.
+135	Be what they want to see
+136	Your answers matched the profile.
+137	They saw the act.
+138	Mountain march
+139	Alpine terrain, heavy load, bad weather and not enough food.
+140	Pace yourself on the climb
+141	You came through.
+142	You collapsed on the ridge.
+143	Press the leaders
+144	You blew up on the descent.
+145	Leadership under stress
+146	A staff exercise: lead a team through a failing patrol with no sleep and conflicting orders.
+147	Delegate and trust your team
+148	The team rallied behind you.
+149	The team lost faith in you.
+150	Control everything
+151	You held the patrol together.
+152	You are badged with the KSK crest. Facit omnia voluntas.
+153	Recon and evacuation missions go better
+154	Hostage rescue abroad
+155	A national is held by armed men in a foreign city. Diplomats have run out of options and your team is sent to bring them home.
+156	A foreign city
+157	Slip in through the service entrance at night
+158	You got the hostage out without a shot.
+159	The service door was guarded.
+160	Breach the front at dawn with a distraction
+161	You took the room and the hostage was safe.
+162	The hostage-takers were waiting.
+163	Border reconnaissance
+164	A hostile force is massing across the border. Your team goes out for ten days to count them.
+165	The border region
+166	a hostile force
+167	Dig in and observe from a ridge
+168	You counted every vehicle and slipped away.
+169	A patrol stumbled on your hide.
+170	Move by night along the tree line
+171	You mapped the whole camp.
+172	A guard dog gave you away.
+173	Evacuation, Libya
+174	Foreign nationals are stuck in a collapsing country. Your team flies in to bring them out.
+175	armed militias
+176	Land at night and move the group to the pickup
+177	Every civilian made it out.
+178	The landing zone was compromised.
+179	Fly in at first light by helicopter
+180	You took the airfield and loaded the helicopters.
+181	The helicopters took fire.
+182	Taliban commander
+183	A mid-level commander sleeps in a compound. Your team goes for the capture, not the kill.
+184	Cordon the compound and wait for him to move
+185	You took him alive.
+186	He slipped out before dawn.
+187	Breach and grab him
+188	You grabbed him in his room.
+189	He was already armed.
+190	Joint Task Force 2
+191	Canada's counter-terrorism unit. The shooting standard is brutal, and the psychology interview is as hard as the fitness test.
+192	Tactical shooting
+193	Thousands of rounds on the range, shooting on the move, with a score that cannot dip.
+194	Take your time and make every shot count
+195	You shot a perfect score.
+196	One round off the score.
+197	Shoot fast and clean up
+198	You were the fastest.
+199	You missed the cut-off.
+200	Fitness & endurance
+201	Ruck marches, swims and a final fitness test that kills most candidates.
+202	Steady throughout
+203	You ran out of gas.
+204	All-in effort
+205	You posted a strong time.
+206	Psychological interview
+207	A panel of three psychologists spends two days trying to understand what you are like when no one is watching.
+208	They saw someone they could trust.
+209	They saw too many cracks.
+210	Stay measured and short
+211	You gave them nothing to worry about.
+212	You gave them nothing at all.
+213	You are issued the JTF2 badge. Your name vanishes from the unit lists.
+214	Counter-terror missions go better
+215	Embassy evacuation
+216	An embassy in a collapsing country has hours left. Your team goes in to get the staff out.
+217	A capital in unrest
+218	armed mobs
+219	Move the staff out in small groups by car
+220	Everyone made it to the airport.
+221	A roadblock stopped the first convoy.
+222	Hold the building and call for an airlift
+223	The airlift arrived before the gates did.
+224	The gates were breached before it landed.
+225	Protect a convoy
+226	A convoy carrying relief supplies crosses a lawless region. Your team rides in the lead vehicle.
+227	A lawless region
+228	armed raiders
+229	Scout ahead and avoid the choke points
+230	The convoy reached the town untouched.
+231	The scout missed a bridge.
+232	Keep moving and answer fire hard
+233	You shot your way through and the convoy kept rolling.
+234	A truck was lost in the ambush.
+235	Hostage rescue, Haiti
+236	A foreign aid team is held in a Port-au-Prince compound by a gang.
+237	Port-au-Prince
+238	gang kidnappers
+239	Hit the compound at dawn
+240	You got every hostage out.
+241	The gang moved them.
+242	Wait for a negotiated release
+243	They released the hostages.
+244	The gang raised its demands.
+245	Counter-terror, Kandahar
+246	An insurgent cell has been tracked for weeks. Tonight is the night.
+247	Kandahar, Afghanistan
+248	insurgent cell
+249	You took the house.
+250	The cell was waiting.

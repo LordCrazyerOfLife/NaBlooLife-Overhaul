@@ -2557,6 +2557,7 @@
                 sexuality: t ? sexualityOf(t.Sexuality) : null,
                 royal: ROYAL_LANDS.includes(d.country) ? d.royal : null,
                 era: d.era || null,
+                height: d.height || null,
                 ...e,
               };
             o.lookMods = ["hairPack", ...TAT_GANGS.map((e) => e.mod)].filter((e) => mods[e]);
@@ -2984,6 +2985,9 @@
                         `<div class="nl-attr"><label><img src="${s[e] || `newlife/${e.toLowerCase()}.png`}" alt="">${e}<b data-v="${e}">${n(e, o[e])}</b></label><input type="range" min="0" max="100" value="${o[e]}" data-s="${e}"></div>`,
                     )
                     .join("") +
+                  (u
+                    ? ""
+                    : `<div class="nl-attr"><label><img src="emoji/1f4cf.png" alt="">Height<b data-hv>${d.height ? d.height + " cm" : "Family genes"}</b></label><input type="range" min="139" max="225" value="${d.height || 139}" data-h></div>`) +
                   `</div>\n        ${y('data-st="save"', "green nl-save", "Save")}`,
                 x,
                 e,
@@ -2994,10 +2998,16 @@
                   r.querySelector(`[data-v="${e.dataset.s}"]`).textContent = n(e.dataset.s, +e.value);
                 }),
             ),
+              r.querySelector("[data-h]") &&
+                (r.querySelector("[data-h]").oninput = (e) => {
+                  const v = +e.target.value;
+                  r.querySelector("[data-hv]").textContent = v <= 139 ? "Family genes" : v + " cm";
+                }),
               w("[data-st]", () => {
                 (d.attrs = Object.fromEntries(
                   [...r.querySelectorAll("[data-s]")].map((e) => [e.dataset.s, +e.value]),
                 )),
+                  r.querySelector("[data-h]") && (d.height = +r.querySelector("[data-h]").value > 139 ? +r.querySelector("[data-h]").value : null),
                   x(-1);
               });
           },

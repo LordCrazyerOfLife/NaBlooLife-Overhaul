@@ -1,0 +1,250 @@
+1	Buy Supplies
+2	Sell Product
+3	Package Seized
+4	a chemist
+5	Quick Buy
+6	Batch Done
+7	Feeding them {fert}
+8	No Demand
+9	Undercover Cop
+10	I fired a {1}.
+11	Los Cuervos
+12	Rival Raid
+13	Go in and get {him}
+14	Leave {him}
+15	Fire Bomb
+16	Pay {rival} off
+17	Nosy Cop
+18	The Smell
+19	Possible Rat
+20	Fire {him}
+21	Drug Dogs
+22	Bank Questions
+23	Rough {him} up
+24	Give {him} a raise
+25	{w} quits.
+26	Lab Accident
+27	Crew Fight
+28	Fire {w}
+29	Wants Out
+30	Let {him} go
+31	Threaten {him}
+32	{w} notices.
+33	Hide {him}
+34	Cut {him} loose
+35	Big Mouth
+36	Warn {him}
+37	Give {him} a bonus
+38	{w} nods.
+39	Bulk Buyer
+40	Mystery Buyer
+41	Price Gouging
+42	Celebrity Customer
+43	Old Teacher
+44	New Supplier
+45	Lost Shipment
+46	Broken Equipment
+47	Power Outage
+48	College Kid
+49	Car Break-In
+50	Cartel Offer
+51	Ventilation Failure
+52	Guard Shootout
+53	your worker
+54	{1}'s relationship
+55	Drug Business
+56	Sell Drugs
+57	BOATS & YACHTS
+58	Northstar Marine
+59	Speedboats, yachts and superyachts
+60	Redline Motorcycles
+61	Sportbikes, cruisers, dirt bikes and scooters
+62	PRIVATE AIRCRAFT
+63	Seaplanes, turboprops and private jets
+64	Archipelago Estates
+65	Private and wild islands, with docks and beaches
+66	Rotor Executive
+67	Executive and luxury helicopters
+68	Modern Villa Island
+69	private island
+70	A glass-and-pool villa with its own dock and a beach that belongs only to you.
+71	Spanish Villa Island
+72	Terracotta roofs on a rocky hill, with a pergola made for long dinners.
+73	Tiki Huts Island
+74	Stilt huts, loungers and a beach umbrella. Nobody has ever been in a hurry here.
+75	Manor Island
+76	A grand manor with terraced gardens, a gazebo and a staff wing.
+77	Farm Island
+78	Cottages, crops and a water tower. Self-sufficient, if you are willing to farm.
+79	Jungle Cabin Island
+80	One cabin hidden under the palms, with a rock face behind it.
+81	Lighthouse Island
+82	A working lighthouse and the keeper's home on a rocky shore.
+83	Pool House Island
+84	A flat-roof house with a big pool, loungers and a private dock.
+85	Windmill Island
+86	A windmill, a farmhouse and neat vegetable fields by the sea.
+87	Cliff House Island
+88	A modern house carved into the rock, with a staircase down to the water.
+89	Village Island
+90	A tiny town with a shop, a water tower and a street all of its own.
+91	Golf Island
+92	Your own private golf course with a bunker, a green and a clubhouse.
+93	Lagoon Hill
+94	wild island
+95	An untouched island with a hidden lagoon. You choose what to build.
+96	Rocky Peak
+97	A steep rocky peak above a small beach. Great views, little shade.
+98	Meadow Isle
+99	Green meadows and a quiet shore, ready for whatever you plan.
+100	Yacht Villa
+101	A white villa on the rocks with a yacht moored at the dock.
+102	Cave Island
+103	Sea caves under a tall cliff. Pirates would have loved it.
+104	Flat Meadow
+105	A low, wide island with open grass, ready to build on.
+106	Lighthouse Isle
+107	A lighthouse on a wild rocky shore, with a small dock.
+108	Lagoon Cave
+109	A turquoise pool inside a rock arch. It looks fake. It is real.
+110	Stilt Hut
+111	A lone hut on stilts by the water, a dock and nothing else.
+112	White Villa
+113	A white villa with a pool, a dock and a palm-lined shore.
+114	Palm Meadow
+115	Palm trees and open grass on a quiet beach.
+116	Arch Cave
+117	A natural stone arch over the sand. Sunrise looks like a postcard.
+118	Marlin 22 Speedboat
+119	A fast weekend boat with an open cockpit and a deep-V hull.
+120	Corsair Sport Yacht
+121	A sleek sport yacht with a sun deck, twin cabins and a wet bar.
+122	Aurora Sailing Yacht
+123	A blue-water sailing yacht built for long, quiet summers at sea.
+124	Marlin 55 Sportfisher
+125	A tournament-grade sportfisher with a flybridge and an ice-cold fish hold.
+126	Twin Star 44 Catamaran
+127	Two hulls, four cabins and a trampoline deck for doing absolutely nothing.
+128	Sentinel 48 Patrol Boat
+129	A grey go-fast patrol hull. Perfectly legal, deeply intimidating.
+130	Voyager 320 Cruise
+131	A small cruise hull with a pool deck — invite the whole family, regret it later.
+132	Horizon Offshore 75
+133	A blue-water offshore cruiser built to shrug off the worst weather.
+134	Azure 36 Superyacht
+135	A blue-hulled superyacht with a beach club, a jacuzzi and very good taste.
+136	Onyx 38 Superyacht
+137	All black, all glass, all attitude. It looks like a villain's launch for a reason.
+138	Sovereign 44 Superyacht
+139	Crew quarters, a helipad and enough decks to lose your guests on.
+140	Aurum 42 Superyacht
+141	Teak decks and gold trim — the flagship of the Northstar line.
+142	Meridian Cargo 900
+143	A privately owned container ship. Peak main character energy.
+144	Ducati Panigale V4
+145	The red one. Loses every argument about practicality before it starts.
+146	Yamaha YZF-R1
+147	A blue litre bike that has been scaring riders since 1998.
+148	BMW S1000RR
+149	Sharp, fast and German to the bone, including the optional heated grips.
+150	Kawasaki Ninja ZX-10R
+151	Lime green, track bred, and never once accused of being subtle.
+152	Suzuki GSX-R1000R
+153	The sensible superbike. Still does over 300 km/h, still not sensible.
+154	KTM 1290 Super Duke R
+155	A naked bike that behaves like a bad idea on purpose.
+156	Honda CBR1000RR-R Fireblade
+157	Honda reliability with a race engine you can commute on, badly.
+158	Aprilia RSV4 Factory
+159	An Italian V4 that sounds like it is angry with the world, and wins.
+160	Triumph Speed Triple 1200 RS
+161	A triple-cylinder hooligan with the best burble in the garage.
+162	BMW M 1000 RR
+163	Carbon wheels, winglets and a price that would buy a very good car.
+164	MV Agusta F4 Claudio
+165	A limited-run collector's bike. You will look at it more than ride it.
+166	KTM RC 8C
+167	A track-only weapon with one seat and no excuses whatsoever.
+168	Yamaha YZF-R6
+169	A screaming supersport that wants to be revved to the moon.
+170	Honda CRF450RX
+171	A red enduro built for fire roads and bad decisions.
+172	Kawasaki Ninja ZX-6R
+173	Black, green-wheeled and very much a Ninja.
+174	Harley-Davidson Street Bob
+175	Black paint, loud pipes and zero apologies.
+176	Honda Click 160 Scooter
+177	The sensible white scooter that gets you everywhere and judges nobody.
+178	BMW R 1250 GS Adventure
+179	Gold wheels, big tank, and the confidence to cross a continent.
+180	Ducati Panigale V2
+181	Italian red, tiny seat, enormous attitude.
+182	A blue superbike with racing in its blood.
+183	Custom Black Chopper
+184	Long forks, flame paint and a seat made for the open road.
+185	KTM 350 EXC-F Enduro
+186	A light enduro that eats trails for breakfast.
+187	Kawasaki Z900
+188	A green naked bike with a very loud personality.
+189	Honda Gold Wing Tour
+190	A red touring cruiser with luggage, heated seats and a stereo.
+191	Honda CRF450R
+192	dirt bike
+193	Red and ready for the track.
+194	Yamaha YZ450F
+195	Blue, fast and built to win motocross.
+196	Kawasaki KX450
+197	Lime green and mean over every jump.
+198	KTM 450 SX-F
+199	Orange fury, straight from the factory.
+200	Husqvarna FC 450
+201	White and navy, with plenty of Swedish precision.
+202	Suzuki RM-Z450
+203	A yellow motocross classic that never goes out of style.
+204	GasGas MC 450F
+205	Red race machine with serious acceleration.
+206	Beta 450 RX
+207	White Italian enduro-cross for tight trails.
+208	Sherco 450 SEF-R
+209	Blue with green rims, built for hard enduro.
+210	TM Racing MX 450 Fi
+211	A light blue race bike from a small, serious factory.
+212	Kawasaki KX450 Factory Edition
+213	Black and green factory graphics and all the horsepower.
+214	Honda CRF450R Works Edition
+215	The red works bike with every upgrade bolted on.
+216	Honda Dio 110 Black
+217	A sleek black city scooter.
+218	Yamaha Zuma 125 Blue
+219	Rugged little blue scooter with a big attitude.
+220	Honda Dio Pink Edition
+221	Hot pink, small engine, huge personality.
+222	Yamaha Jog RR Purple
+223	A purple city runabout with sporty bodywork.
+224	Honda Dio 110 White
+225	Clean white paint and neat little graphics.
+226	Yamaha Zuma 125 Red
+227	The red Zuma: tough, loud and quick off the line.
+228	Yamaha Jog White
+229	A white, cheap and cheerful commuter.
+230	Honda Dio ZX Black
+231	Sharp black styling and a stubborn little engine.
+232	Suzuki Address 110 Blue
+233	Blue and white and absurdly easy to park.
+234	Honda Dio 110 Red
+235	A red scooter that makes every errand feel faster.
+236	Yamaha Aerox 155
+237	The yellow one. Quick, loud and a little bit show-off.
+238	Honda Dio Army Green
+239	Matte army green for a stealthier commute.
+240	Kingfisher Seaplane
+241	A rugged amphibian that can land on lakes, rivers and private strips.
+242	Meridian T6 Turboprop
+243	A dependable executive turboprop with short-field performance.
+244	Aeris Zephyr Jet
+245	A long-range private jet with a full galley and lie-flat seats.
+246	Skyline 737 BBJ
+247	A converted airliner for entourages, staff and very loud entrances.
+248	Meridian A320 Shuttle
+249	Sunrise A320 Charter
+250	Sovereign G650 Jet

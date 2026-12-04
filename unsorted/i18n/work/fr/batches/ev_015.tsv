@@ -1,0 +1,400 @@
+5601	Takes anything, pays almost nothing.
+5602	Moves bills through bars and truck stops.
+5603	Wants quality. Pays well for it.
+5604	Only buys big batches of near-perfect bills, the kind only an intaglio press makes.
+5605	a pack of gum
+5606	food
+5607	The {1} Tavern
+5608	a round of drinks
+5609	super
+5610	{1} Department Store
+5611	casino
+5612	{1} Savings Bank
+5613	Obvious fake
+5614	The Paper King
+5615	Mr. Benjamin
+5616	print
+5617	Print a batch
+5618	{1} · {2} for {3} · paper for {4}
+5619	You need a printer first. Visit a supply shop
+5620	Supply shops
+5621	Printers, ink, paper and security features
+5622	pass
+5623	Spend it at a store
+5624	Pick a store and pass bills for real change
+5625	You have no fake bills
+5626	move
+5627	Move a batch
+5628	Sell bills wholesale to a contact
+5629	test
+5630	Test a bill
+5631	Run your own pen and UV checks
+5632	contact
+5633	Find a contact
+5634	Unlock new buyers
+5635	stash
+5636	Your stash
+5637	Fake cash: {1}
+5638	You're already laying low this year
+5639	Stop for a year to cool the heat off
+5640	burn
+5641	Destroy your fake bills
+5642	Nothing to burn
+5643	Shut down your operation
+5644	rename
+5645	Choose your alias
+5646	Bill quality
+5647	Batches printed
+5648	Fake money printed
+5649	Fake money passed
+5650	Real money made
+5651	Stores that banned you
+5652	Out of {1}
+5653	You can't print without {1}. {2} sells what you need.
+5654	Which bill?
+5655	Bigger bills are worth more, but cashiers look a lot harder at a $100 than a $20.
+5656	What paper?
+5657	enough for {1} bills
+5658	How many bills?
+5659	Your {1} can run up to {2} bills at once. You have {3} for {4} and {5} for {6}.
+5660	{1} bills ({2} fake)
+5661	Your {1} is running {2} ${3} bills on {4}.
+5662	Collect the bills
+5663	Warming up...
+5664	Warming up the press...
+5665	Printing the fronts...
+5666	Printing the backs...
+5667	Drying the bleached bills...
+5668	Adding the security features...
+5669	Cutting the sheets...
+5670	Stacking the bills...
+5671	I printed {1} fake ${2} bills.
+5672	{1} fake ${2} bills ({3}) come off the press.
+5673	{1} came out smeared or misaligned and go in the trash.
+5674	paper
+5675	Stores this year
+5676	You're banned from here
+5677	return
+5678	· cash out chips
+5679	Takes up to ${1} ·
+5680	{1} won't take anything bigger than a ${2}. You don't have any bills small enough.
+5681	Buy {1} with fake bills, then return it for a real refund.
+5682	Buy chips with fake bills, play a little, and cash out clean money.
+5683	Deposit fake bills straight into your account. Banks check everything.
+5684	Buy {1} with a fake bill and keep the real change.
+5685	Cashiers here use {1}.
+5686	The staff here barely look at the money.
+5687	Cashiers only check a few bills in a stack, but the bigger the stack, the more they check.
+5688	You hit the register a few times, at different tills and different shifts.
+5689	You walk up to the cage with a stack of fake bills.
+5690	You fill out a deposit slip and walk up to the teller.
+5691	You walk in and grab {1}.
+5692	Waiting in line...
+5693	The cashier swipes it with a detector pen...
+5694	The cashier holds it under a UV light...
+5695	The bill goes through a counterfeit scanner...
+5696	The cashier looks the bill over...
+5697	Bill {1} of {2}: {3}
+5698	"Hold on... this ${1} doesn't look right."
+5699	"The pen mark turned black. Sir, I need to call my manager."
+5700	"This bill feels weird. Where'd you get it?"
+5701	"I'm gonna have to hold on to this one."
+5702	"Our scanner rejected this bill. Please wait here."
+5703	{1} bill{2} got through.
+5704	{1}Then the cashier stops.
+5705	Play dumb
+5706	dumb
+5707	Grab the money and run
+5708	Wait for the police
+5709	wait
+5710	Nobody noticed a thing.
+5711	I passed {1} fake ${2} bill{3} at {4} and walked out with {5} in real money.
+5712	Got Away With It
+5713	You return {1} the next day for a refund in real cash.
+5714	You play a few hands and cash your chips out clean.
+5715	The deposit clears.
+5716	You pocket the real change.
+5717	Real money:
+5718	A cashier at {1} caught me with a fake ${2} bill, but I got away.
+5719	You bolt out the door and don't stop running. {1} has your face on camera now, and you're banned for good.
+5720	The manager decides it's not worth the paperwork, keeps the bill and tells you to never come back.
+5721	"I got it from the ATM, I swear!" They keep the bill and ban you from {1} for life.
+5722	I was caught trying to pass a fake ${1} bill at {2}.
+5723	The police search you and find {1} in fake bills on you.
+5724	With a warrant, they raid your place too and seize your printer and everything in your stash.
+5725	You're banned from {1}.
+5726	counterfeiting
+5727	Move a Batch
+5728	Who's buying?
+5729	"I'm full up. Come back next year."
+5730	I only deal in batches of {1}+ bills, and they
+5731	{1} looks over your bills and shakes their head. "{2} have to be {3} or better."
+5732	They'll take up to {1} in face value this year.
+5733	The {1} I was selling fake money to was working with the Secret Service.
+5734	It's a Sting!
+5735	The {1} was wearing a wire. Secret Service agents swarm the meeting and seize the {2} in fake bills you brought.
+5736	I sold {1} fake ${2} bills to a {3} for {4}.
+5737	The {1} counts the stack, nods and hands you {2} in real cash.
+5738	Find a Contact
+5739	You already know every buyer worth knowing.
+5740	Who do you want to find?
+5741	Asking around costs money, and you never know who's an informant.
+5742	{1} to ask around
+5743	Asking around for a {1} costs {2}.
+5744	Someone I asked about selling fake money tipped off the police.
+5745	Someone you asked around with turned out to be an informant. Your heat just went way up.
+5746	I made contact with a {1} who buys fake money.
+5747	You've been introduced to a {1}. {2}
+5748	Nobody would point you to a {1}. Your money's gone.
+5749	Test a Bill
+5750	Which stack?
+5751	stays yellow (passes)
+5752	turns black (fails)
+5753	glows the right color (passes)
+5754	glows faintly (iffy)
+5755	stays dark (fails)
+5756	You run the same checks a cashier would.
+5757	passes
+5758	fails
+5759	Detector pen:
+5760	Look and feel:
+5761	Bill scanner:
+5762	Ink & Toner
+5763	You own this
+5764	Quality +{1} · up to {2} bills a run
+5765	Wrong printer
+5766	Enough for {1} bills{2}
+5767	Beats detector pens
+5768	Best it can ever do
+5769	Bills per run
+5770	Good for
+5771	You have
+5772	{1} bills' worth
+5773	No change
+5774	holding it up to the light
+5775	close looks at big bills
+5776	Trade in your {1}
+5777	This won't fit your printer.
+5778	You already own this.
+5779	That costs {1}. You only have {2}.
+5780	I bought {1}{2} at {3}.
+5781	You trade in your {1} and haul the {2} home.
+5782	You haul the {1} home.
+5783	{1} Your bills will now come out {2}.
+5784	You now have {1} bills.
+5785	Installed. Your bills now come out {1}.
+5786	{1} fake bills worth {2}.
+5787	No fake bills yet. Time to print.
+5788	Security features
+5789	I decided to lay low and stop counterfeiting for a while.
+5790	You pack the press away under a tarp and stay off the radar this year. Your heat will cool off faster.
+5791	Burn the Evidence?
+5792	This destroys all {1} fake bills ({2}).
+5793	Burn it all
+5794	I burned all of my counterfeit money.
+5795	You feed every last bill into a barrel fire. No evidence, no case.
+5796	Give Up?
+5797	You'll destroy your setup and every fake bill. Your heat won't disappear overnight.
+5798	I shut down my counterfeiting operation for good.
+5799	Out of the Game
+5800	You smash the printer, burn the plates and walk away from counterfeiting.
+5801	What should the street call you?
+5802	The Secret Service raided my counterfeiting operation.
+5803	Secret Service Raid
+5804	They haul away your {1}
+5805	They seize
+5806	{1} {2} in fake bills
+5807	Federal agents kick your door in at dawn.{1}{2}.
+5808	You're too young to start printing money.
+5809	You've read every article about how fake money gets made. Printing it takes a setup, ink, paper and nerve. Pick the name your operation will go by.
+5810	I started a counterfeiting operation. They call me "{1}."
+5811	Andorra la Vella
+5812	United Arab Emirates
+5813	San José
+5814	Papua New Guinea
+5815	It's {first}'s birthday and someone brought a cake.
+5816	Sing loudly
+5817	I sang happy birthday to {first}.
+5818	I gave {first} a birthday gift.
+5819	Skip the party
+5820	I skipped {first}'s birthday party.
+5821	{first} offers to grab you a coffee.
+5822	Say yes, thanks!
+5823	I passed on a coffee from {first}.
+5824	{first} invites you to grab lunch together.
+5825	Go to lunch
+5826	I had lunch with my coworker {first}.
+5827	Bring my own and join
+5828	I ate lunch with {first} in the break room.
+5829	Eat alone
+5830	I ate lunch alone.
+5831	{first} leans in with juicy gossip about the boss.
+5832	Listen eagerly
+5833	{first} told me some juicy gossip.
+5834	I avoided office gossip with {first}.
+5835	Report it to the boss
+5836	I told the boss about {first}'s gossip.
+5837	You find {first} crying quietly in the break room.
+5838	I comforted {first} after a bad day.
+5839	I gave {first} some space.
+5840	{first} took credit for your work in front of the boss.
+5841	I confronted {first} for stealing credit.
+5842	I called out {first} in front of everyone.
+5843	Let it slide
+5844	I let {first} take credit for my work.
+5845	You think {first} has a crush on you.
+5846	{first} and I went on a date!
+5847	{first} turned me down. Awkward.
+5848	Keep it professional
+5849	I kept things professional with {first}.
+5850	{first} asks to borrow $50 until payday.
+5851	{first} never paid me back.
+5852	Say no politely
+5853	I didn't lend {first} money.
+5854	{first} begs you to cover their shift this weekend.
+5855	Cover it
+5856	I covered {first}'s weekend shift.
+5857	I wouldn't cover {first}'s shift.
+5858	{first} is asleep at their station.
+5859	I woke {first} before the boss saw.
+5860	Take a funny photo
+5861	I snapped a photo of {first} sleeping.
+5862	I reported {first} for sleeping on the job.
+5863	You drew {first} for Secret Santa.
+5864	Buy a thoughtful gift
+5865	I got {first} a thoughtful Secret Santa gift.
+5866	Regift something
+5867	I regifted something to {first} for Secret Santa.
+5868	Give a gag gift
+5869	I gave {first} a gag gift.
+5870	{first} didn't laugh at my gag gift.
+5871	{first} asks for your phone number.
+5872	Share it
+5873	I gave {first} my number.
+5874	Give a fake one
+5875	I gave {first} a fake phone number.
+5876	{first} keeps blasting music from their phone.
+5877	Ask nicely to turn it down
+5878	I asked {first} to turn down the music.
+5879	I sang along to {first}'s music.
+5880	Complain to the boss
+5881	I complained about {first}'s music.
+5882	{first} microwaved fish in the break room. The smell is unbearable.
+5883	Say something
+5884	I told {first} to stop microwaving fish.
+5885	Leave a passive-aggressive note
+5886	I left a note about the fish smell.
+5887	Suffer in silence
+5888	I suffered through the fish smell.
+5889	{first} shares a brilliant idea with you before a meeting.
+5890	I encouraged {first} to pitch {his} idea.
+5891	Steal the idea
+5892	I pitched {first}'s idea as my own.
+5893	Everyone found out I stole {first}'s idea.
+5894	{first} lives nearby and suggests carpooling.
+5895	Carpool together
+5896	I started carpooling with {first}.
+5897	Keep driving alone
+5898	I kept driving to work alone.
+5899	{first} invites you to a pickup basketball game after work.
+5900	I played basketball with {first} after work.
+5901	I twisted my ankle playing basketball with {first}.
+5902	I skipped the after-work game.
+5903	{first} wants you to come to happy hour.
+5904	Go and have a few drinks
+5905	I went to happy hour with {first}.
+5906	Go but drink soda
+5907	I went to happy hour with {first} and drank soda.
+5908	I skipped happy hour.
+5909	Rumor About You
+5910	You hear {first} has been spreading rumors about you.
+5911	I confronted {first} about spreading rumors.
+5912	Confronting {first} turned into a shoving match.
+5913	Spread a rumor back
+5914	I spread a rumor about {first}.
+5915	Rise above it
+5916	{first} just started and looks totally lost.
+5917	I showed the new hire, {first}, around.
+5918	I let {first} figure things out alone.
+5919	You notice a big mistake in {first}'s work.
+5920	I helped {first} fix a mistake quietly.
+5921	Tell the boss
+5922	I reported {first}'s mistake to the boss.
+5923	I said nothing about {first}'s mistake.
+5924	{first} cracks a joke only the two of you get.
+5925	Laugh hysterically
+5926	{first} and I have an inside joke now.
+5927	Smile politely
+5928	I smiled at {first}'s joke.
+5929	{first} challenges you to see who can work the hardest this week.
+5930	Accept the challenge
+5931	I beat {first} in a work competition.
+5932	{first} beat me in a work competition.
+5933	{first} makes a rude comment about your outfit.
+5934	Clap back
+5935	I clapped back at {first}'s rude comment.
+5936	I laughed off {first}'s comment.
+5937	I reported {first} to HR.
+5938	{first} brought homemade cookies for everyone.
+5939	{first} made amazing cookies.
+5940	Take one politely
+5941	I tried one of {first}'s cookies.
+5942	Say they're dry
+5943	I told {first} the cookies were dry.
+5944	{first} posted an embarrassing photo of you online.
+5945	I asked {first} to delete an embarrassing photo.
+5946	I got revenge on {first} with a photo.
+5947	{first} came to work sick and keeps coughing near you.
+5948	I told {first} to go home sick.
+5949	I brought sick {first} some tea.
+5950	{first} plays the same video game as you.
+5951	Play online together tonight
+5952	I played video games online with {first}.
+5953	Keep work and games separate
+5954	I kept gaming separate from work.
+5955	{first} says {he} got a bigger raise than you.
+5956	Ask the boss about it
+5957	I asked the boss about my raise.
+5958	The boss gave me a raise after I asked!
+5959	Get jealous
+5960	I got jealous of {first}'s raise.
+5961	Help Me Move
+5962	{first} asks you to help {him} move apartments this weekend.
+5963	I helped {first} move apartments.
+5964	I made an excuse not to help {first} move.
+5965	Someone keeps stealing your lunch from the fridge. You suspect {first}.
+5966	I accused {first} of stealing my lunch.
+5967	{first} admitted to eating my lunch.
+5968	Leave a spicy decoy lunch
+5969	I caught the lunch thief with a super spicy sandwich.
+5970	Kid at Work
+5971	{first} had to bring {his} kid to work today.
+5972	Entertain the kid
+5973	I kept {first}'s kid entertained at work.
+5974	Complain about it
+5975	I complained about {first}'s kid being at work.
+5976	{first} can't figure out how to use the new computer system.
+5977	I taught {first} the new computer system.
+5978	I did {first}'s computer work for {him}.
+5979	I laughed at {first} for struggling with computers.
+5980	Haunted Break Room
+5981	{first} swears the break room is haunted.
+5982	Investigate together
+5983	{first} and I investigated the "haunted" break room.
+5984	Make spooky noises later
+5985	I scared {first} with spooky noises.
+5986	{first} invites you to karaoke night with the team.
+5987	Sing a power ballad
+5988	I belted a power ballad at karaoke with {first}.
+5989	I watched my coworkers do karaoke.
+5990	I skipped karaoke night.
+5991	{first} is interviewing for a job elsewhere and asks for advice.
+5992	I helped {first} prep for a job interview.
+5993	I told the boss {first} was job hunting.
+5994	{first} wants to start a book club at work.
+5995	Join it
+5996	I joined {first}'s work book club.
+5997	I passed on the book club.
+5998	{first} invites you to the office fantasy football league.
+5999	Join for $20
+6000	I joined the office fantasy league.

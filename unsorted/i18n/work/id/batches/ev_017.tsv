@@ -1,0 +1,400 @@
+6401	{n} went quiet. "I understand. I just thought... never mind."
+6402	{n} said, "Money changes people. I didn't think it would change you."
+6403	{n} said, "Babe, you're up {amt} on crypto. Can I get the {item}? It's only {ask}."
+6404	{n} said, "My lease is up. Since you're doing so well, could you put {ask} toward a new place for me?"
+6405	apartment
+6406	{n} said, "I want a car. A real one. Not a used one. {ask}. You can afford it."
+6407	{n} said, "My friends' partners all buy them jewelry. Just saying. There's a necklace for {ask}."
+6408	necklace
+6409	{n} said, "Let's go to Dubai. First class. Five-star. It's only {ask}."
+6410	{n} said, "I want to start an online boutique. I just need {ask} for inventory. Please?"
+6411	{n} said, "If you really loved me, you'd pay off my credit cards. It's {ask}."
+6412	{n} said, "I need a little cosmetic work done. {ask}. It's for both of us, really."
+6413	{n} sent you a screenshot of a {item} with a heart emoji. It costs {ask}.
+6414	{n} said, "My mom needs help with her bills. Could you send her {ask}? She'd love you forever."
+6415	bills
+6416	{n} said, "I saw a {item} I want. It's {ask}. Pretty please?"
+6417	{n} said, "My birthday is coming up. I want something big this year. Like {ask} big."
+6418	{n} said, "Can you give me {ask}? I don't want to explain. Don't you trust me?"
+6419	cash
+6420	{n} said, "Everyone online knows you're a crypto millionaire. I need to look the part. {ask} for a new wardrobe?"
+6421	wardrobe
+6422	{n} said, "Let's buy a vacation house. Together. You pay the {ask} and I'll decorate."
+6423	{n} squealed and kissed you. "You're the best partner ever!"
+6424	{n} posted about it online with the caption "spoiled 😘".
+6425	{n} was extra sweet to you for weeks.
+6426	{n} said, "Oh. Flowers. ...Thanks." {He} did not seem thrilled.
+6427	{n} smiled politely. "It's the thought that counts. I guess."
+6428	{n} said, "Wow. I see how it is."
+6429	{n} didn't speak to you for three days.
+6430	{n} said, "You're sitting on {amt} and you can't do this one thing for me?"
+6431	{n} said, "Fine. I'll find someone who appreciates me."
+6432	Nothing to Give
+6433	You don't have any cash or crypto left to give {n}. {He} looked disappointed.
+6434	My ex, {1} {2}, begged me to take {3} back after hearing about my crypto profits.
+6435	Get back together
+6436	I got back together with {1} {2}.
+6437	"Where were you when I was broke?"
+6438	Say you're with {1}
+6439	{n} said, "{1}? Really? Well... if it ever doesn't work out, you have my number."
+6440	Take Me Back
+6441	sibling
+6442	cousin
+6443	My {1}, {2}, asked me for {3} after hearing about my crypto profits.
+6444	I gave my {1} {2}{3}.
+6445	You gave {1} {2}{3}.
+6446	Give half
+6447	My {1}, {2}, asked me for {3}.
+6448	I spent {1} on {2}{3}.
+6449	It cost you {1}{2}.
+6450	Buy flowers instead
+6451	{1} broke up with me because I wouldn't pay for {2} {3}.
+6452	{n} said, "If you won't spend money on me, I'll find someone who will." {He} broke up with you.
+6453	A masked man points a gun at you at a gas station and demands your money.
+6454	Calmly hand over the money
+6455	I was robbed at gunpoint but stayed calm and survived.
+6456	Try to wrestle the gun away
+6457	Make a run for the door
+6458	I ran from an armed robber.
+6459	Two strangers grab you and try to drag you into a van.
+6460	Scream, fight and run toward people
+6461	I fought off two kidnappers and escaped.
+6462	Get in the van quietly
+6463	a kidnapping gone wrong
+6464	I got into a kidnapper's van.
+6465	I begged my kidnappers for mercy.
+6466	A pan of oil on your stove bursts into flames.
+6467	Cover it with a lid and turn off the heat
+6468	I smothered a grease fire with a lid. I burned my hand a little.
+6469	Throw water on it
+6470	a kitchen fire
+6471	I threw water on a grease fire.
+6472	I tried to carry a burning pan outside.
+6473	You feel a crushing pain in your chest and your left arm is going numb.
+6474	Call an ambulance and chew an aspirin
+6475	I survived a heart attack after calling an ambulance.
+6476	Lie down and sleep it off
+6477	I tried to sleep off chest pain.
+6478	Drive myself to the hospital
+6479	a heart attack while driving
+6480	I drove myself to the hospital during a heart attack.
+6481	Your brakes stop working while you're speeding down a steep hill.
+6482	Pump the brakes, downshift and pull the handbrake
+6483	My brakes failed but I managed to stop the car. I was bruised.
+6484	Jump out of the moving car
+6485	jumping from a moving car
+6486	I jumped out of a moving car.
+6487	Swerve into the oncoming lane
+6488	a car crash
+6489	I swerved into oncoming traffic.
+6490	You wake up at night to smoke filling your bedroom.
+6491	Crawl low under the smoke and get out
+6492	Go back for my valuables
+6493	I went back into a burning house for my things.
+6494	Hide in the closet
+6495	a house fire
+6496	I hid in a closet during a house fire.
+6497	A man pulls a knife on you in a dark alley and demands your wallet.
+6498	Hand over my wallet
+6499	I was mugged at knifepoint and handed over my wallet.
+6500	Grab the knife
+6501	a stab wound
+6502	I tried to grab a mugger's knife.
+6503	Insult him and walk away
+6504	I insulted a mugger with a knife.
+6505	A grizzly bear charges at you on a hiking trail.
+6506	Stand my ground and use bear spray
+6507	I stopped a charging grizzly with bear spray.
+6508	Run as fast as I can
+6509	a bear attack
+6510	I ran from a charging grizzly bear.
+6511	Climb a tree
+6512	I tried to climb a tree to escape a grizzly.
+6513	You spot a large shark circling you while swimming in the ocean.
+6514	Swim calmly to shore, keeping my eyes on it
+6515	I calmly swam away from a shark.
+6516	Splash wildly and scream
+6517	a shark attack
+6518	I splashed wildly near a shark.
+6519	Float and play dead
+6520	I played dead near a shark.
+6521	A strong current is dragging you away from the beach.
+6522	Swim parallel to the shore
+6523	I escaped a rip current by swimming parallel to the shore.
+6524	Swim straight back against it
+6525	drowning
+6526	I fought against a rip current.
+6527	Thrash around and fight the water
+6528	I panicked in a rip current.
+6529	Downed Power Line
+6530	A storm knocked a live power line onto your car.
+6531	Stay in the car and call for help
+6532	I waited in my car until crews cut the power to a downed line.
+6533	Step out of the car
+6534	I stepped out of a car touching a live wire.
+6535	Push the line off with a stick
+6536	I tried to move a live power line.
+6537	A rattlesnake bit your ankle while you were hiking.
+6538	Stay calm, keep still and get to a hospital
+6539	I survived a rattlesnake bite.
+6540	Suck out the venom
+6541	a venomous snake bite
+6542	I tried to suck out snake venom.
+6543	Cut the wound and tie a tourniquet
+6544	I cut open a snake bite.
+6545	Your throat starts swelling shut after eating at a restaurant.
+6546	Use an EpiPen and call an ambulance
+6547	I survived a severe allergic reaction.
+6548	Go home and take a nap
+6549	I went home during an allergic reaction.
+6550	Drink a lot of water
+6551	I tried to wash down an allergic reaction.
+6552	A piece of steak is stuck in your throat and you're alone.
+6553	Heimlich myself against a chair
+6554	I saved myself from choking.
+6555	Try to wash it down with water
+6556	choking
+6557	I tried to drink water while choking.
+6558	Lie down and wait
+6559	I lay down while choking.
+6560	The ice on a frozen lake cracks and you fall into the freezing water.
+6561	Kick, pull myself out flat and roll away
+6562	I fell through the ice but got myself out.
+6563	Try to stand up and climb out
+6564	hypothermia
+6565	I tried to stand up on breaking ice.
+6566	Stay still and wait for help
+6567	I waited in freezing water for help.
+6568	Sirens are blaring and a tornado is heading straight for your town.
+6569	Shelter in a storm cellar
+6570	I rode out a tornado in a storm shelter.
+6571	Hide under a highway overpass
+6572	I hid under an overpass during a tornado.
+6573	Film it from the window
+6574	I filmed a tornado from my window.
+6575	The ground starts shaking violently while you're indoors.
+6576	Drop, cover and hold on under a sturdy table
+6577	I survived a major earthquake under a table.
+6578	Run outside while it's shaking
+6579	I ran outside during an earthquake.
+6580	Take the elevator down
+6581	a building collapse
+6582	I took the elevator during an earthquake.
+6583	Carbon Monoxide Alarm
+6584	Your carbon monoxide detector starts beeping in the middle of the night.
+6585	Get outside and call the fire department
+6586	I escaped a carbon monoxide leak.
+6587	Pull the battery and go back to sleep
+6588	carbon monoxide poisoning
+6589	I silenced a carbon monoxide alarm.
+6590	Crack a window and stay in bed
+6591	I stayed in bed during a gas leak.
+6592	You hear someone breaking into your home at night.
+6593	Lock myself in a room and call the police
+6594	I hid from a burglar and called the police.
+6595	Go downstairs and confront them
+6596	a home invasion
+6597	I confronted a burglar in my home.
+6598	Sneak past them to the front door
+6599	I tried to sneak past a burglar.
+6600	A huge aggressive dog breaks off its leash and lunges at you.
+6601	Stay still, protect my neck and curl up if knocked down
+6602	I survived a dog attack with bites on my arms.
+6603	Turn and run
+6604	a dog attack
+6605	I ran from an aggressive dog.
+6606	Stare it down and yell
+6607	I tried to stare down an attacking dog.
+6608	marijuana
+6609	mushrooms
+6610	ecstasy
+6611	painkillers
+6612	cocaine
+6613	alcohol
+6614	nicotine
+6615	cigarettes
+6616	From a dealer you know
+6617	Very dangerous
+6618	A dealer you know can get you some {1}.
+6619	You're addicted
+6620	Buy it and use it
+6621	Cash only
+6622	Dealers only take cash. You need {1} in cash for the {2}, and you have {3} on you.
+6623	Withdraw cash from your bank first.
+6624	I was caught buying {1}.
+6625	freelife/sounds/oh-yeah.wav
+6626	I bought some {1} and used it.
+6627	I overdosed on {1}.
+6628	You overdosed on {1}.
+6629	an overdose of {1}
+6630	I became addicted to {1}.
+6631	Feeling it
+6632	You're addicted to {1} now.
+6633	You used some {1}.{2}
+6634	The drugs are starting to show on my face.
+6635	Looking rough
+6636	Years of using are showing on your face: red eyes and dark bags under them. People are starting to notice.
+6637	{n} sat you down at the kitchen table. "We love you. We found a rehab that has a bed open. Please go."
+6638	{n} showed up with a bag already packed. "You're coming with me to rehab. I'm paying."
+6639	{n} cried the whole time. "I can't watch you do this to yourself anymore. Let me get you help."
+6640	{n} staged an intervention with the whole family. Everyone read a letter out loud.
+6641	{n} said, "I don't care what it costs. I want my kid back. Let me pay for rehab."
+6642	{n} found your stash and didn't yell. "I called a treatment center. They can take you tomorrow."
+6643	{n} said, "My brother died from this. I'm not losing you too. Please, get help."
+6644	{n} left a brochure for a rehab clinic on your pillow with a note: "I'll pay. Just go."
+6645	{n} said, "I'm done giving you money for drugs. Don't come back until you're clean."
+6646	{n} changed the locks. A note on the door says: "Get clean, then call me."
+6647	{n} told the whole family not to lend you a single cent.
+6648	{n} said, "I can't keep watching this. I'm cutting you off. I'm sorry."
+6649	{n} blocked your number after you asked for money again.
+6650	{n} found jewelry missing from the house and called you a thief.
+6651	{n} said, "You missed your grandmother's funeral because you were high. I can't forgive that."
+6652	{n} said, "You stole from me. I don't have a child anymore."
+6653	{n} packed a bag. "I love you, but I can't love you to death. I'm leaving."
+6654	{n} said, "I found needles in the bathroom. I'm done."
+6655	{n} said, "I've covered for you too many times. It's the drugs or me." Then didn't wait for an answer.
+6656	{n} moved out while you were out getting high.
+6657	{n} said, "You promised you'd stop. You lied. We're over."
+6658	{n} left a note: "I can't save you. Please save yourself."
+6659	{1} left me because of my drug use.
+6660	It's Over
+6661	{1} broke up with you.
+6662	{1} threatened to leave me because of my drug use.
+6663	This is your last chance.
+6664	Go to rehab
+6665	Promise to quit on your own
+6666	My {1} begged me to go to rehab. I promised to quit on my own.
+6667	I actually quit {1}.
+6668	Storm out
+6669	My {1} tried to get me help. I stormed out.
+6670	My {1} cut me off because of my drug use.
+6671	a state-funded rehab program
+6672	Outpatient clinic
+6673	an outpatient clinic
+6674	Residential rehab
+6675	a residential rehab center
+6676	Luxury rehab resort
+6677	a luxury rehab resort
+6678	You aren't addicted to anything right now.
+6679	Your addictions
+6680	Easier to quit
+6681	Hard to quit
+6682	Very hard to quit
+6683	Your family is paying. Pick a program for your {1} addiction.
+6684	Get help beating your {1} addiction. Better programs cost more but work more often.
+6685	I completed {1} and beat my {2} addiction!
+6686	You completed {1} and beat your {2} addiction!
+6687	I went to {1} for my {2} addiction, but I relapsed.
+6688	You went to {1} for your {2} addiction, but you relapsed.
+6689	Don't give up. You can try again.
+6690	A rusty old RV parked out in the desert. Cramped, it stinks, and it's yours.
+6691	A rented warehouse on the edge of town with a roll-up door and no nosy neighbors.
+6692	A big industrial space behind a fake chemical company. Room for a real operation.
+6693	A hidden lab under an industrial laundry. Ventilation, security, and room for an army.
+6694	seed
+6695	Grow it under lights. Better seeds and fertilizer mean better bud.
+6696	spores
+6697	Grow them in dark tubs. Patient work.
+6698	bag of 100 pills
+6699	bags of 100 pills
+6700	Press colorful pills for the club crowd.
+6701	ounce
+6702	glass
+6703	The blue stuff. Purity is everything.
+6704	resin
+6705	Needs a real warehouse. Big money, big sentences.
+6706	hood
+6707	Industrial lab and a chemist only. One mistake and you're dead.
+6708	static
+6709	Lemon Static Seeds
+6710	garden
+6711	Reliable and cheap. Nothing special.
+6712	Moonberry Kush Seeds
+6713	A fruity strain customers ask for by name.
+6714	frost
+6715	Gorilla Frost Seeds
+6716	dealer
+6717	Top-shelf genetics from a guy who knows a guy.
+6718	cheap
+6719	Cheap. Gets the job done, slowly. 2 harvests a year.
+6720	Golden Bloom Pro
+6721	The good stuff. Bigger, better, faster. 4 harvests a year.
+6722	Bags of growing medium. Sold for "gourmet mushrooms."
+6723	Mystic Spore Kit
+6724	Spore kits sold "for microscopy purposes only."
+6725	A harmless pharmacy filler that holds pills together.
+6726	Cold medicine. The pharmacist only sells so much to one person a year.
+6727	hardware
+6728	A paint solvent sold by the gallon.
+6729	Industrial salts. Buying them gets noticed.
+6730	A restricted reagent. Every order gets logged.
+6731	Scary stuff in a scary tub.
+6732	The base for party pills. Comes in plain zip bags.
+6733	Smuggled in from overseas, a jar at a time.
+6734	Shipped from overseas in packages labeled "printer ink."
+6735	LED Grow Lights
+6736	Needed to grow weed indoors.
+6737	Lab Glassware Set
+6738	Needed to cook crystal. Sold as a "home brewing kit."
+6739	Needed to make ecstasy. Stamps your own logo on every pill.
+6740	Ventilated Fume Hood
+6741	Needed to make fentanyl without killing yourself.
+6742	{1} Garden Center
+6743	Seeds, fertilizer, grow lights
+6744	Cold medicine and fillers
+6745	Solvents and glassware
+6746	{1} Chemical Supply Co.
+6747	Industrial chemicals. Every order gets noticed
+6748	Spores, powders and rare seeds. Might rip you off
+6749	The Dark Web
+6750	Pill presses and precursors. Packages get seized
+6751	Green Thumb Underground
+6752	The Closet Grower's Bible
+6753	Lights, Buds, Action
+6754	Advanced Indoor Cultivation
+6755	Fungus Among Us
+6756	The Spore Print Diaries
+6757	Mycology After Dark
+6758	Party Chemistry 101
+6759	Pressed for Success
+6760	The Rave Pharmacist
+6761	Blue Sky Thinking
+6762	The Cook's Notebook
+6763	Purity Above All
+6764	The Golden Triangle Papers
+6765	Poppy Fields Forever
+6766	Brick by Brick
+6767	The Clean Room
+6768	The Chemist's Last Resort
+6769	chemist
+6770	cook
+6771	One more batch a year, and better product.
+6772	One more harvest a year, and better weed and mushrooms.
+6773	A real chemist. Big quality boost, and needed for fentanyl.
+6774	Sells your product for you every year (they keep 30%). Some get arrested, and some of those snitch.
+6775	lookout
+6776	Watches for cops. Each one makes a raid less likely.
+6777	guard
+6778	Armed cartel muscle. Fights off rival crews and robbers.
+6779	Mr. White
+6780	Cap'n Cook
+6781	This year:
+6782	labs
+6783	Buy an RV
+6784	Batches up to {1} · {2} cooks a year
+6785	You need somewhere to work. Start with a trailer
+6786	make
+6787	Grow & Cook
+6788	{1} cook{2} left this year
+6789	You need a lab first
+6790	Read your books · {1} left this year
+6791	Done reading for this year
+6792	shops
+6793	Stores, dealers and the dark web
+6794	{1} units ready to sell
+6795	Nothing to sell yet
+6796	Product, supplies and equipment
+6797	{1} on the payroll
+6798	Hire cooks, growers, dealers and lookouts
+6799	friend
+6800	Sell to Someone You Know

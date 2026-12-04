@@ -130,6 +130,14 @@
     const sex = state.gender === "f" ? "f" : "m";
     const g = inherit(dad, mom, sex);
     state.body = { v: 1, ready: 1, custom: false, sex, hp: g.hp, wp: g.wp, ratio: g.ratio, dw: 0, bmi: g.bmi };
+    // height picked in New Life > Attributes: keeps your BMI, scales weight, marks the genes as custom
+    if (state.bodyPick) {
+      const hp = Math.round(clamp(Number(state.bodyPick), 140, 225));
+      state.body.hp = hp;
+      state.body.wp = Math.round(((g.bmi * hp * hp) / 10000) * 10) / 10;
+      state.body.custom = true;
+      delete state.bodyPick;
+    }
     return state.body;
   };
 
@@ -170,7 +178,8 @@
     const big = /^(C|PF)$/.test(String(pos || "")) || /center|power/i.test(String(pos || ""));
     switch (sport) {
       case "basketball":
-        return clamp((H - 190) * (big ? 1.05 : 0.6) + (S - 200) * (big ? 0.5 : 0.32) - fat * 1.1 - thin * 1.4, -24, 24);
+        // [v4] height matters a lot (legacy basketball.js passes no position); the NBA career has its own table
+        return clamp((H - 188) * (big ? 1.4 : 1.4) + (S - 198) * (big ? 0.5 : 0.4) - fat * 1.1 - thin * 1.4, -40, 32);
       case "soccer":
         return clamp((H - 178) * 0.16 + (S - 192) * 0.2 - fat * 1.5 - thin * 0.5, -14, 12);
       case "goalkeeper":

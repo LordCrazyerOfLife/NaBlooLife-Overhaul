@@ -75,7 +75,8 @@
   const LL = (p) => {
     p.ll ||= {};
     const L = p.ll;
-    L.mode ??= "off";
+    // modes: "live" (you live here: no tenant, no squatters), "rent", "off" (empty). The first home you own defaults to "live".
+    if (L.mode == null) L.mode = (state.props || []).some((x) => x !== p && x.ll && x.ll.mode === "live") ? "off" : "live";
     L.tenant ??= null;
     L.issues ||= [];
     L.lost ??= 0;
@@ -204,7 +205,8 @@
     const L = LL(p);
     const iss = L.issues.filter((i) => !i.hidden).length;
     const tail = iss ? ` · ${iss} issue${iss > 1 ? "s" : ""}` : "";
-    if (L.mode !== "rent") return `Not renting${tail}`;
+    if (L.mode === "live") return `You live here${tail}`;
+    if (L.mode !== "rent") return `Empty${tail}`;
     if (!L.tenant) return `Listed at ${usdf(rentOf(p))}/mo · vacant${tail}`;
     return `${esc(L.tenant.name)} · ${usdf(rentOf(p))}/mo · ${satLabel(L.tenant.sat)}${tail}`;
   }
@@ -232,8 +234,8 @@
     const vis = L.issues.filter((i) => !i.hidden);
     let h = `<div class="sec">${nm(p)} · ${addr(p)}</div>`;
     h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">Value ${usdf(value(p))} · Condition ${Math.round(p.cond)}%</b><span>Market rent ${usdf(market(p))}/mo · ${p.br}br/${p.ba}ba</span></div></div>`;
-    h += `<div class="sec">Renting</div>`;
-    h += row(`data-a="mode"`, "", L.mode === "rent" ? "Renting: ON" : "Renting: OFF", L.mode === "rent" ? "Tap to stop renting it out" : "Tap to put it up for rent");
+    h += `<div class="sec">Use</div>`;
+    h += row(`data-a="mode"`, "", L.mode === "live" ? "Living here" : L.mode === "rent" ? "Renting it out" : "Empty", "Tap to choose: live here, rent it out or leave it empty");
     h += row(`data-a="rent"`, "", `Rent: ${usdf(rentOf(p))}/mo`, `Market ${usdf(market(p))} · ${Math.round((rentOf(p) / market(p)) * 100)}% of market`);
     h += row(`data-a="tenant"`, "", t ? `Tenant: ${esc(t.name)}` : "Tenant: none", t ? `${esc(t.kind)} · ${satLabel(t.sat)} · lease ${t.lease}y left` : L.mode === "rent" ? "Looking for tenants at the next Age up" : "Not rented");
     h += `<div class="sec">Upkeep</div>`;
@@ -247,7 +249,7 @@
         const a = el.dataset.a;
         if (a === "mode") toggleMode(p);
         else if (a === "rent") rentCard(p);
-        else if (a === "tenant") (L.tenant ? tenantCard(p) : note("No tenant", L.mode === "rent" ? "Applicants show up at the next Age up." : "Turn renting on first.", () => openProp(p)));
+        else if (a === "tenant") (L.tenant ? tenantCard(p) : note("No tenant", L.mode === "rent" ? "Applicants show up at the next Age up." : L.mode === "live" ? "You live here, so there is no tenant." : "Turn renting on first.", () => openProp(p)));
         else if (a === "repairs") openRepairs(p);
         else if (a === "reno") renoCard(p);
         else if (a === "mgr") {
@@ -262,30 +264,47 @@
     });
   }
 
+  function setMode(p, mode) {
+    const L = LL(p);
+    if (L.mode === mode) return openProp(p);
+    const was = L.mode;
+    const go = () => {
+      if (L.tenant) {
+        logLine(`I gave ${L.tenant.name} notice and stopped renting my ${p.name.toLowerCase()}.`);
+        L.tenant = null;
+      }
+      if (mode === "live") {
+        // one main home: the previous one goes back to empty (or rent, if it was listed before)
+        for (const x of props()) if (x !== p && LL(x).mode === "live") LL(x).mode = "off";
+        L.vacYears = 0;
+        logLine(`I moved into my ${p.name.toLowerCase()}.`);
+      } else if (mode === "rent") {
+        L.rent ||= market(p);
+        L.vacYears = 0;
+        logLine(`I put my ${p.name.toLowerCase()} up for rent.`);
+      } else logLine(`I left my ${p.name.toLowerCase()} empty.`);
+      L.mode = mode;
+      openProp(p);
+    };
+    if (was === "rent" && L.tenant)
+      return pcard(p, {
+        title: "Change how you use it?",
+        lead: `${tdesc(L.tenant)} lives here. They get a notice and move out.`,
+        choices: [["Give notice", go], ["Keep renting", () => openProp(p), "gray"]],
+      });
+    go();
+  }
   function toggleMode(p) {
     const L = LL(p);
-    if (L.mode === "rent") {
-      const stop = () => {
-        L.mode = "off";
-        if (L.tenant) {
-          logLine(`I gave ${L.tenant.name} notice and stopped renting my ${p.name.toLowerCase()}.`);
-          L.tenant = null;
-        }
-        openProp(p);
-      };
-      if (L.tenant)
-        return pcard(p, {
-          title: "Stop renting?",
-          lead: `${tdesc(L.tenant)} lives here. They get a notice and move out.`,
-          choices: [["Give notice", stop], ["Keep renting", () => openProp(p), "gray"]],
-        });
-      return stop();
-    }
-    L.mode = "rent";
-    L.rent ||= market(p);
-    L.vacYears = 0;
-    logLine(`I put my ${p.name.toLowerCase()} up for rent.`);
-    openProp(p);
+    pcard(p, {
+      title: "How do you use it?",
+      lead: `Living here means no tenant and no squatters. ${L.mode === "off" ? "Right now it sits empty, and empty houses attract trouble." : ""}`,
+      choices: [
+        [L.mode === "live" ? "Live here (current)" : "Live here", () => setMode(p, "live")],
+        [L.mode === "rent" ? "Rent it out (current)" : "Rent it out", () => setMode(p, "rent")],
+        [L.mode === "off" ? "Leave it empty (current)" : "Leave it empty", () => setMode(p, "off"), "gray"],
+      ],
+    });
   }
 
   function rentCard(p) {
@@ -1018,6 +1037,11 @@
         p.cond = cl(p.cond - i.sev);
         if (i.age >= 2 && rnd() < 0.3) i.cost = Math.round(i.cost * 1.25);
       }
+    }
+    if (L.mode === "live") {
+      L.vacYears = 0;
+      L.tenant = null;
+      return;
     }
     if (L.mode !== "rent") {
       L.vacYears++;

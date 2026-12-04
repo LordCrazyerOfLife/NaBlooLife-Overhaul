@@ -1,0 +1,250 @@
+1	The viral finish
+2	A clip of your last-lap kick is going viral. Thousands of comments, and a few of them are nasty.
+3	Reply and enjoy it
+4	You get a wave of new followers.
+5	Log off and train
+6	You protect your focus.
+7	A failing grade puts your eligibility in danger a week before the meet.
+8	Tutoring all week
+9	You pass the retake. Barely.
+10	Hope it works out
+11	Somebody finds a way.
+12	You miss the meet and the coach is furious.
+13	The coaches want you to sit out this year to build a base and extend your eligibility.
+14	A year of strong training without the racing.
+15	Compete now
+16	You jump right into the lineup.
+17	A local car dealership wants you in a commercial. NIL money is legal now.
+18	Do the deal
+19	Easy money and a few autographs.
+20	Hold out for a bigger brand
+21	A shoe brand steps up with a real deal.
+22	Nobody else calls.
+23	The transfer portal
+24	A top program with a famous sprint coach slid into your DMs.
+25	A better coach, a better group.
+26	The new place does not fit you.
+27	You stay loyal. Your coach remembers it.
+28	Tight hamstring
+29	Conference championships next week. Your hamstring has been tight for days.
+30	Run through it
+31	It holds together and you place.
+32	It pops. Season over.
+33	You miss the meet and heal up.
+34	Academic grind
+35	Midterms hit the same week as the biggest invitational of the spring.
+36	Study, skip the meet
+37	You ace the exams.
+38	Go to the meet, cram on the bus
+39	You pull off both.
+40	You flunk the test and run flat.
+41	Anchor leg
+42	The relay team lost its anchor to an injury. They want you to take the last leg in a close race.
+43	Take the baton
+44	You catch two teams on the straight.
+45	You get passed at the line.
+46	Say no, focus on your event
+47	You protect your legs. Your teammates remember.
+48	The 'supplement'
+49	A teammate hands you a tub of powder. 'Everyone takes it. Perfectly legal.' You check the label and half the ingredients are blank.
+50	You stay clean.
+51	Try a scoop
+52	Nothing happens. You never take it again.
+53	A random test flags it. You are suspended and the school is furious.
+54	A new agent
+55	A famous agency wants to represent you. They promise bigger deals, appearance fees and a spot in the Diamond League.
+56	Sign with them
+57	They get you nothing and take their cut.
+58	Stay with your agent
+59	You stay loyal.
+60	Altitude camp
+61	Three weeks in the mountains before the championships. Thin air, great results, big cost.
+62	You come back strong.
+63	You get sick and lose two weeks.
+64	Train at home
+65	You skip the cost and the risk.
+66	The doping test
+67	The anti-doping agents knock on your door at 6 am. Last week you took a supplement from a teammate.
+68	Declare it and get a lawyer
+69	The lab clears you. The whole thing is a footnote.
+70	You get a six-month suspension. Sponsors call their lawyers.
+71	Say nothing and give the sample
+72	It was clean. Phew.
+73	The sample comes back positive. It is on the news.
+74	{1} says on camera that you are 'a good athlete on a good day, not a champion'.
+75	It trends all week and the next meet sells out.
+76	The clip comes back to haunt you.
+77	Let your legs do the talking
+78	You stay quiet. You run angry.
+79	Sponsor clash
+80	Your shoe company wants you to wear a prototype in the race. You have not tested it.
+81	You love them and PR does too.
+82	Blisters and a bad race.
+83	Wear your old pair
+84	The sponsor is unhappy. You know your shoes.
+85	Change coach?
+86	A famous coach offers to take you on. Your current coach discovered you in high school.
+87	The new system suits you.
+88	Nothing clicks and you lose a year.
+89	You stay with the person who believed in you first.
+90	A nagging Achilles
+91	Your Achilles has been sore for weeks. The team doctor says rest. The Worlds trials are close.
+92	You get through the season.
+93	It tears. Surgery and a long road back.
+94	Rest 6 weeks
+95	You heal up.
+96	Hometown track
+97	Your old high school needs money to resurface its track. A letter from the principal is on your desk.
+98	They name the track after you.
+99	Send a signed shirt
+100	A small gesture. They appreciate it.
+101	A streaming crew wants to follow you for a year. All access: training, breakdowns, your family.
+102	It becomes a hit and your name explodes.
+103	They cut you as the villain.
+104	You keep your focus.
+105	Training partner
+106	A talented teenager joins your training group. He is quicker than you were at his age.
+107	He drags you to a new level in practice.
+108	Keep to yourself
+109	You do your thing.
+110	Appearance fee
+111	A meet director offers you a big fee to run an off-year invitational right before your season starts.
+112	Easy money and a good tune-up.
+113	You get hurt in a warm-up race.
+114	You protect the season.
+115	One more season?
+116	The times are slowing. Friends are talking about life after sport.
+117	You win one more medal.
+118	Prize money dispute
+119	A meet organizer pays you less than the contract said. Their lawyer says there was a clause.
+120	You win the case and the money.
+121	You lose and pay legal fees.
+122	You have races to run.
+123	The podium moment
+124	On the podium, you think about a cause you care about. The rules say no political messages.
+125	Make the gesture
+126	People remember it for decades.
+127	You get fined and lose a sponsor.
+128	You keep it to yourself.
+129	Block start and drive
+130	React to the gun, then alternate LEFT and RIGHT to drive.
+131	Race pacing
+132	Hold PUSH to raise the pace, save energy, kick at the end.
+133	Hurdle rhythm
+134	Run with LEFT and RIGHT, tap JUMP just before each hurdle.
+135	Build speed, take off at the board, nail the flight.
+136	Wind-up and release
+137	Build power, hold THROW to aim, release at the right angle.
+138	Combined events
+139	Three events back to back.
+140	px system-ui,-apple-system,Segoe UI,sans-serif
+141	FREE LIFE
+142	px system-ui,sans-serif
+143	Alternate LEFT and RIGHT to run. Tap JUMP just before each hurdle: too early or too late and you clip it.
+144	Wait for the gun, then alternate LEFT and RIGHT as fast as you can.
+145	Mash too hard and you fade at the end.
+146	did not finish
+147	Reaction {1} s
+148	· {1}/{2} hurdles clean
+149	YOU NEVER LEFT THE BLOCKS
+150	ON YOUR MARKS
+151	Tap LEFT or RIGHT on the gun
+152	GO! GO! GO!
+153	Tap DRINK at every water station.
+154	Water stations hit: {1}/{2}
+155	Energy left at the line: {1}%
+156	KICK! LEFT + RIGHT
+157	BELL: LAST LAP
+158	EMPTY TANK
+159	Run with LEFT and RIGHT, tap JUMP on the white board, then tap JUMP each time your foot lands (hop, step, jump) and once more before the sand.
+160	Run with LEFT and RIGHT. Hold JUMP on the white board to set the angle, release in the green to fly, then tap JUMP just before landing.
+161	RUN THROUGH
+162	OVER THE BOARD
+163	ON THE BOARD
+164	GREAT LANDING
+165	m to the board
+166	RELEASE IN THE GREEN
+167	Run with LEFT and RIGHT (more speed, more height). Tap JUMP on the white mark to plant the pole, then tap JUMP again at the top to push off.
+168	The run-up is automatic. Tap JUMP on the white take-off mark, then tap JUMP again at the top of the jump to arch over the bar.
+169	BAR DOWN
+170	PERFECT TAKE-OFF
+171	OK TAKE-OFF
+172	TOO EARLY
+173	PUSH OFF!
+174	Run with LEFT and RIGHT. Before the white line, hold THROW to raise the angle and release in the green.
+175	Spin up with LEFT and RIGHT to build power, then hold THROW to raise the angle and release in the green.
+176	GREAT ANGLE
+177	TOO FLAT
+178	TOO HIGH
+179	HOLD THROW!
+180	m to the line
+181	(pointer: fine)
+182	3px 12px
+183	8px 12px
+184	no canvas
+185	Keys: ← → (or Z X) to run, Space to jump / throw / push, ↓ to drink.
+186	Tap the screen: left half = LEFT, right half = RIGHT, top strip = JUMP. The buttons at the bottom work too.
+187	Next event
+188	Strong effort.
+189	Room to improve.
+190	Not your day.
+191	TAP TOP: JUMP
+192	TAP ANYWHERE
+193	attempts, the best one counts.
+194	Tap to start
+195	Start and reaction
+196	Explosive power
+197	Mental toughness
+198	Middle distance
+199	shin splints
+200	plantar fasciitis
+201	an ankle sprain
+202	a knee problem
+203	a groin strain
+204	Regional meet
+205	State Championships
+206	Prep Nationals
+207	Conference Championships
+208	NCAA Regionals
+209	NCAA Championships
+210	Diamond League
+211	Continental Tour
+212	Diamond League Final
+213	National Championships
+214	World Athletics Championships
+215	Olympic Games
+216	Usain Bolt
+217	100m / 200m
+218	David Rudisha
+219	Joshua Cheptegei
+220	5000m / 10,000m
+221	Karsten Warholm
+222	Mondo Duplantis
+223	Ryan Crouser
+224	Kevin Mayer
+225	Kelvin Kiptum
+226	A national great
+227	The world record holder
+228	World record in the {1}: {2}
+229	I broke the {1} world record: {2}.
+230	WORLD RECORD
+231	New world record
+232	Old record
+233	National record in the {1}: {2}
+234	I broke the national record in the {1}.
+235	National record
+236	{1} in the {2}. A national record that stood for years falls.
+237	{1}. {2}Take your mark.
+238	Let the sim decide
+239	It is too late to start a track career.
+240	You are already building another sports career. One sport at a time.
+241	Choose your discipline. You can run up to three events and change them later, but the event you start in becomes your main one. {1}
+242	Pick your event
+243	This is your main event.
+244	I started a track and field career in the {1}.
+245	Making the team
+246	You make the high school track team in the {1}. Run well and the college coaches will find you.
+247	No scholarship offers
+248	Your times are not enough for a scholarship yet. You can walk on at a community college, pay your own way and prove yourself, or stop competing.
+249	Walk on at Metro Community College
+250	I walked on at Metro Community College.

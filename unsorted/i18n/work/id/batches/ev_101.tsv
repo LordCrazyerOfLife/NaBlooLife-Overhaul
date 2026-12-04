@@ -1,0 +1,400 @@
+40001	Van with False Floor
+40002	A delivery van with a hidden floor under the cargo bay.
+40003	Box Truck with False Wall
+40004	A moving truck with a fake back wall hiding a whole second room.
+40005	Three huge engines. Nothing on the water can catch it, but there's nowhere to hide cargo.
+40006	Your own container on a cargo ship, buried among thousands of others. Ocean crossings are slow: one voyage a year.
+40007	Flies low under the radar to a dirt airstrip, with cargo hidden inside the fuselage.
+40008	by cargo ship
+40009	Loading up
+40010	Driving to the border
+40011	Border checkpoint
+40012	A border agent waves you into the inspection lane.
+40013	Highway patrol
+40014	Blue lights flash in your mirror. A highway patrol car pulls you over.
+40015	Arriving at the drop
+40016	Loading at a quiet cove
+40017	Running dark across the water
+40018	Coast guard patrol
+40019	A coast guard cutter sweeps its spotlight over you and orders you to stop.
+40020	Flashlights on the beach. Someone was waiting for you.
+40021	Packing the container
+40022	Crossing the ocean
+40023	Customs X-ray scan
+40024	Your container gets pulled aside for an X-ray scan.
+40025	Unloading at the port
+40026	A customs officer with a sniffer dog walks the stacks.
+40027	Fueling up at the airstrip
+40028	Flying low under the radar
+40029	An air force jet pulls up alongside and signals you to land.
+40030	Landing on a dirt strip
+40031	Headlights at the end of the runway. It's not your buyer.
+40032	scanner
+40033	Listen in on patrols and steer around them. 25% fewer stops on the road.
+40034	papers
+40035	Paperwork that says your cargo is something boring. Searches find things 30% less often.
+40036	scent
+40037	Vacuum sealing and chemical sprays that throw off sniffer dogs. Searches find things 20% less often.
+40038	Spoofs your boat or plane's position. 30% fewer stops at sea and in the air.
+40039	your car's trunk
+40040	Goods seized and a fine
+40041	Usually a fine, sometimes prison
+40042	Prison, unless you can bribe or outrun them
+40043	Laying low this year
+40044	Jobs this year · {1} open
+40045	This year: {1} from {2} job{3}
+40046	No jobs while you lay low
+40047	New jobs come in next year
+40048	Grow your ring
+40049	Vehicles & gear
+40050	Bigger vehicles take bigger jobs
+40051	supplier
+40052	Find a better supplier
+40053	You can buy anything
+40054	Bribe a customs officer
+40055	Someone inside is looking the other way this year
+40056	{1} · half as many inspections this year
+40057	How smuggling works
+40058	Where the money comes from
+40059	Skip this year's jobs to cool the heat off
+40060	Shut down your smuggling ring
+40061	Buyer pays
+40062	Goods cost you
+40063	If caught
+40064	This job needs a {1} ({2}). You can buy one in Vehicles & Gear.
+40065	Nothing you own can carry this.
+40066	Go to Vehicles & Gear
+40067	Pick how you'll move it:
+40068	You need {1} up front for the goods and the trip. You have {2}.
+40069	On the Move
+40070	{1} for {2}, in {3}.
+40071	I got searched at a checkpoint while smuggling, but they found nothing.
+40072	They poke around for a few minutes... and wave you through. Your heart is still pounding.
+40073	Give up quietly
+40074	They Found It
+40075	A search turns up the hidden compartment.
+40076	The dog sits right next to your cargo.
+40077	They pull back a panel and freeze.
+40078	The scan shows exactly what's inside.
+40079	Delivered · made {1}
+40080	Lost to the authorities
+40081	your car's
+40082	a bigger vehicle
+40083	Jobs done
+40084	Profit all time
+40085	How Smuggling Works
+40086	1. Take a job.
+40087	Every year, buyers post orders. Each one tells you what they pay and what you'd make.
+40088	2. Buy and load.
+40089	You pay your supplier for the goods plus the cost of the trip, up front.
+40090	3. Make the run.
+40091	Checkpoints might stop you. If they find the goods, you can bribe, run or give up. Small loads of everyday goods usually just get seized with a fine; guns and antiquities mean prison.
+40092	4. Get paid.
+40093	Deliver and the buyer pays you on the spot.
+40094	better suppliers unlock goods that pay more, bigger vehicles take bigger jobs, and gear and bribes make you harder to catch. Heat rises with every job and cools each year. Let it get too high and the feds come for you.
+40095	You don't have the cash for the bribe.
+40096	I bribed my way past a checkpoint while smuggling.
+40097	The officer pockets the {1} and looks the other way.
+40098	The officer takes your {1}, then arrests you anyway for trying.
+40099	I outran the authorities with a load of contraband.
+40100	You lose them, but you had to dump part of the load to do it.
+40101	They box you in. It's over.
+40102	Customs seized my smuggled {1} and fined me {2}.
+40103	Seized and Fined
+40104	They seize the {1} and write you a {2} fine. No arrest this time.
+40105	Goods and trip
+40106	This job
+40107	They cuff you on the spot.
+40108	I was caught smuggling {1}.
+40109	{1} They seize the {2}.
+40110	The buyer for my {1} was an undercover agent.
+40111	{1} flashes a badge. The {2} you brought is evidence now.
+40112	I smuggled {1} to {2} and made {3}.
+40113	{1}{2} counts the goods and pays you in cash.
+40114	Buyer paid
+40115	Road, through the border
+40116	Sea, past the coast guard
+40117	Cargo ship, through customs
+40118	Air, under the radar
+40119	Gets stopped
+40120	Search finds it
+40121	Almost always
+40122	Cost per trip
+40123	Vehicles & Gear
+40124	You own this.
+40125	I bought a {1} for my smuggling operation.
+40126	Next year's jobs will be sized for it.
+40127	The {1} is yours.{2}
+40128	Find a Supplier
+40129	Asking around for a {1} costs {2} in favors and bar tabs. They'd sell you {3}, which pay a lot more.
+40130	Ask around ({1})
+40131	You need {1} to start asking around.
+40132	Someone I asked about smuggling tipped off the police.
+40133	One of the people you asked was an informant. Your heat just went way up.
+40134	I got connected with a {1}.
+40135	You're in with a {1}. Jobs for {2} start showing up next year.
+40136	Nobody would introduce you to a {1}. Your money's gone.
+40137	Bribe a Customs Officer
+40138	For {1}, an officer at the border and the port will stop your vehicles half as often this year, and take bribes more readily.
+40139	The officer wants {1}.
+40140	The customs officer I tried to bribe reported me.
+40141	The officer took your money straight to internal affairs. Your heat just shot up.
+40142	I bribed a customs officer to look the other way.
+40143	The officer pockets the envelope. For the rest of the year, they've got your back.
+40144	I decided to lay low and stop smuggling for a while.
+40145	You turn down every job and keep your head down this year. Your heat will cool off faster.
+40146	You'll sell off your vehicles for scrap and walk away. Your heat won't disappear overnight.
+40147	I got out of the smuggling business for good.
+40148	You burn the contacts list and walk away from smuggling.
+40149	What should the docks call you?
+40150	Federal agents arrested me after an investigation into my smuggling ring.
+40151	Months of wiretaps and surveillance pay off for the feds. Agents arrest you at dawn.
+40152	You're too young to start smuggling.
+40153	Buyers across the border pay double for things you can get cheap. Take their orders, buy the goods, get them across without getting caught, and get paid on delivery.
+40154	Pick the name you'll go by.
+40155	I got into smuggling. People call me "{1}."
+40156	GT score of 107+ (Smarts)
+40157	You talk to the Special Forces recruiter on post, pass the PT test, get your commander to sign your packet, and get a slot at Special Forces Assessment and Selection (SFAS) at Camp Mackall, North Carolina.
+40158	Voluntarily withdraw
+40159	You walk across the stage at Fort Bragg and put on the green beret for the first time.
+40160	SFAS: Land Navigation
+40161	Day 4. Night land nav, alone, with a map, compass and 50 pounds on your back. No GPS, no lights. The "Star Course" points are spread across miles of North Carolina swamp.
+40162	Shoot a careful azimuth and count paces
+40163	You found every point with time to spare.
+40164	You missed a point by a few hundred meters and ran out of time.
+40165	Use the road to move faster
+40166	You moved fast on the road and nobody caught you.
+40167	Cadre caught you on a road. Instant drop for "road walking."
+40168	SFAS: Team Week
+40169	Your team has to move a jeep frame full of sandbags 12 miles. Nobody tells you how you are doing. The cadre just watch and write in their notebooks.
+40170	Lead quietly and carry more than your share
+40171	The cadre wrote something down after watching you carry two sandbags at once.
+40172	You burned yourself out and fell behind.
+40173	Take charge loudly
+40174	Your team followed you. It worked, barely.
+40175	Peers rated you as a bad teammate in the peer reviews.
+40176	SFAS: The Long Ruck
+40177	Ruck march with no known distance. When you think you're finished, they tell you to keep going.
+40178	Keep moving, don't ask
+40179	You kept going without a word. That's the point of the event.
+40180	Your feet gave out with blisters down to the meat.
+40181	Ask how much farther
+40182	"Keep moving, candidate." You kept going.
+40183	The cadre noted it. Selection boards hate quitters' questions.
+40184	Survival, Evasion, Resistance and Escape. You are "captured" and interrogated in a mock prison camp for days.
+40185	Stick to name, rank and number
+40186	You held out. The instructors moved on to someone easier.
+40187	They broke you. You gave up "classified" details.
+40188	Try to escape
+40189	You slipped out during a transfer and evaded for hours.
+40190	They caught you and the punishment was brutal.
+40191	The final exercise in the fictional country of "Pineland." You have to win over a local guerrilla chief played by a real role-player and train his fighters.
+40192	Build rapport, eat his food, earn his trust
+40193	The guerrilla chief vouched for you to the evaluators.
+40194	He didn't trust you and your mission fell apart.
+40195	Push him to follow your plan
+40196	He went along with it. Barely.
+40197	He "kicked" your team out of his camp.
+40198	GT score of 105+ (Smarts)
+40199	You volunteer with an Option 40 contract and report to the Ranger Assessment and Selection Program (RASP) at Fort Benning, Georgia.
+40200	Drop on request
+40201	You earn the tan beret and the 75th Ranger Regiment scroll.
+40202	RASP: Week One
+40203	Smoke sessions at all hours. The cadre want to see who quits before the real training starts.
+40204	Stay quiet and keep going
+40205	You made it through the first week. Dozens didn't.
+40206	You fell out of a run and got recycled.
+40207	Complain to the guy next to you
+40208	Nobody heard you. Lucky.
+40209	A cadre member heard you. Now everyone pays for it.
+40210	RASP: Ruck Marches
+40211	12 miles with a heavy ruck in under three hours.
+40212	Pace yourself and finish strong
+40213	You finished with minutes to spare.
+40214	You missed the time hack by two minutes.
+40215	Sprint the first half
+40216	You somehow held on.
+40217	You burned out at mile 8.
+40218	RASP: The Ranger Creed
+40219	At 3 a.m. you're told to recite all six stanzas of the Ranger Creed, word for word, while doing flutter kicks.
+40220	Recite it perfectly
+40221	"Recognizing that I volunteered as a Ranger..." You nailed every word.
+40222	You blanked on the fourth stanza.
+40223	They didn't notice.
+40224	They noticed. Everyone started over.
+40225	Sixty-one days of patrols across Fort Benning, the mountains of Georgia and the Florida swamps. One meal a day, a few hours of sleep.
+40226	Your patrol hit the objective on time. GO.
+40227	Your patrol got lost. NO-GO.
+40228	Help your exhausted buddy
+40229	Your peers rated you high in peer evals.
+40230	You fell behind helping him.
+40231	GT score of 110+ (Smarts)
+40232	Delta doesn't recruit publicly. A letter arrives inviting you to an "assessment" in West Virginia. You tell almost nobody where you're going.
+40233	You're accepted into 1st SFOD-D. You don't tell anyone. The world will never know your name.
+40234	Selection: Land Navigation
+40235	You navigate solo through the Appalachian mountains with a heavy ruck. You are never told the time standard.
+40236	Move as fast as you possibly can
+40237	You hit every point. Nobody told you if it was fast enough.
+40238	You didn't make the unknown time. Your stuff is already packed.
+40239	Conserve energy for later days
+40240	It worked.
+40241	You were too slow.
+40242	40 miles over mountains with a heavy ruck. No idea of the time limit.
+40243	Push through the pain
+40244	You finished. Your body is wrecked.
+40245	You were pulled off the course.
+40246	Take a long break at mile 25
+40247	Somehow you still made it.
+40248	Commander's Board
+40249	A room full of operators and a psychologist. They ask about your life, your failures and your decisions in combat.
+40250	Be completely honest
+40251	They nodded. Honesty is everything here.
+40252	Your honesty raised red flags.
+40253	Give the "right" answers
+40254	They believed you.
+40255	They saw right through you.
+40256	Pass the Physical Screening Test (swim, push-ups, sit-ups, pull-ups, run)
+40257	You pass the Physical Screening Test: a 500-yard swim, push-ups, sit-ups, pull-ups and a 1.5-mile run. You ship to Basic Underwater Demolition/SEAL training (BUD/S) in Coronado, California.
+40258	You pin on the gold Trident. You're a Navy SEAL.
+40259	First Phase: Surf Torture
+40260	You link arms in the freezing Pacific surf until you can't feel your body. Instructors read the menu of the hot breakfast you could have if you just ring the bell.
+40261	Stay in the water and lock arms
+40262	You shivered through it with your boat crew.
+40263	Hypothermia. The medics pulled you out.
+40264	Focus on the next five minutes only
+40265	Small goals got you through it.
+40266	Your body gave out anyway.
+40267	Five and a half days. About four hours of sleep total. Boats on your head, logs, running, freezing water. More people quit this week than any other.
+40268	Keep going for your boat crew
+40269	Secure from Hell Week. Your class is half the size it was.
+40270	Your legs stopped working on Wednesday.
+40271	Joke with your crew to keep morale up
+40272	Your crew laughed through the pain and made it.
+40273	Your joking annoyed the instructors.
+40274	Second Phase: Pool Comp
+40275	Underwater, instructors attack you: they tear off your mask, tie knots in your air hoses and shut off your air. You have to fix it calmly without surfacing.
+40276	Stay calm and work the problem
+40277	You untied every knot and passed.
+40278	You panicked and bolted to the surface. Fail.
+40279	Hold your breath and rush it
+40280	You got lucky.
+40281	You blacked out underwater.
+40282	Third Phase: Land Warfare
+40283	Weapons, demolitions and small-unit tactics on San Clemente Island.
+40284	Treat every drill like it's real
+40285	The instructors noticed your discipline.
+40286	A safety violation got you dropped.
+40287	Rely on your buddy
+40288	You worked well as a pair.
+40289	Your buddy's mistake became your mistake.
+40290	Pass the swim qualification and PFT
+40291	You screen with a MARSOC recruiter, pass the PFT and swim test, and go to Assessment and Selection at Camp Lejeune, North Carolina.
+40292	You earn the 0372 Critical Skills Operator designation. You're a Marine Raider.
+40293	Rucks, swims and land nav, constantly evaluated.
+40294	Give everything on every event
+40295	You made the cut for Phase 2.
+40296	You didn't score high enough.
+40297	Save energy for Phase 2
+40298	It worked out.
+40299	You got cut.
+40300	Unknown-distance events, team problems and psychological tests with no feedback.
+40301	Stay steady and calm
+40302	You were selected.
+40303	You weren't selected.
+40304	Try to stand out
+40305	They noticed you.
+40306	They noticed you for the wrong reasons.
+40307	Nine months: close-quarters battle, mountain warfare, survival and an unconventional warfare exercise.
+40308	Study hard and train harder
+40309	You graduated ITC.
+40310	You failed an evaluation.
+40311	Coast through
+40312	You barely made it.
+40313	You got dropped.
+40314	Pass the PAST test (swim, run, calisthenics)
+40315	You pass the Physical Ability and Stamina Test and start the two-year pararescue pipeline at Joint Base San Antonio-Lackland.
+40316	You earn the maroon beret. "That Others May Live." You're a PJ.
+40317	Underwater confidence drills with your hands and feet tied. Most of the class washes out here.
+40318	Stay calm underwater
+40319	You passed the water confidence tests.
+40320	You panicked underwater.
+40321	Muscle through it
+40322	You ran out of air.
+40323	Combat Dive School
+40324	Long underwater swims and night dives.
+40325	Trust your training
+40326	You passed combat dive.
+40327	You failed a pool test.
+40328	Rush the swims
+40329	Fast and lucky.
+40330	You got a cramp and surfaced.
+40331	Months of medical training. You have to pass the national paramedic exam.
+40332	You passed the paramedic exam.
+40333	You failed the exam.
+40334	Cram at the end
+40335	You somehow passed.
+40336	You failed.
+40337	Pass the Coast Guard swimmer PFT
+40338	You pass the swimmer physical fitness test and get orders to Aviation Survival Technician "A" School in Elizabeth City, North Carolina.
+40339	You graduate as a Coast Guard rescue swimmer. "So Others May Live."
+40340	Stay calm and control the victim
+40341	You rescued the "victim" every time.
+40342	The "victim" pulled you under.
+40343	Fight back hard
+40344	You burned out.
+40345	Rescues in rough open water from a helicopter.
+40346	Follow procedure exactly
+40347	Perfect hoist.
+40348	You got tangled in the cable.
+40349	Instructors failed you on safety.
+40350	You become a certified EMT.
+40351	Study hard
+40352	You passed the EMT exam.
+40353	You passed.
+40354	You need a pile of cash to launder. You barely have enough for lunch.
+40355	Run it through a car wash
+40356	Cash out casino chips
+40357	Set up a shell company
+40358	Buy and flip real estate
+40359	Use a crypto mixer
+40360	You have {1} in cash that you can't explain.
+40361	How do you want to clean it?
+40362	I tried to launder {1} but the feds seized it.
+40363	Investigators traced the money. They seized all {1}.
+40364	I laundered {1} and ended up with {2} in clean money.
+40365	Squeaky clean
+40366	You {1} and got {2} of clean money into your bank account.
+40367	The hottest sneakers just dropped for $180.
+40368	Buy them ($180)
+40369	I bought the new sneakers.
+40370	I passed on the new sneakers.
+40371	A new game console is out for $500.
+40372	Buy it ($500)
+40373	I bought a new game console.
+40374	Wait for a sale
+40375	I waited for the console to go on sale.
+40376	Your favorite artist is in town. Tickets are $150.
+40377	Buy a ticket ($150)
+40378	I went to an amazing concert.
+40379	Watch clips online
+40380	I watched concert clips online.
+40381	A used car is for sale for $3,500.
+40382	Buy it ($3,500)
+40383	I bought my first car!
+40384	Keep taking the bus
+40385	I kept taking the bus.
+40386	Prom is coming up. A suit/dress and limo will cost $400.
+40387	Go all out ($400)
+40388	I went all out for prom.
+40389	Go cheap ($60)
+40390	I went to prom on a budget.
+40391	I skipped prom.
+40392	A tattoo artist offers you a sleeve tattoo for $600.
+40393	Get it ($600)
+40394	I got a sleeve tattoo.
+40395	My tattoo came out terrible.
+40396	I decided against a tattoo.
+40397	The newest smartphone just launched for $1,200.
+40398	Buy it ($1,200)
+40399	I bought the newest phone.
+40400	Keep my old one

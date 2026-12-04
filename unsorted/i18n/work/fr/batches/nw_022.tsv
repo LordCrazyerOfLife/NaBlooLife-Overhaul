@@ -1,0 +1,250 @@
+1	I learned {1}.
+2	My power level... it's over 9000!
+3	+8% battle power. Grants Scan.
+4	+30 max ki.
+5	Turtle School Badge
+6	+10% training gains.
+7	Battle Armor
+8	+25 max health.
+9	Warrior Sash
+10	Royal Cape
+11	+6% battle power.
+12	+10% battle power. Grants Pole Strike.
+13	Elite Armor
+14	+60 max health.
+15	+12% battle power and +50 max ki.
+16	Gravity Chamber
+17	+8% training gains per level.
+18	Ki Amplifier
+19	+20 max ki per level.
+20	Healing Capsule
+21	+15 max health per level.
+22	Senzu Bean
+23	Fully restores health and ki.
+24	{1} · needs {2} power · {3}
+25	You are too young to go shopping.
+26	{1} costs {2} and you have {3}.
+27	Out of your league
+28	{1} needs {2} power.
+29	I ate a senzu bean and felt completely recovered.
+30	Health and ki fully restored.
+31	Beans left
+32	+{1} max ki
+33	felt {1}, but you need more power
+34	free session with {1}
+35	Injured ({1} yr) · -15% power
+36	Eat a senzu bean ({1})
+37	{1} ki · special
+38	Learn them from masters, manuals, gear, events and fights. Using them in combat levels them up.
+39	{1} ({2} ki) Lv {3}
+40	You have no combat skills yet
+41	Which skill?
+42	I finished training with {1}. I learned {2} and my power reached {3}.
+43	I trained with {1} ({2}/{3}). Power: {4}.
+44	I trained alone until I ran out of breath. +{1} power.
+45	Out of nowhere I figured out the Masenko.
+46	I can't activate {1}: I need {2} power and full ki ({3}/{4}).
+47	{1}! Power ×{2}.
+48	Total power
+49	{1} · needs age {2}
+50	{1} · needs {2} power
+51	{1} is way beyond a kid like you. Come back at {2}. For now: spar, train and enter the junior tournaments.
+52	{1} is out of your league
+53	You need at least {1} power to even face {2}. You have {3}. Train more, then come back.
+54	-4% health each turn
+55	attacks can miss
+56	I'm dazed and my attack missed.
+57	Charged ki (+{1}).
+58	I can't use {1}: not enough power or full ki.
+59	I don't know that skill.
+60	Not enough ki for {1}.
+61	{1}! {2} is blinded.
+62	{1}: I appear behind {2}. {3}% damage.
+63	Ki blast: {1}% damage.
+64	Punch: {1}% damage.
+65	{1} can't counter.
+66	{1} fires back: {2}% damage.
+67	I'm bleeding: -{1}% health.
+68	throws a flurry of punches
+69	fires a ki blast
+70	lunges with a kick
+71	dives straight at me
+72	charges a heavy strike
+73	Read it (Ki Sense)
+74	Instant Transmission (30 ki)
+75	Beam clash (40 ki)
+76	I froze and {1} landed it: -{2}% health.
+77	I blocked it: -{1}% health.
+78	I slipped past it. No damage.
+79	Too slow: -{1}% health.
+80	Counter-strike! {1} -{2}% health, and I took nothing.
+81	The counter failed: -{1}% health.
+82	I felt it coming and stepped aside.
+83	I read it wrong: -{1}% health.
+84	I teleported behind {1}. -{2}% health.
+85	I mistimed it: -{1}% health.
+86	Beam clash! {1} -{2}% health.
+87	The beam lost: -{1}% health.
+88	I beat {1} in sparring. +{2} power.
+89	Good session. +{1} power.
+90	I won round {1} of the {2}.
+91	Round {1} won
+92	{1} is out. {2} round{3} to go.
+93	Next round
+94	I won the {1}! Prize: {2}. +{3} power.
+95	The crowd chants my name. Prize: {1}. +{2} power.
+96	{1} is open
+97	The junior bracket has room for one more kid. Three rounds, no mercy.
+98	The big tournament is back. Four rounds against the strongest fighters around.
+99	I stood in front of my family while {1} came down.
+100	I froze while {1} wrecked everything. I lost {2}.
+101	I got my family out and ran from {1}. The place was wrecked. I lost {2}.
+102	You froze
+103	{1} wrecked the place. You lost {2}. Get stronger before the next one.
+104	I knelt to {1} and joined the raid. +{2} power. I'm not proud of it.
+105	You serve {1}
+106	Power flows to the ones who side with the strong. +{1} power.
+107	Protect my family
+108	{1}. The sky goes dark and the ground shakes. {2} is tearing {3} apart and everyone is looking at me.
+109	{1}% health · {2} ki
+110	I froze. The moment passed.
+111	It didn't work.
+112	My home is safe.
+113	I copied {1}.
+114	I beat {1}. My power rose to {2}.{3}{4}
+115	I'm injured and my power is down for a while (a senzu bean fixes it).
+116	{1} wrecked my home. I lost {2}.
+117	I was knocked out in round {1} of the {2}.
+118	I lost to {1} and woke up in the infirmary. {2} to {3}.{4}
+119	I ran from {1} and my home paid for it. I lost {2}.
+120	I quit the {1} in round {2}.
+121	“Speak, and your wish will be granted.”
+122	Shenron can't give me {1} yet: not enough power ({2}).
+123	Shenron can't give me {1}: need full ki ({2}/{3}).
+124	Shenron! I wish for the power of {1}.
+125	Dragon Ball
+126	The Code
+127	Never harm an innocent
+128	Only target people who are proven killers.
+129	Don't get caught
+130	Preparation and cleanup come first.
+131	Be prepared
+132	Investigate, confirm, and control the scene.
+133	Leave no evidence
+134	Minimize traces, witnesses, and forensic links.
+135	Blood Spatter Analyst
+136	Analyze crime scenes and blood patterns for the police department.
+137	Forensic Technician
+138	Handle evidence in the lab and support investigations.
+139	Work inside the department with access to case files.
+140	Used Skiff
+141	Center Console
+142	Cabin Cruiser
+143	Basic Kill Room
+144	Plastic sheeting, basic tools, and a careful setup.
+145	Prepared Kill Room
+146	Sound dampening, drainage planning, and controlled access.
+147	Master Kill Room
+148	A meticulously prepared, concealed room with strict protocols.
+149	Victor Harlan
+150	Long-haul Truck Driver
+151	targets travelers at rest stops
+152	Marianne Cole
+153	Night Nurse
+154	patients die under suspicious circumstances
+155	Darren Pike
+156	tenants disappear after disputes
+157	Elias Boone
+158	Security Guard
+159	prowls closed industrial sites at night
+160	Nadia Frost
+161	poisonings with untraceable compounds
+162	Colin Marsh
+163	victims last seen near the docks
+164	Renee Kade
+165	Records Clerk
+166	uses access to target isolated people
+167	Troy Beck
+168	disposes of evidence in scrapyards
+169	suspicious pattern of disappearances
+170	You broke the Code: {1}.
+171	You broke the Code.
+172	You followed the Code: {1}.
+173	You followed the Code.
+174	Department work.
+175	Work Shift
+176	Use your access to influence investigations.
+177	Quit Job
+178	Leave this cover position.
+179	{1}/yr · Smarts {2}+
+180	Requires Age {1}+ and Smarts {2}+
+181	COVER JOB
+182	You took a cover job to stay close to investigations.
+183	You were hired as a {1}.
+184	You left your cover job.
+185	Your tampering raised suspicion at work.
+186	Caught Tampering
+187	An internal review flagged your access. You were fired before charges could stick.
+188	Your evidence tampering was discovered. Officers moved in immediately.
+189	evidence tampering
+190	You carefully reduced the evidence against you.
+191	Evidence Manipulated
+192	No Cases
+193	There are no active suspect cases to redirect.
+194	You redirected evidence toward a real killer.
+195	Case Redirected
+196	You subtly steered the investigation toward {1}. The case against them got stronger.
+197	You pushed evidence toward someone who was not proven guilty.
+198	Dangerous Redirect
+199	You shifted suspicion toward {1}, but your own Code says you cannot be sure they deserve it.
+200	Case Files
+201	You reviewed files, but found nothing new.
+202	You studied case files and found a useful pattern.
+203	Case File Review
+204	Rename Boat
+205	Give your boat a name (max 24 chars).
+206	Dispose of Evidence at Sea
+207	Lower evidence, but the ocean is not without risk.
+208	Maintain Boat
+209	Pay upkeep to keep it reliable.
+210	Sell Boat
+211	Get rid of the boat.
+212	You bought a boat for careful disposal.
+213	Boat Purchased
+214	You bought a {1}. You can name it whatever you want.
+215	Boat Sold
+216	You sold the boat for {1}.
+217	Name your boat (max 24 chars):
+218	Boat Renamed
+219	Your boat is now called "{1}".
+220	Boat upkeep costs {1}.
+221	Boat Maintained
+222	You paid {1} for upkeep. Condition is now {2}%.
+223	The disposal at sea drew unwanted attention.
+224	A storm forced you back early and left traces behind.
+225	A coast guard patrol passed too close for comfort.
+226	Risky Disposal
+227	You disposed of evidence at sea with careful planning.
+228	Evidence Disposed
+229	KILL ROOM
+230	Prepare Room
+231	Reduce evidence and risk before acting. Following the Code.
+232	Dismantle Room
+233	Remove the room and reduce discovery risk.
+234	You prepared a controlled kill room.
+235	Kill Room Built
+236	You built a {1} in {2}.
+237	You improved your kill room protocols.
+238	Kill Room Upgraded
+239	Your kill room is now level {1}: {2}.
+240	Compromised Room
+241	This room has been compromised. Using it is dangerous.
+242	You prepared the room carefully and reduced risk.
+243	Room Prepared
+244	You used the {1} protocols. Evidence and risk were reduced.
+245	You dismantled the kill room to reduce exposure.
+246	Room Dismantled
+247	You dismantled the kill room and cleaned the area.
+248	Look for a New Suspect
+249	Find someone who may fit a killer pattern.
+250	Confirmed killer

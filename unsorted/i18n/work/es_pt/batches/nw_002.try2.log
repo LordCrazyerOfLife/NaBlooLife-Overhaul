@@ -1,0 +1,40 @@
+$ opencode run -m opencode/iceman-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\es_pt\batches\nw_002.r2.tsv: 2 in, 2 out
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/INSTRUCTIONS.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_002.r2.tsv 
+> build · iceman-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_002.r2.out.tsv
+Created file successfully: ../es_pt/batches/nw_002.r2.out.tsv
+> build · iceman-free
+[0m$ [0mcd "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work" && wc -l es_pt/batches/nw_002.r2.tsv es_pt/batches/nw_002.r2.out.tsv && echo "---" && cut -f1 es_pt/batches/nw_002.r2.tsv && echo "===" && cut -f1 es_pt/batches/nw_002.r2.out.tsv
+2 es_pt/batches/nw_002.r2.tsv
+  1 es_pt/batches/nw_002.r2.out.tsv
+  3 total
+---
+4
+250
+===
+4
+250
+> build · iceman-free
+[0m$ [0mcd "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work" && python -c "import sys; 
+# check lines
+for f in ['es_pt/batches/nw_002.r2.tsv','es_pt/batches/nw_002.r2.out.tsv']:
+    with open(f,'rb') as fh: d=fh.read()
+    print(f, len(d.splitlines()), 'trailing_nl', d.endswith(b'\n'))"
+es_pt/batches/nw_002.r2.tsv 2 trailing_nl True
+es_pt/batches/nw_002.r2.out.tsv 2 trailing_nl False
+> build · iceman-free
+[0m$ [0mcd "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work" && python -c "
+p='es_pt/batches/nw_002.r2.out.tsv'
+with open(p,'ab') as f: f.write(b'\n')
+"
+(no output)
+> build · iceman-free
+

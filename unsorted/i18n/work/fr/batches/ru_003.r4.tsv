@@ -1,0 +1,118 @@
+241	^Keeping up my lifestyle cost me (.+) this year \(staff, security, memberships\)\.$	Mantener mi estilo de vida me costó $1 este año (personal, seguridad, membresías).
+242	^Happiness \+(\d+)\.$	Felicidad +$1.
+243	^The shell company washed the money: police heat -(\d+)\.$	La empresa fantasma blanqueó el dinero: presión policial -$1.
+244	^The house appraised it at (.+)\.$	La casa lo tasó en $1.
+245	^You have lifetime casino earnings of (.+)\.$	Tienes ganancias de casino de por vida por $1.
+246	^You have lifetime casino losses of (.+)\.$	Tienes pérdidas de casino de por vida por $1.
+247	^You have (.+) on the line\.$	Tienes $1 en juego.
+248	^Cost: (.+)$	Costo: $1
+249	^This costs (.+) and you don't have it\.$	Esto cuesta $1 y no lo tienes.
+250	^It cost me (.+)\.$	Me costó $1.
+251	^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) buys a (.+) worth (.+)$	$1 $2 compra $3 por $4
+252	^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) falls for a fake investment scam$	$1 $2 cae en una estafa de inversión falsa
+253	^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) is audited by the tax office$	$1 $2 es auditado por la oficina de impuestos
+254	^Attitude: (.+)$	Actitud: $1
+255	^(\d+) items? in your collection · (.+)$	$1 objetos en tu colección · $2
+256	^(\d+) items? · (.+) appraised$	$1 objetos · $2 tasados
+257	^(\d+) items?$	$1 objetos
+258	^(.+) · haggled$	$1 · regateado
+259	^Fake · worth (.+)$	Falso · vale $1
+260	^Authentic · worth (.+)$	Auténtico · vale $1
+261	^Paid (.+) · not appraised$	Pagaste $1 · sin tasar
+262	^I bought a (.+) on the black market\.$	Compré un/a $1 en el mercado negro.
+263	^I sold a (.+) to a fence\.$	Vendí un/a $1 a un receptador.
+264	^You get a ticket and a speech about your future\. Fine: (.+)\.$	Te ponen una multa y un sermón sobre tu futuro. Multa: $1.
+265	^The judges cannot split you and (.+)\. Both cars go again, one corner, winner takes it\.$	Los jueces no pueden separarte de $1. Los dos carros vuelven a salir, una curva, el que gane se lo lleva.
+266	^(Lead run|Chase run) · (.+)$	$1 · $2
+267	^You lead and set the pace\. (.+)$	Tú vas adelante y marcas el ritmo. $1
+268	^You chase (.+) as close as you can\. (.+)$	Persigues a $1 lo más cerca que puedes. $2
+269	^(.+) "(.+)"$	$1 "$2"
+270	^(.+) "(.+)" flashes his lights at the meet: tandem battle at (.+)\.$	$1 "$2" te echa las luces en la quedada: batalla en tandem en $3.
+271	^(.+) "(.+)" wants to settle it\. Tandem battle, no prize but pride\.$	$1 "$2" quiere arreglar cuentas. Batalla en tandem, sin premio pero con orgullo.
+272	^(.+) "(.+)" is waiting at the top of the course\.$	$1 "$2" espera en la parte alta del recorrido.
+273	^(.+) "(.+)" is the best driver here this week\.$	$1 "$2" es el mejor piloto aquí esta semana.
+274	^(.+) flashes his hazards in respect\. (.+)$	$1 prende las intermitentes en señal de respeto. $2
+275	^(.+) takes it\. The crowd cheers for him and you walk back to the car\.$	Se lo lleva $1. El público lo celebra y tú vuelves al carro.
+276	^I won a tandem battle against (.+) at (.+)\.$	Gané una batalla en tandem contra $1 en $2.
+277	^I lost a tandem battle against (.+)\.$	Perdí una batalla en tandem contra $1.
+278	^(Pro league|Local tournament) · (.+)$	$1 · $2
+279	^You win the tournament at (.+)\. The trophy is bigger than the passenger seat\.$	Ganas el torneo en $1. El trofeo es más grande que el asiento del pasajero.
+280	^Through to the (.+)$	Pasas a $1
+281	^You beat (.+)\. The next battle starts soon\.$	Le ganaste a $1. La próxima batalla empieza pronto.
+282	^I am now a (.+)\.$	Ahora soy $1.
+283	^You are now a (.+)\. (.+)$	Ahora eres $1. $2
+284	^(.+)'s garage$	El taller de $1
+285	^Your mechanic knows your car and your bad habits\. Trust: (.+)%\.$	Tu mecánico conoce tu carro y tus mañas. Confianza: $1%.
+286	^Repair the car \((.+)\)$	Reparar el carro ($1)
+287	^The repair costs (.+)\.$	La reparación cuesta $1.
+288	^Tuning · (.+)$	Ajustes · $1
+289	^Rating (.+)/100\. Every level adds grip, control or power, up to 5\.$	Rating $1/100. Cada nivel suma agarre, control o potencia, hasta 5.
+290	^(.+) (\d)/5 — (.+)$	$1 $2/5 — $3
+291	^(.+) level (\d) costs (.+)\.$	$1 nivel $2 cuesta $3.
+292	^(.+) level (\d) installed\. (.+)\.$	$1 nivel $2 instalado. $3.
+293	^I upgraded my (.+): (.+)\.$	Mejoré mi $1: $2.
+294	^(.+) \(rating (\d+)\)$	$1 (rating $2)
+295	^(.+) is now your drift car\.$	$1 es ahora tu carro de drift.
+296	^The (.+) is yours\. The tyres are already scared\.$	El $1 es tuyo. Las llantas ya están asustadas.
+297	^(.+) \(rough\)$	$1 (maltratado)
+298	^(.+) \(clean\)$	$1 (impecable)
+299	^It costs (.+)\.$	Cuesta $1.
+300	^(.+) is in the garage\. (.+)$	$1 está en el garaje. $2
+301	^(.+) wants your logo on the car\. They want at least (\d+) wins? per year\.$	$1 quiere tu logo en el carro. Piden al menos $2 victorias por año.
+302	^(.+) did not like the attitude and left\. Maybe next year\.$	A $1 no le gustó la actitud y se fue. Quizá el año que viene.
+303	^(.+) agrees to your price\. Yearly pay: (.+)\.$	$1 acepta tu precio. Pago anual: $2.
+304	^(.+) welcomes you to the family\. Yearly pay: (.+)\.$	$1 te da la bienvenida a la familia. Pago anual: $2.
+305	^Drop (.+)$	Dejar a $1
+306	^You parted ways with (.+)\.$	Terminaste con $1.
+307	^(.+)/yr · (\d+) wins?$	$1/año · $2 victorias
+308	^Co-driver: (.+) \(fire\)$	Copiloto: $1 (despedir)
+309	^Hire a co-driver \((.+)/yr\)$	Contratar copiloto ($1/año)
+310	^(.+) joins as co-driver\. Your battles get a little easier\.$	$1 entra como copiloto. Tus batallas se vuelven un poco más fáciles.
+311	^Mechanic: (.+) \(fire\)$	Mecánico: $1 (despedir)
+312	^Hire (.+) as team mechanic \((.+)/yr\)$	Contratar a $1 como mecánico del equipo ($2/año)
+313	^(.+) joins the team: repairs and parts get cheaper\.$	$1 entra al equipo: las reparaciones y las piezas salen más baratas.
+314	^A plane ticket, a hotel and a rental trailer: (.+)\. Where to\?$	Boleto de avión, hotel y tráiler de alquiler: $1. ¿Para dónde?
+315	^The trip costs (.+)\.$	El viaje cuesta $1.
+316	^I trained at (.+)\.$	Entrené en $1.
+317	^(.+) wanted (\d+) wins? and you did not deliver\. They cut the contract\.$	$1 quería $2 victorias y no cumpliste. Te cortaron el contrato.
+318	^(.+) · rating (\d+) · (\d+)W/(\d+)L · (\d+) titles?$	$1 · rating $2 · $3G/$4P · $5 títulos
+319	^(\d+) activities left this year · ([\d.,]+) followers · skill (\d+)$	$1 actividades este año · $2 seguidores · habilidad $3
+320	^(Co-driver|no co-driver) · (mechanic|no mechanic)$	$1 · $2
+321	^(.+) · (\d+) wins$	$1 · $2 victorias
+322	^(.+)/yr$	$1/año
+323	^This part costs (.+)\.$	Esta pieza cuesta $1.
+324	^Fit on (.+)$	Instalar en $1
+325	^Slot: (.+)\. A new part in this slot replaces the old one\. (.+)$	Ranura: $1. Una pieza nueva en esta ranura reemplaza la anterior. $2
+328	^\+([\d.]+) drift rating$	+$1 de rating de drift
+329	^([\d.]+) parts? · rating (\d+)$	$1 piezas · rating $2
+330	^(\d+) parts?$	$1 piezas
+331	^(\d+) cars? in your garage$	$1 carros en tu garaje
+332	^(\d+) cars? · tap to (?:open|close) the list$	$1 carros · toca para abrir o cerrar la lista
+333	^Cars in stock for (\d+)$	Carros disponibles en $1
+334	^\((Used|New) · (\d+)% · (.+)\)$	($1 · $2% · $3)
+335	^You need (.+) for the (.+)\.$	Necesitas $1 para el $2.
+336	^The (.+) is in your garage\.$	El $1 está en tu garaje.
+337	^A used one in (.+): (\d+)% condition, so it is cheaper and needs some love\.$	Uno usado en color $1: $2% de estado, así que es más barato y necesita cariño.
+338	^A clean (.+) one straight off the boat\. Perfect for sliding\.$	Uno limpio en color $1 recién salido del barco. Perfecto para deslizar.
+339	^I bought a (.+) at JDM Mods\.$	Compré un $1 en JDM Mods.
+340	^I fitted (.+) on my (.+)\.$	Le puse $1 a mi $2.
+341	^I bought a (.+) to start drifting\.$	Compré un $1 para empezar a driftear.
+342	^I found a (.+)\.$	Encontré un $1.
+343	^I won a drift tournament at (.+)\.$	Gané un torneo de drift en $1.
+344	^(Parking lot practice|Track day|Simulator|Study replays & pros|Reflexes & fitness|Car meet|Street takeover|Post your clips) costs (.+)\.$	$1 cuesta $2.
+345	^The (.+) costs (.+[0-9].*)\.$	El $1 cuesta $2.
+346	^Chase him · bet (.+)$	Perseguirlo · apuesta $1
+347	^Take the bet · (.+)$	Aceptar la apuesta · $1
+348	^Pit and cool it down · (.+)$	Entrar a pits y enfriarlo · $1
+349	^Local Circuit · (.+)$	Circuito Local · $1
+350	^A session at the circuit costs (.+)\.$	Una sesión en el circuito cuesta $1.
+351	^Tandem vs (.+)$	Tandem vs $1
+352	^Lap ([0-9]+)$	Vuelta $1
+353	^([0-9]) of ([0-9]+)$	Puesto $1 de $2
+354	^(.+) joins as co-driver\. Battles get easier \(\+5 skill, better odds on every move\) and on the track he calls the bends and you score 10% more\.$	$1 entra como copiloto. Las batallas se hacen más fáciles (+5 de skill, mejores chances en cada movimiento) y en la pista te canta las curvas y haces 10% más de puntos.
+355	^The judges cannot split you and (.+)\. Settle it yourself on the track, or let the car do the talking\.$	Los jueces no pueden separarte de $1. Defínelo tú mismo en la pista, o deja que el carro hable.
+356	^Hard left · (.+)$	Izquierda cerrada · $1
+357	^Hard right · (.+)$	Derecha cerrada · $1
+358	^left · (.+)$	Izquierda · $1
+359	^right · (.+)$	Derecha · $1
+360	^(.+) · beat ([0-9.,]+)$	$1 · supera $2

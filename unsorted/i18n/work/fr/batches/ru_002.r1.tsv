@@ -1,0 +1,117 @@
+121	^Actions \((\d+) left\)$	Acciones ($1 restantes)
+123	^Election in (\d+) years?$	Elección en $1 años
+124	^(.+) · Approval (\d+)%$	$1 · Aprobación $2%
+125	^Candidate for (.+)$	Candidato a $1
+126	^Running for (.+)$	Candidato a $1
+127	^Run for (.+)$	Postúlate a $1
+128	^Term (\d+) years$	Mandato de $1 años
+129	^(.+)/year$	$1/año
+130	^Your share (\d+)%$	Tu porcentaje $1%
+131	^Opponent share (\d+)%$	Porcentaje del rival $1%
+132	^Personal money: (.+)$	Dinero personal: $1
+133	^The ball drops to you in the box in the 89th minute\. (.+) needs a win\. The defender is closing, the keeper is off his line\.$	El balón te cae en el área en el minuto 89. $1 necesita ganar. El defensor se cierra y el portero está adelantado.
+134	^(.+) is one point above the drop\. The opponents are fighting for the same thing\. The pitch is a swamp\.$	$1 está un punto arriba del descenso. Los rivales pelean por lo mismo. La cancha es un pantano.
+135	^The anthem plays, the lights go down, and the away side is a European giant\. (.+) has never gone further than this\.$	Suena el himno, se apagan las luces y el visitante es un gigante europeo. $1 nunca llegó tan lejos.
+136	^I took (.+) to recover\.$	Me tomé $1 para recuperarme.
+137	^I got hurt during (.+) training\.$	Me lesioné durante el entrenamiento de $1.
+138	^I trained (.+) in (.+)\.$	Entrené $1 en $2.
+139	^I signed for the (.+) academy\.$	Firmé por la academia del $1.
+140	^You are now a (.+) academy player\. The first team is a long way up, but the door is open\.$	Ahora eres jugador de la academia del $1. El primer equipo queda muy arriba, pero la puerta está abierta.
+141	^(.+) will not offer you a professional contract\. Your agent finds a trial at (.+)\.$	$1 no te ofrecerá un contrato profesional. Tu agente te consigue una prueba en $2.
+142	^I signed a one-year deal with (.+) after being released\.$	Firmé un contrato de un año con $1 después de que me liberaran.
+143	^It is not the fairytale, but it is a contract\. (.+) believes in you enough to give you a year\.$	No es el cuento de hadas, pero es un contrato. $1 cree en ti lo suficiente para darte un año.
+144	^I moved abroad to start my career at (.+)\.$	Me fui al extranjero para empezar mi carrera en $1.
+145	^You pack one suitcase and sign for (.+)\. Nobody here knows your name yet\.$	Haces una maleta y firmas por $1. Aquí nadie conoce tu nombre todavía.
+146	^(.+) wants to promote you to the first team\. Your agent has the paperwork\. Your body has opinions\.$	$1 quiere subirte al primer equipo. Tu agente tiene los papeles. Tu cuerpo tiene opiniones.
+147	^I signed my first professional contract with (.+)\.$	Firmé mi primer contrato profesional con $1.
+149	^I signed pro terms and went on loan to (.+)\.$	Firmé como profesional y me fui cedido a $1.
+150	^You sign for (.+) and immediately join (.+) on loan\. Regular minutes are the plan\.$	Firmas por $1 y te unes de inmediato a $2 como cedido. El plan es tener minutos regulares.
+151	^I won the (.+) with my country\.$	Gané el $1 con mi país.
+152	^We won the (.+)!$	¡Ganamos el $1!
+153	^I moved to (.+) to keep playing\.$	Me mudé a $1 para seguir jugando.
+154	^You join (.+)\. Less pressure, more minutes, and a chance to finish properly\.$	Te unes a $1. Menos presión, más minutos y una oportunidad de terminar bien.
+155	^I signed a new contract with (.+)\.$	Firmé un nuevo contrato con $1.
+156	^You stay at (.+)\. The wage goes up (\d+)% and the release clause goes with it\.$	Te quedas en $1. El sueldo sube $2% y la cláusula de rescisión sube con él.
+157	^I transferred from (.+) to (.+)\.$	Me transfirieron de $1 a $2.
+158	^You are a (.+) player\. New city, new dressing room, same hunger\.$	Eres jugador del $1. Nueva ciudad, nuevo vestuario, la misma hambre.
+159	^I helped beat (.+) (\d+)-(\d+) in a derby\.$	Ayudé a vencer $2-$3 a $1 en un clásico.
+160	^We drew (\d+)-(\d+) with (.+)\.$	Empatamos $1-$2 con $3.
+161	^We lost (\d+)-(\d+) to (.+)\.$	Perdimos $1-$2 contra $3.
+162	^Finish in the top (\d+)$	Terminar entre los $1 primeros
+163	^Average rating ([\d.]+) or better$	Calificación promedio $1 o mejor
+164	^I started my football career as a (.+)\.$	Empecé mi carrera de fútbol como $1.
+165	^(.+) · Reputation (\d+)$	$1 · Reputación $2
+166	^Won the (.+)$	Ganó el $1
+167	^Out in the (.+)$	Eliminado en $1
+168	^Qualified for the (.+) · play it week by week$	Clasificado para $1 · jugarlo semana a semana
+169	^(.+) Golden Boot$	Bota de Oro de $1
+170	^(.+) Golden Ball$	Balón de Oro de $1
+171	^You must be at least (\d+) years old\.$	Debes tener al menos $1 años.
+172	^You need the (.+) first\.$	Primero necesitas $1.
+173	^You are now licensed: (.+)\. (.+)$	Ahora tienes licencia: $1. $2
+174	^The exam costs (.+) and you can't afford it\.$	El examen cuesta $1 y no puedes pagarlo.
+175	^(\d+)/(\d+) correct\. Now the practical test\.$	$1/$2 correctas. Ahora la prueba práctica.
+176	^You got (\d+)/(\d+)\. You needed (\d+)\. Retaking costs (.+)\.$	Sacaste $1/$2. Necesitabas $3. Repetirlo cuesta $4.
+177	^The practical retake costs (.+)\.$	Repetir la práctica cuesta $1.
+178	^(\d+)/(\d+) good attempts, (\d+) needed\. Your written exam is still valid\. A retake costs (.+)\.$	$1/$2 intentos buenos, necesitabas $3. Tu examen escrito sigue válido. Repetir cuesta $4.
+179	^Take the written exam \((.+)\)$	Hacer el examen escrito ($1)
+180	^(\d+)/(\d+) correct$	$1/$2 correctas
+181	^(\d+)/(\d+) licenses: driving, boats, planes, guns$	$1/$2 licencias: conducir, botes, aviones, armas
+182	^I got my (.+)!$	¡Conseguí mi $1!
+183	^I failed the written exam for my (.+)\.$	Fallé el examen escrito de mi $1.
+184	^I failed the practical test for my (.+)\.$	Fallé la prueba práctica de mi $1.
+185	^You won (.+) at (.+)!$	Ganaste $1 en $2!
+186	^You lost (.+) at (.+)\.$	Perdiste $1 en $2.
+187	^You broke even at (.+)\.$	Quedaste a mano en $1.
+188	^You have (.+) riding on this bet\.$	Tienes $1 en juego en esta apuesta.
+189	^Higher \(x([\d.]+)\)$	Más alta (x$1)
+190	^Lower \(x([\d.]+)\)$	Más baja (x$1)
+191	^Cash out (.+)$	Cobrar $1
+192	^Bet (.+)$	Apostar $1
+193	^Call (.+)$	Igualar $1
+194	^Draw! \((.+)\)$	¡Sortear! ($1)
+195	^Picked (\d+)/10 · top prize x([\d.]+)$	Elegiste $1/10 · premio mayor x$2
+196	^Ball (\d+)/20 · hits: (\d+)$	Bola $1/20 · aciertos: $2
+197	^(\d+) hits! x([\d.]+)$	¡$1 aciertos! x$2
+198	^(\d+) hit\. No prize$	$1 acierto. Sin premio
+199	^(\d+) hits\. No prize$	$1 aciertos. Sin premio
+200	^The point is (\d+)\. Roll it again before a 7\.$	El punto es $1. Tíralo otra vez antes de un 7.
+201	^Rolled (\d+)\. Point is (\d+)\.$	Salió $1. El punto es $2.
+202	^(\d+)! The point is made\.$	$1! Punto hecho.
+203	^Full time: (.+)$	Final del partido: $1
+204	^GOAL! (.+) \((\d+)'\)$	¡GOL! $1 ($2')
+205	^The dealer bets (.+)\.$	El crupier apuesta $1.
+206	^Which local casino will you visit to play (.+)\?$	¿A qué casino local irás a jugar $1?
+207	^Again \((.+)\)$	Otra vez ($1)
+208	^(\d{4}) catalogue$	Catálogo de $1
+209	^Bid (.+)$	Pujar $1
+210	^Jump bid (.+)$	Puja grande $1
+211	^Statement bid (.+)$	Puja contundente $1
+212	^Pay for authentication \((.+)\)$	Pagar la autenticación ($1)
+213	^The experts say the (.+) is a fake\. The house withdraws the lot\. Your (.+) fee bought you a good escape\.$	Los expertos dicen que $1 es falso. La casa retira el lote. Tu cuota de $2 te compró una buena salida.
+214	^The (.+) didn't reach its reserve and was withdrawn\.$	$1 no alcanzó su reserva y fue retirado.
+215	^(.+) bids (.+)\.$	$1 puja $2.
+216	^You bid (.+)\.$	Pujaste $1.
+217	^I won the (.+) at auction for (.+)\.$	Gané $1 en subasta por $2.
+218	^I lost the (.+) at auction\.$	Perdí $1 en la subasta.
+219	^I sold my (.+) at auction for (.+)\.$	Vendí mi $1 en la subasta por $2.
+220	^(\d+) lots this year · bid, sell, invest$	$1 lotes este año · puja, vende, invierte
+221	^(\d+)-year old (.+)$	$1 años de antigüedad · $2
+222	^Oil on canvas by (.+)$	Óleo sobre lienzo de $1
+223	^(.+) watch$	$1 reloj
+224	^(.+) chain$	$1 cadena
+225	^Donate (.+)$	Donar $1
+226	^Ape in with (.+)$	Entrar con $1
+227	^You invested (.+) in \$SILLY\. The developer stopped updating it on (.+)\. Your investment is now worth \$0\.00\.$	Invertiste $1 en $SILLY. El desarrollador dejó de actualizarlo el $2. Tu inversión ahora vale $0.00.
+228	^I invested (.+) in \$SILLY\.$	Invertí $1 en $SILLY.
+229	^I paid (.+) at a charity gala auction\.$	Pagué $1 en una subasta de gala benéfica.
+230	^"Owned by (.+)" - fame multiplies the price \(x([\d.]+)\)\.$	"Propiedad de $1": la fama multiplica el precio (x$2).
+231	^Notorious provenance: macabre-memorabilia collectors are circling \(x([\d.]+)\)\.$	Procedencia macabra: los coleccionistas de memorabilia morbosa están rondando (x$1).
+232	^My family put (\d+) of my things up for auction and raised (.+)\.(.*)$	Mi familia subastó $1 de mis cosas y recaudó $2.$3
+234	^(.+) · est\. (.+) · (.+)$	$1 · est. $2 · $3
+235	^with provenance ~(.+)$	con procedencia ~$1
+236	^Wear (.+) on your (.+)$	Poner $1 en tu $2
+237	^(.+) is loaded now\.$	$1 ya está cargado.
+238	^(.+) will be off the next time YourLife loads\.$	$1 estará apagado la próxima vez que cargues YourLife.
+239	^(.+) will be skipped the next time YourLife loads\.$	$1 se omitirá la próxima vez que cargues YourLife.
+240	^BIDDING WAR! (.+) bids (.+)\.$	¡GUERRA DE PUJAS! $1 puja $2.

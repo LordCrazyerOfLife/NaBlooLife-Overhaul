@@ -1,0 +1,300 @@
+601	Voiture
+602	Animal de compagnie
+603	Mot de passe
+604	Nom d'utilisateur
+605	Se connecter
+606	Connexion
+607	Se connecter
+608	Se connecter
+609	S'inscrire
+610	S'inscrire
+611	S'inscrire
+612	Créer un compte
+613	Besoin d'un compte ?
+614	Mot de passe oublié ?
+615	Confirmer le mot de passe
+616	Ce champ est obligatoire
+617	Tu ne peux pas laisser ça vide.
+618	Date de naissance
+619	Politique de confidentialité
+620	Conditions d'utilisation
+621	Conditions d'utilisation
+622	En savoir plus
+623	Commentaires
+624	Sexualité
+625	Hétérosexuel
+626	Gay
+627	Bisexuel
+628	Ta nouvelle vie commence !
+629	Folie
+630	Solde bancaire :
+631	Deux anniversaires par an
+632	Joue, entraîne-toi et participe à des compétitions
+633	Mes Échecs
+634	Progresser
+635	Tournois
+636	Puzzles
+637	Entraîne ta tactique
+638	Pas d'entraîneur
+639	Entraîneur du club
+640	Entraîneur MI
+641	Entraîneur GM
+642	Dernières rondes
+643	Toujours simuler
+644	Me demander de les jouer
+645	Donner des leçons
+646	Jouer en direct
+647	Rapide
+648	Réservé aux joueurs titrés
+649	Streamer
+650	Rejoindre Pawnder
+651	Jouer aux échecs en ligne
+652	Non classé FIDE
+653	FIDE : Non classé
+654	Non classé
+655	Toujours non classé
+656	Open du club local
+657	Championnat national junior
+658	Open régional
+659	Championnat national
+660	Open international
+661	Tournoi sur invitation des Super Grands Maîtres
+662	Tournoi des candidats
+663	Grand Maître
+664	Maître International
+665	Maître FIDE
+666	Maître Candidate
+667	Grand Maître féminin
+668	Maître International féminin
+669	Maître FIDE féminin
+670	Maître Candidate féminin
+671	Dernière ronde
+672	Ton classement
+673	Adversaire
+674	Jouer la partie
+675	Simuler
+676	Prix
+677	Norme
+678	Champion !
+679	Nouveau titre !
+680	Génial
+681	Les titres sont à vie.
+682	Match du championnat du monde
+683	Tu as gagné le tournoi des candidats ! Tu as le droit de défier le champion du monde dans un match en 14 parties.
+684	Jouer le match
+685	J'ai refusé mon match du championnat du monde. Les gens me prennent pour un fou.
+686	Champion du monde !
+687	Presque
+688	Tu es le nouveau champion du monde d'échecs !
+689	Le champion a gardé la couronne.
+690	Score final
+691	Épuisé
+692	Tu as déjà beaucoup étudié cette année.
+693	Séance d'étude
+694	J'ai étudié les finales.
+695	J'ai résolu des problèmes de tactique.
+696	J'ai revu des parties de grands maîtres.
+697	J'ai travaillé mes ouvertures.
+698	J'ai analysé mes défaites.
+699	J'ai travaillé mon calcul.
+700	Tu as étudié les finales. Ton jeu d'échecs s'améliore.
+701	Tu as résolu des problèmes de tactique. Ton jeu d'échecs s'améliore.
+702	Tu as revu des parties de grands maîtres. Ton jeu d'échecs s'améliore.
+703	Tu as travaillé tes ouvertures. Ton jeu d'échecs s'améliore.
+704	Tu as analysé tes défaites. Ton jeu d'échecs s'améliore.
+705	Tu as travaillé ton calcul. Ton jeu d'échecs s'améliore.
+706	Engager un entraîneur
+707	Un bon entraîneur te fait progresser bien plus vite. Payé chaque année.
+708	J'ai arrêté de travailler avec mon entraîneur d'échecs.
+709	Je ne pouvais plus payer mon entraîneur d'échecs.
+710	Il faut au moins un classement de 1800 pour donner des leçons d'échecs.
+711	Complet
+712	Tu as déjà tes élèves pour cette année.
+713	Les parents ne vont pas engager un gamin comme entraîneur d'échecs.
+714	Leçons d'échecs
+715	Tu es trop jeune pour créer un compte.
+716	J'ai créé un compte sur Pawnder.
+717	Bienvenue sur Pawnder ! Tes classements commencent à 800 et bougent vite au début.
+718	Tu as assez joué en ligne cette année.
+719	Seuls les joueurs titrés peuvent participer aux Mardis titrés.
+720	11 rondes de blitz de 5 minutes contre les meilleurs joueurs titrés en ligne.
+721	Personne ne regarde le stream d'un joueur inconnu. Atteins 1800 en ligne ou obtiens d'abord un titre.
+722	Tu as déjà fait ton stream de l'année.
+723	Stream Pawnder
+724	Pawnder · Rapide 5+3
+725	J'ai joué des parties rapides en direct sur Pawnder.
+726	J'ai passé du temps à résoudre des problèmes d'échecs.
+727	Trop de tournois
+728	L'adversaire réfléchit…
+729	Échec ! À toi de jouer.
+730	À toi de jouer.
+731	Correct ! Continue.
+732	Résolu (avec un indice).
+733	Résolu !
+734	Problème suivant
+735	Promouvoir en
+736	Indice
+737	Abandonner ?
+738	Ça compte comme une défaite.
+739	Tu as abandonné.
+740	Continuer à jouer
+741	Proposer la nulle
+742	Tu viens de proposer la nulle. Attends quelques coups.
+743	Ton adversaire a accepté la nulle.
+744	Ton adversaire a refusé la nulle.
+745	Simuler
+746	Tu as les blancs. À toi de jouer.
+747	Tu as les noirs.
+748	Tu as gagné !
+749	Tu as perdu
+750	Échec et mat !
+751	Tu t'es fait échec et mat.
+752	Tu as épuisé ton temps.
+753	Nulle par pat.
+754	Nulle par matériel insuffisant.
+755	Nulle par la règle des 50 coups.
+756	Nulle par triple répétition.
+757	Aux blancs de jouer. Mat en 1.
+758	Aux blancs de jouer. Mat en 2.
+759	Aux blancs de jouer. Trouve le meilleur coup.
+760	Aux noirs de jouer. Mat en 1.
+761	Aux noirs de jouer. Mat en 2.
+762	Aux noirs de jouer. Trouve le meilleur coup.
+763	L'échiquier charge encore. Réessaie dans une seconde.
+764	Aucun problème disponible.
+765	Abandonner la partie
+766	C'est la nulle
+767	Score
+768	Résultat
+769	Score du match
+770	Parties jouées
+771	Simuler cette partie
+772	Simuler la suite
+773	Tu as les blancs.
+774	Mon équipe de la ligue d'échecs m'a libéré.
+775	anglais
+776	Classement
+777	Abonnés
+778	Classement en ligne
+779	Banni
+780	Sponsor
+781	Contrat de ligue
+782	Vie d'échecs
+783	ans
+784	par an
+785	Compte fermé
+786	Terminé
+787	Offre louche
+788	Un type louche te propose un micro-écouteur minuscule relié à un moteur d'échecs pour ton prochain tournoi.
+789	L'utiliser
+790	Personne n'a rien vu. Tu as écrasé la concurrence, mais tu sais la vérité.
+791	J'ai triché avec un moteur lors d'un tournoi et je m'en suis sorti.
+792	L'arbitre a trouvé l'écouteur. La FIDE t'a banni et tout le monde est au courant.
+793	Je me suis fait choper en train de tricher avec un moteur et la FIDE m'a banni.
+794	Tu lui as dit d'aller se faire voir. Tu préfères perdre honnêtement.
+795	J'ai refusé une offre pour tricher aux échecs.
+796	Le dénoncer
+797	La fédération t'a remercié. Ton nom est apparu dans les infos comme celui de l'honnête joueur.
+798	J'ai dénoncé un type qui vendait des appareils pour tricher aux échecs.
+799	Accusation de triche
+800	Après un excellent résultat, un joueur connu t'accuse publiquement de triche. Tu n'as rien fait.
+801	L'attaquer en justice
+802	Tu as gagné le procès. Il a dû payer et s'excuser publiquement.
+803	J'ai attaqué en justice un joueur qui m'a faussement accusé de triche et j'ai gagné.
+804	Le juge a rejeté l'affaire. Ton avocat t'a quand même envoyé la note.
+805	J'ai perdu un procès contre un joueur qui m'a accusé de triche.
+806	L'affaire s'est calmée au bout de quelques semaines, mais certaines personnes chuchotent encore.
+807	J'ai ignoré une accusation de triche contre moi.
+808	Faire une vidéo là-dessus
+809	Ta vidéo de réponse a explosé. Le drama, c'est bon pour les vues.
+810	J'ai fait une vidéo virale pour répondre à une accusation de triche.
+811	Une rivalité naît
+812	Tu tombes toujours contre le même joueur à chaque tournoi. Les gens appellent ça une rivalité.
+813	Le chambrer en ligne
+814	Le beef t'a bien chauffé. Tu n'as jamais autant étudié.
+815	J'ai lancé une rivalité publique avec un autre joueur d'échecs.
+816	Il t'a écrasé à la partie suivante et Internet s'est moqué de toi.
+817	J'ai chambré un rival et ensuite je me suis fait battre par lui.
+818	Montrer du respect
+819	Vous avez serré la main et pris un café. Finalement, il est plutôt sympa.
+820	J'ai fait la paix avec mon rival d'échecs.
+821	Étudier ses parties
+822	Tu as trouvé les failles dans son répertoire. La prochaine fois, tu seras prêt.
+823	J'ai étudié toutes les parties de mon rival d'échecs.
+824	Temps critique
+825	Tu es en train de gagner, mais il te reste 10 secondes à la pendule.
+826	Jouer vite et viser le mat
+827	Échec et mat avec une seconde restante ! Le public est devenu fou.
+828	J'ai fait mat à mon adversaire avec une seconde à la pendule.
+829	Ton drapeau est tombé. Tu as perdu une partie totalement gagnée.
+830	J'ai perdu une partie d'échecs gagnée au temps.
+831	Échanger des pièces et jouer prudemment
+832	Tu as simplifié vers une finale facile et tu l'as gagnée tranquillement.
+833	J'ai gagné une partie serrée en jouant prudemment.
+834	Proposer la nulle
+835	Ton adversaire a accepté instantanément. Tu ne sauras jamais si tu aurais gagné.
+836	J'ai proposé la nulle dans une position gagnante.
+837	Nulle rapide ?
+838	À la dernière ronde, une nulle qualifie toi et ton adversaire. Il te chuchote une proposition de nulle avant la partie.
+839	Accepter la nulle
+840	Dix coups et une poignée de main. Vous vous êtes qualifiés tous les deux.
+841	J'ai accepté une nulle rapide pour me qualifier pour la suite.
+842	L'arbitre a remarqué. Vous avez tous les deux été amendés et disqualifiés.
+843	J'ai été disqualifié pour avoir arrangé une nulle.
+844	Jouer pour gagner
+845	Tu as gagné la partie et le tournoi. La fortune sourit aux audacieux.
+846	J'ai refusé la nulle et j'ai gagné le tournoi.
+847	Tu as trop forcé et tu as perdu. Maintenant, personne n'est content.
+848	J'ai refusé une proposition de nulle et j'ai perdu la partie.
+849	Prévenir l'arbitre
+850	Il a eu un avertissement. La moitié des joueurs te prennent pour un balance, l'autre moitié te respecte.
+851	J'ai signalé une proposition de nulle illégale à l'arbitre.
+852	Fuite de préparation
+853	Ta préparation secrète d'ouvertures a fuité en ligne juste avant un gros tournoi.
+854	Changer tout ton répertoire
+855	Tu as passé des semaines à apprendre de nouvelles variantes. Épuisant, mais personne ne s'y attendait.
+856	J'ai refait tout mon répertoire d'ouvertures après une fuite.
+857	Jouer quand même
+858	Tes adversaires se sont préparés grâce à la fuite, mais tu avais une surprise. Ça a marché.
+859	J'ai utilisé ma préparation fuitée quand même et ça a marché.
+860	Tout le monde connaissait tes coups. C'était un désastre.
+861	Ma préparation fuitée a été punie sur l'échiquier.
+862	Trouver qui a fait fuiter
+863	C'était ton propre secondant. Tu l'as viré.
+864	J'ai viré mon secondant d'échecs pour avoir fait fuiter ma préparation.
+865	Offre de sponsoring
+866	Une marque veut te sponsorer et mettre son logo sur ton stream et ta veste de tournoi.
+867	Signer le contrat
+868	Tu es officiellement un joueur sponsorisé. De l'argent chaque année !
+869	J'ai signé un contrat de sponsoring pour ma carrière d'échecs.
+870	La marque ne te plaisait pas. Tu préfères rester indépendant.
+871	J'ai refusé un sponsoring d'échecs.
+872	Sponsor retiré
+873	Ton sponsor s'est retiré après un scandale dans sa propre boîte.
+874	Chercher un nouveau sponsor
+875	Tu as trouvé un sponsor plus petit. C'est déjà ça.
+876	J'ai trouvé un nouveau sponsor d'échecs.
+877	Personne n'a mordu. Tu es livré à toi-même pour l'instant.
+878	J'ai perdu mon sponsor d'échecs.
+879	Réduire tes dépenses
+880	Fini les vols en classe affaires. Tu survivras.
+881	J'ai perdu mon sponsor d'échecs et j'ai réduit mes dépenses.
+882	L'élève gagne
+883	Un de tes élèves ados vient de te battre en blitz, et il ricane.
+884	Le féliciter
+885	Rien ne rend un entraîneur plus fier. Ses parents ont doublé tes honoraires.
+886	Un de mes élèves d'échecs m'a battu et j'étais fier.
+887	Le défier en revanche
+888	Tu as gagné la revanche 5-0. Leçon apprise, gamin.
+889	J'ai battu mon élève d'échecs en revanche.
+890	Il a encore gagné. Peut-être que c'est lui qui devrait t'enseigner.
+891	Mon élève d'échecs m'a battu deux fois.
+892	L'envoyer chez un entraîneur plus fort
+893	Tu as perdu un élève, mais gagné beaucoup de respect.
+894	J'ai envoyé mon meilleur élève chez un entraîneur plus fort.
+895	Papa échecs
+896	Ton papa veut quitter son boulot pour devenir ton manager d'échecs à plein temps.
+897	Le laisser faire
+898	Il t'emmène partout et réserve tous les tournois. Tu progresses vite, mais c'est beaucoup de pression.
+899	Mon papa a quitté son boulot pour gérer ma carrière d'échecs.
+900	Lui dire non

@@ -1,0 +1,38 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_006.tsv: 250 in, 250 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_006.tsv 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_006.tsv [90m[offset=251][0m
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_006.out.tsv
+Created file successfully: ../fr/batches/nw_006.out.tsv
+> build · seaglass-alpha-free
+[0m$ [0mnode -e "
+const fs=require('fs');
+const inp=fs.readFileSync('C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_006.tsv','utf8').replace(/\r/g,'').split('\n').filter(l=>l.length);
+const out=fs.readFileSync('C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_006.out.tsv','utf8').replace(/\r/g,'').split('\n').filter(l=>l.length);
+console.log('in',inp.length,'out',out.length);
+let ok=true;
+const ph=s=>{const m={};(s.match(/\{[^}]+\}/g)||[]).forEach(x=>m[x]=(m[x]||0)+1);return m;};
+for(let i=0;i<Math.max(inp.length,out.length);i++){
+  const a=inp[i]||'', b=out[i]||'';
+  const ai=a.split('\t'), bi=b.split('\t');
+  if(ai[0]!==bi[0]){ok=false;console.log('ID MISMATCH line',i+1,ai[0],bi[0]);}
+  if(bi.length!==2){ok=false;console.log('TAB COUNT line',i+1,bi.length);}
+  const pa=JSON.stringify(ph(ai.slice(1).join(' '))), pb=JSON.stringify(ph(bi.slice(1).join(' ')));
+  if(pa!==pb){ok=false;console.log('PLACEHOLDER line',i+1,a,'=>',b);}
+}
+console.log(ok?'ALL OK':'ERRORS FOUND');
+"
+in 250 out 250
+ALL OK
+> build · seaglass-alpha-free
+

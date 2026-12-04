@@ -1,0 +1,400 @@
+30801	You find berries. Good.
+30802	Nothing else. Hungry.
+30803	The team decides to give you a nickname after you fell out of the helicopter cabin in training. They pick 'Gravity'. How do you react?
+30804	It's on your patch now.
+30805	Fight it
+30806	Now they call you 'Gravity' louder.
+30807	An F-16 pilot ejected over hostile territory in {country}. His beacon is active but enemy trucks are moving toward him. What's the plan?
+30808	Go in immediately
+30809	You reach him first. He cries when he sees you.
+30810	The trucks arrive at the same time.
+30811	A-10s clear the area. Clean pickup.
+30812	The enemy reaches him first. He's captured.
+30813	Decoy insertion
+30814	Enemy chases the decoy. You get the pilot.
+30815	They split up. You fight your way in.
+30816	A rocket hits a base dining hall. 20 wounded, three PJs. You're the senior medic on scene. How do you triage?
+30817	Start triage system
+30818	Organized chaos. Most survive.
+30819	Some patients deteriorate faster than expected.
+30820	Treat the worst first
+30821	You save the critical ones.
+30822	Others deteriorate while you work.
+30823	Two patients: a US soldier with minor wounds and an enemy fighter who's critical. Your team leader says treat the American. What do you do?
+30824	Treat by severity
+30825	Medical ethics win. Both survive.
+30826	Follow the order
+30827	The fighter dies. You think about it for years.
+30828	A helicopter crashed at 11,000 feet in {country}. The air is thin and snow is coming. Survivors may be inside. What do you do?
+30829	Climb to the wreck
+30830	You find two survivors. Both make it.
+30831	Altitude sickness takes you down.
+30832	Wait for weather
+30833	Safer, but nobody survives the night.
+30834	Hoist in during a gap
+30835	A daring hoist through a cloud gap. Survivors out.
+30836	killed in a high-altitude rescue
+30837	The bird loses power at altitude.
+30838	Night Ocean Rescue
+30839	A cargo ship crewman went overboard 600 miles out. You'll jump from an HC-130 at night into 15-foot seas. Do you lead the jump?
+30840	Lead it
+30841	You find him alive after four hours.
+30842	Hard landing in the swells. You still find him.
+30843	Send a junior PJ
+30844	He does great.
+30845	He gets hurt on landing.
+30846	You're on standby for a crewed capsule splashdown. If something goes wrong, PJs jump in. The capsule hits rough water. What do you do?
+30847	You stabilize the capsule. Astronauts safe.
+30848	Swells slam you into the capsule.
+30849	Wait for the ship
+30850	The ship handles it.
+30851	Your patient's blood type tag says O-negative but the bracelet says A-positive. You have only O-negative blood. What do you do?
+30852	Universal donor. Patient stabilizes.
+30853	Wait for lab
+30854	The delay costs him.
+30855	You keep seeing the faces of the patients you couldn't save. You haven't slept properly in weeks. What do you do?
+30856	Go to mental health
+30857	It's not weakness. It saved you.
+30858	It works for a while.
+30859	He gets it. You start to heal.
+30860	He's struggling too.
+30861	Hurricane floods. Families stranded on rooftops. Your Pave Hawk has fuel for four more hoists. Five roofs. Who do you leave?
+30862	Prioritize the elderly
+30863	Another crew reaches the last roof. Everyone lives.
+30864	Max hoists, push fuel
+30865	You save everyone and land on fumes.
+30866	Emergency landing in a parking lot. Not great.
+30867	A patient has a tension pneumothorax. The needle decompression didn't hold. The bumpy ride makes it worse. What do you do?
+30868	Finger thoracostomy
+30869	Air rushes out. He breathes again.
+30870	It's not enough.
+30871	Second needle
+30872	It holds until the hospital.
+30873	He crashes on landing.
+30874	You're promoted to team leader. A young PJ keeps freezing during live missions. What do you do?
+30875	Mentor him
+30876	He becomes one of your best PJs.
+30877	He freezes again.
+30878	Remove him
+30879	Safer for the team. He's crushed.
+30880	Night Hoist Fail
+30881	The hoist cable jams with you and a patient 40 feet below the helicopter. The pilot can't hold hover much longer. What do you do?
+30882	Stay calm and wait
+30883	The engineer frees the cable.
+30884	The pilot drifts. You're dragged.
+30885	Signal to lower slowly
+30886	They lower you to the ground. Plan B works.
+30887	The ground is rougher than expected.
+30888	A downed pilot is hiding in a ravine. Enemies are searching nearby. His radio is breaking up. What do you tell him?
+30889	Stay hidden
+30890	He stays still. You find him first.
+30891	He panics and runs.
+30892	Easy pickup.
+30893	He's spotted.
+30894	A team member fell 30 feet into a cave. He's conscious but has a spinal injury. Extraction will take hours. What do you do?
+30895	Stabilize and wait
+30896	He has complications.
+30897	Fast extraction
+30898	Out in 30 minutes.
+30899	His spine is damaged worse.
+30900	An earthquake in {country}. A child is trapped under concrete and the building is unstable. Engineers say no. What do you do?
+30901	Go in anyway
+30902	You pull her out minutes before the building collapses.
+30903	killed in a building collapse
+30904	The building shifts.
+30905	Shore it up first
+30906	Slower but safer. She lives.
+30907	Too slow.
+30908	Follow engineers
+30909	Nobody goes in. You hear her crying for hours.
+30910	A helicopter ditched in the ocean. The crew is trapped inside at 30 feet. Visibility is near zero. What do you do?
+30911	Dive in
+30912	You pull two crew members out alive.
+30913	You get tangled in debris.
+30914	Wait for divers
+30915	Divers arrive. It's a recovery now.
+30916	After 16 years, your body is breaking down. Your family wants you to retire at 20. Your team wants you for one more deployment. What do you do?
+30917	Your experience saves lives. Your knees hate you.
+30918	Become an instructor
+30919	You train the next generation.
+30920	Ambulance Driver Crash
+30921	Protect the patient
+30922	You shield him. He's fine. You're bruised.
+30923	You both get hurt.
+30924	Brace yourself
+30925	You're fine. The patient is worse.
+30926	Medevac Pilot Dispute
+30927	The pilot says the weather is too bad to fly. A soldier will die without evacuation. What do you do?
+30928	Argue for it
+30929	The pilot agrees. You make it.
+30930	He refuses. You're angry for weeks.
+30931	Trust the pilot
+30932	You keep the soldier alive all night. He makes it.
+30933	A soldier has burns on 60% of his body. He's screaming. You have limited morphine. What do you do?
+30934	Give pain meds
+30935	He calms. You focus on fluids.
+30936	Focus on airway
+30937	His airway was swelling. You saved him.
+30938	He goes into shock.
+30939	A news crew filmed your team hoisting a stranded hiker off a cliff. They want an on-camera interview with the 'hero'. What do you say?
+30940	Credit the whole team
+30941	You name the pilots and the flight engineer. Classy.
+30942	Quiet professional. The clip goes viral anyway.
+30943	Ham it up
+30944	You're charming. Recruiters love it.
+30945	The team prints your quote and tapes it to your locker.
+30946	You're in open ocean holding a survivor, waiting 20 minutes for the helicopter. A large shark starts circling. What do you do?
+30947	Stay calm and still
+30948	It loses interest. Worst 20 minutes of your life.
+30949	It bumps, then bites your fin and leg.
+30950	Face it and jab its nose
+30951	It veers off and doesn't come back.
+30952	It doesn't appreciate the jab.
+30953	Guardian Angel Ink
+30954	{buddy} wants you both to get the PJ guardian angel tattoo after this deployment. Your spouse hates tattoos. Do you get it?
+30955	Get it
+30956	Matching angels. Your spouse rolls their eyes and secretly likes it.
+30957	He gets it alone and shows it off for a month.
+30958	A private medical contractor offers you triple your pay to work as an overseas medic. You're two years from a pension. What do you do?
+30959	The money is great. You miss the team within a month.
+30960	Stay for the pension
+30961	Two more years. The team is glad you stayed.
+30962	Gone 200 Days
+30963	Your spouse says your kids barely know you. You were away 200 days last year between deployments and schools. What do you do?
+30964	Turn down a school
+30965	Your kids start running to the door when you get home.
+30966	Keep the pace
+30967	Your career soars. The house feels colder.
+30968	Plan a real vacation
+30969	Two weeks, no phone. It helps a lot.
+30970	You get recalled on day three.
+30971	A soldier collapses on a 120-degree patrol in {country}. He's confused and hot to the touch. Ice is limited. What do you do?
+30972	Ice sheets and soaking
+30973	His temperature drops fast. He walks out of the hospital.
+30974	He seizes before you can cool him.
+30975	Shade and fanning
+30976	Slow, but it works.
+30977	Not fast enough. Organ damage.
+30978	You're a freefall instructor. Your student's main chute streamers below you and he's not cutting away. What do you do?
+30979	Dive after him
+30980	You reach him and signal cutaway. Reserve opens. He lives.
+30981	You collide with him. Both reserves open, both of you hurt.
+30982	Yell on the radio
+30983	He hears you and cuts away. Reserve opens.
+30984	His automatic device fires late. He survives, badly hurt.
+30985	Mass Cas Exercise
+30986	A mass casualty exercise has 100 screaming role players. Your team is overwhelmed and evaluators are watching. What do you do?
+30987	Request more medics
+30988	Evaluators note it. Knowing your limits is the point.
+30989	Push through alone
+30990	Your team handles it. Impressive.
+30991	Too many 'deaths'. Long debrief.
+30992	Your Pave Hawk clips a power line during a night approach. Alarms scream and the aircraft lurches. What do you do?
+30993	Brace and hold on
+30994	The pilots wrestle it down. Hard landing. Everyone lives.
+30995	killed in a helicopter crash
+30996	The aircraft rolls on impact.
+30997	Secure the patient
+30998	You strap him down just in time. He's unhurt.
+30999	You're thrown across the cabin.
+31000	A PJ you served with for 10 years was killed on a rescue. His widow asks you to speak at the funeral. What do you say?
+31001	Tell his funny stories
+31002	The church laughs and cries at the same time. She hugs you.
+31003	Dignified. You can't trust your voice for more.
+31004	Dead Man's Gear
+31005	You're asked to inventory a fallen teammate's belongings before they're sent home. You find things his wife shouldn't see. What do you do?
+31006	Remove them quietly
+31007	His family remembers him the way he'd want.
+31008	Send everything
+31009	By the book. It causes his family pain.
+31010	A snowmobiler fell through a frozen lake near your base in Alaska. Local rescuers are 40 minutes out. Your team is 5 minutes away. What do you do?
+31011	Go in on a line
+31012	You crawl across the ice and pull him out alive.
+31013	The ice breaks under you too. Your team hauls you both out.
+31014	Throw a rope
+31015	He grabs it with frozen hands. Out.
+31016	His hands can't grip. Too cold.
+31017	A sailor on a fishing ship 800 miles at sea has a burst appendix. You'd parachute in from an HC-130 and treat him for two days. Do you jump?
+31018	You land next to the ship and keep him alive until port.
+31019	Rough water landing. He still lives, thanks to your partner.
+31020	Send the newer PJs
+31021	They nail it. Good to see.
+31022	They struggle with a complication.
+31023	Night before your first combat rescue alert shift. {buddy} can't sleep and keeps asking 'what if'. What do you do?
+31024	Talk him through it
+31025	You both admit you're scared. You both sleep.
+31026	Tell him to sleep
+31027	You sleep. He doesn't.
+31028	Saved by a Stranger
+31029	At a crowded beach on leave, a lifeguard is struggling with an unconscious swimmer. You're a trained paramedic. What do you do?
+31030	Help with CPR
+31031	He coughs up water and breathes. The crowd claps.
+31032	Paramedics take over. You did everything you could.
+31033	Stay back
+31034	You watch from the sand. It bothers you.
+31035	An instructor in the Apprentice Course says your casualty care is sloppy and you'll get someone killed. It stings. How do you respond?
+31036	Ask how to improve
+31037	He spends an extra hour with you. You get better.
+31038	He makes you redo the lane five times.
+31039	You're at Combat Rescue Officer selection. After a 20-hour day, the board asks why you didn't just become a pilot. What do you say?
+31040	Rescue is my calling
+31041	You talk about the pilots who came home because of PJs. Selected.
+31042	It sounds rehearsed. Not selected this year.
+31043	'Somebody has to save them'
+31044	The old CRO on the board laughs out loud. Selected.
+31045	The pilot on the board does not laugh.
+31046	Admit you failed the eye exam
+31047	Honesty lands. 'Your loss, our gain.'
+31048	They wonder if this is your second choice.
+31049	Deep Penetration Plan
+31050	You must plan a rescue for a downed crew 200 miles inside {country}. You have one HC-130 for fuel and two Pave Hawks. What's the plan?
+31051	Simple and direct
+31052	In, refuel, pick up, out. The crew is home by breakfast.
+31053	The enemy guessed the obvious route. You divert.
+31054	Multiple routes and decoys
+31055	Air defenses chase ghosts while you grab the crew.
+31056	Timing collapses. The tanker is in the wrong place.
+31057	Weather is marginal and the downed pilot's radio battery is dying. {co} asks you for a go or no-go recommendation right now. What do you say?
+31058	You thread the weather and find him with minutes of battery left.
+31059	Icing forces an abort halfway there.
+31060	No-go, relaunch at dawn
+31061	The weather clears and he's still hiding. Clean pickup.
+31062	By dawn, his radio is silent.
+31063	The 'pilot' on the radio isn't using his authentication words correctly. It could be stress, or it could be a trap. What do you do?
+31064	It was just a rattled pilot. You bring him home.
+31065	Muzzle flashes erupt as you land. It was a trap.
+31066	Ask personal questions
+31067	He knows his dog's name. Verified. Clean pickup.
+31068	The delay lets a patrol close in. He's captured.
+31069	Recon with a drone first
+31070	Drone shows him alone. Safe rescue.
+31071	The drone is late. Hours lost.
+31072	One slot left on a dangerous rescue. A veteran PJ with two kids, or an eager new guy who's never been tested. Who do you pick?
+31073	The veteran
+31074	Calm hands, clean mission. Experience matters.
+31075	The new guy
+31076	He's brilliant under pressure. A star is born.
+31077	He hesitates at a key moment. Everyone's fine, barely.
+31078	You're offered a Pentagon staff job. Great for your career, but you'd leave your squadron right before a deployment. What do you do?
+31079	You learn the budget game. Your old team sends memes about your desk.
+31080	Stay with the squadron
+31081	Your PJs notice. You'll go next cycle.
+31082	Flaw in the Plan
+31083	During your mission brief, a junior PJ raises his hand and points out a real flaw in your fuel plan. Everyone is watching you. What do you do?
+31084	Thank him and fix it
+31085	The team trusts you more. And you don't run out of gas.
+31086	It works out anyway.
+31087	The Pave Hawk lands with fuel warnings blaring. He was right.
+31088	Allied Rescue Cell
+31089	You're running a joint rescue cell with allied forces. Their commander wants to lead the next recovery. What do you do?
+31090	Let them lead
+31091	They do great. The alliance is stronger.
+31092	Language confusion slows the launch by an hour.
+31093	Insist on leading
+31094	Smooth mission, slightly bruised egos.
+31095	They feel sidelined and stop sharing intel.
+31096	Split the roles
+31097	They handle security, you handle medicine. Perfect.
+31098	Two bosses, one radio net. Messy.
+31099	Your promotion board meets next month. Your record is good, not great. Your mentor says one more deployment would help. What do you do?
+31100	Volunteer to deploy
+31101	Strong deployment, strong record. Promoted.
+31102	Passed over anyway. Next year.
+31103	Get a master's degree
+31104	Night classes pay off. Promoted.
+31105	Smarter, but not promoted.
+31106	A pilot your team rescued wants to thank you on a national morning show. Public affairs is thrilled. What do you do?
+31107	Do it, credit the team
+31108	You name every PJ on air. Recruiting numbers spike.
+31109	Send the PJs instead
+31110	Your team gets the spotlight they earned.
+31111	Public affairs is disappointed. Quiet professionals, though.
+31112	Your squadron's training budget gets slashed. You can fund combat dive or military freefall requalification, not both. What stays?
+31113	Maritime rescue stays sharp. Freefall currency lapses.
+31114	Deep-insertion stays ready. The divers grumble.
+31115	Beg for both
+31116	You find leftover year-end money. Both funded.
+31117	Higher tells you to stop asking.
+31118	A PJ dies during a water training exercise you planned. The safety investigation starts tomorrow. How do you handle it?
+31119	Investigators find an equipment failure. You still lose sleep.
+31120	Lawyer up and defend
+31121	You're cleared.
+31122	The board sees you as defensive. Career damage.
+31123	As a CRO, you can fly on tonight's dangerous rescue or run it from the ops center with better comms. Where do you go?
+31124	On the aircraft
+31125	Your PJs see you on the hoist. Respect earned.
+31126	A round punches through the cabin and into your leg.
+31127	Ops center
+31128	You coordinate fighters, tankers and the helos perfectly.
+31129	An allied pilot is down in contested territory. Your tasking says US personnel only, but you're closest. What do you do?
+31130	Request permission
+31131	Approved in eight minutes. He's rescued.
+31132	Denied. Another nation's team arrives too late.
+31133	Go and ask forgiveness
+31134	He's rescued. His government sends a thank-you letter.
+31135	Rescue works. You're relieved for disobeying.
+31136	After a deployment with heavy losses, your squadron's morale is in the basement. Two PJs have put in separation papers. What do you do?
+31137	Mandatory family day
+31138	Barbecue, kids, and a bounce house. It helps more than you'd think.
+31139	Bring in counselors
+31140	Embedded mental health makes a real difference.
+31141	Nobody wants to be seen going.
+31142	Train harder
+31143	Purpose returns through work.
+31144	Two more separation papers land on your desk.
+31145	Your Pave Hawk takes fire on final approach to the survivor. The pilot looks at you. You're the mission commander. What's the call?
+31146	Abort and reattack
+31147	Gunships clear the area. You go back in and get him.
+31148	The survivor is moved by the enemy before you return.
+31149	Press the landing
+31150	Thirty seconds on the ground. Survivor aboard. Gone.
+31151	Rounds rake the cabin. Two crew wounded, you among them.
+31152	A PJ under your command gave the wrong drug dose during a rescue. The patient survived. He comes to you, terrified. What do you do?
+31153	Report it, protect him
+31154	A no-fault review fixes a confusing drug kit layout.
+31155	It never comes up.
+31156	The hospital flags it. Now it's a cover-up.
+31157	You're offered a two-year exchange tour with a British rescue unit. Your spouse would have to move overseas. What do you do?
+31158	You learn their mountain tactics. And how to queue properly.
+31159	Decline for family
+31160	Your spouse is relieved. Another officer goes.
+31161	A typhoon flattened coastal towns in an allied nation. You're leading the US rescue element. Where do you focus first?
+31162	Search and rescue
+31163	Your teams pull 40 people from collapsed homes in two days.
+31164	Field hospital support
+31165	Your PJs relieve exhausted local medics.
+31166	Isolated villages by air
+31167	You reach villages no one else could. Hundreds helped.
+31168	Landslides block every landing zone.
+31169	Bad News From Home
+31170	Your father has days to live. A critical recovery mission launches in 48 hours and you're the only CRO qualified. What do you do?
+31171	You hold his hand at the end. Your deputy runs the mission fine.
+31172	Stay for the mission
+31173	The mission succeeds. You miss the funeral. It haunts you.
+31174	You're teaching survival skills to a group of fighter pilots. One senior pilot says it's beneath him and refuses to participate. What do you do?
+31175	Tell him a real story
+31176	You tell him about a pilot who lived because of this class. He's first in line.
+31177	He's unmoved.
+31178	Report to his commander
+31179	He's ordered to participate. He sulks all week.
+31180	After a successful rescue, a PJ admits he skipped a required safety step to reach the patient faster. It worked. What do you do?
+31181	Praise his judgment
+31182	He learns judgment matters. Others may cut corners now, though.
+31183	Formal counseling
+31184	He's annoyed, but the standard holds.
+31185	Change the protocol
+31186	You push the change up. It's adopted Air Force-wide.
+31187	The bureaucracy stalls it for a year.
+31188	One of your PJs did something truly heroic under fire. {co} wants to downgrade the award to save paperwork. What do you do?
+31189	Push for it
+31190	He receives the higher award. Deserved.
+31191	Denied. {co} is annoyed with you.
+31192	Accept the downgrade
+31193	The PJ gets the lesser award. He notices.
+31194	A new rescue hoist failed twice in testing. Program managers want you to sign off on fielding it. What's your recommendation?
+31195	Don't field it
+31196	The flaw is fixed first. Nobody falls.
+31197	Sign off
+31198	It works fine in the field.
+31199	It fails during a real rescue. People get hurt.
+31200	Rockets hit your base and fighters breach the perimeter. Your PJs are medics, but they're also trained shooters. How do you employ them?

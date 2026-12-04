@@ -1,0 +1,120 @@
+1	^Age: (\d+) years? \((\d+)\)$	Edad: $1 años ($2)
+2	^Age: (\d+) years?$	Edad: $1 años
+3	^Age (\d+)$	Edad $1
+4	^\(Age (\d+)\)$	(Edad $1)
+5	^(\d+) Weeks?$	$1 semanas
+6	^Died at (\d+)$	Murió a los $1
+7	^\(Died at (\d+)\)$	(Murió a los $1)
+8	^Died (\d+) years? ago$	Murió hace $1 años
+9	^Died about ([\d,]+) years ago$	Murió hace unos $1 años
+10	^born (\d+)–(\d+)$	nacidos entre $1 y $2
+11	^≈ ([\d,]+) generations later$	≈ $1 generaciones después
+12	^c\. ([\d,]+) BC$	c. $1 a. C.
+13	^c\. ([\d,]+) BC · Mammoth Clan$	c. $1 a. C. · Clan del Mamut
+14	^c\. ([\d,–]+) BC$	c. $1 a. C.
+15	^family members ·$	miembros de la familia ·
+16	^living · the$	vivos · los
+17	^bloodline$	(linaje)
+18	^(\d+)(?:st|nd|rd|th) Great-Grandparents$	$1.º bisabuelos
+19	^(\d+)(?:st|nd|rd|th) Great-Grandfather$	$1.º bisabuelo
+20	^(\d+)(?:st|nd|rd|th) Great-Grandmother$	$1.º bisabuela
+21	^(\d+)(?:st|nd|rd|th) Great-$	$1.º bis-
+22	^Great-$	Bis-
+23	^Inherited from (.+)$	Heredado de $1
+24	^Veteran of (.+)$	Veterano de $1
+25	^Hooked on (.+)$	Enganchado a $1
+26	^\((.+)\)$	($1)
+27	^(.+) \((\d+)\)$	$1 ($2)
+28	^Work on your chess \((\d) left this year\)$	Trabaja en tu ajedrez (te quedan $1 este año)
+29	^Puzzle rating (\d+) · (\d+) solved$	Rating de problemas $1 · $2 resueltos
+30	^peak (\d+)$	pico $1
+31	^(\d+)/5 games for a rating$	$1/5 partidas para tener rating
+32	^Norms IM (\d)/3 GM (\d)/3$	Normas MI $1/3 GM $2/3
+33	^Age (\d+)\+$	Edad $1+
+34	^Under (\d+) only$	Solo menores de $1
+35	^Invitation only \((\d+)\+\)$	Solo por invitación ($1+)
+36	^(\d+) rounds · invited$	$1 rondas · por invitación
+37	^(\d+) rounds · parents pay the fee$	$1 rondas · tus papás pagan la inscripción
+38	^(\d+) rounds · fee (\S+) \+ travel$	$1 rondas · inscripción $2 + viaje
+39	^(\d+) rounds · fee (\S+)$	$1 rondas · inscripción $2
+40	^Earn (\S+)/hour$	Gana $1/hora
+41	^Rapid 5\+3 vs a real opponent · (\d+\??)$	Rápida 5+3 contra un rival de verdad · $1
+42	^([\d,]+) followers$	$1 seguidores
+43	^(.+): you have ([\d.]+)/(\d+) going into the last round\.$	$1: llevas $2/$3 antes de la última ronda.
+44	^Your opponent is (.+) \((\d+)\)\.$	Tu rival es $1 ($2).
+45	^(.+) · Round (\d+)$	$1 · Ronda $2
+46	^You won the (.+)!$	¡Ganaste el $1!
+47	^A solid tournament at the (.+)\.$	Buen torneo en el $1.
+48	^A rough tournament at the (.+)\.$	Torneo difícil en el $1.
+49	^First rating: (\d+)$	Primer rating: $1
+50	^(\d+)(?:st|nd|rd|th)$	$1.º
+51	^(IM|GM) norm \((\d)/3\)$	Norma de $1 ($2/3)
+52	^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\. I won (.+)\.$	Jugué el $1, hice $2/$3 y quedé en el puesto $4. Gané $5.
+53	^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\.$	Jugué el $1, hice $2/$3 y quedé en el puesto $4.
+54	^I earned an? (IM|GM) norm!$	¡Conseguí una norma de $1!
+55	^I earned the title of (.+)!$	¡Me dieron el título de $1!
+56	^FIDE has awarded you the title of (.+) \((\w+)\)\.$	La FIDE te otorgó el título de $1 ($2).
+57	^I became the World Chess Champion after tiebreaks! I earned (.+)\.$	¡Me convertí en Campeón Mundial de Ajedrez en el desempate! Gané $1.
+58	^I became the World Chess Champion! I earned (.+)\.$	¡Me convertí en Campeón Mundial de Ajedrez! Gané $1.
+59	^I lost the World Championship match after tiebreaks\. I still earned (.+)\.$	Perdí el match por el Campeonato Mundial en el desempate. Igual gané $1.
+60	^I lost the World Championship match\. I still earned (.+)\.$	Perdí el match por el Campeonato Mundial. Igual gané $1.
+61	^([\d.]+) – ([\d.]+) after tiebreaks$	$1 – $2 en el desempate
+62	^Current: (.+)$	Actual: $1
+63	^(.+) \((\S+)/yr\) \(current\)$	$1 ($2/año) (actual)
+64	^(.+) \((\S+)/yr\)$	$1 ($2/año)
+65	^(.+) \(current\)$	$1 (actual)
+66	^I hired a new chess coach \((.+)\)\.$	Contraté un nuevo entrenador de ajedrez ($1).
+67	^I gave (\d+) hours of chess lessons and earned (.+)\.$	Di $1 horas de clases de ajedrez y gané $2.
+68	^You taught (\d+) hours of lessons this year and earned (.+)\.$	Diste $1 horas de clases este año y ganaste $2.
+69	^You need (.+) to enter \(fee \+ travel\)\.$	Necesitas $1 para inscribirte (inscripción + viaje).
+70	^You need (.+) to enter \(fee\)\.$	Necesitas $1 para inscribirte.
+71	^You've already played (\d+) tournaments this year\. Rest up!$	Ya jugaste $1 torneos este año. ¡Descansa!
+72	^I played (\d+) (bullet|blitz|rapid) games on Pawnder \((\d+)W (\d+)D (\d+)L\)\.$	Jugué $1 partidas de $2 en Pawnder ($3G $4T $5P).
+73	^(Bullet|Blitz|Rapid) session$	Sesión de $1
+74	^You played (\d+) (bullet|blitz|rapid) games\.$	Jugaste $1 partidas de $2.
+75	^(\d+)W (\d+)D (\d+)L$	$1G $2T $3P
+76	^I played Pawnder Titled Tuesday and scored ([\d.]+)/11, winning (.+)\.$	Jugué el Titled Tuesday de Pawnder, hice $1/11 y gané $2.
+77	^I played Pawnder Titled Tuesday and scored ([\d.]+)/11\.$	Jugué el Titled Tuesday de Pawnder e hice $1/11.
+78	^I streamed chess on Pawnder and gained ([\d,]+) followers\.$	Transmití ajedrez en Pawnder y gané $1 seguidores.
+79	^You gained ([\d,]+) followers\. You have ([\d,]+) now\.$	Ganaste $1 seguidores. Ahora tienes $2.
+80	^Puzzle · rated (\d+)$	Problema · nivel $1
+81	^Your puzzle rating: (\d+)$	Tu rating de problemas: $1
+82	^Puzzle rating: (\d+) → (\d+)$	Rating de problemas: $1 → $2
+83	^Rapid rating: (\d+) → (\d+)$	Rating de rápidas: $1 → $2
+84	^Wrong move\. The answer was (\S+)\.$	Jugada incorrecta. La respuesta era $1.
+85	^Not quite\. The answer was (\S+)\.$	Casi. La respuesta era $1.
+86	^Banned until age (\d+)$	Suspendido hasta los $1 años
+87	^FIDE suspended you until age (\d+)\.$	La FIDE te suspendió hasta los $1 años.
+88	^(\d+) years$	$1 años
+89	^(.+) per year$	$1 por año
+90	^Game (\d+)$	Partida $1
+91	^Tiebreak game (\d+)$	Partida de desempate $1
+92	^World Championship · (.+)$	Campeonato Mundial · $1
+93	^Match score: ([\d.]+) – ([\d.]+)$	Marcador del match: $1 – $2
+94	^World Championship match vs (.+) \((\d+)\)\.$	Match por el Campeonato Mundial contra $1 ($2).
+95	^(.+) with a firearm$	$1 con arma de fuego
+96	^(.+) and illegal firearm possession$	$1 y posesión ilegal de arma de fuego
+97	^(.+) and possession of an automatic weapon$	$1 y posesión de arma automática
+98	^attempted purchase of an illegal firearm$	intento de compra de arma de fuego ilegal
+99	^You have to be at least (\d+) years old to buy that\.$	Tienes que tener al menos $1 años para comprar eso.
+100	^Power (\d+%)$	Poder $1
+101	^Police heat \+(\d+)$	Calor policial +$1
+102	^Magazines (\d+)$	Cargadores $1
+103	^Parts (\d+)$	Piezas $1
+104	^Price: (.+)$	Precio: $1
+105	^(.+) ×(\d+)$	$1 ×$2
+106	^Switch \((.+)\)$	Switch ($1)
+107	^Rep (\d+)$	Reputación $1
+108	^Heat (\d+)$	Calor $1
+109	^Requires rank: (.+)$	Requiere rango: $1
+110	^(.+) · (Prospect|Soldier|Enforcer|Lieutenant|Shot Caller|Boss)$	$1 · $2
+111	^Bond (\d+)$	Confianza $1
+112	^(\d+) members$	$1 miembros
+113	^Buy · (.+)$	Comprar · $1
+114	^Term (\d+)–(\d+) · Election in (\d+) years?$	Mandato $1–$2 · Elección en $3 años
+115	^(\d{4})–(\d{4}) · Election in 1 year$	$1–$2 · Elección en 1 año
+116	^(\d{4})–(\d{4}) · Election in (\d+) years?$	$1–$2 · Elección en $3 años
+117	^(\d{4})–(\d{4}) · Election this year$	$1–$2 · Elección este año
+118	^(\d{4}) · (\d+) years?$	$1 · $2 años
+119	^Term (\d+)–(\d+) · Election this year$	Mandato $1–$2 · Elección este año
+120	^Campaign Actions \((\d+) left\)$	Acciones de campaña ($1 restantes)

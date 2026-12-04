@@ -1,0 +1,400 @@
+3201	Fini seul
+3202	Tu es allé au bout. Ton escouade n'a pas oublié que tu l'as laissé.
+3203	diplômé
+3204	J'ai terminé l'entraînement de base comme major de ma promotion.
+3205	J'ai terminé l'entraînement de base.
+3206	Il y a dix semaines, tu descendais d'un bus. Aujourd'hui, tu défiles sur le terrain de parade devant les familles de tout le monde.
+3207	Tu as été nommé
+3208	de ta promotion.
+3209	Tu as terminé confortablement au milieu de ta promotion.
+3210	Tu l'as fait de justesse, mais tu l'as fait.
+3211	Score global
+3212	Se présenter au service
+3213	après
+3214	Je me suis engagé dans les {1} et je suis parti à l'entraînement de base.
+3215	commerce
+3216	médecine
+3217	dentaire
+3218	pharmacie
+3219	soins infirmiers
+3220	droit
+3221	entreprise
+3222	enseignement
+3223	autre
+3224	{1} ans de travail (tu en as {2})
+3225	{1} ans de travail en {2} (tu en as {3})
+3226	Promotion depuis {1}
+3227	freelance
+3228	militaire
+3229	Tu dois avoir au moins {1} pour postuler à ça.
+3230	L'employeur
+3231	{1} a décidé de ne pas t'embaucher.
+3232	Je n'ai pas eu {1} : il faut {2}.
+3233	Promotion bloquée
+3234	Tu ne peux pas être promu à {1} sans {2}.
+3235	{1}+ ans de travail
+3236	{1}+ ans de travail en {2}
+3237	beige
+3238	marron
+3239	bordeaux
+3240	moutarde
+3241	olive
+3242	argenté
+3243	turquoise
+3244	blanc
+3245	décapotable
+3246	coupé
+3247	berline
+3248	pick-up
+3249	break
+3250	monospace
+3251	corbillard
+3252	marbre
+3253	Monarch Ember Camo
+3254	Monarch Arctic Camo
+3255	Monarch Noir Gold
+3256	Monarch Ivory Gold
+3257	Bastion Ember Camo
+3258	Bastion Arctic Camo
+3259	Cartel del Norte
+3260	Gulf Coast Cartel
+3261	La Mano Roja
+3262	El Güero
+3263	El Pelón
+3264	El Ratón
+3265	La Güera
+3266	Un guetteur et petit coursier.
+3267	Tu transportes la came en ville et par-delà les frontières.
+3268	Tu gères de vrais chargements et tu as ta propre équipe.
+3269	Tu gères toute une plaza pour le cartel.
+3270	El Patrón
+3271	Le cartel est à toi.
+3272	beuh
+3273	livre
+3274	cachets
+3275	coke
+3276	kilo
+3277	héroïne
+3278	pick-up
+3279	Un pick-up rouillé avec une caisse à outils soudée. Le cadeau de bienvenue du cartel.
+3280	Berline à cache
+3281	Un compartiment caché hydraulique qui ne s'ouvre qu'avec la bonne combinaison de boutons.
+3282	semi-remorque
+3283	Semi-remorque à double fond
+3284	Une remorque pleine d'avocats avec un mur de marchandise derrière.
+3285	bateau
+3286	Plus rapide que tout ce qu'a la garde côtière. Mais impossible de cacher la cargaison.
+3287	avion
+3288	Atterrit sur les pistes privées du cartel.
+3289	Chargement à la planque
+3290	Sur l'autoroute
+3291	Barrage de police
+3292	Un flic de la route te fait signe de te ranger à un barrage.
+3293	Contrôle routier
+3294	Des lumières bleues et rouges dans ton rétro. On te fait signe de t'arrêter.
+3295	Déchargement
+3296	Chargement sur une plage sombre
+3297	Course sur l'eau
+3298	Garde côtière
+3299	Un patrouilleur de la garde côtière t'éclaire et t'ordonne de t'arrêter.
+3300	Déchargement sur la rive
+3301	Chargement sur la piste
+3302	Vol à basse altitude
+3303	Balayage radar
+3304	Un jet militaire se place à côté et t'ordonne d'atterrir.
+3305	Atterrissage sur la piste du cartel
+3306	Demander à travailler pour {1}
+3307	Tu dois avoir au moins 18 ans pour travailler pour un cartel.
+3308	Déjà en poste
+3309	Tu travailles déjà pour {1}.
+3310	Déjà pris
+3311	Ta famille criminelle n'apprécierait pas que tu travailles pour un cartel.
+3312	On dit que tu as doublé {1}. Aucun cartel ne voudra de toi.
+3313	Pas cette année
+3314	Les cartels t'ont déjà refusé cette année.
+3315	{1} cherche toujours des gens prêts à prendre des risques. Commence petit, ferme ta gueule, et il y a du vrai fric en haut.
+3316	Comment vas-tu attirer leur attention ?
+3317	J'ai commencé à travailler pour {1} comme halcón.
+3318	{1} t'a pris comme halcón pour {2}.
+3319	« Voilà les clés d'un pick-up. Tu déplaces ce qu'on te dit, là où on te dit. Si tu perds notre marchandise, tu la paies. D'une manière ou d'une autre. »
+3320	Ton véhicule
+3321	{1} % de chaque chargement que tu déplaces
+3322	Travailler pour {1} implique de quitter ton boulot de {2}. Continuer ?
+3323	J'ai quitté mon boulot de {1} chez {2}.
+3324	{1} m'a tabassé pour avoir posé des questions.
+3325	{1} n'aime pas les inconnus qui posent des questions. Ils t'ont tabassé et jeté au bord de la route.
+3326	{1} m'a refusé.
+3327	{1} n'est pas intéressé par travailler avec toi. Un casier judiciaire aiderait peut-être.
+3328	Fais ton chemin dans un cartel de la drogue !
+3329	Demander à transporter la marchandise
+3330	a demandé à transporter la marchandise
+3331	Proposer d'être guetteur
+3332	Proposer de conduire pour eux
+3333	a proposé de conduire pour eux
+3334	Proposer de vendre au coin de la rue
+3335	a proposé de vendre au coin de la rue
+3336	Proposer de cacher la marchandise chez toi
+3337	a proposé de cacher la marchandise chez moi
+3338	dette
+3339	crâne
+3340	Tu dois {1}
+3341	Ils viennent pour toi. Paie.
+3342	Le cartel veut récupérer son fric
+3343	rang
+3344	cartel
+3345	convois
+3346	{1} chargement{2} en attente
+3347	Rien à transporter avant l'année prochaine
+3348	stock
+3349	Le stock et les prix du cartel
+3350	dettes
+3351	{1} personnes doivent de l'argent au cartel
+3352	protéger
+3353	{1} commerces te paient chaque année
+3354	territoire
+3355	{1} plazas sur {2} tenues
+3356	réunion
+3357	Tu as déjà assisté à une réunion cette année
+3358	Assister à la réunion des chefs
+3359	équipe
+3360	famille
+3361	{1} véhicule{2} du cartel
+3362	promo
+3363	promotion
+3364	Demander à monter
+3365	travailler
+3366	partir
+3367	Pas tant que tu leur dois
+3368	Quitter le cartel
+3369	Années dans le cartel
+3370	{1} % de chaque chargement
+3371	Le plus gros chargement qu'on te confie
+3372	Chargements effectués à ce rang
+3373	Gagné cette année
+3374	Gagné au total
+3375	Marchandise que tu peux transporter
+3376	Ta réputation
+3377	Tu as déjà fait un effort supplémentaire pour {1} cette année.
+3378	Tu as monté la garde, fait des courses et te suis rendu utile à {1}.
+3379	J'ai travaillé plus dur pour {1}.
+3380	Risque faible
+3381	Risque moyen
+3382	Risque élevé
+3383	Chargements à faire cette année
+3384	fait
+3385	Livré à {1} · tu as gagné {2}
+3386	Perdu. Le cartel veut être remboursé.
+3387	Trop gros pour tes véhicules
+3388	Pour {1} · valeur {2}
+3389	Tu touches {1}
+3390	poignée de main
+3391	Comment ça marche
+3392	Le cartel t'avance la marchandise
+3393	Livre-la et tu gardes ta part. Perds-la et tu leur dois chaque dollar qu'elle valait.
+3394	Tu leur dois
+3395	Personne ne te confiera plus de marchandise tant que tu dois {1} au cartel.
+3396	Tu peux la rembourser en travaillant : chaque peso gagné sur tes prochains convois va directement au cartel jusqu'à extinction de la dette.
+3397	Rembourser en travaillant
+3398	Ce chargement est trop gros pour tous tes véhicules. Le cartel t'en donne de plus gros quand tu montes.
+3399	Convoi vers {1}
+3400	« Amène {1} à {2}. Fais-toi pas arrêter, et perds pas la marchandise. »
+3401	Valeur du chargement
+3402	(va à ta dette)
+3403	Si tu la perds
+3404	En route
+3405	{1} dans {2}, direction {3}.
+3406	retourner
+3407	J'ai été contrôlé sur un convoi du cartel, mais j'ai gardé mon calme et ils m'ont laissé partir.
+3408	L'agent vérifie ton permis, te met un avertissement et te laisse partir.
+3409	Ils fouillent la voiture... et ne trouvent rien. Tu repars doucement, les mains tremblantes.
+3410	Continuer à rouler
+3411	La fouille remonte tout.
+3412	Proposer un pot-de-vin ({1})
+3413	Tu n'as pas le liquide. L'agent appelle du renfort.
+3414	J'ai soudoyé un flic pour qu'il me laisse partir pendant un convoi du cartel.
+3415	L'agent empoche {1} et te fait signe d'avancer.
+3416	L'agent garde tes {1} comme preuve et t'arrête aussi pour corruption.
+3417	Fonce
+3418	Tu les sèmes, mais après avoir jeté la cargaison pour alléger la voiture.
+3419	J'ai semé la police pendant un convoi du cartel.
+3420	Tu les sèmes sur les petites routes et tu fais la livraison avec la cargaison intacte.
+3421	Faire la livraison
+3422	Ils t'enferment avec trois voitures. C'est fini.
+3423	Ouvrir le feu
+3424	J'ai été tué dans une fusillade avec la police pendant un convoi du cartel.
+3425	une fusillade avec la police pendant un convoi du cartel
+3426	Je me suis sorti d'un contrôle en tirant pendant un convoi du cartel.
+3427	Sorti à coups de feu
+3428	Tu ouvres le feu et l'agent plonge à couvert. Tu mets le pied au plancher et tu fais la livraison.
+3429	L'agent a été plus rapide. Tu es blessé et menotté.
+3430	{1} est caché dans {2}. Que vas-tu faire ?
+3431	perdu
+3432	J'ai perdu {1} appartenant à {2}. Maintenant je leur dois {3}.
+3433	{1} ne s'intéresse pas à comment c'est arrivé. Tu leur dois
+3434	, et ils viendront le chercher.
+3435	police
+3436	{1} Ils saisissent tout {2}.
+3437	et j'ai payé {1} sur ce que je leur dois
+3438	et j'ai gagné {1}
+3439	J'ai transporté {1} jusqu'à {2} pour {3}{4}.
+3440	Ta part est allée à ta dette. Tu dois encore {1}.
+3441	Ça te met à jour avec le cartel. Tu ne leur dois rien.
+3442	Ta part t'attend dans une enveloppe.
+3443	Le chargement est arrivé à {1}. {2}
+3444	Payé sur la dette
+3445	Tu as perdu de la marchandise qui appartenait à {1}. Tu leur dois
+3446	Paie, ou rembourse en travaillant sur tes prochains convois. Si tu es encore endetté l'an prochain, ils enverront quelqu'un.
+3447	Tout payer ({1})
+3448	Payer ce que tu as ({1})
+3449	Tu as remboursé chaque dollar. {1} considère l'affaire close.
+3450	J'ai payé {2} à {1} sur ma dette.
+3451	Tu as remis {1}. Tu dois encore {2}.
+3452	Le cartel
+3453	{1} m'a tabassé pour me rappeler que je leur dois {2}.
+3454	poing
+3455	Les hommes de {1} te sortent de ta voiture et te tabassent dans la rue.
+3456	« {1}. Tu as encore un an. Après, on arrête de demander. »
+3457	Deux hommes en moto s'arrêtent à côté de toi. Celui derrière tient un flingue.
+3458	{1} en a fini d'attendre son {2}.
+3459	Des sicarios de {1} m'ont tué pour une dette impayée.
+3460	être abattu par des sicarios du cartel pour une dette impayée
+3461	blessures d'un contrat du cartel
+3462	J'ai survécu à un contrat de {1}.
+3463	le liquide que tu avais
+3464	chaque dollar que tu devais
+3465	Tu dois encore {1}.
+3466	Ils ont pris {1} et t'ont quand même tiré dessus, mais tu as survécu.{2}
+3467	Tu as été blessé par balle, mais tu as survécu. Ils reviendront si tu ne paies pas les {1}.
+3468	parler
+3469	complimenter
+3470	devenir ami
+3471	insulter
+3472	dénoncer
+3473	souris
+3474	Accuser {1} de parler à la DEA
+3475	tuer
+3476	Faire tuer {1}
+3477	Tu es maintenant ami avec {1} !
+3478	{1} ne voulait pas être mon ami.
+3479	Accuser {1} de parler à la DEA ?
+3480	tué comme balance
+3481	J'ai dénoncé {1} comme informateur de la DEA. {2} s'est occupé de {3}.
+3482	Tu avais raison. {1} refilait des infos à la DEA. {2} ne parlera plus.
+3483	{1} a décidé que j'étais la balance et m'a tué.
+3484	être tué par {1} pour fausses accusations
+3485	J'ai accusé {1} d'être une balance, mais {2} ne m'a pas cru.
+3486	Personne ne te croit, et {1} est furieux.
+3487	Tu es sûr de vouloir faire tuer {1} ?
+3488	tué
+3489	J'ai fait tuer {1} de {2}.
+3490	{1} a découvert que tu as fait tuer {2} sans permission.
+3491	{1} m'a tué pour avoir assassiné un des leurs.
+3492	être tué par {1} pour le meurtre de {2}
+3493	{1} t'a laissé vivre, de justesse.
+3494	meurtre
+3495	{1} est mort. Personne ne sait que c'est toi... pour l'instant.
+3496	{1} a survécu, et {2} sait qui les a envoyés.
+3497	{1} m'a tué pour avoir manqué de respect à {2}.
+3498	être abattu par {1} de {2}
+3499	{1} m'a frappé à coups de crosse pour avoir manqué de respect à {2}.
+3500	{1} n'a pas apprécié ton insulte et t'a frappé à coups de crosse.
+3501	Tes véhicules
+3502	Le cartel t'en donne un quand tu atteins {1}
+3503	{1} unités d'espace
+3504	Contrôlé
+3505	Presque jamais
+3506	Cache la cargaison
+3507	Peut semer les flics
+3508	Tu es déjà {1}. {2} est sous tes ordres.
+3509	Tu as déjà demandé à monter cette année.
+3510	J'ai demandé à monter dans le cartel alors que je leur devais encore de l'argent.
+3511	Tu plaisantes ?
+3512	Ton chef
+3513	{1} te rit au nez. « Paie d'abord ce que tu nous dois. »
+3514	J'ai demandé à monter dans le cartel, mais on m'a dit de faire mes preuves d'abord.
+3515	{1} veut en voir plus de ta part. Déplace au moins {2} chargements à ton rang (tu en as fait {3}) et garde ta réputation.
+3516	J'ai demandé à monter dans le cartel, mais on m'a refusé.
+3517	{1} ne te croit pas prêt.
+3518	couronne
+3519	La place du sommet
+3520	{1} ne va pas s'en aller de {2} propre chef. Si tu veux être {3}, il faudra le prendre.
+3521	Éliminer le Patrón
+3522	tué dans un coup d'État
+3523	J'ai fait tuer {1} et pris le contrôle de {2}.
+3524	Mon coup contre {1} a échoué, et {2} m'a fait tuer.
+3525	être exécuté par {1} après un coup d'État raté
+3526	Ton coup a échoué. {1} t'a laissé vivre, pour servir d'exemple.
+3527	Mon coup contre {1} a échoué.
+3528	Attendre ton tour
+3529	Tu décides d'attendre. Les Patróns ne vivent pas éternellement.
+3530	J'ai décidé d'attendre mon tour dans le cartel.
+3531	J'ai demandé à monter dans le cartel, mais il n'y avait pas de place.
+3532	Il n'y a pas de place au-dessus de toi dans {1} pour l'instant. Il faudra que quelqu'un parte à la retraite... ou meure.
+3533	Je suis passé de {1} à {2} dans {3}.
+3534	{1} t'a nommé {2} ! {3}
+3535	Chargements jusqu'à
+3536	Nouvelle marchandise
+3537	Chargements plus gros
+3538	Nouveau véhicule
+3539	Tu ne peux pas juste partir en devant {2} à {1}. Pas en vie, en tout cas.
+3540	Tu en sais trop. Partir de {1} à ton rang est extrêmement dangereux. Partir quand même ?
+3541	Tu es sûr de vouloir arrêter de travailler pour {1} ?
+3542	J'ai arrêté de travailler pour {1}.
+3543	Tu as quitté {1}.
+3544	{1} ne laisse pas partir comme ça des gens qui en savent autant que toi. Fais attention à toi.
+3545	gros
+3546	Tu peux transporter ça
+3547	Débloqué à {1}
+3548	En stock
+3549	Prix à la revente
+3550	Valeur du stock
+3551	Ta part sur un chargement
+3552	Autorisé à le transporter
+3553	Un cartel rival s'installe sur une de vos plazas.
+3554	Pousser à la guerre
+3555	Suggérer une trêve
+3556	Quelqu'un à l'intérieur parle à la DEA.
+3557	Se proposer pour trouver la balance
+3558	Suggérer de couper les nouveaux
+3559	Un chargement a disparu à la frontière.
+3560	Proposer de réparer la route
+3561	Accuser l'équipe de la frontière
+3562	Un politicien veut une plus grosse part pour continuer à fermer les yeux.
+3563	Le payer
+3564	Trouver moins cher
+3565	Le cartel a besoin d'un nouveau moyen de blanchir son argent.
+3566	Suggérer d'acheter des stations de lavage
+3567	Suggérer un casino
+3568	Il n'y a plus de réunions pour toi cette année.
+3569	un ranch dans les montagnes
+3570	l'arrière-salle d'un restaurant de fruits de mer
+3571	un yacht au large
+3572	une église vide
+3573	Le Patrón
+3574	Les chefs se réunissent à {1}. Les téléphones restent dans un seau à l'entrée.
+3575	{1} ouvre le premier point : {2}
+3576	Qu'est-ce que tu dis ?
+3577	{1} hoche la tête. Les gens à la table s'en souviendront. Ta réputation monte.
+3578	{1} te lance un regard. Ça n'a pas pris. Ta réputation en prend un coup.
+3579	J'ai assisté à une réunion secrète de {1}.
+3580	un patron de boîte qui a pris de la marchandise à crédit
+3581	un joueur qui a emprunté au cartel
+3582	un routier qui a perdu un chargement
+3583	un chef de coin qui se sert au passage
+3584	un homme d'affaires qui a pris un prêt du cartel
+3585	Ceux qui doivent à {1}
+3586	A refusé de payer
+3587	Tu peux encore t'en occuper. D'autres devront de l'argent au cartel l'an prochain
+3588	· tu gardes {1} %
+3589	{1} a refusé de payer les {2} que {3} doit à {4}.
+3590	Perquisitionner chez eux
+3591	Les buter
+3592	extorsion
+3593	{1} et implication dans un cartel de la drogue
+3594	{1} a appelé la police pendant que je récupérais une dette pour {2}.
+3595	{1} a appelé la police. Des voitures arrivent dehors.
+3596	Crever leurs pneus
+3597	Casser les vitres de leur voiture
+3598	a cassé les vitres de la voiture de {n}
+3599	Brûler leur voiture
+3600	a mis le feu à la voiture de {n}

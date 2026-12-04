@@ -1,0 +1,243 @@
+# Regex rules for text with numbers/names. Columns: english regex<TAB>Bahasa Indonesia replacement
+# $1, $2... are the captured groups; a group is translated too if it is a key in ui.tsv.
+# Rebuild the .js files with: python build_i18n.py
+^Actions \((\d+) left\)$	Aksi ($1 tersisa)
+^Election in 1 year$	Pemilu dalam 1 tahun
+^Election in (\d+) years?$	Pemilu dalam $1 tahun
+^(.+) · Approval (\d+)%$	$1 · Persetujuan $2%
+^Candidate for (.+)$	Kandidat untuk $1
+^Running for (.+)$	Mencalonkan diri sebagai $1
+^Run for (.+)$	Calonkan diri untuk $1
+^Term (\d+) years$	Masa jabatan $1 tahun
+^(.+)/year$	$1/tahun
+^Your share (\d+)%$	Bagianmu $1%
+^Opponent share (\d+)%$	Bagian lawan $1%
+^Personal money: (.+)$	Uang pribadi: $1
+^The ball drops to you in the box in the 89th minute\. (.+) needs a win\. The defender is closing, the keeper is off his line\.$	Bola jatuh ke kamu di kotak penalti di menit 89. $1 butuh menang. Bek menutup, kiper sudah maju.
+^(.+) is one point above the drop\. The opponents are fighting for the same thing\. The pitch is a swamp\.$	$1 unggul satu poin dari zona degradasi. Lawan juga berjuang untuk hal yang sama. Lapangannya seperti rawa.
+^The anthem plays, the lights go down, and the away side is a European giant\. (.+) has never gone further than this\.$	Lagu kebangsaan berkumandang, lampu meredup, dan tim tandang adalah raksasa Eropa. $1 belum pernah melangkah sejauh ini.
+^I took (.+) to recover\.$	Aku pakai $1 untuk pulih.
+^I got hurt during (.+) training\.$	Aku cedera saat latihan $1.
+^I trained (.+) in (.+)\.$	Aku melatih $1 di $2.
+^I signed for the (.+) academy\.$	Aku masuk akademi $1.
+^You are now a (.+) academy player\. The first team is a long way up, but the door is open\.$	Kamu sekarang pemain akademi $1. Tim utama masih jauh, tapi pintunya terbuka.
+^(.+) will not offer you a professional contract\. Your agent finds a trial at (.+)\.$	$1 tidak akan menawarkan kontrak profesional. Agenmu dapat tawaran trial di $2.
+^I signed a one-year deal with (.+) after being released\.$	Aku teken kontrak setahun dengan $1 setelah dilepas.
+^It is not the fairytale, but it is a contract\. (.+) believes in you enough to give you a year\.$	Bukan dongeng, tapi ini kontrak. $1 percaya sama kamu cukup untuk kasih kamu setahun.
+^I moved abroad to start my career at (.+)\.$	Aku pindah ke luar negeri untuk memulai karierku di $1.
+^You pack one suitcase and sign for (.+)\. Nobody here knows your name yet\.$	Kamu kemas satu koper dan teken kontrak dengan $1. Belum ada yang kenal namamu di sini.
+^(.+) wants to promote you to the first team\. Your agent has the paperwork\. Your body has opinions\.$	$1 mau promosikan kamu ke tim utama. Agenmu sudah pegang berkasnya. Badanmu punya pendapat sendiri.
+^I signed my first professional contract with (.+)\.$	Aku teken kontrak profesional pertamaku dengan $1.
+^You are a first-team footballer\. The academy kids are already asking for your shirt\.$	Kamu sekarang pemain tim utama. Anak-anak akademi sudah minta jerseymu.
+^I signed pro terms and went on loan to (.+)\.$	Aku teken kontrak pro dan dipinjamkan ke $1.
+^You sign for (.+) and immediately join (.+) on loan\. Regular minutes are the plan\.$	Kamu teken kontrak dengan $1 dan langsung dipinjamkan ke $2. Rencananya biar dapat menit main rutin.
+^I won the (.+) with my country\.$	Aku memenangkan $1 bersama negaraku.
+^We won the (.+)!$	Kita memenangkan $1!
+^I moved to (.+) to keep playing\.$	Aku pindah ke $1 untuk tetap bermain.
+^You join (.+)\. Less pressure, more minutes, and a chance to finish properly\.$	Kamu gabung $1. Tekanan lebih kecil, menit main lebih banyak, dan kesempatan untuk menutup karier dengan baik.
+^I signed a new contract with (.+)\.$	Aku teken kontrak baru dengan $1.
+^You stay at (.+)\. The wage goes up (\d+)% and the release clause goes with it\.$	Kamu tetap di $1. Gaji naik $2% dan klausul rilisnya ikut naik.
+^I transferred from (.+) to (.+)\.$	Aku pindah dari $1 ke $2.
+^You are a (.+) player\. New city, new dressing room, same hunger\.$	Kamu sekarang pemain $1. Kota baru, ruang ganti baru, semangat yang sama.
+^I helped beat (.+) (\d+)-(\d+) in a derby\.$	Aku bantu mengalahkan $1 $2-$3 di laga derby.
+^We drew (\d+)-(\d+) with (.+)\.$	Kita imbang $1-$2 dengan $3.
+^We lost (\d+)-(\d+) to (.+)\.$	Kita kalah $1-$2 dari $3.
+^Finish in the top (\d+)$	Finis di $1 besar
+^Average rating ([\d.]+) or better$	Rating rata-rata $1 atau lebih
+^I started my football career as a (.+)\.$	Aku memulai karier sepak bolaku sebagai $1.
+^(.+) · Reputation (\d+)$	$1 · Reputasi $2
+^Won the (.+)$	Memenangkan $1
+^Out in the (.+)$	Tersingkir di $1
+^Qualified for the (.+) · play it week by week$	Lolos ke $1 · mainkan minggu demi minggu
+^(.+) Golden Boot$	Sepatu Emas $1
+^(.+) Golden Ball$	Bola Emas $1
+^You must be at least (\d+) years old\.$	Kamu harus berusia minimal $1 tahun.
+^You need the (.+) first\.$	Kamu butuh $1 dulu.
+^You are now licensed: (.+)\. (.+)$	Kamu sekarang punya lisensi: $1. $2
+^The exam costs (.+) and you can't afford it\.$	Ujiannya biaya $1 dan kamu tidak mampu membayarnya.
+^(\d+)/(\d+) correct\. Now the practical test\.$	$1/$2 benar. Sekarang tes praktik.
+^You got (\d+)/(\d+)\. You needed (\d+)\. Retaking costs (.+)\.$	Kamu dapat $1/$2. Kamu butuh $3. Mengulang biayanya $4.
+^The practical retake costs (.+)\.$	Mengulang tes praktik biayanya $1.
+^(\d+)/(\d+) good attempts, (\d+) needed\. Your written exam is still valid\. A retake costs (.+)\.$	$1/$2 percobaan bagus, butuh $3. Ujian tertulismu masih berlaku. Mengulang biayanya $4.
+^Take the written exam \((.+)\)$	Ikuti ujian tertulis ($1)
+^(\d+)/(\d+) correct$	$1/$2 benar
+^(\d+)/(\d+) licenses: driving, boats, planes, guns$	$1/$2 lisensi: menyetir, kapal, pesawat, senjata
+^I got my (.+)!$	Aku dapat $1!
+^I failed the written exam for my (.+)\.$	Aku gagal ujian tertulis untuk $1.
+^I failed the practical test for my (.+)\.$	Aku gagal tes praktik untuk $1.
+^You won (.+) at (.+)!$	Kamu menang $1 di $2!
+^You lost (.+) at (.+)\.$	Kamu kalah $1 di $2.
+^You broke even at (.+)\.$	Kamu impas di $1.
+^You have (.+) riding on this bet\.$	Kamu punya $1 yang dipertaruhkan di taruhan ini.
+^Higher \(x([\d.]+)\)$	Lebih tinggi (x$1)
+^Lower \(x([\d.]+)\)$	Lebih rendah (x$1)
+^Cash out (.+)$	Cairkan $1
+^Bet (.+)$	Taruh $1
+^Call (.+)$	Ikut $1
+^Draw! \((.+)\)$	Seri! ($1)
+^Picked (\d+)/10 · top prize x([\d.]+)$	Dipilih $1/10 · hadiah utama x$2
+^Ball (\d+)/20 · hits: (\d+)$	Bola $1/20 · kena: $2
+^(\d+) hits! x([\d.]+)$	$1 kena! x$2
+^(\d+) hit\. No prize$	$1 kena. Tidak dapat hadiah
+^(\d+) hits\. No prize$	$1 kena. Tidak dapat hadiah
+^The point is (\d+)\. Roll it again before a 7\.$	Poinnya $1. Lempar lagi sebelum dapat 7.
+^Rolled (\d+)\. Point is (\d+)\.$	Dapat $1. Poinnya $2.
+^(\d+)! The point is made\.$	$1! Poin tercapai.
+^Full time: (.+)$	Waktu penuh: $1
+^GOAL! (.+) \((\d+)'\)$	GOL! $1 ($2')
+^The dealer bets (.+)\.$	Bandar bertaruh $1.
+^Which local casino will you visit to play (.+)\?$	Kasino lokal mana yang akan kamu kunjungi untuk main $1?
+^Again \((.+)\)$	Lagi ($1)
+^(\d{4}) catalogue$	Katalog $1
+^Bid (.+)$	Tawar $1
+^Jump bid (.+)$	Tawaran lompat $1
+^Statement bid (.+)$	Tawaran berani $1
+^Pay for authentication \((.+)\)$	Bayar autentikasi ($1)
+^The experts say the (.+) is a fake\. The house withdraws the lot\. Your (.+) fee bought you a good escape\.$	Para ahli bilang $1 itu palsu. Rumah lelang menarik lot itu. Biaya $2 yang kamu bayar jadi jalan keluar yang bagus.
+^The (.+) didn't reach its reserve and was withdrawn\.$	$1 tidak mencapai harga cadangan dan ditarik.
+^(.+) bids (.+)\.$	$1 menawar $2.
+^You bid (.+)\.$	Kamu menawar $1.
+^I won the (.+) at auction for (.+)\.$	Aku memenangkan $1 di lelang seharga $2.
+^I lost the (.+) at auction\.$	Aku kalah lelang $1.
+^I sold my (.+) at auction for (.+)\.$	Aku menjual $1 di lelang seharga $2.
+^(\d+) lots this year · bid, sell, invest$	$1 lot tahun ini · tawar, jual, investasi
+^(\d+)-year old (.+)$	$2 berumur $1 tahun
+^Oil on canvas by (.+)$	Lukisan cat minyak di kanvas karya $1
+^(.+) watch$	Jam tangan $1
+^(.+) chain$	Rantai $1
+^Donate (.+)$	Donasi $1
+^Ape in with (.+)$	Gas masuk dengan $1
+^You invested (.+) in \$SILLY\. The developer stopped updating it on (.+)\. Your investment is now worth \$0\.00\.$	Kamu investasi $1 di $SILLY. Developernya berhenti update pada $2. Investasimu sekarang bernilai $0.00.
+^I invested (.+) in \$SILLY\.$	Aku investasi $1 di $SILLY.
+^I paid (.+) at a charity gala auction\.$	Aku bayar $1 di lelang gala amal.
+^"Owned by (.+)" - fame multiplies the price \(x([\d.]+)\)\.$	"Milik $1" - ketenaran melipatgandakan harga (x$2).
+^Notorious provenance: macabre-memorabilia collectors are circling \(x([\d.]+)\)\.$	Provenansi menyeramkan: kolektor memorabilia mengerikan mulai mengincar (x$1).
+^My family put (\d+) of my things up for auction and raised (.+)\.(.*)$	Keluargaku melelang $1 barangku dan mengumpulkan $2.$3
+^ My name made everything sell for more\.$	Namaku bikin semuanya terjual lebih mahal.
+^(.+) · est\. (.+) · (.+)$	$1 · perkiraan $2 · $3
+^with provenance ~(.+)$	dengan provenansi ~$1
+^Wear (.+) on your (.+)$	Pakai $1 di $2
+^(.+) is loaded now\.$	$1 sekarang sudah dimuat.
+^(.+) will be off the next time YourLife loads\.$	$1 akan mati saat YourLife dimuat berikutnya.
+^(.+) will be skipped the next time YourLife loads\.$	$1 akan dilewati saat YourLife dimuat berikutnya.
+^BIDDING WAR! (.+) bids (.+)\.$	PERANG TAWARAN! $1 menawar $2.
+^Keeping up my lifestyle cost me (.+) this year \(staff, security, memberships\)\.$	Mempertahankan gaya hidupku menghabiskan $1 tahun ini (staf, keamanan, keanggotaan).
+^Happiness \+(\d+)\.$	Kebahagiaan +$1.
+^The shell company washed the money: police heat -(\d+)\.$	Perusahaan cangkang mencuci uangnya: tekanan polisi -$1.
+^The house appraised it at (.+)\.$	Rumah menaksirnya seharga $1.
+^You have lifetime casino earnings of (.+)\.$	Total kemenangan kasinomu seumur hidup $1.
+^You have lifetime casino losses of (.+)\.$	Total kekalahan kasinomu seumur hidup $1.
+^You have (.+) on the line\.$	Kamu mempertaruhkan $1.
+^Cost: (.+)$	Biaya: $1
+^This costs (.+) and you don't have it\.$	Ini harganya $1 dan kamu nggak punya.
+^It cost me (.+)\.$	Aku bayar $1.
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) buys a (.+) worth (.+)$	$1 $2 membeli $3 seharga $4
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) falls for a fake investment scam$	$1 $2 kena tipu investasi palsu
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) is audited by the tax office$	$1 $2 diaudit kantor pajak
+^Attitude: (.+)$	Sikap: $1
+^(\d+) items? in your collection · (.+)$	$1 item di koleksimu · $2
+^(\d+) items? · (.+) appraised$	$1 item · $2 ditaksir
+^(\d+) items?$	$1 item
+^(.+) · haggled$	$1 · ditawar
+^Fake · worth (.+)$	Palsu · nilainya $1
+^Authentic · worth (.+)$	Asli · nilainya $1
+^Paid (.+) · not appraised$	Dibayar $1 · belum ditaksir
+^I bought a (.+) on the black market\.$	Aku beli $1 di pasar gelap.
+^I sold a (.+) to a fence\.$	Aku jual $1 ke penadah.
+^You get a ticket and a speech about your future\. Fine: (.+)\.$	Kamu kena tilang dan ceramah soal masa depanmu. Denda: $1.
+^The judges cannot split you and (.+)\. Both cars go again, one corner, winner takes it\.$	Juri nggak bisa memisahkan kamu dan $1. Dua mobil turun lagi, satu tikungan, pemenang ambil semua.
+^(Lead run|Chase run) · (.+)$	$1 · $2
+^You lead and set the pace\. (.+)$	Kamu di depan dan atur tempo. $1
+^You chase (.+) as close as you can\. (.+)$	Kamu kejar $1 sedekat mungkin. $2
+^(.+) "(.+)"$	$1 "$2"
+^(.+) "(.+)" flashes his lights at the meet: tandem battle at (.+)\.$	$1 "$2" nyalain lampu ke kamu di meet-up: battle tandem di $3.
+^(.+) "(.+)" wants to settle it\. Tandem battle, no prize but pride\.$	$1 "$2" mau menyelesaikan urusan. Battle tandem, tanpa hadiah tapi demi harga diri.
+^(.+) "(.+)" is waiting at the top of the course\.$	$1 "$2" nunggu di atas lintasan.
+^(.+) "(.+)" is the best driver here this week\.$	$1 "$2" adalah pengemudi terbaik di sini minggu ini.
+^(.+) flashes his hazards in respect\. (.+)$	$1 nyalain lampu hazard sebagai tanda hormat. $2
+^(.+) takes it\. The crowd cheers for him and you walk back to the car\.$	$1 ambil kemenangan. Penonton bersorak untuk dia dan kamu balik ke mobil.
+^I won a tandem battle against (.+) at (.+)\.$	Aku menang battle tandem lawan $1 di $2.
+^I lost a tandem battle against (.+)\.$	Aku kalah battle tandem lawan $1.
+^(Pro league|Local tournament) · (.+)$	$1 · $2
+^You win the tournament at (.+)\. The trophy is bigger than the passenger seat\.$	Kamu menang turnamen di $1. Pialanya lebih besar dari kursi penumpang.
+^Through to the (.+)$	Lolos ke $1
+^You beat (.+)\. The next battle starts soon\.$	Kamu ngalahin $1. Battle berikutnya segera mulai.
+^I am now a (.+)\.$	Aku sekarang $1.
+^You are now a (.+)\. (.+)$	Kamu sekarang $1. $2
+^(.+)'s garage$	Bengkel $1
+^Your mechanic knows your car and your bad habits\. Trust: (.+)%\.$	Mekanikmu kenal mobilmu dan kebiasaan burukmu. Kepercayaan: $1%.
+^Repair the car \((.+)\)$	Perbaiki mobil ($1)
+^The repair costs (.+)\.$	Biaya perbaikannya $1.
+^Tuning · (.+)$	Tuning · $1
+^Rating (.+)/100\. Every level adds grip, control or power, up to 5\.$	Rating $1/100. Tiap level nambah cengkeraman, kontrol, atau tenaga, sampai 5.
+^(.+) (\d)/5 — (.+)$	$1 $2/5 — $3
+^(.+) level (\d) costs (.+)\.$	$1 level $2 harganya $3.
+^(.+) level (\d) installed\. (.+)\.$	$1 level $2 terpasang. $3.
+^I upgraded my (.+): (.+)\.$	Aku upgrade $1-ku: $2.
+^(.+) \(rating (\d+)\)$	$1 (rating $2)
+^(.+) is now your drift car\.$	$1 sekarang jadi mobil drift-mu.
+^The (.+) is yours\. The tyres are already scared\.$	$1 sekarang milikmu. Bannya udah ketakutan duluan.
+^(.+) \(rough\)$	$1 (bekas)
+^(.+) \(clean\)$	$1 (mulus)
+^It costs (.+)\.$	Harganya $1.
+^(.+) is in the garage\. (.+)$	$1 ada di garasi. $2
+^(.+) wants your logo on the car\. They want at least (\d+) wins? per year\.$	$1 mau logonya nempel di mobilmu. Mereka minta minimal $2 kemenangan per tahun.
+^(.+) did not like the attitude and left\. Maybe next year\.$	$1 nggak suka sikapmu dan pergi. Mungkin tahun depan.
+^(.+) agrees to your price\. Yearly pay: (.+)\.$	$1 setuju sama hargamu. Bayaran tahunan: $2.
+^(.+) welcomes you to the family\. Yearly pay: (.+)\.$	$1 nyambut kamu di keluarga. Bayaran tahunan: $2.
+^Drop (.+)$	Putuskan $1
+^You parted ways with (.+)\.$	Kamu berpisah dengan $1.
+^(.+)/yr · (\d+) wins?$	$1/tahun · $2 kemenangan
+^Co-driver: (.+) \(fire\)$	Co-driver: $1 (pecat)
+^Hire a co-driver \((.+)/yr\)$	Rekrut co-driver ($1/tahun)
+^(.+) joins as co-driver\. Your battles get a little easier\.$	$1 gabung sebagai co-driver. Battle-mu jadi sedikit lebih gampang.
+^Mechanic: (.+) \(fire\)$	Mekanik: $1 (pecat)
+^Hire (.+) as team mechanic \((.+)/yr\)$	Rekrut $1 sebagai mekanik tim ($2/tahun)
+^(.+) joins the team: repairs and parts get cheaper\.$	$1 gabung ke tim: perbaikan dan suku cadang jadi lebih murah.
+^A plane ticket, a hotel and a rental trailer: (.+)\. Where to\?$	Tiket pesawat, hotel, dan trailer sewaan: $1. Mau ke mana?
+^The trip costs (.+)\.$	Biaya perjalanannya $1.
+^I trained at (.+)\.$	Aku latihan di $1.
+^(.+) wanted (\d+) wins? and you did not deliver\. They cut the contract\.$	$1 minta $2 kemenangan dan kamu nggak bisa kasih. Mereka putus kontrak.
+^(.+) · rating (\d+) · (\d+)W/(\d+)L · (\d+) titles?$	$1 · rating $2 · $3M/$4K · $5 gelar
+^(\d+) activities left this year · ([\d.,]+) followers · skill (\d+)$	$1 aktivitas tersisa tahun ini · $2 pengikut · skill $3
+^(Co-driver|no co-driver) · (mechanic|no mechanic)$	$1 · $2
+^(.+) · (\d+) wins$	$1 · $2 kemenangan
+^(.+)/yr$	$1/tahun
+^This part costs (.+)\.$	Suku cadang ini harganya $1.
+^Fit on (.+)$	Pasang di $1
+^Slot: (.+)\. A new part in this slot replaces the old one\. (.+)$	Slot: $1. Part baru di slot ini mengganti yang lama. $2
+^, and crashes hurt the car less$	, dan tabrakan bikin mobil lebih aman
+^, and crashes hurt you less$	, dan tabrakan bikin kamu lebih aman
+^\+([\d.]+) drift rating$	+$1 rating drift
+^([\d.]+) parts? · rating (\d+)$	$1 part · rating $2
+^(\d+) parts?$	$1 part
+^(\d+) cars? in your garage$	$1 mobil di garasimu
+^(\d+) cars? · tap to (?:open|close) the list$	$1 mobil · ketuk untuk buka atau tutup daftar
+^Cars in stock for (\d+)$	Mobil tersedia untuk $1
+^\((Used|New) · (\d+)% · (.+)\)$	($1 · $2% · $3)
+^You need (.+) for the (.+)\.$	Kamu butuh $1 untuk $2.
+^The (.+) is in your garage\.$	$1 ada di garasimu.
+^A used one in (.+): (\d+)% condition, so it is cheaper and needs some love\.$	Yang bekas warna $1: kondisi $2%, jadi lebih murah dan butuh sedikit perhatian.
+^A clean (.+) one straight off the boat\. Perfect for sliding\.$	Yang mulus warna $1 langsung turun dari kapal. Sempurna buat nge-drift.
+^I bought a (.+) at JDM Mods\.$	Aku beli $1 di JDM Mods.
+^I fitted (.+) on my (.+)\.$	Aku pasang $1 di $2-ku.
+^I bought a (.+) to start drifting\.$	Aku beli $1 buat mulai nge-drift.
+^I found a (.+)\.$	Aku nemu $1.
+^I won a drift tournament at (.+)\.$	Aku menang turnamen drift di $1.
+^(Parking lot practice|Track day|Simulator|Study replays & pros|Reflexes & fitness|Car meet|Street takeover|Post your clips) costs (.+)\.$	$1 harganya $2.
+^The (.+) costs (.+[0-9].*)\.$	$1 harganya $2.
+^Chase him · bet (.+)$	Kejar dia · taruhan $1
+^Take the bet · (.+)$	Ambil taruhan · $1
+^Pit and cool it down · (.+)$	Masuk pit dan dinginkan · $1
+^Local Circuit · (.+)$	Sirkuit Lokal · $1
+^A session at the circuit costs (.+)\.$	Sesi di sirkuit harganya $1.
+^Tandem vs (.+)$	Tandem vs $1
+^Lap ([0-9]+)$	Lap $1
+^([0-9]) of ([0-9]+)$	Posisi $1 dari $2
+^(.+) joins as co-driver\. Battles get easier \(\+5 skill, better odds on every move\) and on the track he calls the bends and you score 10% more\.$	$1 gabung sebagai co-driver. Battle jadi lebih gampang (+5 skill, peluang lebih bagus di setiap gerakan) dan di trek dia kasih aba-aba tikungan dan kamu dapat skor 10% lebih banyak.
+^The judges cannot split you and (.+)\. Settle it yourself on the track, or let the car do the talking\.$	Juri nggak bisa memisahkan kamu dan $1. Selesaikan sendiri di trek, atau biarkan mobil yang bicara.
+^Hard left · (.+)$	Kiri tajam · $1
+^Hard right · (.+)$	Kanan tajam · $1
+^left · (.+)$	kiri · $1
+^right · (.+)$	kanan · $1
+^(.+) · beat ([0-9.,]+)$	$1 · kalahkan $2

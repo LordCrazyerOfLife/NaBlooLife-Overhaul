@@ -1,0 +1,400 @@
+3601	Leave a bullet in their mailbox
+3602	left a bullet in {n}'s mailbox
+3603	Show up at their kid's school
+3604	showed up outside {n}'s kid's school
+3605	Hang them off a bridge
+3606	hung {n} off a bridge by the ankles
+3607	Break their fingers
+3608	Sledgehammer to the kneecap
+3609	took a sledgehammer to {n}'s kneecap
+3610	Drag them behind a truck
+3611	dragged {n} behind a truck
+3612	Give them a beating
+3613	Shoot them
+3614	had {n} killed in a drive-by
+3615	Car bomb
+3616	blew up {n} with a car bomb
+3617	Stab them
+3618	Make them disappear
+3619	full
+3620	part
+3621	refuse
+3622	{1} nervously hands over the full {2}.
+3623	{1} swears {2} only has {3} right now.
+3624	{1} says {2} doesn't have a cent, and tells you to get lost.
+3625	Take the {1}
+3626	How will you scare {1}?
+3627	{1} paid up.
+3628	You {1}, but {2} still won't pay.
+3629	Shake them down
+3630	How will you shake down {1}?
+3631	You track down {1}, {2}, who owes {3} {4}.
+3632	Won't Pay
+3633	They're greyed out on your list now. You can still raid their house or have them killed, and new people will owe the cartel next year.
+3634	{1} {2} refused to pay what {3} owes the cartel.
+3635	How will you deal with {1}? Dead people don't pay, but everyone else who owes the cartel will.
+3636	Dead. The message was sent.
+3637	I {1} over a debt owed to {2}.
+3638	Someone saw what happened to {1} and called the police.
+3639	You {1}. Nobody else who owes {2} will be late again.
+3640	{1} was furious that a {2} asked to raid a house.
+3641	Know Your Place
+3642	{1} slaps you across the face to make the point.
+3643	"A {1} doesn't raid houses. You collect, you drive, you keep your mouth shut."{2}
+3644	{1} already gave you an answer about {2} this year.
+3645	You ask {1} for permission to raid {2}'s house.
+3646	"Do it. Take whatever they've got. Bring the cartel its share."
+3647	Raid them
+3648	I raided {1}'s house for {2}.
+3649	{1} killed me when I raided {2} house.
+3650	being shot by {1} during a cartel raid
+3651	{1} pulled a gun and hit you before you got it away from {2}.
+3652	A neighbor heard the commotion at {1}'s house and called the police.{2}
+3653	Raided · took {1}
+3654	I took {1} from {2}'s house and kept {3}.
+3655	You tear {1}'s house apart and find cash hidden all over it.{2}
+3656	The boss is impressed. Your standing went up.
+3657	Cash found
+3658	Your share
+3659	Change your mind
+3660	"No. Too much attention right now. Leave it."
+3661	I collected {1} owed to {2} from {3} {4} and kept {5}.
+3662	{1} pays up. You hand the money to {2} and keep your share.
+3663	{1} of {2} businesses pay you
+3664	You get
+3665	a year from them
+3666	Pays {1} a year
+3667	Under your protection
+3668	Could pay {1} a year
+3669	Let them go
+3670	{1} doesn't pay you anymore.
+3671	I stopped collecting protection money from {1}.
+3672	You already made {1} an offer this year.
+3673	{1} looks at the floor and agrees to pay.
+3674	You tell {1} that {2} is in a dangerous neighborhood, and that {3} a year would keep it safe.
+3675	I {1}, and {2} called the police.
+3676	After you {1}, {2} decides paying is cheaper.
+3677	You {1}, but {2} still won't pay. Try again next year.
+3678	I {1}, but {2} still refused to pay protection.
+3679	Torch the place
+3680	I set fire to {1}, and someone called the police.
+3681	Someone saw you torch {1} and called the police.
+3682	arson
+3683	{1} burns. Once it's rebuilt, {2} pays every year without a word.
+3684	{1} burned down, and {2} moved away.
+3685	I burned down {1}.
+3686	{1} started paying {2} for protection.
+3687	Under Your Protection
+3688	The DEA has a task force on you. A raid could come any time.
+3689	Detectives are building a case against you.
+3690	Local police know your name.
+3691	Nobody is looking at you.
+3692	detective
+3693	Bribe a detective
+3694	A detective loses some files. Heat goes down a lot.
+3695	payroll
+3696	Put a cop on the payroll
+3697	For the rest of the year you get pulled over less, and bribes work more often.
+3698	witness
+3699	Intimidate a witness
+3700	Free, but they might go to the police.
+3701	evidence
+3702	Burn the evidence
+3703	Get rid of phones, ledgers and anything with your name on it.
+3704	Each of these works once a year.
+3705	Done this year
+3706	That costs {1}. You have {2}.
+3707	The detective took your money straight to internal affairs. Your heat went up instead.
+3708	A detective I tried to bribe reported me.
+3709	The detective "misplaces" a box of evidence. Your heat dropped by {1}.
+3710	I bribed a detective.
+3711	On the Payroll
+3712	A patrol sergeant is on the cartel's payroll now. Traffic stops will be rarer this year, and bribes will stick.
+3713	I put a cop on the cartel's payroll.
+3714	A witness I threatened went to the police.
+3715	The witness suddenly can't remember a thing. Your heat dropped by {1}.
+3716	I intimidated a witness.
+3717	Phones, ledgers and a laptop go into a barrel fire. Your heat dropped by {1}.
+3718	I burned evidence.
+3719	Cartel del Sur
+3720	La Línea
+3721	Your plaza income:
+3722	You start earning from plazas at {1}
+3723	{1} controls {2} of {3} plazas
+3724	You already pushed here this year
+3725	Contested by {1}
+3726	{1} is fighting {2} for {3}. You control {4}% of it.
+3727	How will you push into {1}?
+3728	Make your move
+3729	I was killed in a turf war with {1} in {2}.
+3730	a cartel turf war in {1}
+3731	wounds from a turf war in {1}
+3732	I was arrested during a turf war in {1}.
+3733	You {1}. {2} now controls {3}% of {4}.
+3734	You {1}, but {2} held their ground.
+3735	I {1}, but it didn't work.
+3736	Bribe the local police
+3737	Undercut their prices
+3738	flooded {c} with cheaper product
+3739	Cut a deal with the local gang
+3740	Send in the sicarios
+3741	Hit their stash houses
+3742	A rival cartel ambushes your crew outside a stash house.
+3743	I was killed in a shootout with a rival cartel.
+3744	a shootout with a rival cartel
+3745	Held the Line
+3746	You and your crew drove them off. {1} noticed.
+3747	I fought off an ambush by a rival cartel.
+3748	You got out alive. Your crew won't forget that you ran.
+3749	I ran from a rival cartel ambush.
+3750	a seafood restaurant on the coast
+3751	a car wash after hours
+3752	an empty warehouse
+3753	{1} summons you to {2}.
+3754	{1} had questions about your loyalty. {2} made the point with {3} fists.
+3755	{1} roughed me up.
+3756	{1} just wanted to look you in the eye.
+3757	I met with {1}.
+3758	You didn't show up. {1} noticed.
+3759	I skipped a meeting with {1}.
+3760	{1} gave me a {2} bonus for a good year.
+3761	{1} had a good year and sent you an envelope with {2} in it.
+3762	I heard the DEA has been asking questions about me.
+3763	A friend tells you DEA agents have been asking around about you. Your heat is up.
+3764	Your plazas paid you {1} this year.
+3765	The businesses under your protection paid you {1}.
+3766	{1} stopped paying for protection.
+3767	died of natural causes
+3768	was killed in cartel violence
+3769	{1} is now {2} of {3}.
+3770	The DEA arrested me in a raid on {1}.
+3771	DEA agents raid a stash house and you're caught inside.
+3772	{1} stopped giving me work.
+3773	{1} has no more use for you.
+3774	{1} called me in to say I'd had a great year, and gave me {2}.
+3775	Meeting with the Boss
+3776	{1} calls you in. "Every load on time. Nothing lost. People like you are why this cartel works."
+3777	{1} slides an envelope across the table.
+3778	{1} demoted me from {2} to {3}.
+3779	You keep losing our product.
+3780	You're not pulling your weight.
+3781	{1} calls you in, and doesn't offer you a seat. "{2} You're going back to {3}."
+3782	New rank
+3783	They took back
+3784	child
+3785	parent
+3786	{1} {2}, {3}, couldn't be bothered to attend {4} funeral.
+3787	wife
+3788	husband
+3789	girlfriend
+3790	boyfriend
+3791	daughter
+3792	half
+3793	step
+3794	sister
+3795	brother
+3796	surrender
+3797	Tragically, {1} surrendered at the age of {2}.
+3798	the young age
+3799	{1} passed away at {2} of {3}.
+3800	{1} services were attended by {2}.
+3801	Nobody attended {1} services.
+3802	{1} worked as {2} {3}{4}.
+3803	{1} retired from {2}.
+3804	{1} managed to avoid getting a job {2} whole life.
+3805	{1} was famous, and fans left flowers at {2} grave for weeks.
+3806	Friends recall {1} infectious laugh.
+3807	Friends recall {1} family's pride when {2} graduated.
+3808	Friends recall {1} terrible jokes.
+3809	{1} never missed a chance to tell a story.
+3810	Friends say {1} could light up any room.
+3811	Years in Prison:
+3812	Net Worth:
+3813	could not save time machine snapshots
+3814	cemetery record failed
+3815	Undo death with the Time Machine!
+3816	There are no saved moments to travel back to yet. Age up at least once to give the Time Machine somewhere to go.
+3817	Undo death by traveling back in time!
+3818	Do it!
+3819	blood
+3820	drop
+3821	fade
+3822	died
+3823	legacy
+3824	ribbon
+3825	kids
+3826	lovers
+3827	{1} {2} passed away at the age of {3}.
+3828	Sort by:
+3829	long
+3830	Nobody is buried here yet.
+3831	The Journal of
+3832	The pages of this journal are blank.
+3833	Are you sure you want to bulldoze this grave?
+3834	sounds/a16_sndBulldoze.wav
+3835	doze
+3836	hidden
+3837	contain
+3838	cover
+3839	Giovanni Maria Mastai-Ferretti
+3840	Vincenzo Gioacchino Pecci
+3841	Giacomo della Chiesa
+3842	Angelo Giuseppe Roncalli
+3843	Giovanni Battista Montini
+3844	Karol Wojtyła
+3845	resigned
+3846	Jorge Mario Bergoglio
+3847	Robert Francis Prevost
+3848	caring for the poor
+3849	dialogue with other faiths
+3850	reforming the Curia
+3851	Church unity
+3852	reform
+3853	reigning
+3854	seminary
+3855	deacon
+3856	priest
+3857	bishop
+3858	archbishop
+3859	cardinal
+3860	pope
+3861	St. Joseph
+3862	St. Mary
+3863	St. Anthony
+3864	St. Patrick
+3865	St. Francis of Assisi
+3866	St. Michael
+3867	Our Lady of Grace
+3868	St. Teresa
+3869	St. Peter
+3870	St. Jude
+3871	St. Monica
+3872	St. Augustine
+3873	Christ the King
+3874	St. Catherine
+3875	St. Benedict
+3876	St. Luke
+3877	Bishop of {1}
+3878	Archbishop of {1}
+3879	Diocese of {1}
+3880	Archdiocese of {1}
+3881	College of Cardinals
+3882	{1} ran a background check and declined your application.
+3883	Criminal record ({1})
+3884	{1} declined your application after reviewing your history with the police.
+3885	Repeated arrests
+3886	{1} does not believe you are ready for the academic demands of seminary study.
+3887	Academic record too weak
+3888	The psychological evaluation raised concerns about your emotional well-being. {1} asked you to reapply once you are in a better place.
+3889	Psychological evaluation
+3890	The medical evaluation found you are not healthy enough for the demands of priestly life right now.
+3891	Medical evaluation
+3892	{1}'s vocations director felt you have not yet discerned a true calling to the priesthood.
+3893	Discernment not complete
+3894	You are already following a career in the Catholic Church.
+3895	The seminary will not readmit you after your dismissal.
+3896	You must be at least 18 to enter the seminary.
+3897	The Catholic Church only ordains men to the priesthood.
+3898	You cannot enter the seminary from prison.
+3899	Catholic priests must be unmarried. A married man cannot enter the seminary for the priesthood.
+3900	Finish {1} before entering the seminary.
+3901	You can't attend {1} and the seminary at the same time. Finish or leave your studies first.
+3902	Seminaries require a high school diploma. Finish high school (or get a GED) before applying.
+3903	college
+3904	{1} Major Seminary
+3905	{1} College Seminary
+3906	2 years of pre-theology (philosophy), then 4 years of theology
+3907	4 years of college seminary (B.A. in Philosophy), then 4 years of theology
+3908	The Catholic Church
+3909	{1}Devote your life to God and the Catholic Church. Rise through the ranks, gain influence, and you may even one day have the chance to become the Pope.
+3910	High school diploma, background check, psychological and medical evaluation, unmarried and celibate
+3911	Your religion/philosophy degree will help your application
+3912	Apply to the seminary
+3913	Entering the seminary means leaving your job as {1}. Continue?
+3914	Seminarians live a celibate life. Entering the seminary will end your current relationship. Continue?
+3915	I left my job as {1} {2} to enter the seminary.
+3916	I ended my relationship with {1} to enter the seminary.
+3917	I entered {1} to study for the priesthood.
+3918	Welcome to the Seminary
+3919	You arrived at {1} with a single suitcase. Your spiritual director, {2}, greeted you at the gate and showed you to your small room.
+3920	Tomorrow your formation for the priesthood begins.
+3921	{1} has already reviewed your application this year. You can reapply next year.
+3922	I applied to {1}, but I wasn't accepted.
+3923	Enter the Seminary?
+3924	You have been accepted into {1}, a Catholic seminary. This will begin your journey toward becoming a priest.
+3925	Your formation: {1}.
+3926	Join the Seminary
+3927	I was accepted into {1}, but decided to wait.
+3928	Maybe later
+3929	"Don't worry, nobody knows the responses their first week. Just move your lips."
+3930	"Sit up straight. The rector notices everything."
+3931	"Welcome, brother. The first year is the hardest. After that it's only very hard."
+3932	"Stay close to {1}. He looks stern, but he's the kindest man here."
+3933	I attended my first Mass at the seminary.
+3934	Your First Mass
+3935	The next morning you walked into the seminary chapel for your first Mass. Candles flickered along the walls as the other seminarians filed into the pews in silence.
+3936	As you took your seat, an older seminarian, {1}, leaned over and whispered, {2}
+3937	I attended my first meeting of the College of Cardinals.
+3938	Your First Day
+3939	The next morning you started your first day as a cardinal. Dressed in scarlet for the first time, you took your seat among cardinals from {1} countries for your first meeting of the College, beneath the papal banners.
+3940	{1} of {2} leaned over and whispered, "Welcome, brother. The first meeting is always the longest."
+3941	Deepen your knowledge of the faith
+3942	Study Church History
+3943	Learn from two thousand years
+3944	mass
+3945	Attend Religious Services
+3946	Grow in your spiritual life
+3947	volunteer
+3948	Volunteer at a Parish
+3949	Help out at a local church
+3950	Meet Your Instructor
+3951	Talk with your spiritual director
+3952	speak
+3953	Practice preaching
+3954	The language of the Church
+3955	charity
+3956	Serve the poor
+3957	Preach a Homily
+3958	Preach at Sunday Mass
+3959	baptize
+3960	Conduct a Baptism
+3961	Welcome a child into the Church
+3962	Prepare for ordination
+3963	Ask to be ordained a priest
+3964	Lead your congregation
+3965	sermon
+3966	Deliver a Sermon
+3967	Preach to your parish
+3968	confess
+3969	Offer the sacrament of reconciliation
+3970	Welcome new members
+3971	wedding
+3972	Marry a couple
+3973	funeral
+3974	Lay someone to rest
+3975	sick
+3976	Visit the Sick
+3977	Bring comfort to the hospital
+3978	Organize a Charity Event
+3979	Raise money for the needy
+3980	counsel
+3981	Listen and guide
+3982	transfer
+3983	Request a Transfer
+3984	Ask for a new parish
+3985	Meet the Bishop
+3986	See your superior
+3987	gather
+3988	Meet the other priests
+3989	visit
+3990	Tour your diocese
+3991	appoint
+3992	Assign priests to parishes
+3993	clergy
+3994	Meet With Clergy
+3995	Listen to your priests
+3996	finance
+3997	Review the diocese budget
+3998	dispute
+3999	Address Local Disputes
+4000	Settle a conflict

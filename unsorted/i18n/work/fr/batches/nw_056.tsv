@@ -1,0 +1,250 @@
+1	Pull and lead the sweep
+2	You pull, find the linebacker and bury him. The back walks in behind you.
+3	You pull a step late and the linebacker beats you to the spot.
+4	Down block and drive
+5	You drive your man three yards off the ball and the back falls in behind you.
+6	You win your block, but the defensive end crashes the gap.
+7	They need a field goal to win and they are at your 40. You are lined up over the tackle.
+8	Pin your ears back and rush
+9	You beat the tackle with a cross-chop and strip the ball on the way down.
+10	You fly upfield and they run the draw right where you were.
+11	Play the run and keep contain
+12	You hold the edge, the back bounces into your arms and they lose yardage.
+13	You hold your gap, but the quarterback has all day and finds the open man.
+14	Last stand. Their offense is at your 35 and needs a score.
+15	Call the blitz
+16	You time the snap, shoot the A-gap untouched and drop the quarterback.
+17	You blitz and the tight end leaks out right where you used to be.
+18	Drop into coverage
+19	You read the quarterback's eyes, sink under the crossing route and knock it away.
+20	You keep everything in front of you, but they dink and dunk into range.
+21	Final drive. Their best receiver lines up across from you.
+22	Jump the route
+23	You read the break, jump the out route and pick it off.
+24	You bite on the double move and he is behind you.
+25	Play it safe over the top
+26	You stay on top, contest every throw and the clock runs out on them.
+27	You give the cushion and they take the underneath route, again and again.
+28	It comes down to your leg. The offense stalls at the 34. A 52-yarder, swirling wind.
+29	Kick it as is
+30	You hit it pure. It splits the uprights with room to spare.
+31	It starts on line and the wind pushes it wide.
+32	Ask for one more play to get closer
+33	They pick up eight more yards and you drill a 44-yarder.
+34	The extra play loses yardage and you are kicking from 55.
+35	Fourth and six at midfield, late in the fourth. Everyone expects you to punt.
+36	Call the fake punt
+37	You take the snap, see the gap and run for the first down.
+38	They smell it out and you are dropped two yards short.
+39	Pin them inside the 10
+40	You drop it at the 4 and the gunner downs it. Their offense has 96 yards to go.
+41	It bounces into the end zone for a touchback.
+42	Odds right now
+43	{1} (big risk, big reward)
+44	Trust the call from the sideline
+45	You run what the coaches call and play it straight.
+46	Redshirt year. You work with the scout team, add weight and learn the playbook.
+47	National champions
+48	Heisman Trophy
+49	I won the Heisman Trophy.
+50	The advisory board has you projected as {1}. One more year of college could raise or lower that.
+51	Pro Bowl
+52	First-team All-Pro
+53	Second-team All-Pro
+54	Offensive Rookie of the Year
+55	Defensive Rookie of the Year
+56	Missed the playoffs
+57	no playoff game
+58	lost in the
+59	Super Bowl champion
+60	Super Bowl MVP
+61	Won the Super Bowl with the {1}
+62	I won the Super Bowl with the {1}.
+63	You won the Super Bowl!
+64	You lost the Super Bowl.
+65	You missed the playoffs.
+66	{1} vs {2}. The final drive is yours.
+67	Third concussion
+68	The neurologist is blunt: each one is worse than the last. Retire now, or keep playing and accept the risk.
+69	Franchise tag
+70	Fifth-year option
+71	The {1} pick up your fifth-year option: one more year at {2}. It is not an extension, so you will want a real deal soon.
+72	The {1} want to keep you but not long-term. They place the franchise tag on you: one year, fully guaranteed, {2}.
+73	Sign the tender
+74	I played under the franchise tag.
+75	{1} for one year. Big money, no security.
+76	You skip camp. The team lets you walk into free agency.
+77	My NFL career ended.
+78	Your contract is up. {1} is working the phones. Overall {2}, fame {3}%. The cap is {4}.
+79	{1} · skill {2} · fee 3%
+80	{1} years with the {2}. {3}/yr, {4} signing bonus, {5}% guaranteed.
+81	The {1} improve it to {2} years and {3}/yr.
+82	Extension offer
+83	The {1} want to lock you up: {2} years, {3} a year, {4}% guaranteed.
+84	{1} yr left
+85	Sign the extension
+86	Hit the market
+87	The {1} trade you to the {2}. New city, new scheme, same contract.
+88	Report to the new team
+89	Gridiron Co.
+90	{1} offers you a deal: {2} a year.
+91	Moved to {1}
+92	Press conference
+93	The local beat reporters want to know how you feel about the next game.
+94	Give the standard answers
+95	Nobody writes a headline.
+96	You make the highlights.
+97	Your quote gets taken out of context.
+98	A popular football podcast wants you on for an hour.
+99	You are funny and people share the clip.
+100	A joke lands wrong.
+101	You use the time to watch film.
+102	Game-week presser
+103	A reporter asks about your biggest rival.
+104	Praise him
+105	The respect is noted.
+106	Poke at him
+107	It trends all week.
+108	He gets the last laugh.
+109	I retired from the NFL.
+110	Super Bowls
+111	Pro Bowls
+112	All-Pro (1st)
+113	The game gave you a lot. You are eligible for the Hall of Fame five years from now.
+114	Your body and the numbers agree: it is time to hang it up. The helmet goes on the shelf.
+115	I was elected to the Pro Football Hall of Fame.
+116	Hall of Fame vote
+117	The 50-person committee votes you in. Canton gets your bust. You give a 14-minute speech and cry through three of them.
+118	You fall short of the 80% needed. There is always next year, and the senior committee, someday.
+119	Schedule and playoffs
+120	Last season's games, week by week
+121	Starts after your first season
+122	Division, conference and seeds
+123	{1} Super Bowl{2} · {3} honors
+124	Compare your career with the legends
+125	Hang up the helmet
+126	Start an NFL career
+127	Position work
+128	Extra reps or film and recovery with your position coach
+129	Film study
+130	Football IQ {1}
+131	Weight room
+132	Power {1} · durability {2}
+133	Your {1} coach has you for the afternoon. How do you use it?
+134	Extra reps
+135	You push through one rep too many and tweak something. You will be sore for a week.{1}
+136	Rep after rep until it is automatic. Your {1} improve (+{2}).
+137	Lots of sweat, nothing new clicks today.
+138	Film and recovery
+139	Tape, then the cold tub.{1}{2} You leave fresher than you came in.
+140	You break down every snap of last week's tape.
+141	Heavy squats, light conversation.
+142	Child of the Leader
+143	the State Residence
+144	Spouse of the Leader
+145	You were born into the ruling family at the top of North Korea's political system. The Party treats your household as untouchable, and leadership may one day pass to you.
+146	Your family's background is politically trusted. Doors open a little easier for you, and people assume your loyalty before you've shown it.
+147	Your family's background is politically suspect, for reasons that may go back generations and have nothing to do with anything you've done. People watch you a little more closely for it.
+148	Rations were short again this year.
+149	Weekly Session
+150	Self-Criticism Session
+151	Once a week, your work unit gathers to criticize their own shortcomings and each other's, then reaffirm loyalty to the Party. It's your turn to speak.
+152	Throw yourself into it
+153	I gave an enthusiastic self-criticism at the weekly session.
+154	Go through the motions
+155	I said what was expected of me at the weekly session, nothing more.
+156	Stay quiet and hope it passes
+157	I kept my head down at the weekly session instead of speaking up.
+158	State Security
+159	A Report Has Been Filed
+160	A neighbor reported something you said or did as disloyal. Two officers from State Security want to talk to you about it.
+161	I talked my way out of the report from State Security.
+162	Confess and beg forgiveness
+163	I was sent to a political prison camp for {1}.
+164	a remote political prison camp
+165	The Border
+166	You've heard of a route across the river into China, used by a handful of people from your town. Guards patrol it, and getting caught means a camp sentence, maybe worse. Getting through means never coming back.
+167	Attempt the crossing
+168	I made it across the border. I'm not going back.
+169	You crossed into China and, eventually, out of North Korea for good. You'll spend years rebuilding a life from nothing, but you're out.
+170	attempting to flee the country
+171	I thought about the border crossing, but I couldn't bring myself to try it.
+172	Appointed Chairman
+173	I was appointed Chairman of the State Affairs Commission.
+174	You now sit at the head of the country's top state body, one rung below the Supreme Leader. Officials who barely acknowledged you before now wait on your word.
+175	A New Leader
+176	The Party has announced that supreme leadership is passing to you. State media is already rehearsing the broadcast.
+177	Accept the leadership
+178	I became the Supreme Leader of North Korea.
+179	Golden Resume
+180	Any job hires you, no interview.
+181	Counts as any degree or major for a job.
+182	Golden Pacifier
+183	Pick your next baby's sex in VIP Everything.
+184	Promiscuity Potion
+185	You never catch a disease.
+186	Golden Wrench
+187	Cars never break down or lose condition.
+188	Murders always succeed and you are never caught.
+189	2% interest on your cash every year ($500 to $25,000).
+190	Aura Ring
+191	+4 Looks every year, up to 100.
+192	Friendship Bracelet
+193	+4 relationship with every living relative, every year.
+194	One free vacation windfall every year.
+195	You don't own that perk yet.
+196	Perk paused
+197	Perk active
+198	Its effect stops now. You still own it, and nothing was refunded.
+199	Its effect is back.
+200	My Golden Piggy Bank paid me {1} in interest.
+201	My Golden Neko Statue made it rain $25,000.
+202	A dab of pixie dust turned into a {1} trip of a lifetime.
+203	The first rung. You run the local schools: policy, curriculum, budgets and the superintendent.
+204	You legislate for the city: ordinances, the budget, zoning and oversight of city agencies.
+205	The city's chief executive. You veto laws, issue orders, appoint officials and run the budget.
+206	A state legislator. You file bills, vote on laws and use committees to shape the state budget.
+207	The upper chamber of the state. You write laws, confirm appointments and can filibuster.
+208	You run the state: veto bills, issue orders, command the budget, pardon convicts and appoint judges.
+209	A seat in the federal House. You write federal laws, control the budget and can impeach officials.
+210	The upper chamber of Congress. You confirm judges, ratify treaties, write laws and can filibuster.
+211	The highest office. You sign or veto laws, issue orders, pardon convicts, appoint justices and command the armed forces.
+212	Island catalog unavailable
+213	My car broke down and I cannot get to work. Can you help me out?
+214	I lent {1} some money.
+215	I gave {1} some money.
+216	I refused to lend {1} money.
+217	You have everything and you cannot help your own family? Wow.
+218	{1} {2} buys a {3} worth {4}
+219	The number is disconnected and the website is gone. That money is never coming back.
+220	{1} {2} falls for a fake investment scam
+221	They find gaps in your papers and fine you {1}.
+222	You are the reason I never gave up. Thank you.
+223	{1} {2} is audited by the tax office
+224	The penalty stands. You pay everything and the lawyer's fee too.
+225	You are charged with tax evasion.
+226	Operation Long Shadow
+227	A famous eight-man patrol sent behind enemy lines to hunt missile launchers
+228	Desert, deep behind enemy lines
+229	missile launchers and their escorts
+230	Intelligence says mobile missile launchers are firing from a stretch of empty desert. Your patrol is told to find them and stay unseen for as long as it takes.
+231	Insertion and planning
+232	A helicopter will put your patrol down far from anything. The maps are older than the men carrying them, and nobody is sure how cold the nights are.
+233	Carry extra water and ammunition, and travel heavy
+234	You carried everything and moved like pack mules.
+235	Go light with a radio and bare minimum rations
+236	You moved light and fast, and had little to fall back on.
+237	Take a local guide who knows the wadis
+238	The guide knew every wadi and every shepherd.
+239	The patrol finds the launcher tracks, and the radio fails. A convoy passes less than a mile away.
+240	Hide in a wadi and watch the convoy for a full day
+241	You learned their schedule down to the hour.
+242	Call in an air strike on the convoy
+243	The strike hit the convoy and the whole desert woke up.
+244	Cross open ground at night to reach the launchers
+245	You crossed the plain with no cover and nobody saw you.
+246	Use the guide to scout a safe route
+247	The guide found a ridge line with no patrols.
+248	A goat herder has spotted your patrol. By morning, everyone in the valley will know.
+249	Hold the man and move at once
+250	You kept him quiet and moved out in minutes.

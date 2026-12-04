@@ -1,0 +1,60 @@
+diff --git a/i18n/build_i18n.py b/i18n/build_i18n.py
+index 06279fb..23bff73 100644
+--- a/i18n/build_i18n.py
++++ b/i18n/build_i18n.py
+@@ -87,3 +87,55 @@ if ev:
+             exact.setdefault(c[0].strip(), c[col].strip())
+         write(f"{code}.events.js", code, {"exact": exact, "tpl": tpl, "weak": 1})
+         print(f"{code}.events.js: {len(exact)} strings, {len(tpl)} templates, {skipped} skipped")
++
++
++# ---- French: separate 2-column files (english<TAB>french), filled by work/scripts/fr_run.py ----
++def rows2(name):
++    path = os.path.join(HERE, name)
++    if not os.path.exists(path):
++        return []
++    out = []
++    for n, line in enumerate(open(path, encoding="utf-8"), 1):
++        line = line.rstrip("\n")
++        if not line.strip() or line.startswith("#"):
++            continue
++        c = line.split("\t")
++        if len(c) == 2:
++            out.append(c)
++    return out
++
++
++fr_ui, fr_rules = rows2("fr_ui.tsv"), rows2("fr_rules.tsv")
++if fr_ui or fr_rules:
++    exact = {}
++    for k, v in fr_ui:
++        exact.setdefault(k.strip(), v.strip())
++    for k, v in rows2("fr_glossary.tsv"):
++        exact.setdefault(k.strip(), v.strip())
++    write("fr.js", "fr", {"exact": exact, "re": [[k, v] for k, v in fr_rules]})
++    print(f"fr.js: {len(exact)} strings, {len(fr_rules)} rules")
++fr_ev = rows2("fr_events.tsv")
++if fr_ev:
++    freq = collections.Counter(w for c in fr_ev for w in set(safe_words(c[0])))
++    exact, tpl, skipped = {}, [], 0
++    for en, tr in fr_ev:
++        en, tr = en.strip(), tr.strip()
++        if not tr:
++            continue
++        if not TOK.search(en):
++            exact[en] = tr
++            continue
++        lead = TOK.split(en)[0]
++        first = re.match(r"[^A-Za-z]*([A-Za-z']+)", lead)
++        if first and first.end() < len(lead):
++            tpl.append([en, tr, first.group(1).lower(), 1])
++            continue
++        words = safe_words(en)
++        if not words:
++            skipped += 1
++            continue
++        tpl.append([en, tr, min(words, key=lambda w: (freq[w], -len(w))), 0])
++    for k, v in rows2("fr_glossary.tsv"):
++        exact.setdefault(k.strip(), v.strip())
++    write("fr.events.js", "fr", {"exact": exact, "tpl": tpl, "weak": 1})
++    print(f"fr.events.js: {len(exact)} strings, {len(tpl)} templates, {skipped} skipped")

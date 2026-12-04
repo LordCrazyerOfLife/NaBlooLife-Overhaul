@@ -1,0 +1,400 @@
+34001	Change your band's name today!
+34002	My band changed its name from {1} to {2}.
+34003	Your band is now called {1}.
+34004	Change it
+34005	singing
+34006	Work on your {1} skills today!
+34007	In the zone
+34008	Getting better
+34009	Not so fast
+34010	{1} won't release more than one album or single a year. Try again next year.
+34011	Record a new single today!
+34012	Make a new album today!
+34013	Pick your subgenre:
+34014	Number of tracks:
+34015	Pick your cover art:
+34016	{1} refused to release my {2}, "{3}".
+34017	{1} is unwilling to release "{2}".
+34018	Maybe try something different.
+34019	and went {1}
+34020	I released {1} {2} called "{3}". It sold {4} copies{5}.
+34021	Record it
+34022	Make the album
+34023	Your band's
+34024	Critics tore it apart.
+34025	Fans hated the new sound.
+34026	Nobody bought it.
+34027	It was mocked all over social media.
+34028	{1} latest release was a flop! {2}
+34029	{1} latest release was a commercial success and went {2}!
+34030	{1} latest release was a solid success!
+34031	{1} latest release didn't sell very well.
+34032	Released at age {1}.
+34033	Studio Album ({1} Tracks)
+34034	The Rusty Nail
+34035	Joe's Tavern
+34036	The Tipsy Goat
+34037	Take a break
+34038	You've already played a concert this year.
+34039	Put on a live concert{1} today!
+34040	Legendary night
+34041	The crowd went wild and begged for an encore!
+34042	Solid show
+34043	The show went well and the crowd had a great time.
+34044	Tough crowd
+34045	The crowd wasn't really feeling it.
+34046	Booed off stage
+34047	You forgot the lyrics halfway through.
+34048	Your mic cut out and you panicked.
+34049	You were badly off key all night.
+34050	You tripped on stage and never recovered.
+34051	The crowd booed you and fans are trashing the show online.
+34052	It went terribly.
+34053	I played a concert at {1} in front of {2} people and earned {3}.{4}
+34054	You played a concert at {1}.
+34055	New Followers:
+34056	Your Earnings:
+34057	and your band, {1},
+34058	Ask your record label to arrange a world tour for you{1} today!
+34059	{1} couldn't arrange a world tour for me.
+34060	and the band
+34061	{1} record label was unable to arrange a world tour for you{2}.
+34062	and your band, {1}
+34063	Your record label, {1}, has arranged a world tour for you{2}.
+34064	Agree to do it
+34065	I went on a {1}-week world tour{2} and played {3} cities in front of {4} people.
+34066	Beyond grateful
+34067	Road weary
+34068	Rough tour
+34069	You went on a world tour.
+34070	Tour Length:
+34071	Total Attendance:
+34072	Gross Revenue:
+34073	Net Earnings:
+34074	I turned down a world tour from {1}.
+34075	Ask them
+34076	Are you sure you want to quit {1}?
+34077	Are you sure you want to walk out on your contract with {1}?
+34078	I quit my band, {1}.
+34079	I walked out on my contract with {1}.
+34080	Done with music
+34081	Word got out that you're no longer with {1}.
+34082	I earned {1} in royalties from my music.
+34083	{1} terminated my contract because I stopped making music for them.
+34084	Your record label, {1}, is asking you to make a new album{2}.
+34085	Don't do it
+34086	I ignored {1}'s request for a new album.
+34087	My contract with {1} expired and they decided not to renew it.
+34088	Your contract with {1} has expired, and they would like to sign you again.
+34089	I re-signed with {1} for {2} more years.
+34090	You re-signed with {1} and received a {2} advance!
+34091	Leave the label
+34092	I left {1} when my contract expired.
+34093	{Rel} {name} says a stranger keeps texting {name} asking if you'd sell @{h} on {n}.
+34094	{Rel} {name} got a voicemail from someone offering "serious money" for your {n} account.
+34095	A coworker of {rel} {name} wants {name} to ask if @{h} on {n} is for sale.
+34096	{Rel} {name} got a Facebook message from a stranger asking about your {n} username.
+34097	At the Store
+34098	Someone recognized {rel} {name} at the store and asked if you'd ever sell @{h}.
+34099	Letter in the Mail
+34100	{Rel} {name} got an actual letter in the mail asking you to sell @{h} on {n}.
+34101	A man in a suit handed {rel} {name} a business card and said to call about @{h}.
+34102	{Rel} {name} says the same person has emailed three times this week about @{h}.
+34103	A startup founder asked {rel} {name} to pass along an offer for @{h}. They want it for their brand.
+34104	Influencer's Manager
+34105	An influencer's manager reached out to {rel} {name} about buying @{h} on {n}.
+34106	Someone at {rel} {name}'s church heard about @{h} and wants to make you an offer.
+34107	{Rel} {name}'s gym buddy keeps asking whether you'll sell your {n} name.
+34108	{Rel} {name} got a message from someone overseas offering to buy @{h}.
+34109	At a wedding, a guest cornered {rel} {name} to ask about buying @{h}.
+34110	Neighbor's Nephew
+34111	The neighbor's nephew asked {rel} {name} if you'd sell @{h}. He's "a big fan of the name."
+34112	{Rel} {name} found a forum thread where people are discussing how much @{h} is worth.
+34113	Text at Dinner
+34114	{Rel} {name}'s phone buzzed all through dinner with messages about @{h}.
+34115	A crypto investor messaged {rel} {name} offering to pay for @{h} in Bitcoin.
+34116	A company recruiter asked {rel} {name} whether you'd sell @{h} as part of a deal.
+34117	At a family reunion, a distant cousin's friend kept asking {rel} {name} about @{h}.
+34118	{Rel} {name} says someone raised their offer for @{h} again. They really want it.
+34119	A very polite person wrote to {rel} {name}: they'd love to buy @{h} if you ever want to sell.
+34120	Someone from a sports team asked {rel} {name} if the {n} name @{h} was available.
+34121	A band manager wants @{h} for a new group and asked {rel} {name} to pass on an offer.
+34122	A game studio emailed {rel} {name} asking about the {n} name @{h}.
+34123	A restaurant owner wants @{h} for their new place and asked {rel} {name} about it.
+34124	A podcast host asked {rel} {name} if they could buy @{h} for their show.
+34125	A teenager who collects rare usernames messaged {rel} {name} about @{h}.
+34126	An old classmate of yours asked {rel} {name} if you'd sell @{h} "for old times' sake."
+34127	A real estate agent asked {rel} {name} about @{h} while showing them a house.
+34128	pest
+34129	{Rel} {name} keeps getting calls from unknown numbers asking about @{h}. It's getting annoying.
+34130	Someone made a fake account pretending to be {rel} {name} to ask about @{h}.
+34131	{Rel} {name}'s posts are full of comments asking you to sell @{h}.
+34132	A pushy stranger won't stop messaging {rel} {name} about your {n} name.
+34133	{Rel} {name} got added to a random group chat about buying @{h}.
+34134	Someone rang {rel} {name}'s doorbell asking if "the @{h} person" lives there.
+34135	{Rel} {name} keeps getting rude emails because you won't sell @{h}.
+34136	{Rel} {name} is getting flooded with lowball offers for @{h}.
+34137	{Rel} {name} got a bunch of weird DMs from people who want @{h}.
+34138	People keep calling {rel} {name} at work about your {n} account.
+34139	Someone claiming to be a lawyer told {rel} {name} you "have to" hand over @{h}. It sounds fake.
+34140	{Rel} {name} got a message saying @{h} "won a contest" and to send the login. It's a scam.
+34141	{Rel} {name} got an email pretending to be {n} support asking about your account. It's fake.
+34142	A stranger messaged {rel} {name} a long sob story about why they deserve @{h}.
+34143	Someone who lost a bidding war for @{h} is leaving angry comments on {rel} {name}'s profile.
+34144	{Rel} {name} got texts at 3 a.m. asking about @{h}.
+34145	A rumor online says you're selling @{h}, and people are messaging {rel} {name} about it.
+34146	Someone online is pretending to be you and told {rel} {name} they'd sell @{h}.
+34147	Too Many Requests
+34148	{Rel} {name} got so many friend requests from strangers that they had to go private.
+34149	Your cousin told {rel} {name} that strangers are messaging them about @{h} too.
+34150	proud
+34151	{Rel} {name} has been bragging to everyone that you own @{h} on {n}.
+34152	{Rel} {name} calls you "the famous one" because of @{h}.
+34153	Showed the Neighbors
+34154	{Rel} {name} showed the neighbors your @{h} profile.
+34155	Proud Parent Moment
+34156	{Rel} {name} told you they're proud you grabbed @{h} before anyone else.
+34157	{Rel} {name} made a toast at the holiday dinner about your @{h} account.
+34158	{Rel} {name} saved a news article that mentioned @{h}.
+34159	{Rel} {name} finally made a {n} account just to follow @{h}.
+34160	{Rel} {name} made your @{h} post their profile picture.
+34161	Your little cousin told the whole class about your @{h} account.
+34162	Family Group Chat
+34163	The family group chat is talking about how much @{h} might be worth.
+34164	{Rel} {name} printed a T-shirt that says "@{h}".
+34165	{Rel} {name} brags about @{h} to their friends every week.
+34166	{Rel} {name} told the whole office about your rare {n} name.
+34167	{Rel} {name} screenshotted a buyer's offer for @{h} and sent it to the family.
+34168	{Rel} {name} says @{h} is the family's lucky charm.
+34169	worry
+34170	{Rel} {name} is worried people might try to break into your @{h} account.
+34171	{Rel} {name} wants to make sure your {n} password is strong.
+34172	{Rel} {name} saw a news story about people losing rare usernames and got worried.
+34173	Too Much Attention
+34174	{Rel} {name} thinks @{h} is getting you too much attention.
+34175	{Rel} {name} warned you about scammers going after people with rare names.
+34176	{Rel} {name} called just to check that you still have @{h}.
+34177	{Rel} {name} asked you to keep the family out of your @{h} posts for privacy.
+34178	{Rel} {name} couldn't sleep worrying about strangers messaging about @{h}.
+34179	Lock It Down
+34180	{Rel} {name} read an article on account security and sent it to you.
+34181	Fake Login Email
+34182	{Rel} {name} almost clicked a fake "{n} login" email meant for you.
+34183	A stranger asked {rel} {name} odd questions about you. {name} didn't answer.
+34184	{Rel} {name} asked you to stop posting where you live on @{h}.
+34185	{Rel} {name} made a family rule: nobody gives out info about @{h}.
+34186	{Rel} {name} keeps asking if anyone has been bothering you about @{h}.
+34187	{Rel} {name} got a strange package addressed to "@{h}." It was just stickers.
+34188	Pay Off the House
+34189	{Rel} {name} thinks you should sell @{h} and pay off some bills.
+34190	{Rel} {name} says selling @{h} could pay for college.
+34191	Just Sell It
+34192	{Rel} {name} keeps saying, "Just sell the name already!"
+34193	{Rel} {name} says if you sold @{h}, the family could finally take a big trip.
+34194	{Rel} {name} read that rare usernames are a bubble and thinks you should sell @{h} now.
+34195	{Rel} {name} says selling @{h} could pay for a wedding someday.
+34196	{Rel} {name} says @{h} could buy you a really nice car.
+34197	Before It Drops
+34198	{Rel} {name} is afraid @{h} will lose value and wants you to sell.
+34199	Help the Family
+34200	{Rel} {name} is short on money and hinted that you could sell @{h}.
+34201	{Rel} {name} wants you to sell @{h} and invest in their business idea.
+34202	Name for Me?
+34203	{Rel} {name} wants your help getting a cool username like @{h}.
+34204	Borrow the Account
+34205	{Rel} {name} asked if they could post something on @{h}.
+34206	{Rel} {name} wants a shoutout from @{h} for their small business.
+34207	{Rel} {name} wants you to teach them how to grow a {n} account.
+34208	{Rel} {name} wants a matching username for the family.
+34209	Promote My Bake Sale
+34210	{Rel} {name} asked you to promote their bake sale on @{h}.
+34211	{Rel} {name} wants to be in a post on @{h}.
+34212	{Rel} {name} wants you to introduce them to your followers.
+34213	{Rel} {name} jokingly asked to inherit @{h} someday.
+34214	Name the Pet
+34215	{Rel} {name} named the family pet after @{h}.
+34216	A reporter called {rel} {name} asking for a story about the person behind @{h}.
+34217	The local news wants to interview you about owning @{h}. They asked {rel} {name} first.
+34218	A podcast wants you on to talk about @{h}. They reached out through {rel} {name}.
+34219	A tech magazine asked {rel} {name} if you'd do a feature about rare usernames.
+34220	A documentary crew making a film about usernames asked {rel} {name} about you.
+34221	Your {mom} offers to read you a bedtime story.
+34222	My {mom} read me a bedtime story.
+34223	Ask for a scary one
+34224	My {mom} told me a spooky bedtime story.
+34225	Pretend to be asleep
+34226	I pretended to be asleep so I wouldn't have to listen.
+34227	Trip to the Park
+34228	Your {mom} wants to take you to the park.
+34229	Go to the park
+34230	I went to the park with my {mom}.
+34231	Stay home and watch TV
+34232	I stayed home instead of going to the park with my {mom}.
+34233	Your {mom} wants to bake cookies with you.
+34234	Help bake
+34235	I baked cookies with my {mom}.
+34236	Eat all the dough
+34237	I ate the cookie dough before my {mom} could bake it.
+34238	Your {mom} offers to help you with your homework.
+34239	Accept the help
+34240	My {mom} helped me with my homework.
+34241	I did my homework on my own.
+34242	Lie that I have none
+34243	I lied about having no homework.
+34244	My {mom} found out I lied about my homework.
+34245	Your {mom} wants to take you fishing at the lake.
+34246	I went fishing with my {mom}. We caught a big one!
+34247	Complain that it's boring
+34248	I whined the whole fishing trip.
+34249	Your {mom} wants to teach you to ride a bike.
+34250	My {mom} taught me to ride a bike!
+34251	I crashed my bike while my {mom} was teaching me.
+34252	I refused to learn to ride a bike.
+34253	Board Game Night
+34254	Your {mom} sets up a board game for family night.
+34255	I played board games with my {mom}.
+34256	I flipped the board when I started losing to my {mom}.
+34257	How Was School?
+34258	Your {mom} asks how your day at school was.
+34259	I told my {mom} all about my day.
+34260	Say "fine"
+34261	I told my {mom} my day was "fine".
+34262	Your {mom} surprises you with a trip to the zoo.
+34263	I went to the zoo with my {mom}.
+34264	I didn't want to go to the zoo with my {mom}.
+34265	Your {mom} asks you to clean your room.
+34266	I cleaned my room. My {mom} gave me $5.
+34267	Shove it all in the closet
+34268	I hid my mess in the closet.
+34269	My {mom} opened the closet and everything fell out.
+34270	Your {mom} wants to give you a haircut at home.
+34271	Let {him} do it
+34272	My {mom} gave me a nice haircut.
+34273	My {mom} gave me a terrible haircut.
+34274	I ran away from my {mom}'s scissors.
+34275	Your {mom} wants to play catch in the backyard.
+34276	Play catch
+34277	I played catch with my {mom}.
+34278	I didn't want to play catch with my {mom}.
+34279	Your {mom} makes popcorn for a family movie night.
+34280	Snuggle up and watch
+34281	I had a movie night with my {mom}.
+34282	Fight over the movie
+34283	I argued with my {mom} about which movie to watch.
+34284	Eat Your Vegetables
+34285	Your {mom} insists you eat your vegetables.
+34286	I ate my vegetables.
+34287	I threw a tantrum over vegetables.
+34288	Your {mom} wants to take you to the library.
+34289	Go and pick books
+34290	I went to the library with my {mom}.
+34291	I didn't want to go to the library.
+34292	Your {mom} wants to teach you to swim.
+34293	My {mom} taught me how to swim.
+34294	I swallowed a lot of pool water during my swim lesson.
+34295	Cry at the pool edge
+34296	I cried instead of swimming.
+34297	Your {mom} wants to build a birdhouse with you.
+34298	I built a birdhouse with my {mom}.
+34299	Swing the hammer wildly
+34300	I swung the hammer around.
+34301	I smashed my thumb with a hammer.
+34302	Your {mom} wants to sing you a lullaby.
+34303	Listen and fall asleep
+34304	My {mom} sang me to sleep.
+34305	I covered my ears when my {mom} sang.
+34306	You're at the grocery store with your {mom} and you want candy.
+34307	My {mom} bought me candy because I asked nicely.
+34308	I threw a tantrum in the grocery store.
+34309	Your {mom} wants help planting the garden.
+34310	I planted flowers with my {mom}.
+34311	Dig for worms instead
+34312	I dug for worms while my {mom} gardened.
+34313	Your {mom} offers to help with your science fair project.
+34314	Work on it together
+34315	My {mom} and I built a great science project.
+34316	Let {him} do all of it
+34317	My {mom} did my science project for me.
+34318	Your {mom} takes you to the beach.
+34319	Build sandcastles
+34320	I built sandcastles with my {mom}.
+34321	Sulk under the umbrella
+34322	I sulked at the beach.
+34323	Your {mom} sets up a tent in the backyard for a campout.
+34324	Camp out
+34325	I camped in the backyard with my {mom}.
+34326	Get scared and go inside
+34327	I got scared and went inside.
+34328	Your {mom} wants to teach you how to tie your shoes.
+34329	I learned to tie my shoes.
+34330	Stick with velcro
+34331	I refused to learn to tie my shoes.
+34332	Your {mom} is making pancakes for breakfast.
+34333	Help flip them
+34334	I helped my {mom} make pancakes.
+34335	I ate a mountain of pancakes.
+34336	Your {mom} wants to visit your grandparents this weekend.
+34337	Go happily
+34338	I visited my grandparents with my {mom}.
+34339	Complain the whole way
+34340	I complained about visiting my grandparents.
+34341	Paint the Room
+34342	Your {mom} lets you choose a new color for your bedroom.
+34343	My {mom} painted my room bright green.
+34344	My {mom} chose my new room color.
+34345	Your {mom} puts on a sock puppet show for you.
+34346	My {mom} put on a funny puppet show.
+34347	Say it's for babies
+34348	I told my {mom} puppet shows are for babies.
+34349	It snowed! Your {mom} wants to build a snowman with you.
+34350	I built a snowman with my {mom}.
+34351	Snowball to the face
+34352	I hit my {mom} in the face with a snowball.
+34353	Your {mom} asks you to help wash the car.
+34354	Help out
+34355	I helped wash the car and earned $5.
+34356	Spray {him} with the hose
+34357	I sprayed my {mom} with the hose.
+34358	Report Card Talk
+34359	Your {mom} wants to talk about your grades.
+34360	Listen and promise to improve
+34361	I promised my {mom} I'd work harder in school.
+34362	I rolled my eyes at my {mom}'s lecture about grades.
+34363	Your {mom} offers to teach you how to drive.
+34364	Take the wheel
+34365	My {mom} taught me how to drive.
+34366	I scraped the car during a driving lesson.
+34367	I passed on driving lessons with my {mom}.
+34368	Meet Your Friends
+34369	Your {mom} wants to meet your friends.
+34370	Invite them over
+34371	My {mom} met my friends.
+34372	I made excuses so my {mom} wouldn't meet my friends.
+34373	Caught Sneaking Out
+34374	Your {mom} caught you climbing out of your window at midnight.
+34375	I apologized for sneaking out.
+34376	I argued with my {mom} after getting caught sneaking out.
+34377	Climb out anyway
+34378	I snuck out anyway.
+34379	Your {mom} bought two tickets to see a band you like.
+34380	I went to a concert with my {mom}.
+34381	Say it would be embarrassing
+34382	I told my {mom} it would be embarrassing to go with {him}.
+34383	Your {mom} wants a family dinner with no phones.
+34384	Put the phone away
+34385	I put my phone away for family dinner.
+34386	Text under the table
+34387	I texted under the table.
+34388	My {mom} caught me texting at dinner and took my phone.
+34389	Your {mom} sits you down for "the talk".
+34390	Listen awkwardly
+34391	My {mom} gave me "the talk". It was so awkward.
+34392	Run out of the room
+34393	I ran away when my {mom} tried to give me "the talk".
+34394	Your {mom} offers to help with your college applications.
+34395	Work on them together
+34396	My {mom} helped me with college applications.
+34397	Tell {him} to back off
+34398	I told my {mom} to stay out of my college applications.
+34399	Your {mom} thinks you should get a summer job.
+34400	Get a job

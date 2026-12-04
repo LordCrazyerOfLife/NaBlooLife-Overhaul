@@ -1,0 +1,20 @@
+$ opencode run -m opencode/iceman-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_004.tsv: 66 in, 66 out
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/INSTRUCTIONS_ID.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_004.tsv 
+> build · iceman-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ru_004.out.tsv
+Created file successfully: ../id/batches/ru_004.out.tsv
+> build · iceman-free
+[0m$ [0mpython -c "inp=open(r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_004.tsv','r',encoding='utf-8').readlines(); out=open(r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ru_004.out.tsv','r',encoding='utf-8').readlines(); print(len(inp), len(out)); print(all(i.split('\t')[0]==o.split('\t')[0] for i,o in zip(inp,out))); print(all(len(o.rstrip('\n\r').split('\t'))==2 for o in out))"
+66 66
+True
+True
+> build · iceman-free
+

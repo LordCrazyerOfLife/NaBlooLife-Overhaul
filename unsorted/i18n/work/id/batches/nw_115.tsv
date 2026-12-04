@@ -1,0 +1,250 @@
+1	pop star
+2	Famous Listing
+3	Listing Fame
+4	Your Fame
+5	Rent Out
+6	Five Guys
+7	Chick-fil-A
+8	Panda Express
+9	Sonic Drive-In
+10	Dairy Queen
+11	In-N-Out Burger
+12	Shake Shack
+13	Culver's
+14	Hardee's
+15	White Castle
+16	Del Taco
+17	Firehouse Subs
+18	Panera Bread
+19	Portillo's
+20	Mission BBQ
+21	Pollo Tropical
+22	Golden Chick
+23	Charleys Cheesesteaks
+24	Smoothie King
+25	Tim Hortons
+26	Caribou Coffee
+27	Krispy Kreme
+28	Baskin-Robbins
+29	Insomnia Cookies
+30	Crumbl Cookies
+31	Little Caesars
+32	Blaze Pizza
+33	MOD Pizza
+34	Cicis Pizza
+35	Applebee's
+36	Olive Garden
+37	Red Lobster
+38	Outback Steakhouse
+39	Texas Roadhouse
+40	LongHorn Steakhouse
+41	TGI Fridays
+42	Ruby Tuesday
+43	Red Robin
+44	P.F. Chang's
+45	Golden Corral
+46	Cracker Barrel
+47	Waffle House
+48	Bob Evans
+49	First Watch
+50	Bonefish Grill
+51	Yard House
+52	Twin Peaks
+53	Rainforest Cafe
+54	Huddle House
+55	Fight {him}
+56	Lunch Money
+57	Punch {him} first
+58	Mean Post
+59	Locker Trap
+60	Stolen Snack
+61	Spread a worse rumor about {him}
+62	I shoved {full} back.
+63	Throw your lunch at {him}
+64	Locker Room
+65	Smash {his} phone
+66	Fart Noise
+67	Blame {him} back
+68	Cheat Sheet
+69	Turn {him} in
+70	Class Pet
+71	Tell on {name}
+72	Bathroom Vape
+73	Glue Prank
+74	Fire Alarm
+75	Candy Sale
+76	Hacked Grades
+77	Pay {him}
+78	Desk Art
+79	Stink Bomb
+80	Skip with {him}
+81	Water Fountain
+82	Spray {him} back
+83	Prank Idea
+84	Fake Mouse
+85	TP Prank
+86	Salt Swap
+87	Senior Prank
+88	Whoopee Cushion
+89	Use it on {name}
+90	Locker Glitter
+91	Lunch Tray
+92	Tip it on {name}
+93	New Classmate
+94	Study with {him}
+95	Copy {his} notes
+96	I copied {full}'s notes.
+97	Birthday Invite
+98	Pass {him} a note
+99	Trip {him}
+100	Copying Homework
+101	Charge {him} $5
+102	Art Class
+103	Paint {his} shirt
+104	I painted {full}'s shirt.
+105	Distract {him}
+106	Teacher Trouble
+107	Unfair Grade
+108	Argue with {him}
+109	Inappropriate Teacher
+110	Attack {him}
+111	Fell Asleep
+112	Read Aloud
+113	Cuss {him} out
+114	Extra Credit
+115	Homework Excuse
+116	Wrong Answer
+117	Teacher Compliment
+118	Seat Change
+119	Perfect Score
+120	Thank {name}
+121	Aim for the {role}
+122	Running Laps
+123	Dress Code
+124	Locker Search
+125	Pour water on {him}
+126	Ripped Homework
+127	Hat Stolen
+128	Tackle {him}
+129	Call {his} bluff
+130	Threaten {him} back
+131	I threatened {full} back.
+132	Hit {him}
+133	Paper Airplane
+134	Bathroom Graffiti
+135	Write {name}'s name
+136	Too Cool
+137	Flip {his} tray
+138	I skipped {full}'s party.
+139	Tell {his} parents
+140	Egg Drop
+141	Drop it on {name}
+142	Strange Rumor
+143	Fish Tank
+144	Ditch Day
+145	Send it to {him}
+146	Tickle Fight
+147	Glue Eating
+148	Make Out
+149	Ask to train with {him}
+150	Tell {him} you're proud of {him}
+151	Offer {him} rides
+152	Talk about sleep with {him}
+153	Offer to take the dance class with {him}
+154	Take the long way home with {him}
+155	Parks at a remote trailhead
+156	Hurt {his} back
+157	Offer to move heavy stuff for {him}
+158	Go out partying with {him}
+159	Take {his} nightly walk with {him}
+160	Offer to hike slow with {him}
+161	Hates {his} job
+162	On a remote hiking trail
+163	After {his} party
+164	Serial Killer
+165	serial/sounds/{1}.{2}
+166	Grim Reaper
+167	The Shadow
+168	The Phantom
+169	The Collector
+170	The Hunter
+171	The Watcher
+172	The Puppeteer
+173	The Undertaker
+174	The Raven
+175	The Surgeon
+176	The Tailor
+177	The Gentleman
+178	The Wolf
+179	The Lullaby
+180	The Bogeyman
+181	The Taxidermist
+182	The Chameleon
+183	Bay Harbor
+184	Golden State
+185	Green River
+186	Harbor Hill
+187	Twin Oaks
+188	The Strangler
+189	The Blade
+190	The Poisoner
+191	The Bludgeoner
+192	The Drowner
+193	The Torch
+194	Burn Them
+195	The Driver
+196	The Trapper
+197	Bear Trap
+198	The Electrician
+199	Electrocute Them
+200	electrocuted {v}
+201	The Pusher
+202	Special Agent
+203	Unsolved Tonight
+204	SpareParts4U
+205	Delivery Driver
+206	Desk Sergeant
+207	Police Dispatcher
+208	Saloon Girl
+209	Card Sharp
+210	Railroad Man
+211	Farm Hand
+212	Dock Worker
+213	Night Watchman
+214	Abandoned House
+215	Trash Disposal
+216	Cover Tracks
+217	Break In
+218	Plant Evidence
+219	Dark Thoughts
+220	Hidden Bodies
+221	canvas.face
+222	Media Name
+223	Unsolved Murders
+224	Bodies Found
+225	Organs Sold
+226	Organs Eaten
+227	Times Arrested
+228	Police Sketch
+229	Killer Since
+230	Hunting Time
+231	Potential Victim
+232	New Victim
+233	Patrol Car
+234	HR complaint
+235	Routine Learned
+236	Evidence Left
+237	{1}'s home
+238	Caught Inside
+239	Restraining Order
+240	Pill Bottle
+241	Caught Stalking
+242	First Blood
+243	Body Count
+244	The Body
+245	{n} got {his} revenge.
+246	DUMP BODIES
+247	Harvest Organs
+248	Body Found
+249	a tapeworm
+250	Hepatitis B

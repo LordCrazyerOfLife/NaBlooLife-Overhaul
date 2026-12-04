@@ -1,0 +1,105 @@
+361	Negosiasi uang tunai ($1)
+362	Minta kendaraan ($1)
+363	Jarah bank ($1)
+364	Bagi hasil jarahan ($1)
+365	Hari $1 — Pertahankan bank
+366	Hari $1 — Pengepungan di $2
+367	Kamu lagi bawa <b>$1</b> dan $2 polisi mendekatimu.
+368	Kamu itu <b>$1</b>. Mereka tahu persis siapa kamu.
+369	Kamu bikin $1 polisi kewalahan dan kabur sebelum bala bantuan datang.
+370	Kamu kena tembak dan dilucuti. Polisi menyeretmu ke mobil.
+371	Mobil patroli melambat di sampingmu. Polisi itu lihat wajahmu, lalu lihat layar di dasbor. Dia tahu siapa kamu.
+372	Kamu jaga suaramu tetap datar dan tanganmu terlihat. Polisi itu membiarkanmu pergi.
+373	Kamu potong lewat parkiran dan berhasil lolos dari mobil itu.
+374	Aku menembak jalan keluar dari $1 polisi. $2
+375	Aku coba menembak jalan keluar dari $1 polisi tapi malah kena tembak.
+376	Aku taruh senjatanya dan membiarkan mereka menangkapku.
+377	Aku lolos dari pemeriksaan polisi dengan ngomong.
+378	Aku kabur dari pemeriksaan polisi dan berhasil lolos.
+379	Aku kabur dari pemeriksaan polisi dan mereka menangkapku.
+380	Aku ganti identitas dan polisi kehilangan jejakku untuk sekarang.
+381	Aku ganti penampilan dan polisi berhenti mengenaliku.
+382	Tekanan di sekitarku agak mereda.
+383	Aku jadi kapten $1. Manajer memberiku ban kapten.
+384	Aku jadi kapten $1. Skuad memilihku.
+385	Voting skuad nggak berpihak padaku. Aku bakal rebut ban kapten di lapangan.
+386	Aku bilang ke manajer kalau aku belum siap jadi kapten.
+387	Tempat lahir: $1
+388	Pilih tempat lahirmu di $1!
+389	$1 · $2
+390	Power $1
+391	$1: $2 · Power $3
+392	Power $1%
+393	Ki $1
+394	$1 (aktif)
+395	$1 ($2/$3)
+396	$1 · $2
+397	$1 ($2 kekuatan)
+398	berhasil membangkitkan $1!
+399	merasakan $1, tapi kamu butuh lebih banyak kekuatan
+400	sesi gratis dengan $1
+401	+$1 kekuatan
+402	-$1 kekuatan
+403	+$1 ki maks
+404	+$1 ki
+405	-$1 ki
+406	+$1% darah
+407	-$1% darah
+408	Ki diisi (+$1).
+409	Tembakan ki: $1% damage.
+410	Pukulan: $1% damage.
+411	$1 balas menyerang: $2% damage.
+412	$1! Kekuatan ×$2.
+413	Aku nggak bisa aktifkan $1: aku butuh $2 kekuatan dan ki penuh ($3).
+414	Aku nggak bisa pakai $1: kekuatan kurang atau ki belum penuh.
+415	Aku selesai latihan dengan $1. Aku belajar $2 dan kekuatanku mencapai $3.
+416	Aku latihan dengan $1 ($2/$3). Kekuatan: $4.
+417	Aku latihan sendiri sampai kehabisan napas. +$1 kekuatan.
+418	Aku mengalahkan $1. Kekuatanku naik ke $2. Dia menjatuhkan Dragon Ball.
+419	Aku mengalahkan $1. Kekuatanku naik ke $2.
+420	Aku kalah dari $1 dan bangun di ruang kesehatan. Zenkai meningkatkanku ke $2.
+421	Aku kalah dari $1 dan bangun di ruang kesehatan. Aku belajar dari kekalahan dan jadi lebih kuat ke $2.
+422	Kamu mengalahkan $1
+423	$1 mengalahkanmu
+424	Shenron belum bisa kasih aku $1: kekuatan belum cukup ($2).
+425	Shenron nggak bisa kasih aku $1: butuh ki penuh ($2).
+426	Shenron! Aku ingin kekuatan $1.387	^Tempat Lahir: (.+)$
+388	^Pilih tempat lahir (.+)!$
+389	^(.+) · ([d.,]+[kMBM]*)$
+390	^Kekuatan ([\d.,]+[kMBM]*)$
+391	^([^:]+): (.+) · Kekuatan (.+)$
+392	^Kekuatan (\d+)%$
+393	^Ki (\d+)$
+394	^([^\n]+) \(aktif\)$
+395	^(.+) $(\d+)/(\d+)$
+396	^(.+) · ([\d.,]+[kMBM]*)$
+397	^(.+) \(([\d.,]+[kMBM]*) kekuatan$
+398	^terbangun (.+)!$
+399	^Merasa (.+), tapi kamu butuh daya lebih banyak$
+400	^gratis sesi dengan (.+)$
+401	^+([\d.,]+[kMBM]*) kekuatan$
+402	^-([\d.,]+[kMBM]*) kekuatan$
+403	^+(\d) maksimal ki$
+404	^+(\d) ki$
+405	^-(\d) ki$
+406	^+(\d)% kesesuan$
+407	^-(\d)% kesesuan$
+408	^termodalkan ki \(\+(\d+)\)\.$
+409	^Ki ledakan: (\d+)% kerusakan\.$
+410	^Pukulan: (\d+)% kerusakan\.$
+411	^(.+) balas: (\d+)% kerusakan\.$
+412	^(.+)! Kekuatan ×(\d+)\.$
+413	^Gak bisa mengaktifkan (.+): Aku butuh (.+) kekoatan dan Ki penuh \((.+)\)\.$
+414	^Gak bisa pakai (.+): kekurangan kekoatan atau Ki penuh\.$
+415	^Aku selesai melatih dengan (.+). Aku dapat (.+) dan kekuatan aku mencapai (.+)\.$
+416	^Aku sudah latih dengan (.+) (\d+)/(\d+)\. Kekuatan: (.+)\.$
+417	^Aku latih sendirian hingga napas habis \+(.+) kekoatan\.$
+418	^Aku kalahkan (.+)\. Kekuatan aku naik ke (.+)\. Keluar bola naga\.$
+419	^Aku kalahkan (.+)\. Kekuatan aku naik ke (.+)\.$
+420	^Kalah melawan (.+) dan terbangun di rumah sakit\. Zenkai naik ke (.+)\.$
+421	^Kalah melawan (.+) dan terbangun di rumah sakit\. Aku belajar dari kekalahan dan naik ke (.+)\.$
+422	^Kamu kalahkan (.+)$
+423	^(.+) kalahkan kamu$
+424	^Shenron gak bisa memberiku (.+) belum: kekurangan kekoatan \((.+)\)\.$
+425	^Shenron gak bisa memberiku (.+): butuh ki penuh \((.+)\)\.$
+426	^Shenron! Aku menginginkan kekoatan dari (.+)\.$

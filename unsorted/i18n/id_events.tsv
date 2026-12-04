@@ -1,0 +1,2 @@
+# Bulk event/log text. Columns: english<TAB>Bahasa Indonesia.
+# Templates use {1} {2} {n}... tokens; rebuild the .js files with: python build_i18n.py

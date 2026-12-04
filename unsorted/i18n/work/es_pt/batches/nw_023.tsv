@@ -1,0 +1,250 @@
+1	Under watch
+2	You already have enough leads right now. Pushing further could expose you.
+3	New Suspect
+4	Gather clues and evidence. Raises exposure slightly.
+5	Confirm Guilt
+6	Only act when you are sure. A mistake breaks the Code.
+7	Capture / Kill
+8	Satisfy your urge. Requires preparation and carries risk.
+9	Drop Lead
+10	Stop watching this person.
+11	Lead Dropped
+12	You stopped watching {1}.
+13	You investigated carefully before acting.
+14	Not Enough Evidence
+15	You do not have enough evidence to confirm anything. Investigate more.
+16	You confirmed the target was guilty before acting.
+17	Guilt Confirmed
+18	You confirmed that {1} fits the Code: a killer.
+19	You convinced yourself an innocent person was guilty. That breaks the Code.
+20	Wrong Conclusion
+21	Your evidence was misleading. {1} was not a proven killer. You broke the Code.
+22	Still Unclear
+23	The signs are there, but the proof is not solid enough yet.
+24	You acted without confirming guilt.
+25	You targeted an innocent person. That is a grave violation of the Code.
+26	The Code Broken
+27	You went after {1} without proof. They were innocent. The consequences are severe.
+28	You harmed an innocent person. The Code is shattered.
+29	Innocent Target
+30	{1} was innocent. You broke the Code in the worst way.
+31	The hunt went wrong and left exposure behind.
+32	Hunt Failed
+33	The confrontation with {1} went wrong and police attention followed.
+34	You satisfied the urge by targeting a confirmed killer.
+35	You controlled the scene and got away clean.
+36	I dealt with {1}. They fit the Code.
+37	Target Removed
+38	A sympathetic officer looked the other way.
+39	You kept your composure in court.
+40	I was found not guilty.
+41	My boat fell apart and had to be scrapped.
+42	Your kill room was discovered.
+43	Someone discovered my kill room.
+44	Kill Room Discovered
+45	Your hidden kill room was discovered during an unexpected incident. This is a serious problem.
+46	No cover job
+47	No kill room
+48	Rules, discipline, and your inner control.
+49	Hunt Serial Killers
+50	Investigate, confirm, and hunt other killers.
+51	Military Coup
+52	You are a fictional officer in a restless army. The government is weak, the barracks are divided, and history is watching.
+53	The Barracks
+54	As a junior officer, you learn which commanders complain in private and which ones still believe in the chain of command.
+55	Listen quietly and map loyalties
+56	I kept my mouth shut and learned who could be trusted.
+57	You build a quiet picture of the officer corps.
+58	Speak openly against corruption
+59	I said what others only whispered.
+60	A few soldiers respect you, but your name reaches the wrong desk.
+61	I chose caution over ambition.
+62	You remain safe, but the moment passes you by.
+63	A Trusted Circle
+64	You begin gathering a small circle of officers who believe the country needs order, whatever the cost.
+65	Recruit only proven veterans
+66	I chose men who had already seen blood and duty.
+67	The circle is small, but disciplined.
+68	Bring in younger officers too
+69	I wanted energy as much as experience.
+70	The group grows, though not everyone is tested.
+71	Test loyalties with a risky rumor
+72	arrested during a loyalty probe
+73	You learn who talks, but the probe leaves traces.
+74	Supplies and Favors
+75	No move is possible without fuel, vehicles, and quiet favors from the quartermaster.
+76	Divert supplies through loyal channels
+77	I moved what we needed before anyone counted it twice.
+78	Diverted military supplies to prepare the coup.
+79	The stockpiles grow, and so does the paper trail.
+80	Court a wealthy patron
+81	I accepted money with strings attached.
+82	Funding arrives, but the patron will expect repayment.
+83	Work with what you have
+84	I refused to owe anyone before the first step.
+85	Your preparations are slower but cleaner.
+86	The General's Ear
+87	A senior general is tired of the civilian government. He may back you, or he may use you.
+88	Promise him a place in the new order
+89	I offered him power to buy his support.
+90	The general nods. You are no longer alone.
+91	Keep him at arm's length
+92	I did not trust a man who changed loyalties so easily.
+93	You keep your independence, but lose a powerful shield.
+94	Gather evidence against him as insurance
+95	I kept a file on everyone, including allies.
+96	arrested after being denounced by a rival officer
+97	Kept blackmail files on fellow officers.
+98	The file may protect you, or destroy you.
+99	A Crisis in the Streets
+100	Protests and shortages shake the capital. The government hesitates. Your fellow officers ask whether this is the moment.
+101	Use the crisis as cover to move units
+102	I gave orders while the city was distracted.
+103	killed during a failed troop movement
+104	Used civil unrest as cover for military maneuvers.
+105	Units move into place under the noise of the crisis.
+106	Wait for the government to weaken further
+107	I waited while others demanded action.
+108	The crisis passes, but the government looks weaker.
+109	Publicly call for calm
+110	I spoke for order, not for a coup.
+111	The public notices you, but conspirators doubt you.
+112	The Radio Station
+113	Control of the message matters as much as control of the barracks. The state radio station is lightly guarded tonight.
+114	Seize the station at dawn
+115	I wanted the country to hear our voice first.
+116	arrested during the raid on the radio station
+117	Ordered the seizure of a civilian radio station.
+118	The transmitter is yours, at least for the night.
+119	Plant a sympathetic officer inside
+120	I preferred a door left open to a door kicked in.
+121	When the time comes, someone inside will hesitate to resist.
+122	Ignore the media and focus on troops
+123	I believed soldiers mattered more than speeches.
+124	Your military plan is stronger, your public story weaker.
+125	The Night Before
+126	The plan is set. Some officers want to strike tonight. Others warn that one loyal unit could ruin everything.
+127	Give the order to move tonight
+128	I decided the waiting had become more dangerous than action.
+129	killed when loyalist units resisted the coup
+130	Launched a coup that plunged the capital into violence.
+131	Engines start in the dark. There is no turning back.
+132	Delay 48 hours to confirm loyalties
+133	I risked losing momentum to avoid losing everything.
+134	arrested after the coup plot was exposed
+135	The delay buys certainty, but rumors spread.
+136	Narrow the plan to key targets only
+137	I cut the plan down to what we could actually hold.
+138	arrested after a key target held out
+139	The plan is leaner and harder to detect.
+140	Seizing the Capital
+141	At dawn, armored vehicles move toward government buildings. Some soldiers freeze. Some follow. The city wakes to uncertainty.
+142	Take ministries quickly and avoid bloodshed
+143	I ordered speed and restraint, hoping both were possible.
+144	killed during the seizure of the capital
+145	Key buildings fall with limited resistance.
+146	Crack down hard on any resistance
+147	I chose force because I feared hesitation.
+148	killed in fighting during the crackdown
+149	Ordered a violent crackdown during the takeover.
+150	Resistance collapses, and the streets remember.
+151	Negotiate the president's surrender
+152	I offered an exit to avoid a battle I could not control.
+153	arrested when negotiations collapsed
+154	The surrender is quiet, but not everyone accepts it.
+155	The Last Loyalists
+156	A pocket of loyalist officers holds a command post outside the capital. If they rally, the coup becomes a civil war.
+157	Offer amnesty in exchange for surrender
+158	I chose a deal over a second battle.
+159	Most loyalists stand down. A few never forgive you.
+160	Surround and force their surrender
+161	I tightened the ring until they had no choice.
+162	killed by loyalist holdouts
+163	Besieged loyalist officers to secure power.
+164	The holdout ends, but the cost is visible.
+165	Attack before they organize
+166	I struck first because I feared what they could become.
+167	killed in the assault on loyalist holdouts
+168	Ordered an assault on loyalist holdouts.
+169	The command post falls. The survivors call it a massacre.
+170	The Proclamation
+171	The old government is gone. The cameras, the officers, and the frightened public wait to hear what kind of ruler you intend to be.
+172	I promised restraint, knowing power rarely gives it back.
+173	The country exhales, uncertain but hopeful.
+174	Declare emergency rule and suspend institutions
+175	I said emergency rule was temporary.
+176	Suspended civilian institutions after taking power.
+177	The emergency begins. No one knows when it ends.
+178	Blame foreign enemies and demand unity
+179	I pointed outward to keep eyes off the palace.
+180	Built early rule on fear of foreign enemies.
+181	The crowd answers, and foreign capitals take note.
+182	Party / Revolution
+183	You are a fictional organizer in a political movement. You start with leaflets, meetings, and a cause that can become a machine.
+184	The Cell
+185	You join a small political cell that meets in back rooms and speaks carefully. Everyone has a reason to be angry.
+186	Listen and learn the movement's language
+187	I learned the words before I tried to lead.
+188	You become useful without becoming visible.
+189	Challenge the local leader's ideas
+190	I pushed back, even when it cost me.
+191	Some members admire you. The leader does not.
+192	Report the meeting to authorities
+193	I chose safety over belief.
+194	Betrayed a political cell to authorities.
+195	You gain protection, but the movement closes its doors to you.
+196	The Pamphlet
+197	Write about wages and daily hardship
+198	I wrote about the things people felt every day.
+199	Write a fiery call against the ruling class
+200	I chose anger because anger traveled faster.
+201	The message spreads, and so does the risk.
+202	Keep the message moderate and legal
+203	I tried to change minds without provoking a crackdown.
+204	You gain respectability, but less urgency.
+205	The Strike
+206	Workers in a key industry are ready to stop. The party can lead them, or watch from the sidelines.
+207	Lead the strike publicly
+208	I stood in front and took the risk.
+209	arrested while leading a strike
+210	The crowd knows your name now.
+211	Support from behind the scenes
+212	I helped without giving the police an easy target.
+213	The strike grows and your hands stay clean.
+214	Oppose the strike to avoid repression
+215	I told them to wait, and they heard cowardice.
+216	The party fractures over your caution.
+217	Party Discipline
+218	The movement is growing, but factions are forming. Some want elections, others want revolution.
+219	Impose strict discipline
+220	I demanded unity, even when it felt like control.
+221	Imposed harsh discipline inside the movement.
+222	The party becomes sharper and colder.
+223	Build a broad coalition
+224	I made room for people I did not fully trust.
+225	The coalition grows, but its direction blurs.
+226	Purge rival faction leaders
+227	I removed rivals before they could remove me.
+228	killed in an internal party feud
+229	Purged rivals inside the political movement.
+230	The party is quieter. Fear helped.
+231	The Election Question
+232	An election is announced. The party can contest it, boycott it, or use it as cover for something else.
+233	Run in the election
+234	I wanted legitimacy, not just slogans.
+235	The campaign gives the movement a public face.
+236	Boycott and denounce the system
+237	I called the election a mask for the same power.
+238	Supporters cheer, but you lose the ballot box.
+239	Use the campaign to build a secret network
+240	I smiled for voters while building something else.
+241	arrested for illegal political organizing
+242	Used a legal campaign as cover for clandestine organizing.
+243	The network grows under the campaign posters.
+244	The Crackdown
+245	The government raids offices and arrests organizers. The movement must decide whether to bend, hide, or fight.
+246	Go underground and keep the structure alive
+247	We disappeared to survive.
+248	arrested during a political crackdown
+249	The movement survives, smaller and harder.
+250	Call mass protests against the arrests

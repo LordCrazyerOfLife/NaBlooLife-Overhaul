@@ -1,0 +1,400 @@
+10401	I served my country by successfully completing a deployment to {1}.
+10402	Fire Team Leader
+10403	sniper
+10404	Sniper Candidate (PIG)
+10405	Sniper Team Leader
+10406	Sniper Section Leader
+10407	Sapper Team Leader
+10408	Sapper Squad Leader
+10409	Radio Operator (RTO)
+10410	Commo Team Leader
+10411	Signal Section Chief
+10412	Signal Sergeant Major
+10413	tanker
+10414	Tank Platoon Sergeant
+10415	Provost Sergeant Major
+10416	medic
+10417	Senior Line Medic
+10418	Aid Station NCOIC
+10419	Medical Platoon Sergeant
+10420	Senior Medical NCO
+10421	Intel Section NCOIC
+10422	All-Source Fusion Chief
+10423	Intelligence Sergeant Major
+10424	Cyber Operator Trainee
+10425	Mission Element Lead
+10426	Cyber Protection Team NCOIC
+10427	You can request to retrain into a new MOS.
+10428	Your current MOS is {1} ({2}).
+10429	You have an opportunity to choose your MOS!
+10430	Request retraining
+10431	Choose my MOS
+10432	Pick your career type:
+10433	You are already {1} {2}.
+10434	My request to retrain as {1} {2} was denied.
+10435	Your commanding officer denied your request to change MOS.
+10436	Washed out
+10437	You washed out of {1}. You'll keep your current job for now.
+10438	You are now {1} {2}!
+10439	Special Forces Assessment & Selection
+10440	75th Ranger Regiment
+10441	Ranger Assessment & Selection Program
+10442	Delta Assessment & Selection
+10443	Land navigation
+10444	The Long Walk
+10445	Operator Training Course
+10446	Assessment & Selection
+10447	Individual Training Course
+10448	Rank: {1} or higher
+10449	{1}+ year{2} in service
+10450	you have {1}
+10451	fitness {1}%, need {2}%
+10452	Aptitude score
+10453	Come from {1}
+10454	you're in the {1}
+10455	you're regular military
+10456	Haven't tried out this year
+10457	you already tried this year
+10458	You don't meet all the requirements yet.
+10459	About {1}% of candidates make it through.{2}
+10460	Volunteer for selection
+10461	I volunteered for {1} to try out for the {2}.
+10462	I died during {1} in {2}.
+10463	drowning during {1} training
+10464	heat stroke during {1} selection
+10465	I got injured during {1} and was medically dropped from {2}.
+10466	Medical drop
+10467	A stress fracture in your shin
+10468	A torn ligament in your knee
+10469	Severe heat exhaustion
+10470	{1} ended your selection during {2}.
+10471	It's not your fault. You can try again next year.
+10472	Still in
+10473	I made it through {1} and joined the {2}.
+10474	Welcome to the team
+10475	I washed out of {1} selection during {2}.
+10476	You were dropped from {1}. You can try again next year.
+10477	I quit {1} selection during {2}.
+10478	Three rings of the bell, and it was over.
+10479	Your selection is over.
+10480	You chose to {1} during {2}. {3}
+10481	You can try again next year.
+10482	Your unit
+10483	You are already a member of the {1}.
+10484	Try out for the {1}! Only the toughest make it through {2}.
+10485	Not eligible
+10486	You must be at least {1} {2} to try out for the {3}.
+10487	You already tried out this year.
+10488	Your body is screaming at you to stop.
+10489	Half your class has already quit.
+10490	The instructors are trying to break you.
+10491	You haven't slept in days.
+10492	I made it through {1} and joined the {2}!
+10493	You made it through {1}! You are now a member of the {2}.
+10494	You couldn't make it through {1} and were dropped from {2}.
+10495	Ring the bell
+10496	rang the bell
+10497	You {1} during {2}.
+10498	Operation Enduring Freedom
+10499	Operation Iraqi Freedom
+10500	Operation Inherent Resolve
+10501	Operation Freedom's Sentinel
+10502	Operation Desert Storm
+10503	Operation Gothic Serpent
+10504	Operation Iron Vigil
+10505	Operation Desert Lantern
+10506	Operation Pacific Trident
+10507	An enemy commander is 900 meters out and the wind is gusting.
+10508	Take the shot
+10509	Wait for the wind to die
+10510	Call it in to command
+10511	Man down!
+10512	A soldier in your squad is down in the open and bleeding badly.
+10513	Sprint to him under fire
+10514	Wait for covering fire
+10515	Call for a medevac
+10516	Your convoy has stopped. There is a suspected IED buried in the road ahead.
+10517	Disarm it yourself
+10518	Blow it in place
+10519	Find another route
+10520	Armor ambush
+10521	Enemy anti-tank teams are dug in along a ridge.
+10522	Charge the ridge
+10523	Fire from cover
+10524	Pull back and call artillery
+10525	Danger close
+10526	Your platoon is pinned down. You can call in an airstrike, but it would be very close.
+10527	Call it in, danger close
+10528	Call in artillery further out
+10529	Relay a retreat order
+10530	You are guarding a compound full of detainees when a riot breaks out.
+10531	Restore order by force
+10532	Lock it down and wait
+10533	You intercepted chatter about an ambush on a friendly patrol.
+10534	Warn the patrol
+10535	Track the source
+10536	Report it up the chain
+10537	Network attack
+10538	The enemy is jamming your unit's communications.
+10539	Hack back
+10540	Reroute the network
+10541	Shut it all down
+10542	Close air support
+10543	Troops in contact are calling for air support under heavy anti-aircraft fire.
+10544	Drop from high altitude
+10545	Your patrol walks straight into an ambush in a narrow valley.
+10546	Return fire and push forward
+10547	Take cover and hold
+10548	Fall back
+10549	Mortar rounds start landing inside the wire at 0300. The bunker is 40 meters away.
+10550	Sprint for the bunker
+10551	You dove into the bunker as a round hit where you had been standing.
+10552	You tripped over a tent stake and ate dirt while shrapnel whistled overhead.
+10553	Drag the new guy with you
+10554	You hauled the frozen private into the bunker with you. He owes you his life.
+10555	You both got caught in the open and had to crawl the last 20 meters.
+10556	Stay flat in your cot
+10557	You stayed low and the barrage walked past your tent.
+10558	A round landed close enough to shred your tent and your nerves.
+10559	Sniper in the Minaret
+10560	A sniper has your squad pinned behind a low wall. Rounds keep chipping the stone above your head.
+10561	Throw smoke and rush him
+10562	You cleared the stairwell and the shooting stopped for good.
+10563	The smoke drifted the wrong way and you had to dive back behind the wall.
+10564	Call in a gun team
+10565	The machine gun suppressed the window long enough to call it in.
+10566	The gun team got pinned down too. It took hours to get out.
+10567	Wait for dark
+10568	You slipped away after sunset. Everyone made it.
+10569	Night came slow. The sniper kept everyone pinned until dawn.
+10570	Ambush at the Bridge
+10571	Your convoy is stopped on a narrow bridge when RPG fire hits the lead truck.
+10572	Push through the kill zone
+10573	Your driver floored it and the convoy punched through.
+10574	The burning truck blocked the road and the convoy had to fight its way out.
+10575	Your squad flanked the ambush and the enemy scattered.
+10576	The enemy had the high ground. You traded fire for an hour.
+10577	Reverse off the bridge
+10578	You backed out before the second volley hit.
+10579	The rear truck stalled and you were stuck in the open.
+10580	A sandstorm rolls in during a foot patrol. Visibility drops to five feet and the radio is crackling.
+10581	Keep moving to the objective
+10582	You navigated by compass and hit the objective on time.
+10583	You got turned around and walked straight toward enemy territory.
+10584	Circle up and wait it out
+10585	The squad huddled together until it passed. Nobody got lost.
+10586	Two soldiers wandered off and the whole squad had to search for them.
+10587	Head back to the vehicles
+10588	You found the trucks by the sound of their idling engines.
+10589	The vehicles had moved. You spent the night in a ditch.
+10590	Armed men block the road into a village. They say they are local militia, not the enemy.
+10591	Talk to their leader
+10592	You shared tea and learned where the enemy was hiding.
+10593	The talks broke down and someone fired a warning shot.
+10594	Demand they disarm
+10595	They lowered their weapons and let your patrol through.
+10596	They refused, and a tense standoff lasted for hours.
+10597	Go around the village
+10598	You avoided the confrontation entirely.
+10599	The detour led you straight into a minefield marker. You backed out slowly.
+10600	A helicopter went down two kilometers away. The crew is alive and enemy fighters are closing in.
+10601	Lead the rescue team
+10602	You reached the crash site first and held it until the extraction bird landed.
+10603	Enemy fire forced your team into a building halfway there.
+10604	Set up a blocking position
+10605	Your squad held the road and stopped the enemy from reaching the crash.
+10606	The enemy found another route. The fight got close.
+10607	Guide the drone overhead
+10608	You talked the drone onto the enemy fighters before they got close.
+10609	The drone lost its link at the worst possible moment.
+10610	IED on the Main Road
+10611	Your lead vehicle spots a suspicious mound of dirt and a wire running into the brush.
+10612	Follow the wire
+10613	You found the trigger man and he surrendered without a fight.
+10614	The wire led to a booby trap. You froze just in time.
+10615	Call EOD and wait
+10616	EOD blew it in place. The road was clear by noon.
+10617	The wait took six hours in the sun and the convoy took sniper fire.
+10618	Detour through the field
+10619	The detour was clean. You reached the outpost on time.
+10620	One truck bogged down in the mud and you had to dig it out under fire.
+10621	Intel says a high-value target is sleeping in a compound tonight. Your team is stacked on the door.
+10622	Be the first through
+10623	You cleared the first room in seconds. The target was captured alive.
+10624	The door was barricaded and you lost the element of surprise.
+10625	Cover the windows
+10626	Two fighters tried to flee out the back. You stopped them.
+10627	Someone slipped out a side window you could not see.
+10628	Hold the perimeter
+10629	The perimeter stayed quiet. The raid went off cleanly.
+10630	A truck full of fighters showed up and your perimeter got lit up.
+10631	A nearby friendly unit mistakes your patrol for the enemy and opens fire.
+10632	Pop a recognition flare
+10633	The firing stopped instantly. A very embarrassed lieutenant apologized.
+10634	The flare was a dud. You had to crawl to cover.
+10635	Scream into the radio
+10636	Your call got through and the guns went quiet.
+10637	Everyone was on a different frequency. It took far too long to stop.
+10638	Run toward them waving
+10639	They recognized your uniform. You may have saved several lives.
+10640	A round snapped past your ear before they figured it out.
+10641	Dozens of fighters are breaching the walls of your remote outpost.
+10642	Man the heavy machine gun
+10643	You held the breach alone until reinforcements arrived.
+10644	The gun jammed at the worst moment and you fell back to the inner wall.
+10645	Call danger-close artillery
+10646	The rounds landed right on the wall. The attack collapsed.
+10647	The artillery took too long. The fight went hand to hand.
+10648	Fall back to the keep
+10649	You consolidated in the strongest building and held.
+10650	The fall back turned into chaos and two soldiers got separated.
+10651	Water Running Out
+10652	Resupply is three days late. Your platoon has one day of water left in 115-degree heat.
+10653	Raid the enemy well
+10654	You took the well and filled every canteen.
+10655	The well was guarded better than you thought.
+10656	Ration it hard
+10657	Everyone stayed hydrated enough until the helicopter showed up.
+10658	Two soldiers collapsed from heat stroke before resupply came.
+10659	Trade with the locals
+10660	A farmer traded you water for cigarettes and MREs.
+10661	The water was contaminated. Half the platoon got sick.
+10662	Hostages in the School
+10663	Insurgents have taken a school full of children. Command wants an assault plan within the hour.
+10664	Volunteer for the breach
+10665	You breached through the roof. Every child got out alive.
+10666	The breach went loud early. The rescue took far longer than planned.
+10667	Snipe from the water tower
+10668	You took out the guard at the door at the exact right moment.
+10669	The angle was wrong. You could not get a clean shot.
+10670	Help negotiate
+10671	The negotiator got half the kids released before the assault.
+10672	The insurgents stopped answering the phone.
+10673	The chemical alarm screams. Someone shouts GAS GAS GAS. Your mask is in your pack.
+10674	Mask up in 9 seconds
+10675	You sealed your mask in record time. It was a false alarm.
+10676	Your mask fogged and you panicked for a few long seconds.
+10677	Mask a buddy first
+10678	You got your buddy masked before yourself. Nobody was hurt.
+10679	You breathed in a whiff of something awful before sealing up.
+10680	Hold your breath and run
+10681	You got upwind of the cloud. Smart thinking.
+10682	You ran straight into the cloud.
+10683	Ammo Depot Fire
+10684	A fire breaks out in the ammunition depot. Rounds are cooking off like popcorn.
+10685	Fight the fire
+10686	You got the fire under control before the main stockpile went up.
+10687	A crate exploded nearby and knocked you off your feet.
+10688	Evacuate the area
+10689	You cleared everyone out before the big blast.
+10690	The evacuation was slow and the blast shattered every window on base.
+10691	Move the fuel truck
+10692	You drove the fuel truck away from the fire just in time.
+10693	The truck stalled halfway. You ran for your life.
+10694	Another squad went silent six hours ago. Their last position was near a cave network.
+10695	Search the caves
+10696	You found them trapped by a rockfall and dug them out.
+10697	The caves were a maze. You barely found your way back out.
+10698	Search from the air
+10699	The helicopter spotted their signal mirror.
+10700	Clouds rolled in and the search was called off for the night.
+10701	Interrogate a captured fighter
+10702	He told you where they were. Everyone got home.
+10703	He lied. You wasted a day in the wrong valley.
+10704	A car is speeding toward the checkpoint and ignoring every warning signal.
+10705	Shoot the engine block
+10706	The car rolled to a stop 50 meters out. It was packed with explosives.
+10707	Your shots missed the engine. Everyone dove for cover.
+10708	Lower the barrier spikes
+10709	The spikes shredded its tires. The driver bailed out.
+10710	The spikes jammed half-raised.
+10711	Clear the civilians
+10712	You pushed the crowd back seconds before the car detonated.
+10713	The blast threw you into a wall.
+10714	Three detainees overpowered a guard and are running for the perimeter fence.
+10715	Tackle the leader
+10716	You brought him down before he reached the fence.
+10717	He was bigger than you thought. You took an elbow to the face.
+10718	Fire warning shots
+10719	They froze and put their hands up.
+10720	They kept running. One escaped into the night.
+10721	Sound the alarm
+10722	The quick reaction force rounded them up in minutes.
+10723	The alarm was broken. Chaos followed.
+10724	A flash flood is roaring down the dry riverbed where your vehicles are parked.
+10725	Drive them out
+10726	You got every truck up the bank as the water hit.
+10727	One truck got swept downstream with all your gear.
+10728	Climb to high ground
+10729	Everyone made it up the cliff safely.
+10730	The climb was brutal and someone broke an ankle.
+10731	Save the radio gear
+10732	You grabbed the radios just before the water arrived.
+10733	You got knocked down by the current and lost your rifle.
+10734	Drone Strike Request
+10735	You spot fighters loading weapons into a truck, but there is a house full of people right next to it.
+10736	Call the strike anyway
+10737	The precision strike hit only the truck. The house was spared.
+10738	The strike damaged the house. There will be an investigation.
+10739	Wait for the truck to move
+10740	The truck drove into the open and the strike was clean.
+10741	The truck disappeared into the city.
+10742	Lead a ground team instead
+10743	You seized the weapons without firing a shot at the house.
+10744	The fighters spotted you coming and opened fire.
+10745	An enemy fighter lies wounded in the road, begging for help. His friends could be watching.
+10746	Treat him
+10747	You saved his life. He later gave up his whole cell.
+10748	His friends opened fire while you were treating him.
+10749	Call the medic up
+10750	The medic stabilized him and he was taken prisoner.
+10751	It took too long. He did not make it.
+10752	Leave him and push on
+10753	You kept the patrol moving. Nobody else was hurt.
+10754	It turned out to be bait. The ambush came anyway.
+10755	Your squad is on a rooftop when fighters start shooting from three directions at once.
+10756	Throw grenades over the edge
+10757	The grenades silenced two positions.
+10758	One grenade bounced back. Everyone hit the deck.
+10759	Jump to the next roof
+10760	You leapt the gap and flanked the third position.
+10761	You came up short and hung off the ledge.
+10762	Stay low and call air
+10763	Helicopters arrived and ended the fight.
+10764	Air support was tied up somewhere else.
+10765	Half your platoon got food poisoning from local goat meat the night before a big operation.
+10766	Go out anyway
+10767	You toughed it out and completed the mission. Legendary.
+10768	You threw up on your own boots during the briefing.
+10769	Ask to postpone
+10770	Command agreed. Everyone recovered by morning.
+10771	Command said no. It was a miserable night.
+10772	Blame the cook
+10773	The cook got reassigned. The food got better.
+10774	It was actually your fault. You bought the goat.
+10775	An enemy tank column is rolling toward your position. You have two anti-tank missiles left.
+10776	Fire on the lead tank
+10777	You knocked out the lead tank and the column stalled.
+10778	The missile hit a decoy. The column kept coming.
+10779	Call the jets
+10780	Jets arrived and turned the column into scrap.
+10781	The jets were twenty minutes out.
+10782	Blow the bridge
+10783	The bridge collapsed and the tanks were stuck on the far side.
+10784	The charge only cracked the bridge.
+10785	In the middle of a firefight lull, a helicopter drops off mail. There is a letter from home.
+10786	Read it right now
+10787	It was good news from home. It got you through the rest of the tour.
+10788	Bad news. You had to keep fighting with a heavy heart.
+10789	You read it that night. Perfect timing.
+10790	It got soaked in the rain before you could read it.
+10791	Read it to the squad
+10792	Your mom's cookies recipe made everyone laugh.
+10793	It was a breakup letter. Everyone heard it.
+10794	Last Day of the Tour
+10795	It is your last day before going home. A final patrol is scheduled through the worst part of {country}.
+10796	Lead the patrol
+10797	You led one last patrol and brought every soldier home.
+10798	It turned into a firefight on your last day. Of course it did.
+10799	Volunteer for base duty
+10800	You spent the day packing. Nobody blamed you.

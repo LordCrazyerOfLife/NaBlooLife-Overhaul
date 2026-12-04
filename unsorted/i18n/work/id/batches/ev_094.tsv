@@ -1,0 +1,400 @@
+37201	It poured rain and everyone stayed indoors.
+37202	Everyone went home at sundown today.
+37203	The foreman kept you busy all day.
+37204	The boss was watching everyone like a hawk.
+37205	At the sheriff's office
+37206	{full}, {aj}, is dozing at the desk in front of the jail cells.
+37207	You spot {full}, {aj}, rolling a cigarette alone behind the jailhouse.
+37208	{full}, {aj}, is boasting that the town will hang the killer any day now.
+37209	{full}, {aj}, rides out alone on patrol every night.
+37210	The office was full of armed deputies. You turned around.
+37211	A posse was gathering outside the jailhouse.
+37212	The sheriff looked right at you. You decided to leave.
+37213	the Police Gazette
+37214	the Evening Star
+37215	the Illustrated Police News
+37216	the county newspaper
+37217	Dump Using Boat
+37218	You rowed out to the middle of the lake under the cover of darkness and let {n} sink into the deep water.
+37219	You weighed {n} down and dropped the body off the side of a rented boat.
+37220	A fisherman snagged something heavy on his line. Police divers recovered {n}'s body from the lake.
+37221	A drought lowered the lake and {n}'s body washed up on the shore.
+37222	Hide The Body Inside
+37223	You hid {n} in the basement of a crumbling house that nobody has lived in for decades.
+37224	You stashed {n} under the floorboards of an abandoned farmhouse outside town.
+37225	A group of teenagers exploring the abandoned house found {n}'s body.
+37226	A demolition crew found {n}'s body while tearing the old house down.
+37227	Destroy All Evidence
+37228	You burned the body and everything else that could tie you to {n}. Nothing is left.
+37229	You built a fire in the middle of nowhere and destroyed every trace of {n}.
+37230	Someone reported the smoke. Investigators found what was left of {n} in the ashes.
+37231	Bury It In A Remote Area
+37232	You dug a deep grave in the woods and buried {n} where nobody will ever look.
+37233	You buried {n} in a remote field miles from the nearest road.
+37234	A hiker's dog started digging and uncovered {n}'s body.
+37235	Heavy rains washed away the soil and exposed {n}'s grave.
+37236	Dump On Road
+37237	Leave It Somewhere Random
+37238	You dumped {n} on a lonely back road and drove off. Somehow, nobody has noticed yet.
+37239	A trucker spotted {n}'s body on the side of the highway.
+37240	Commuters found {n}'s body on the side of the road during rush hour.
+37241	Dispose With Garbage
+37242	You dropped {n} into a dumpster right before the garbage truck came by.
+37243	You split {n} into heavy-duty trash bags and left them out on garbage day.
+37244	A sanitation worker found {n}'s body at the landfill.
+37245	A raccoon tore open one of the trash bags. A neighbor called the police.
+37246	exec
+37247	Carry out the plan.
+37248	Learn their routine.
+37249	Gain their trust and control the situation.
+37250	Remove all evidence.
+37251	Enter unnoticed.
+37252	plant
+37253	Leave false clues.
+37254	Behind bars
+37255	You can't do that from prison.
+37256	After {1} murders, I became an infamous serial killer. The media started calling me the "{2}."
+37257	Nobody knows it's you. Yet.
+37258	After {1} murders, you are now an infamous serial killer. People have started calling you the "{2}."{3}
+37259	The police revealed that I am the "{1}."
+37260	You've been having dark thoughts lately. Thoughts you can't shake.
+37261	A voice in your head is telling you that you were born to hunt.
+37262	Embrace the darkness
+37263	I embraced the darkness and became a serial killer.
+37264	You've embraced the darkness.
+37265	Your killer nickname is "{1}". Go hunt for your first victim.
+37266	Push the thoughts away
+37267	I pushed my dark thoughts away.
+37268	You pushed the dark thoughts out of your head. For now.
+37269	Confess to the priest
+37270	Talk to a therapist
+37271	I confessed my dark thoughts to the priest. It helped.
+37272	I confessed my dark thoughts to the priest. It did not help.
+37273	I talked to a therapist about my dark thoughts. It helped.
+37274	I talked to a therapist about my dark thoughts. It did not help.
+37275	The priest prayed with you, and the dark thoughts quieted. You feel better.
+37276	The priest told you to say a hundred prayers. The dark thoughts are still there.
+37277	Your therapist helped you work through your dark thoughts. You feel better.
+37278	Your therapist just nodded and wrote things down. The dark thoughts are still there.
+37279	Search new victims
+37280	Someone You Know
+37281	Stalk family, friends, partners or coworkers
+37282	Signature style
+37283	Choose your signature killing method
+37284	Turn yourself in to the sheriff
+37285	Give yourself in to police
+37286	Sell organs
+37287	Profit off your victims on dark web
+37288	Eat your victims
+37289	Kill someone first
+37290	Change identity
+37291	Flee abroad by ship under a new name
+37292	Escape to a random country with a new name
+37293	Change your killer nickname
+37294	mummy
+37295	View taxidermies of your victims ({1})
+37296	View taxidermies of your victims
+37297	Letter to the Press
+37298	interview
+37299	You already wrote to the papers this year
+37300	You already gave an interview this year
+37301	Send the newspapers an anonymous letter
+37302	Anonymous interview to boost fame
+37303	Sleep through the day so you can work on your victims again
+37304	You can't sleep any more this year
+37305	Dispose of the body
+37306	{1} needs to disappear before someone finds it
+37307	A body is
+37308	{1} bodies are
+37309	hidden at home
+37310	The media calls you the "{1}."
+37311	One more kill
+37312	{1} more kills
+37313	The media hasn't noticed you yet. {1} and everyone will know your work.
+37314	On Wanted Posters
+37315	You've already gone hunting 3 times this year. Lay low until next year.
+37316	Too many victims
+37317	You're already stalking 5 people. Deal with them before you hunt for more.
+37318	You need to find a victim for your murder.
+37319	Where will you look for?
+37320	You don't have a job to hunt at.
+37321	I went hunting {1} and found a potential victim, {2}.
+37322	Start stalking them
+37323	I started stalking {1}.
+37324	You've started stalking {1}.
+37325	Learn {1} routine before you make your move.
+37326	I decided to let {1} go.
+37327	I went hunting {1}, but couldn't find a victim.
+37328	A bouncer noticed you staring at people all night and is walking straight toward you.
+37329	Buy him a drink
+37330	I bought the bouncer a drink. He laughed it off and walked away.
+37331	The bouncer refused my drink and kicked me out of the club.
+37332	I left the club before the bouncer reached me.
+37333	Stare back
+37334	I stared down the bouncer. He threw me out the door face first.
+37335	Thrown out
+37336	I stared down the bouncer. He got uncomfortable and backed off.
+37337	A patrol car slows down next to you. The officer rolls down the window and asks what you're doing out here.
+37338	Say you're out for a walk
+37339	I told the officer I was out for a walk. They believed me and drove off.
+37340	The officer didn't believe I was out for a walk and wrote down my name.
+37341	Name taken
+37342	I ran from a patrol car and got caught.
+37343	The officer chased you down and arrested you for trespassing.
+37344	I ran from a patrol car and lost them in an alley.
+37345	Ask for directions
+37346	I asked the officer for directions. They pointed the way and drove off.
+37347	A coworker caught you going through somebody else's desk after hours.
+37348	Say you were looking for a stapler
+37349	I told my coworker I was looking for a stapler. They bought it.
+37350	My coworker didn't buy my stapler excuse and told our boss.
+37351	Bribe them to stay quiet
+37352	I tried to bribe my coworker but didn't have the cash.
+37353	I paid my coworker {1} to keep quiet.
+37354	Flirt your way out of it
+37355	I flirted my way out of trouble with my coworker.
+37356	My coworker was creeped out by my flirting and told HR.
+37357	The desk sergeant looks up from the counter and asks what brings you to the station.
+37358	Report a lost wallet
+37359	I told the desk sergeant I lost my wallet. They handed me a form.
+37360	Ask about the serial killer case
+37361	I asked the desk sergeant about the serial killer case. A detective took a long look at me.
+37362	Too curious
+37363	I asked about the serial killer case. The sergeant said they have no leads.
+37364	No leads
+37365	I turned around and walked out of the police station.
+37366	I went hunting {1} and ran into trouble.
+37367	Knows it's you
+37368	You have a plan. Pick your moment.
+37369	Already done this year
+37370	Let Them Go
+37371	Stop stalking them
+37372	Been Inside Their Home
+37373	False Clues Planted
+37374	What You Know
+37375	Nothing yet. Break in and look around.
+37376	You followed {n} for a week and learned {his} entire routine.
+37377	You found out {n} lives alone and goes to bed early every night.
+37378	You learned exactly which nights {n} walks home alone.
+37379	You went through {n}'s social media and found out where {he} goes every weekend.
+37380	You figured out that {n} always takes the same shortcut home.
+37381	You learned that {n}'s roommate works night shifts.
+37382	You followed {n} around for days, but didn't learn much.
+37383	{n} stayed home all week. You learned nothing.
+37384	I tried to learn {1}'s routine, but didn't learn much.
+37385	{n} noticed you following {him} and took a photo of you!
+37386	{n}'s neighbor asked why you keep parking outside {his} house.
+37387	{n} turned around and asked why you keep showing up everywhere {he} goes.
+37388	{1} noticed me stalking {2}.
+37389	{n} knows exactly what you tried to do. {He} won't let you anywhere near {him}.
+37390	{n} crossed the street the second {he} saw you coming.
+37391	{n} blocked your number, your email and every one of your accounts.
+37392	You know {n} better than almost anyone. Your {1} would never see it coming.
+37393	How will you get closer?
+37394	Their Trust In You
+37395	I got closer to my {1}, {2}.
+37396	It was a little weird, but {1} let it slide.
+37397	A little weird
+37398	{He} knows you. {He} let it slide.
+37399	My {1}, {2}, thought I was acting strange.
+37400	Acting strange
+37401	{n} said you've been acting really strange lately and asked if you're okay.
+37402	{n} told someone else in the family you've been "off" lately.
+37403	Just be charming
+37404	You know a few things about {1} that {2} never told you.
+37405	How will you get close to {1}?
+37406	You wiped your fingerprints off everything you've touched near {n}.
+37407	You deleted every message you ever sent {n}.
+37408	You burned the clothes you wore while following {n}.
+37409	You swapped your car's license plates and changed your route past {n}'s house.
+37410	I covered my tracks around {1}.
+37411	Tracks covered
+37412	I tried to cover my tracks, but I'm not sure I got everything.
+37413	Not sure
+37414	You tried to clean up, but you're not sure you got everything.
+37415	A neighbor saw me carrying trash bags out at 3 AM.
+37416	A neighbor watched you carry trash bags out at 3 AM. They looked suspicious.
+37417	I broke into {1}'s home.
+37418	Evidence found:
+37419	{1} might be home.
+37420	Search {1}'s home for anything that tells you about {2}, then get out before you're spotted!{3}
+37421	{1}'s dog caught me, and I dropped everything to get away.
+37422	{n}'s dog bit your leg! You dropped everything and limped out the back door.
+37423	{n}'s dog tackled you in the hallway. You dropped everything you found and ran.
+37424	The police caught me inside {1}'s home.
+37425	The dog's barking brought the police, and they caught you inside {n}'s home!
+37426	{n} walked into the room and found you standing next to {his} bed!
+37427	{n} flipped on the lights and screamed. "WHAT ARE YOU DOING IN MY HOUSE?!"
+37428	{n} caught you halfway out the window. "I know your face!"
+37429	{n} grabbed a lamp and backed against the wall. "Get out! I'm calling the police!"
+37430	Kill them right here
+37431	The police caught you a few blocks away!
+37432	{1} got a restraining order against me.
+37433	{n} reported the break-in and got a restraining order against you.
+37434	I ran from {1}'s house before the police arrived.
+37435	You sprinted out the door and didn't stop running until you got home.
+37436	I convinced {1} I had the wrong house.
+37437	Wrong house
+37438	You said you were the locksmith the landlord sent. {n} apologized for screaming.
+37439	You swore you thought it was your friend's house. {n} let you leave, shaken.
+37440	{1} didn't believe my excuse.
+37441	{n} didn't believe a word of it and chased you out with the lamp.
+37442	I broke into {1}'s home but didn't find anything useful.
+37443	You got in and out of {n}'s home, but didn't find anything useful.
+37444	something
+37445	There was nothing on it you didn't already know.
+37446	You learned
+37447	You planted evidence that points straight at {n}'s ex.
+37448	You left a stranger's hair somewhere the police will be looking.
+37449	You framed a local drifter. The police will be chasing the wrong person.
+37450	You planted a fake diary full of threats in {n}'s neighbor's trash.
+37451	I planted false evidence to throw off the police.
+37452	Evidence planted
+37453	The evidence you planted had your own fingerprints on it.
+37454	A security camera caught you planting the evidence.
+37455	The person you tried to frame had an airtight alibi.
+37456	My attempt to plant evidence backfired.
+37457	I stopped stalking {1}.
+37458	{1} caught on that I was stalking {2}.
+37459	You flipped through the framed photos around {n}'s living room.
+37460	You looked through a shoebox of old photos under {n}'s bed.
+37461	You studied every photo stuck to {n}'s fridge.
+37462	You found {n}'s old phone in a drawer and guessed the passcode on the first try: 1234.
+37463	{n} left a tablet charging on the counter. It wasn't locked.
+37464	{n}'s spare phone was synced to everything. You scrolled for ages.
+37465	You logged into {n}'s computer. {He} never set a password.
+37466	The computer was asleep, not locked. You went through everything.
+37467	{n}'s password was on a sticky note under the keyboard.
+37468	You found {n}'s diary hidden under the mattress.
+37469	A diary with a broken lock was sitting on {n}'s nightstand.
+37470	You found {n}'s journal tucked behind some books.
+37471	You flipped through {n}'s calendar.
+37472	You took photos of every page of {n}'s calendar.
+37473	You read every note on {n}'s calendar.
+37474	You went through the pile of mail on {n}'s kitchen table.
+37475	You found a stack of letters in {n}'s desk drawer.
+37476	You dug through the envelopes in {n}'s recycling bin.
+37477	You read the labels on {n}'s pill bottles.
+37478	You went through every bottle in {n}'s medicine cabinet.
+37479	You found a pill bottle in {n}'s bag.
+37480	Trust gained
+37481	This gives you a perfect chance to get {n} alone.
+37482	I tried to use what I knew about {1}, but it didn't land.
+37483	Didn't land
+37484	I let slip something about {1} that I shouldn't have known.
+37485	Too much
+37486	{n} went pale. "I never told you that. How do you know that?"
+37487	{n} stopped smiling. "Wait. Have you been in my house?"
+37488	You befriended {n} at {his} favorite coffee shop. {He} trusts you completely.
+37489	You and {n} have been texting every day. {He} thinks you're a great friend.
+37490	You helped {n} carry {his} groceries, and now {he} invites you over all the time.
+37491	You told {n} a sad story about your childhood. {He} feels a real connection with you.
+37492	You took {n} out on a date. {He} had the time of {his} life.
+37493	I gained {1}'s trust.
+37494	I tried to get close to {1}, but {2} kept {3} distance.
+37495	{n} was polite but kept {his} distance.
+37496	{n} said you give {him} the creeps and told all {his} friends about you.
+37497	{n} introduced you to {his} roommate, who now knows your face.
+37498	{n} blocked your number and posted about "a creepy stalker" online.
+37499	My attempt to manipulate {1} backfired.
+37500	{n} spun around on the sidewalk and shouted, "Why are you following me? I've seen you three times this week!"
+37501	{n} knocked on your car window. "I know you've been parked outside my place every night. Stop it."
+37502	{n} cornered you in the grocery store. "You need to stop following me. I mean it."
+37503	{n} pointed at you in front of a crowd and yelled, "This creep has been stalking me!"
+37504	{n} sent you a furious text: "I KNOW it's you outside my window. Leave me alone or I'm calling the cops."
+37505	{n} confronted you at {his} front door. "Were you in my house? Things have been moved around."
+37506	{n} snapped a photo of you. "I'm keeping this for the police if you don't back off."
+37507	{n} walked straight up to your table at the coffee shop. "Every day. Every single day you're here when I am. Why?"
+37508	{n}'s friends surrounded you outside the bar while {n} yelled, "That's the one who keeps following me!"
+37509	{n} found you on the bench across from {his} work again. "Do you even have a life? Stop following me!"
+37510	{n} stopped jogging and turned around. "You've been behind me for two miles. What do you want?"
+37511	{n} spotted your car in {his} rear-view mirror and pulled over. "Get out and explain yourself!"
+37512	{n} slammed {his} hand on your table. "My neighbor saw you going through my trash. What is wrong with you?"
+37513	{n} confronted you in the parking garage. "I changed my route home twice, and you still found me."
+37514	{n} marched over to you at the gym. "You don't even work out. You just stand there and watch me."
+37515	{n} posted your photo online asking "Has anyone seen this person following me?" and then messaged you: "Stay away."
+37516	{n} caught you looking through {his} window and threw the door open. "I'm calling 911 right now!"
+37517	{n} found a note you dropped with {his} entire schedule on it. "Why do you have my schedule?!"
+37518	{n}'s dog started barking at you, and {n} came outside. "You again? Get off my street!"
+37519	{n} grabbed your arm in the hallway. "I don't know what your problem is, but you need to stop."
+37520	{n} met you at the front desk of {his} job. "Security has your picture now. Don't come back here."
+37521	{n} called you from a blocked number. "I know what you're doing. Stop following me or you'll regret it."
+37522	{n} turned around at the crosswalk. "Are you following me? Be honest with me."
+37523	{n} stopped you by the mailboxes. "Why was my mail opened? I saw you hanging around here."
+37524	{n} pointed you out to a security guard. "That person has been following me all night!"
+37525	{n} showed up at YOUR door. "Now you know how it feels. Stop following me."
+37526	{n} said, {his} voice shaking, "I've been sleeping with the lights on because of you. Please just stop."
+37527	{n} cornered you at a party. "Everyone says you've been asking about me. Why?"
+37528	{n} confronted you at the bus stop. "You take this bus every time I do. That's not a coincidence."
+37529	{n} filmed you on {his} phone while yelling, "Say hi to the internet, stalker!"
+37530	{n} glared at you for a long time, then accepted your apology and walked away.
+37531	{n} sighed. "Fine. Just... give me some space, okay?"
+37532	{n} seemed relieved. "Okay. Sorry for yelling. It's been a weird week."
+37533	{n} laughed nervously. "I guess I'm just paranoid. Forget it."
+37534	{n} didn't buy a single word. "Stay away from me."
+37535	{n} shook {his} head. "I don't believe you, and I'm telling my friends about you."
+37536	{n} backed away slowly without taking {his} eyes off you.
+37537	{n} went straight to the police and filed a report about you.
+37538	{n} got a restraining order. You legally can't go anywhere near {him} anymore.
+37539	{n} gave the police your description and license plate number.
+37540	You said it was a small town and you just keep running into each other. {n} bought it.
+37541	You acted completely confused. {n} apologized for accusing you.
+37542	You said you've never seen {him} before in your life. {n} started doubting {him}self.
+37543	{n} pulled out photos of you outside {his} house. Your story fell apart.
+37544	{n} laughed in your face. "You're a terrible liar."
+37545	{n} recorded your whole excuse and said {he}'s sending it to the police.
+37546	You told {n} you've had a crush on {him} for months. {He} blushed and gave you {his} number.
+37547	{n} was flattered. "Why didn't you just say hi?"
+37548	You turned on the charm. {n} agreed to get coffee with you sometime.
+37549	{n} slapped you across the face. "That's even creepier!"
+37550	{n} looked disgusted. "Absolutely not. Stay away from me."
+37551	{n} threw {his} drink in your face and stormed off.
+37552	{n} went pale and nodded. {He} won't be telling anyone.
+37553	{n} started shaking. "Okay. Okay. I won't say anything."
+37554	{n} ran inside and locked the door. {He} hasn't told anyone. Yet.
+37555	{n} shoved you into a wall and started swinging!
+37556	{n} pulled out pepper spray and emptied the whole can on you.
+37557	{n} hit you with {his} bag and ran off.
+37558	You walked away without saying a word. {n} watched you the whole way.
+37559	You turned around and left. {n} yelled after you, but you didn't look back.
+37560	{n} posted a video of you online. It's getting a lot of views.
+37561	{n} warned everyone in the neighborhood group chat about you.
+37562	Apologize and back off
+37563	I apologized to {1} for following {2}.
+37564	calm
+37565	I apologized to {1}, but {2} didn't believe me.
+37566	Not convinced
+37567	I convinced {1} I wasn't following {2}.
+37568	{1} didn't believe my denial.
+37569	I flirted my way out of being called a stalker by {1}.
+37570	I tried to flirt with {1} after {2} caught me stalking {3}. It went badly.
+37571	I threatened {1} into keeping quiet.
+37572	{1} called the police after I threatened {2}.
+37573	{n} called the police, and they arrested you for stalking!
+37574	stalking
+37575	{1} fought back when I threatened {2}.
+37576	I walked away from {1} without saying a word.
+37577	posted
+37578	You need to lay low until next year
+37579	Not ready. Learn more about them first
+37580	Follow {him} and wait for a chance
+37581	You followed {n} for hours until {he} finally turned down an empty street.
+37582	You knew {n}'s routine by heart. You were waiting exactly where {he}'d be.
+37583	{n} kept glancing over {his} shoulder. {He} spotted you.
+37584	Too many people were around every place {n} went.
+37585	Wherever you can catch {him} alone
+37586	You caught {n} alone at the end of a long day.
+37587	An empty parking lot. Nobody else around. Your chance.
+37588	{n} was never alone for more than a minute.
+37589	You picked the wrong moment and {n} saw you coming.
+37590	Right here, right now
+37591	There was no plan. You just lunged, and it worked.
+37592	Pure instinct took over.
+37593	With no plan, you hesitated a second too long.
+37594	You lunged without thinking and missed your chance.
+37595	Plan the Attack
+37596	You know a lot about {n} now. Use it.
+37597	You've been watching {n} for a while.
+37598	Where and when will you make your move?
+37599	The plan: {1}.
+37600	How will you do it?

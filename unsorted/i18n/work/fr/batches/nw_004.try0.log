@@ -1,0 +1,61 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+No hay líneas de 3 columnas. Déjame verificar los placeholders y caracteres especiales que hay que preservar.
+No hay placeholders de pronombres, solo `{1}`..`{4}`, nada de `$1/%s/%d/<br>`, y 250 líneas todo 2-columnas. Voy a traducir en 3 chunks de ~100 líneas como pide el doc, creando el output con el primero y appendeando el resto.
+Ahora verifico: mismo número de líneas, ids idénticos en orden, sin líneas vacías, sin tabs extra, y placeholders `{n}` preservados por línea.
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_004.tsv: 250 in, 250 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.tsv 
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_004.tsv"
+250 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_004.tsv
+> build · seaglass-alpha-free
+[0m$ [0mgrep -nP "\t.*\t" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_004.tsv" | head -50
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mgrep -oP "\{[^}]*\}" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_004.tsv" | sort | uniq -c
+44 {1}
+     14 {2}
+      4 {3}
+      1 {4}
+> build · seaglass-alpha-free
+[0m$ [0mgrep -nE '\$[0-9]|%[sd]|<br' "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_004.tsv" | head
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mgrep -n "%" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_004.tsv"
+3:3	10% each — greedy
+4:4	12% each — standard
+5:5	20% each — generous
+9:9	I told the crew they each get {1}%.
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk1.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk1.tsv
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk2.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk2.tsv
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk3.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk3.tsv
+> build · seaglass-alpha-free
+[0m$ [0mcat "/c/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk1.tsv" "/c/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk2.tsv" "/c/Users/Mxzzy/AppData/Local/Temp/opencode/fr_chunk3.tsv" > "/c/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.out.tsv"
+(no output)
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/check_fr.js
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/check_fr.js
+> build · seaglass-alpha-free
+[0m$ [0mnode "/c/Users/Mxzzy/AppData/Local/Temp/opencode/check_fr.js" "/c/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.tsv" "/c/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.out.tsv"
+OK in=250 out=250
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "/c/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.out.tsv" && iconv -f UTF-8 -t UTF-8 "/c/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.out.tsv" > /dev/null && echo "UTF-8 OK" && grep -c $'\r' "/c/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.out.tsv" || echo "no CR"
+250 /c/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_004.out.tsv
+UTF-8 OK
+0
+no CR
+> build · seaglass-alpha-free
+

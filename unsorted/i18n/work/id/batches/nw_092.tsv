@@ -1,0 +1,250 @@
+1	Snap at {him}
+2	Thank {him} back
+3	Running Late
+4	Matching Outfits
+5	Long Meeting
+6	Shush {him}
+7	Gym Partner
+8	Smoke Break
+9	Awkward Elevator
+10	Pyramid Scheme
+11	Dance Battle
+12	Thermostat War
+13	Award Ceremony
+14	Workplace Accident
+15	Group Chat
+16	Hiking Trip
+17	Lost Work
+18	Forgive {him}
+19	Yell at {him}
+20	Puzzle Lunch
+21	Cool Shades
+22	Make fun of {him}
+23	Bake Off
+24	Pick it up for {him}
+25	Call {him} out
+26	Big Announcement
+27	Wish {him} luck
+28	I wished {first} luck.
+29	Meditation Break
+30	Advice Needed
+31	Ugly Sweater
+32	Faking Sick
+33	Cover for {him}
+34	Mystery Package
+35	Deliver it to {him}
+36	Layoff Fears
+37	Reassure {him}
+38	Lost Wallet
+39	Buy {him} lunch
+40	Office Pool
+41	Pet Photos
+42	Safety Goggles
+43	Lend {him} mine
+44	Thank {him}
+45	Potluck Disaster
+46	Tell {him} kindly
+47	Speaking Up
+48	Art Project
+49	Fishing Trip
+50	Couch Crash
+51	Big Secret
+52	Lottery Win
+53	Vacation Souvenir
+54	Trivia Night
+55	I texted {first} after {his} breakup.
+56	Cleaning Duty
+57	I declined {first}'s mentorship.
+58	Bowling League
+59	illegal gambling
+60	criminal trespass
+61	trespassing on a military base
+62	evading police
+63	assaulting a rail guard
+64	Abandoned factory
+65	Urban exploring. Rusty stairs, graffiti and maybe something worth taking.
+66	A rich neighbor's pool
+67	Midnight swim in a pool that is not yours.
+68	A skyscraper rooftop
+69	The city from the edge, with no permission and no harness.
+70	The zoo after hours
+71	Climb the fence and meet the animals when nobody is looking.
+72	A military base
+73	Fences, floodlights, armed guards. The dumbest thing on this list.
+74	Pick a place you are definitely not allowed to be.
+75	Times caught
+76	Floodlights, dogs and a very angry sergeant. You are on the ground with a rifle pointed at your head.
+77	Someone saw you and called the police. The patrol car is already there.
+78	I fell through a rotten floor while exploring an abandoned factory.
+79	Rotten floor
+80	A board gives way and you drop one level. Bruised, you limp out.
+81	I found something worth selling while exploring an abandoned factory.
+82	Scrap and a surprise
+83	You come out with copper and an old toolbox. {1} at the scrapyard.
+84	I explored an abandoned factory.
+85	Ghost town
+86	You walk through decades of dust and leave with the best photos of your life.
+87	I broke into a rich neighbor's pool for a midnight swim.
+88	Midnight swim
+89	The water is perfect and the city lights shine on it. Nobody notices.
+90	I slipped on a rooftop ledge.
+91	Your foot slides on the ledge. You catch the railing, barely, and tear your shoulder.
+92	I snuck onto a skyscraper rooftop to watch the sunrise.
+93	Top of the world
+94	You watch the sun come up over the whole city from the roof. Worth it.
+95	I got bitten after sneaking into the zoo.
+96	You reach over the rail and something with teeth takes your hand. You run bleeding to the fence.
+97	I snuck into the zoo after hours.
+98	After hours
+99	The zoo is silent and the animals are awake. A lion stares at you through the dark.
+100	I walked around a military base and saw something I was not supposed to see.
+101	You saw it
+102	You slip between two hangars and see what is parked inside. You leave before anyone sees you. You will never tell anyone.
+103	I snuck onto a military base and got away with it.
+104	Your heart is trying to leave your chest. You get over the fence and sprint to the road.
+105	Rookie race
+106	Local crew
+107	Pro circuit
+108	King of the street
+109	You can't enter a street race at your age.
+110	You need a car to race. Buy or steal one first.
+111	Midnight, an empty industrial road and a crowd with phones. You roll up in your {1} (condition {2}%).
+112	{1} wins · {2} losses
+113	They want {1} on the table.
+114	I won a street race in my {1} and took {2}.
+115	You cross the line first. The crowd goes crazy and you take home {1}.
+116	I lost a street race.
+117	Taillights in front of you the whole way. Your {1} stake is gone.
+118	I crashed my car in a street race.
+119	You lose the back end in a corner and hit the barrier. {1} is badly damaged. You lose the {2} stake.
+120	Blue lights come around the corner right in the middle of the race. Everyone scatters.
+121	Pull over and take it
+122	You pull over, hands on the wheel. The officer is not amused.
+123	I outran the police after a street race.
+124	You take three turns on two wheels and kill the lights. They never find you. Stake lost, adrenaline gained.
+125	They box you in on the highway ramp. The chase ends in handcuffs.
+126	Underground fight night
+127	Street dice
+128	Backroom poker
+129	The bookie (longshot)
+130	No underground ring will take your bets at your age.
+131	Illegal Betting
+132	No licenses, no limits and no refunds. Cash only.
+133	Owed to the shark
+134	Pay back the shark ({1})
+135	Borrow from a loan shark ({1})
+136	You have nothing to pay with.
+137	You hand over {1}. You still owe {2}.
+138	You are clean with the shark. For now.
+139	A man with a thin smile counts out {1}. It grows every year. Do not be late.
+140	Pays x{1} if you win. Your money: {2}.
+141	You can't cover that bet.
+142	The ring gets raided mid-bet. Cops come through every door and your cash is evidence.
+143	I won {1} in an underground bet.
+144	{1}: {2} on the table, all yours.
+145	I lost {1} in an underground bet.
+146	The game was fixed from the start. You find out when it's too late.
+147	{1}: gone. {2} lighter.
+148	Freight cars (electronics)
+149	Armored cash car
+150	Gold bullion shipment
+151	Hop aboard at a slow curve
+152	Block the tracks and board
+153	Drop from a bridge onto the roof
+154	You can't pull off a train robbery at your age.
+155	A cargo train is passing through town. Pick the cargo, then how you get on.
+156	Jobs pulled
+157	Scouted this year
+158	Yes (+ odds)
+159	Already scouted this year
+160	Scout the line first (safe)
+161	You time the schedule, find the blind curve and count the guards. You know where the cars are.
+162	How do you get on the train?
+163	Solo means you keep it all. A crew helps, but takes a quarter and any of them can talk.
+164	Bring a crew (+ odds, 25% cut)
+165	I broke bones jumping onto a moving train.
+166	Bad landing
+167	The jump goes wrong. You hit the roof wrong and roll, and the train rolls on without you. Everything hurts.
+168	I robbed a train and got away with {1}.
+169	You clear the cars before the next station. {1} in the bag. The feds will be looking.
+170	{1} in the bag, but someone in your crew has a big mouth.
+171	I got shot during a train robbery.
+172	Hospital, then handcuffs. The cops were waiting.
+173	The guards were ready. A federal agent was riding in the second car and you walk straight into him.
+174	The shark collected
+175	Two men picked up what you owed, with interest. At least it is over.
+176	Loan sharks beat me up over my gambling debt.
+177	The shark's men
+178	You owe {1}. They break two of your ribs to make the point.
+179	Federal agents trace the loot back to you. They are at your door at dawn.
+180	Family Visit
+181	designer bag
+182	designer wardrobe
+183	vacation house
+184	Back Together
+185	Family Favor
+186	Spoil Me
+187	Kidnapping Attempt
+188	Stove Fire
+189	severe burns
+190	Chest Pain
+191	Brake Failure
+192	House Fire
+193	smoke inhalation
+194	Bear Encounter
+195	Rip Current
+196	Snake Bite
+197	Allergic Reaction
+198	Thin Ice
+199	Tornado Warning
+200	a tornado
+201	Dog Attack
+202	Debugging menu
+203	Set age to:
+204	I suddenly feel like I'm {1}.
+205	eruda did not load
+206	Scaling diagnostics
+207	11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+208	10px 12px
+209	Copy diagnostics
+210	700 11px ui-monospace, monospace
+211	visualViewport: {1} x {2} scale={3} offset={4},{5}
+212	screen.width x height: {1} x {2} (avail {3} x {4})
+213	html font-size (computed): {1}
+214	body font-size (computed): {1}
+215	html -webkit-text-size-adjust: {1}
+216	location.href: {1}
+217	Copy failed — select text below
+218	Select text below to copy
+219	BUY DRUGS
+220	Last Chance
+221	State-funded program
+222	drug manufacturing
+223	Beat-Up RV
+224	Small Warehouse
+225	Industrial Warehouse
+226	Underground Superlab
+227	GroQuick Basic
+228	VerdaGrow Plus
+229	Mushroom Substrate
+230	Grow Medium
+231	Calcetrin Binder
+232	Zephrol Tablets
+233	Cold Medicine
+234	Kreylon Solvent
+235	Vaxite Salts
+236	Ardolin Reagent
+237	Torvane Catalyst
+238	Velmora Powder
+239	Poppy Resin
+240	Raw Material
+241	Nexathyl Base
+242	Pill Press
+243	Desert Chemistry
+244	Lethal Doses
+245	Cartel Guard
+246	The Chemist
+247	Blue Sky
+248	The Cook
+249	The Pharmacist
+250	The Gardener

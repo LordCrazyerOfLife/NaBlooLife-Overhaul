@@ -1,0 +1,40 @@
+27	^Lieu de naissance: (.+)$
+28	^Choisis où tu nais sur (.+)!
+29	^(.+) · ([d.,]+[kMBM]*)$
+30	^Puissance ([\d.,]+[kMBM]*)$
+31	^([^:]+): (.+) · Puissance (.+)$
+32	^Puissance (\d+)%$
+33	^Ki (\d+)$
+34	^([^\n]+) \(actif)$
+35	^(.+) $(\d+)/(\d+)$
+36	^(.+) · ([\d.,]+[kMBM]*)$
+37	^(.+) \(([\d.,]+[kMBM]*) puissance)$
+38	^réveillé (.+)!$
+39	^Tu as ressenti (.+), mais tu as besoin de plus de puissance$
+40	^Session gratuite avec (.+)$
+41	^+([\d.,]+[kMBM]*) puissance$
+42	^-([\d.,]+[kMBM]*) puissance$
+43	^+(\d+) ki maximum$
+44	^+(\d+) ki$
+45	^-(\d+) ki$
+46	^+(\d+)% santé$
+47	^-(\d+)% santé$
+48	^Ki chargé (\+(\d+)).$
+49	^Frappe de ki : (\d+)% dégât.$
+50	^Coup de poing : (\d+)% dégât.$
+51	^(.+) contreattaque : (\d+)% dégât.$
+52	^(.+)! Puissance × (\d+).$ 
+53	^Je ne peux pas activer (.+): j'ai besoin de pouvoir (.+) et le ki plein (.+)$
+54	^Je ne peux pas utiliser (.+): pas assez de pouvoir ou le ki plein.$
+55	^J'ai terminé l'entraînement avec (.+). J'ai appris (.+) et mon pouvoir est arrivé à (.+)$
+56	^J'ai entraîné avec (.+) $(\d+)/(\d+). Puissance : (.+)$
+57	^J'ai entraîné seul jusqu'à ce que j'ai manqué d'air \+(.+) puissance.$
+58	^J'ai battu (.+). Mon pouvoir est monté à (.+). Il est tombé une sphère de dragon.$
+59	^J'ai battu (.+). Mon pouvoir est monté à (.+).$
+60	^J'ai perdu contre (.+) et me suis réveillé à l'infirmerie. Le Zenkai m'a poussé à (.+).$
+61	^J'ai perdu contre (.+) et me suis réveillé à l'infirmerie. J'ai appris de la défaite et suis devenu plus fort à (.+).$
+62	^Tu as battu (.+)$
+63	^(.+) t'a battu$
+64	^Shenron ne peut pas me donner (.+) encore: pas assez de pouvoir (.+).$
+65	^Shenron ne peut pas me donner (.+): besoin de ki plein (.+).$
+66	^Shenron! Je souhaite le pouvoir de (.+).$

@@ -1,0 +1,250 @@
+1	Pay in cash
+2	Finance half with a loan
+3	Pick an industry
+4	{1} to open · {2}
+5	{1}: choose your storefront
+6	{1} to open
+7	Open your first {1}. {2}
+8	Startup cost
+9	Too many companies
+10	You can only run eight companies at once.
+11	I opened {1}, a new {2}.
+12	{1} opens its doors. Expect a slow first year.
+13	Reinvest everything
+14	Pay 50% as dividends
+15	Pay everything out
+16	Value {1} · you own {2}% ({3})
+17	{1} · {2} location{3} · cash {4} · debt {5}{6}{7}{8}
+18	Last year: revenue {1} · profit {2}
+19	{1} year{2} of history
+20	{1} → open locations or go {2}
+21	Open more locations worldwide
+22	{1}/{2} on the shelves · hype {3}
+23	Tap to change the yearly budget
+24	Competition and acquisitions
+25	{1} rival chains · pressure {2}%
+26	Ops {1} · Marketing {2} · Finance {3}
+27	Loans, buybacks and your shares
+28	Loans, investors, cash, IPO
+29	Tap to change the dividend policy
+30	Sell the company
+31	Ask the market for offers
+32	Open {1} location{2} ({3})
+33	You are at the limit for a {1} company.
+34	More locations mean more revenue, but every one costs money and talent.
+35	Cost per location
+36	To go {1}
+37	{1} opened {2} new location{3}.
+38	{1} new location{2} open. {3} now has {4}.
+39	To go {1} you need {2}+ locations{3}.
+40	Franchise limit
+41	A franchisee cannot become a national brand. Buy the corporation instead.
+42	{1} became a {2} company.
+43	{1} goes {2}. There is no limit on locations.
+44	{1} · hype {2} · tap to remove
+45	{1} · stock cost {2}
+46	Shelves are full
+47	Remove something first, or go {1} for more room.
+48	{1} locations · strength {2} · buy for {3}
+49	Only a regional company or bigger can buy a rival.
+50	Buying a competitor adds its locations and removes it from the market. Regulators may object if you get too big.
+51	Locations gained
+52	Market share after
+53	Too small
+54	Grow to a regional company first.
+55	Over your limit
+56	You would exceed the {1} locations of a {2} company.
+57	Antitrust regulators blocked the merger and fined you for trying.
+58	They said no
+59	{1}'s board refused the offer.
+60	{1} is now part of {2}: +{3} locations.
+61	Cuts costs, +1.2% margin per level
+62	Boosts reputation and sales
+63	Lower interest and taxes, stops fraud
+64	{1} {2} director (fee {3}, {4}/yr)
+65	{1} hired a {2} director.
+66	Your new {1} director starts Monday.
+67	They clear out their desk.
+68	Good people leave when a rival offers more. Keep them happy.
+69	The seat is empty.
+70	Borrow from the bank
+71	Up to {1} more at 8%
+72	Repay debt
+73	Take cash out
+74	{1} in the company
+75	Put your own money in
+76	Sell a stake to investors
+77	10-30% for cash, you keep control above 50%
+78	Go public (IPO)
+79	Sell 25% on the stock market
+80	Needs a national company with 15+ locations
+81	Sell shares
+82	Your stake is worth {1}
+83	Buy back shares
+84	{1} per share
+85	Bank loan
+86	8% interest a year, paid from the company's profit.
+87	{1} lands in the company account.
+88	Less interest every year.
+89	You can only take your share of what the company holds.
+90	Your share of the cash
+91	The money hits your account.
+92	Inject cash
+93	Put in {1}
+94	The company has more to work with.
+95	Sell {1}% for {2}
+96	I sold {1}% of {2} to investors.
+97	Investors put {1} into the company.
+98	They pay a little under the valuation and share future dividends.
+99	You cannot give up control below 50%.
+100	Underwriters want a national company with at least 15 locations.
+101	Initial public offering
+102	The company lists on the stock exchange and sells 25% to the public. After that the board and the market watch every move.
+103	Your stake after
+104	{1} went public.
+105	We are public
+106	{1} opens at {2} a share.
+107	Selling that much would end your control.
+108	Not enough money, or there is nothing left to buy.
+109	{1} at {2} a share.
+110	Share price
+111	a regional chain
+112	a private equity firm
+113	a competitor
+114	{1} is no longer yours. You pocketed {2}.
+115	Offers for the company
+116	Three buyers made bids on the whole company. You get your {1}% share.
+117	{1}: {2} (you get {3})
+118	A video of your {1} is blowing up online.
+119	A video about your brand is blowing up online.
+120	Boost campaign
+121	Sales spike and the brand gets a big lift.
+122	Let it run
+123	Free exposure
+124	It helps a bit.
+125	Product recall
+126	A batch has a safety problem.
+127	Recall cost
+128	Recall everything
+129	People respect a fast recall.
+130	Quietly ignore it
+131	It blew up
+132	People got hurt. Lawsuits and bad press follow.
+133	Nobody noticed this time.
+134	Union drive
+135	Your workers want to unionize.
+136	Recognize the union
+137	Margins shrink a bit, morale goes up.
+138	The drive collapses.
+139	A strike hits sales and your name.
+140	A customer says one of your locations hurt them.
+141	Quietly done.
+142	The court dismisses it.
+143	You pay far more than the settlement.
+144	Hackers got your customers' data.
+145	Response cost
+146	Hire a security firm
+147	It could have been worse.
+148	It comes out anyway, and people are angry.
+149	A photo of you at a party leaks and the press ties it to {1}.
+150	The internet moves on in a week.
+151	Blown over
+152	Nobody cares for long.
+153	The denial becomes the story.
+154	Supplier price hike
+155	Your main supplier raises prices.
+156	Extra cost
+157	Margins take a hit.
+158	Switch suppliers
+159	The new supplier is better and cheaper.
+160	The new supplier has delays.
+161	Celebrity endorsement
+162	A famous name wants to be the face of your brand.
+163	The ads go live next week.
+164	Health inspection
+165	Inspectors found violations.
+166	Fix cost
+167	Fix everything
+168	You pass the re-inspection.
+169	Slip them a bribe
+170	The report disappears.
+171	The bribe is reported. Fines and headlines.
+172	Thieves hit one of your locations.
+173	Absorb the loss
+174	Police are looking.
+175	Upgrade security
+176	Cameras and guards everywhere.
+177	A rival is trying to steal your {1} director.
+178	They stay, and stay loyal.
+179	Time to hire someone.
+180	The tax authority wants a look at your books.
+181	Boring but safe.
+182	Hire lawyers ($30K)
+183	The lawyers win.
+184	You pay both.
+185	Price war
+186	A rival slashes prices across town.
+187	Match them ({1})
+188	Margins hurt, customers stay.
+189	Hold your prices
+190	Lost customers
+191	Some leave for the cheaper place.
+192	A mayor's offer
+193	A city offers a cheap lease and tax breaks for a new location.
+194	Half price
+195	Open there
+196	New location
+197	It opens next quarter.
+198	Investor interest
+199	An angel investor offers a premium for a minority stake.
+200	The money goes into the company.
+201	Buyout offer
+202	{1} wants to buy {2}.
+203	You pocket {1}.
+204	Counter at 25% more
+205	They agreed
+206	Sold for {1}.
+207	They walked
+208	The buyer withdrew.
+209	Best of the year
+210	{1} wins a local business award.
+211	Missing money
+212	An accountant has been skimming from the books. You have no finance director to catch it.
+213	Police take over.
+214	Hire a finance director
+215	Never again.
+216	A knockoff chain is selling your best product for less.
+217	They pull it off the shelves.
+218	The case drags on.
+219	Hype fades
+220	People get tired of it.
+221	Activist investor
+222	A hedge fund bought a large stake and wants the board to cut costs and pay a special dividend.
+223	They claim a win.
+224	Fight for control
+225	Shareholders back you.
+226	They won seats
+227	You lose some control.
+228	{1} went bankrupt.
+229	{1} could not pay its debts and closed. You lose your investment.
+230	My companies made {1} this year{2}.
+231	Your share of the profit: {1}. Dividends paid to you: {2}. Your stake is worth {3}.{4}
+232	Your empire
+233	{1} compan{2} · stake {3}
+234	Chains, franchises and shops. Start small, think big.
+235	Make an offer on a shop or a franchise
+236	Clothing, sneakers, food, gyms, dealerships...
+237	Business Empire opens at 18, from 1990 on.
+238	Drill Instructor
+239	The Barber
+240	Regulation Hair
+241	Buzz Cut
+242	Issue Day
+243	PUSH-UP!
+244	Morning Run
+245	High-step
+246	Obstacle Course
+247	Gas Chamber
+248	Hits: {1} · Rounds: {2}
+249	Rifle Range
+250	Left, FACE!

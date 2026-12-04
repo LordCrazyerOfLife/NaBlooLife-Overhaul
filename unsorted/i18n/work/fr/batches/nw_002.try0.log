@@ -1,0 +1,59 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+Instructions read. Now I'll translate the 250-line batch to natural French (informal "tu"), preserving ids, order, placeholders (`{1}`, `{item}`, etc.), keeping names/brands verbatim, writing chunks to the output file.
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_002.tsv: 250 in, 250 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.tsv 
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_002.tsv" && awk -F'\t' '{print NF}' "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_002.tsv" | sort | uniq -c
+250 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_002.tsv
+    250 2
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.out.tsv
+Created file successfully: ../fr/batches/nw_002.out.tsv
+> build · seaglass-alpha-free
+[0m$ [0min="C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.tsv"; out="C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.out.tsv"; echo "in=$(wc -l < "$in") out=$(wc -l < "$out")"; awk -F'\t' 'NF!=2{print "BAD NF line "NR": "$0} !$1{print "EMPTY ID "NR} !$2{print "EMPTY TR line "NR}' "$out"; diff <(cut -f1 "$in") <(cut -f1 "$out") && echo "IDS MATCH"
+in=250 out=250
+IDS MATCH
+> build · seaglass-alpha-free
+[0m$ [0min="C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.tsv"; out="C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.out.tsv"; paste <(cut -f2- "$in") <(cut -f2- "$out") | awk '{ }' ; python3 - "$in" "$out" <<'PY'
+import re,sys
+pron={'{he}','{He}','{she}','{She}','{him}','{his}','{His}','{her}','{Her}','{himself}','{herself}','{T_him}','{he2}','{they}','{them}','{their}'}
+def toks(s): return sorted(re.findall(r'\{[^{}]*\}|\$\d+|%[sd]', s))
+inp=[l.rstrip('\n').split('\t') for l in open(sys.argv[1],encoding='utf-8')]
+out=[l.rstrip('\n').split('\t') for l in open(sys.argv[2],encoding='utf-8')]
+bad=0
+for (i_id,i_en),(o_id,o_fr) in zip(inp,out):
+    a,b=toks(i_en),toks(o_fr)
+    pron_hit=[t for t in re.findall(r'\{[^{}]*\}',o_fr) if t in pron]
+    # pronoun tokens in input that are not in output are fine; ensure output has no pronoun tokens at all
+    if a!=b or pron_hit:
+        bad+=1; print("MISMATCH",i_id,a,b,"pron_in_out:",pron_hit)
+print("placeholder check:", "OK" if bad==0 else f"{bad} bad", "| lines:",len(inp),len(out))
+PY
+no se encontr� Python; ejecutar sin argumentos para instalar desde el Microsoft Store o deshabilitar este acceso directo desde Configuraci�n > Aplicaciones > Configuraci�n avanzada de aplicaciones > Alias de ejecuci�n de aplicaciones.
+> build · seaglass-alpha-free
+[0m$ [0mnode -e '
+const fs=require("fs");
+const inp=fs.readFileSync(process.argv[1],"utf8").split("\n").filter(l=>l.length).map(l=>l.split("\t"));
+const out=fs.readFileSync(process.argv[2],"utf8").split("\n").filter(l=>l.length).map(l=>l.split("\t"));
+const pron=new Set(["{he}","{He}","{she}","{She}","{him}","{his}","{His}","{her}","{Her}","{himself}","{herself}","{T_him}","{he2}","{they}","{them}","{their}"]);
+const toks=s=>(s.match(/\{[^{}]*\}|\$\d+|%[sd]/g)||[]).sort();
+let bad=0;
+for(let i=0;i<Math.max(inp.length,out.length);i++){
+  const a=toks(inp[i]?inp[i].slice(1).join("\t"):""), b=toks(out[i]?out[i][1]:"");
+  const hit=(out[i]?out[i][1].match(/\{[^{}]*\}/g)||[]:[]).filter(t=>pron.has(t));
+  const aFiltered=a.filter(t=>!pron.has(t));
+  if(JSON.stringify(aFiltered)!==JSON.stringify(b)||hit.length){bad++;console.log("MISMATCH",inp[i]&&inp[i][0],a,b,"pron:",hit);}
+}
+console.log("placeholder check:",bad===0?"OK":bad+" bad","| lines:",inp.length,out.length);
+' "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.tsv" "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_002.out.tsv"
+placeholder check: OK | lines: 250 250
+> build · seaglass-alpha-free
+

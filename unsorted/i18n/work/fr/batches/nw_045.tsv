@@ -1,0 +1,250 @@
+1	un divorcio disputado
+2	um divórcio contestado
+3	a guardianship petition
+4	una petición de tutela
+5	um pedido de tutela
+6	a protective order
+7	una orden de protección
+8	uma medida protetiva
+9	the school records
+10	los récords escolares
+11	os registros escolares
+12	the text messages
+13	los mensajes de texto
+14	as mensagens de texto
+15	the financial statements
+16	los estados financieros
+17	os extratos financeiros
+18	the therapist's notes
+19	the ex's affidavit
+20	the neighbor's statement
+21	la declaración del vecino
+22	the custody evaluation
+23	la evaluación de custodia
+24	the missed visitation log
+25	el registro de visitas perdidas
+26	o registro de visitas perdidas
+27	opposing counsel {opp}
+28	la abogacía contraria, {opp}
+29	a advocacia contrária, {opp}
+30	{client} v. {opponent}
+31	{client} contra {opponent}
+32	a breach of contract
+33	un incumplimiento de contrato
+34	uma quebra de contrato
+35	a shareholder suit
+36	una demanda de accionistas
+37	um processo de acionistas
+38	a trade secrets claim
+39	un reclamo por secretos comerciales
+40	a fraud investigation
+41	the source code audit
+42	la auditoría del código
+43	a auditoria do código
+44	the board minutes
+45	as atas do conselho
+46	the email chain
+47	la cadena de correos
+48	a corrente de e-mails
+49	the auditor's report
+50	el informe del auditor
+51	o relatório do auditor
+52	the whistleblower's files
+53	os arquivos do delator
+54	the wiped drive
+55	el disco borrado
+56	o disco apagado
+57	the vendor invoices
+58	as faturas do fornecedor
+59	the unsigned merger draft
+60	el borrador de fusión sin firmar
+61	the other side's lawyer, {opp}
+62	o advogado da outra parte, {opp}
+63	a personal injury claim
+64	un reclamo por lesiones
+65	a denied insurance claim
+66	un reclamo de seguro negado
+67	um sinistro negado
+68	a construction defect suit
+69	um processo por defeito de obra
+70	the site inspection report
+71	el informe de inspección
+72	the denial letter
+73	la carta de negación
+74	a carta de negativa
+75	the signed contract
+76	el contrato firmado
+77	o contrato assinado
+78	the medical records
+79	los récords médicos
+80	os registros médicos
+81	the contractor's photos
+82	as fotos do empreiteiro
+83	the adjuster's notes
+84	the unsigned change order
+85	la orden de cambio sin firmar
+86	the late payment log
+87	el registro de pagos tardíos
+88	o registro de pagamentos atrasados
+89	the defense lawyer, {opp}
+90	o advogado da defesa, {opp}
+91	{client} v. the State
+92	{client} contra el Estado
+93	{client} contra o Estado
+94	a free speech challenge
+95	un desafío a la libertad de expresión
+96	a discrimination claim
+97	un reclamo por discriminación
+98	an unlawful search claim
+99	un reclamo por registro ilegal
+100	a public records dispute
+101	the permit records
+102	the school's own policy
+103	a política da escola
+104	the city ordinance
+105	la ordenanza municipal
+106	a lei municipal
+107	the records request log
+108	el registro de solicitudes
+109	o registro de pedidos
+110	the police report
+111	el informe policial
+112	o relatório policial
+113	the principal's memo
+114	el memo del director
+115	o memorando do diretor
+116	the government's filing
+117	el escrito del gobierno
+118	the protest video
+119	o vídeo do protesto
+120	the city attorney, {opp}
+121	o advogado da cidade, {opp}
+122	a denied asylum claim
+123	un asilo negado
+124	um asilo negado
+125	a visa revocation
+126	una revocación de visa
+127	a detention challenge
+128	un desafío a la detención
+129	a deportation order
+130	una orden de deportación
+131	the hearing transcript
+132	the missed filing notice
+133	el aviso de presentación perdido
+134	o aviso de prazo perdido
+135	the country conditions report
+136	el informe del país
+137	o relatório do país
+138	the sponsor's affidavit
+139	la declaración del patrocinador
+140	the border interview notes
+141	as notas da entrevista na fronteira
+142	the visa application
+143	la solicitud de visa
+144	o pedido de visto
+145	the biometric record
+146	el récord biométrico
+147	o registro biométrico
+148	immigration counsel {opp}
+149	el abogado de inmigración, {opp}
+150	A brown envelope
+151	A stranger leaves an envelope on your desk. Inside: cash, and a note with the name of the opposing witness.
+152	Hand it to the bar
+153	You refuse the envelope and report it. The judge remembers your name for the right reason.
+154	You take the cash. The case goes your way, but somebody saw the envelope change hands.
+155	The celebrity client
+156	A singer with a sold-out tour wants you to make a problem disappear before opening night. The cameras are already outside.
+157	Take the case
+158	Pass it to a colleague
+159	You take the case and the press conference goes perfectly. Every screen knows your name.
+160	You pass. A rival firm takes it and gets the credit.
+161	The impossible client
+162	Your client insists on testifying, against every piece of advice you gave. He is loud, certain and completely wrong.
+163	Put him on the stand
+164	Prepare him properly
+165	You spend the night preparing him. He holds up under cross-examination.
+166	He testifies. It goes badly, and the jury stops listening.
+167	A reporter calls
+168	A reporter has a leaked memo from your own file. She wants to know if you will comment on the client's payments.
+169	Answer on the record
+170	You answer carefully and the story turns into a profile of your practice.
+171	The silence becomes the story. The client is furious.
+172	No specialization
+173	I was promoted to
+174	I earned
+175	from my legal career.
+176	My legal salary came in:
+177	Legal Career
+178	Law Career
+179	From law student to managing partner, or from the bench. Pick a specialization, build a record and decide what kind of lawyer you want to be.
+180	Student → Intern → Associate → Partner → Judge
+181	Up to 3 per year
+182	Enroll as a law student
+183	Pick your specialization
+184	Your specialization decides which cases come across your desk and where you get a home-court advantage.
+185	You need to be 18 to enroll in law school.
+186	I enrolled in law school and picked
+187	as my specialization.
+188	I enrolled in law school. I want to practice
+189	Yearly salary
+190	Years in rank
+191	District Attorney
+192	Presiding judge
+193	Rulings made
+194	New cases waiting
+195	left this year)
+196	este ano)
+197	No cases left this year
+198	Court is adjourned this year
+199	Join the District Attorney's office
+200	Open my own firm
+201	Firm and legacy
+202	Case history
+203	Accept a judgeship
+204	Quit this career
+205	You sit on the bench now. The robe is heavier than it looks, and every ruling ends up in the paper.
+206	The firm has your name on the door. Every case is a chance to build something that outlasts you.
+207	There are new case files on your desk. Pick one and get to work.
+208	The office is quiet. Take a case, or wait for the next year to bring new files.
+209	The Bench
+210	Legal fee
+211	Court is done
+212	You already took three cases this year. Come back next year.
+213	Case file
+214	High-profile case.
+215	Your evidence
+216	Their angle
+217	Opposing counsel
+218	Apoyarte en
+219	Apoiar-se em
+220	Call a surprise witness
+221	The courtroom is packed. Pick how you want to handle it. The percentage is your chance of winning.
+222	and earned
+223	You rule for the plaintiff. The courtroom empties in silence.
+224	You rule for the defense. Half the room disagrees with you before you finish speaking.
+225	The jury comes back in your favor. Your client grabs your arm hard enough to hurt.
+226	The verdict goes against you. Your client stares at the table and says nothing.
+227	Fee collected
+228	File an appeal
+229	Back to the office
+230	A loss is a ruling, not a wall. An appeals court can throw it out, but filing costs money and the record is what it is.
+231	Filing cost
+232	Chance of reversal
+233	Appeals record
+234	File the appeal
+235	You cannot cover the filing fee right now.
+236	I won the appeal in
+237	and recovered
+238	The appeals court reversed it. I won
+239	after all.
+240	My appeal in
+241	was denied.
+242	Reversed in your favor
+243	The appeal is denied
+244	The appellate panel finds the lower court abused its discretion. The loss comes off your record, and the client will tell everyone who listens.
+245	The panel affirms the ruling in three paragraphs. You spent the fee to hear it read out loud.
+246	Accept the verdict
+247	You already heard four cases this year. Come back next year.
+248	Both sides are waiting. Read the record, ignore the noise and rule. The appellate court is watching.
+249	Plaintiff's case
+250	Defense's case

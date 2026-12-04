@@ -1,0 +1,250 @@
+1	He stays until the end of the occupation. He calls you by your first name.
+2	Pass the child to the next courier
+3	I handed her to the next person on the route.
+4	The route has four stops. You know only your own.
+5	A stamp in a passport
+6	In 1940 a consulate in Kaunas issues transit visas to refugees who have no other way out. The diplomat has no permission to do it. Thousands of people use the papers.
+7	Help write and stamp the visas
+8	I helped fill in the forms and stamp the passports.
+9	The consulate works through the night. The visas are honoured at the border.
+10	Guide families to the consulate
+11	I brought families to the door before dawn.
+12	Some reach Japan, some Shanghai, some nowhere.
+13	Keep away and say nothing
+14	I stayed away from the queue.
+15	The queue is long and the building closes in August 1940.
+16	The forest camp
+17	Partisan units in the forests shelter civilians as well as fighters: women, children, the old. The camps move constantly and food is short. The surrounding villages are punished for helping.
+18	Join the unit and guard the camp
+19	I took a rifle and stood watch at night.
+20	Killed in an anti-partisan operation
+21	The camp moves four times that winter.
+22	Carry food from the villages
+23	I carried flour and salt into the forest.
+24	Shot while carrying supplies to the partisans
+25	One village is burned after a raid. You are not there that night.
+26	Stay in the village and keep quiet
+27	I stayed in the village and said nothing.
+28	The unit survives the winter. You hear about it later.
+29	A flat in the city
+30	A small network hides people in city flats, moves them every few weeks and finds them new papers. Everyone in it knows only two other names.
+31	Join the network
+32	I joined and was given two names to remember.
+33	Executed for helping fugitives
+34	Two flats are raided. Yours is not.
+35	Offer your flat for one week
+36	I gave my flat for a week.
+37	A woman and her son sleep in the kitchen and leave before dawn.
+38	Give money and stay out of it
+39	I gave money and asked no questions.
+40	The network buys food and train tickets with it.
+41	A parcel to the north
+42	Families of prisoners are allowed to send one parcel and one letter a year, if they can find the camp address. The parcel is limited to a few kilos. Sending one can mark the sender as a relative of an enemy of the people.
+43	Send the parcel and sign your name
+44	I sent the parcel and wrote my name on the form.
+45	Three months later a short letter comes back. It is the first proof he is alive.
+46	Send it anonymously
+47	I sent the parcel without a name.
+48	The parcel arrives. The prisoner never learns who sent it.
+49	Stop writing to protect the family
+50	I stopped writing so the children would not be marked.
+51	The address goes cold. You keep it in a notebook for years.
+52	The deported family
+53	During collectivisation, peasant families are put on trains to the north with a few hours' notice. Neighbours are told not to help them. Some do anyway: a place in a cart, a sack of flour, a coat.
+54	Hide the family for a few nights
+55	I hid them in the barn for three nights.
+56	Shot during a search for deported peasants
+57	They leave before the search party comes.
+58	Give them food and a place in the cart
+59	I put a sack of flour in their cart.
+60	The train leaves in the morning. You never hear from them again.
+61	Turn away and lock the door
+62	I locked the door and did not answer.
+63	The cart leaves without help. The street is quiet afterwards.
+64	Heavy history
+65	What follows is real history: persecution, camps and loss. It is told soberly, from the point of view of the people who lived it.
+66	I survived. {1} was behind me, but not gone.
+67	{petName} destroyed {familyMemberName}'s homework.
+68	Your {familyMemberName} is fed up: "We have {petCount} animals! This house is a zoo!"
+69	Arabian Horse
+70	Quarter Horse
+71	Guinea Pig
+72	Betta Fish
+73	Great Dane
+74	Saint Bernard
+75	some bloodworms
+76	an apple
+77	a carrot
+78	a cricket
+79	a strawberry
+80	Heartworm Disease
+81	Kidney Failure
+82	Canine Parvovirus
+83	Canine Distemper
+84	Kennel Cough
+85	Canine Influenza
+86	Hip Dysplasia
+87	Elbow Dysplasia
+88	Kidney Disease
+89	Liver Disease
+90	Heart Disease
+91	Diabetes Mellitus
+92	Ear Infection
+93	Dental Disease
+94	Flea Infestation
+95	Tick Infestation
+96	Bone Cancer
+97	Skin Cancer
+98	Feline Panleukopenia
+99	Hypertrophic Cardiomyopathy
+100	Urinary Obstruction
+101	Ear Mites
+102	Mammary Cancer
+103	Gastrointestinal Stasis
+104	Dental Overgrowth
+105	Respiratory Infection
+106	Parasite Infestation
+107	Wet Tail
+108	Nutritional Deficiency
+109	Avian Pox
+110	Avian Influenza
+111	Egg Binding
+112	Feather Plucking
+113	Metal Poisoning
+114	Mouth Rot
+115	Scale Rot
+116	Shell Rot
+117	Shedding Problems
+118	Fungal Infection
+119	Bacterial Infection
+120	Ammonia Poisoning
+121	Gill Disease
+122	Parasitic Infestation
+123	Equine Influenza
+124	Hoof Infection
+125	Skin Infection
+126	Herpes B
+127	Bird Flu
+128	Chronic Halitosis
+129	Foot Rot
+130	Fungal Disease
+131	Parasitic Flukes
+132	Parasitic Infection
+133	Parrot Fever
+134	Swine Flu
+135	with family
+136	given away
+137	Pet Killer
+138	Pet Fight
+139	Pet Please
+140	Puppy Please
+141	Medical Records
+142	Vet Visits
+143	Medical Expenses
+144	a squirrel
+145	a pigeon
+146	a rabbit
+147	a poodle
+148	a frisbee
+149	the countryside
+150	the ranch
+151	Horse Ranch
+152	Alaskan Malamute
+153	Australian Shepherd
+154	Basset Hound
+155	Bichon Frise
+156	Bluetick Coonhound
+157	Border Collie
+158	Boston Terrier
+159	Bull Terrier
+160	Cairn Terrier
+161	Chow Chow
+162	Cocker Spaniel
+163	Doberman Pinscher
+164	French Bulldog
+165	German Shepherd
+166	Golden Retriever
+167	Great Pyrenees
+168	Irish Setter
+169	Labrador Retriever
+170	Lhasa Apso
+171	Miniature Pinscher
+172	Newfoundland Dog
+173	Pit Bull
+174	Rhodesian Ridgeback
+175	Shar-Pei
+176	Shetland Sheepdog
+177	Shih Tzu
+178	Siberian Husky
+179	Thai Ridgeback
+180	Toy Poodle
+181	Welsh Corgi
+182	Yorkshire Terrier
+183	Alley Cat
+184	Calico Cat
+185	House Cat
+186	Tabby Cat
+187	Abyssinian Cat
+188	Bengal Cat
+189	Birman Cat
+190	Chartreux Cat
+191	Himalayan Cat
+192	Persian Cat
+193	Ragdoll Cat
+194	Savannah Cat
+195	Siamese Cat
+196	Sphynx Cat
+197	Corn Snake
+198	Gopher Snake
+199	California Kingsnake
+200	Boa Constrictor
+201	Burmese Python
+202	Garter Snake
+203	Carpet Python
+204	Mountain Lion
+205	Squirrel Monkey
+206	Noise Complaint
+207	Store Security
+208	Unpaid Tickets
+209	Mistaken Identity
+210	Abandoned Building
+211	Night Out
+212	Good Samaritan
+213	Day Laborer
+214	Cartel Member
+215	Rough Home
+216	School Struggles
+217	Hard Times
+218	cartel activity
+219	Your Smarts
+220	social studies
+221	ad at au be ca ch cy de dk es fi fr gb gr ie is it li lu mc mt nl no nz pt se sm us va
+222	al am az ba bg by cz ee ge hr hu kg kz lt lv md me mk pl ro rs ru si sk tj tm ua uz
+223	ag ar aw bb bo br bs bz cl co cr cu dm do ec gd gt gy hn ht jm kn lc mx ni pa pe pr py sr sv tt uy vc ve
+224	af bd bn bt cn fj fm hk id in jp kh ki kp kr la lk mh mm mn mv my np nr pg ph pk pw sb sg th tl to tv tw vn vu ws
+225	ao bf bi bj bw cd cf cg ci cm cv dj dz er et ga gh gm gn gq gw ke km lr ls ly ma mg ml mr mu mw mz na ne ng rw sc sd sl sn so ss st sz td tg tn tz ug za zm zw
+226	ae bh eg iq il ir jo kw lb om ps qa sa sy tr ye
+227	Big Brawl
+228	Fiending Freakshow
+229	Torture Test
+230	I'm telling!
+231	Common Grounds
+232	Roof Job
+233	Pollution Problem
+234	Pica Chew
+235	Release Deal
+236	Drunk Driving
+237	Gang Attack
+238	Daisy Chains
+239	Finite Resources
+240	Escape Plans
+241	I'm remorseful for my actions
+242	CrazyLion7777 SillyMuffin21 SillyTiger111 FastRobot456 CoolLion1818181 SleepyPirate17 BluePenguin9000 JollyDuck2008 BlueDino111 LuckyMonkey21 FuzzyRobot4444 GreenDragon9000 PurpleMuffin12 FastWizard21 RedOtter123 SleepyPanda456 HappyFox17 TinyPuppy2008 BigSkater2008 HappyPanda9000 SleepyDino12345 SweetDuck1234 MightyPirate456 MightySkater1212 LuckyPuppy1818181 CoolTiger1818181 SillyMonkey4444 BigMuffin7777 RedDragon12345 MagicCookie111 RedWizard12345 BigPuppy2007 MightyOtter12 WildPanda1818181 HappyPirate9000 CrazyRobot4444 SleepyNinja111 FuzzyMuffin7777 FunDuck7777 MightyDuck17 SuperNinja1234 BigPirate21 PurpleBunny777 GreenNinja4444 HappyLion777 MightyLion2007 BigCookie1818181 BraveDuck1212 SuperDino111 CoolFrog12345 FuzzyShark12345 BraveCookie99 JollyPirate1212 SleepyPuppy12345 CoolWizard21 MightyNinja456 WackyPuppy9000 JollyBunny7777 SweetPanda4444 CoolSkater1234 MegaPuppy4444 SleepyPenguin123 BlueFrog1212 BravePanda12345 SillyPirate1818181 RedPirate2007 FuzzyRobot12 CrazyWizard123 PurpleShark456 BraveFox1818181 FunPanda4444 BlueNinja101 FunRobot2008 FastPirate111 MegaOtter99 JollySkater111 CoolPuppy1818181 MightyPenguin12 CoolMonkey7777 GreenWizard99 WildTiger4444 SunnySkater4444 SleepyPuppy2007 WildSkater21 SweetShark1818181 LuckyBear1212 MightyOtter9000 MagicFrog2007 BraveBunny17 BravePanda99 RedBunny4444 SweetCookie1212 CrazyTurtle101 WackyBear456 BraveShark2008 JollyLion1234 SunnyShark17 MegaKitten99 BraveMuffin1234 HappyMonkey12 BraveMonkey1212 FastFox99 SunnyDragon17 LuckyShark777 GreenTiger111 HappyLion99 MagicTurtle17 SweetBunny99 PurpleFox9000 HappyBunny9000 CrazyRobot2008 WackyLion7777 PurpleWizard456 MegaFrog17 BigCookie4444 WackyTurtle7777 GreenDuck1818181 MagicPenguin456 JollyDuck1234 WackyFox12
+243	AwesomeWolf808 SuperRaccoon55 NeonDragon1414 RoyalPhoenix55 BraveDolphin4747 DaringOtter1414 EpicPickle202 RapidLlama55 SilentCactus246 GoldenRaccoon808 DaringTiger9898 SuperNoodle2011 RoyalCactus420 TrueFalcon123 SneakyBadger246 CrazyDolphin55 HyperRocket123 ElectricRocket4747 ElectricGiraffe3939 SuperRaccoon123 RoyalGiraffe2011 ChillyRocket800 SilentWolf808 ElectricNoodle420 CleverBiscuit123 SilentHeart246 BravePhoenix420 AngryRanger808 AwesomeDragon2009 SneakyHammer55 AngryPhoenix4747 RandomDolphin2011 EpicPenguin808 RoyalHammer2009 SilentOtter3939 NeonCobra1414 CleverCactus9898 LuckyGiraffe77 ChillyCactus2011 NeonRanger9898 LuckyCactus3939 DaringRaccoon123 ElectricNinja1414 RapidRocket3939 MightyHeart4747 LuckyPickle246 SwiftHammer9898 SuperKoala808 CleverHammer123 AngryCobra303 AwesomeFalcon360 NeonPenguin1414 DaringTiger3939 CrazyHammer3939 HyperDolphin202 SpicyPanda2011 ChillyBanana4747 SneakyBanana77 SilentRaccoon2011 LuckyNoodle420 RandomLlama2011 MightyRocket246 HyperBadger420 AngryHeart246 FrozenCobra2009 MightyNinja2009 NeonCactus360 GoldenDolphin77 NeonNoodle1414 RapidRanger2010 AwesomeLlama1414 AngryCobra4747 HyperPanda303 SilentPanda360 ChillyTiger3939 RoyalLlama9898 RoyalTiger123 EpicPanda303 CleverPenguin808 BraveNoodle4747 RandomCobra420 RoyalDolphin2011 MightyPenguin420 CleverNinja1414 EpicPenguin246 MightyPickle246 RapidRanger77 FrozenCactus246 GoldenPickle4747 RapidHammer808 NeonNinja55 FrozenNinja2010 RoyalRanger202 RandomPickle420 ChillyPickle420 SilentTiger9898 BraveBanana2010 AngryCactus1414 SilentRanger2010 SuperHammer2010 NeonBadger123 SilentPickle2011 LuckyFalcon4747 LuckyHammer4747 SneakyBiscuit2009 DaringPanda3939 CrazyRaccoon4747 ChillyDolphin800 AngryRaccoon202 SpicyPenguin2009 CrazyBanana3939 TrueCobra420 BraveDragon77 HyperPanda2009 FrozenCactus9898 HyperCactus3939 FrozenTiger4747 LuckyPickle202 MightyCobra4747 CrazyPhoenix420
+244	MellowPigeon302 CuriousMeerkat14 CheerfulPanda112 PoliteCricket2468 JumpyWombat421 CosmicPebble834 QuietMarmot742 FlyingRabbit250 SnappyLynx421 GentleSloth742 SpeedyCricket721 SpeedyFalcon302 MysticBeaver742 CosmicOcelot742 MellowMarmot501 SnappySloth13 FrostySparrow421 DizzyWombat14 MysticBadger112 BrightSparrow834 VividSloth302 FrostyHawk721 MellowOrchid659 GentlePigeon2468 BrightWombat742 NobleOrchid834 SpeedyPigeon705 DizzyPigeon721 FrostyMeerkat501 FlyingDingo14 SpeedyOrchid659 VividPanda250 SpeedyOcelot13 MellowHawk112 ShinyBadger428 CraftySloth15 HappyRabbit112 FlyingCricket918 QuietOrchid13 VividPanda302 VividRabbit14 MellowBeaver15 DizzyRabbit2468 QuietBadger501 GentleOtter834 MysticPebble421 HiddenCricket14 SnappyFalcon705 SolarLynx2468 NobleWalrus250 QuietSloth112 ShinyPigeon302 SpeedyMarmot14 SpeedyCricket659 CuriousPanda834 MellowBadger834 SpeedyMarmot834 SandyMarmot15 HiddenTurtle112 NobleViper742 CraftyGecko659 SnappyWalrus2468 BouncyGecko302 GentleMantis2468 MysticDingo742 GentleGecko501 HiddenHawk112 PoliteGecko2468 ShinyBeaver705 CheerfulOrchid14 CosmicOtter705 SnappyOtter659 CuriousGecko705 BouncyWalrus918 CheerfulMarmot15 FrostyPanda13 SnappyCricket659 CheerfulFalcon2468 SandyViper705 JumpyCricket302 VividCricket721 CraftyWombat918 PoliteOcelot13 GentleWombat501 CosmicOcelot501 PoliteHawk14 SandyDingo834 SpeedyMeerkat501 CuriousMarmot14 NobleBadger421 SandyGecko918 SandyPebble421 BouncyRabbit659 MellowOcelot302 HiddenWombat721 SandyFalcon501 QuietWombat302 CheerfulOtter15 CuriousMantis302 CheerfulMeerkat918 BrightOcelot16 DizzySloth302 CalmBadger659 PoliteBeaver15 QuietRabbit918 NobleHawk918 VividWombat250 SpeedyGecko15 CosmicHawk421 CheerfulRabbit428 SandyMarmot742 HiddenSloth428 SolarLynx721 VividTurtle918 FlyingSparrow15 BrightOrchid14 DizzyWombat2468 CheerfulLynx705 VividViper501 CosmicOcelot721
+245	QuirkyHorizon2019 SmoothGuppy705 CharmingRaccoon59 SmoothCactus2020 SwiftWaffle544 SmoothBison381 BreezyOtter321 LucidCactus59 ZestyOtter921 SunnyRaccoon457 SleepyTulip804 LivelyMoose297 BreezyBeetle381 LucidWaffle604 LivelyPanda321 MistyFox2020 VelvetFox117 PluckyCactus604 RadiantGuppy63 WittyWaffle705 RadiantHorizon921 JazzyRaven705 CharmingGuppy2019 SmoothTulip321 BreezyBison544 AmberKoala297 SwiftGuppy117 SwiftWaffle2020 SmoothOtter604 DapperMoose59 CharmingCactus321 SwiftMoose921 BriskBeetle381 GlowingBeetle2020 SunnyBeetle705 SwiftFalcon921 DapperCanyon2020 FierceRaven59 QuirkySalsa604 SunnyOrbit604 ZestySalsa921 ZestyCactus117 JazzyWaffle321 VelvetKoala297 FiercePanda2020 AmberTulip804 VibrantOtter117 DapperMeteor381 AmberOtter2019 GlowingRaccoon457 BreezyMango457 SwiftHorizon108 TrickyHeron888 LucidCanyon604 SwiftCanyon63 SunnyBeetle604 GlowingFox108 PluckyMeteor604 LivelyBison117 CharmingTiger457 UrbanOrbit59 BreezyPanda921 JazzyRaccoon117 SmoothMango457 RadiantWaffle804 SleepyWaffle544 QuirkyMango888 SunnyBison804 NiftyBison457 LivelyTulip108 MistyTiger297 FierceTulip381 BreezyMango297 SunnyTulip297 BreezyFalcon117 NiftyCactus59 RadiantMango381 TrickyKoala921 MistyPixel888 AmberFalcon321 ZestyHorizon117 WittyKoala117 GlowingOrbit321 PluckyWaffle321 LivelyBeetle2020 TrickyBison921 VibrantSalsa888 NiftyRaven63 SwiftHorizon457 BriskLizard888 CharmingHeron59 MistyBison921 SmoothMeadow381 SwiftCanyon705 VibrantOtter888 QuirkyRaven486 MistyPanda381 SmoothPanda457 GlowingWaffle486 SmoothBison59 MistyPixel108 RadiantOtter108 UrbanPanda59 JazzyCactus457 ZestyFox381 JazzyMeadow297 JazzyRaccoon321 QuirkyHorizon117 BreezyCactus117 SleepyFox59 GlowingWaffle108 BreezyWaffle544 CharmingLizard705 RadiantFox544 JazzyLizard921 PluckyRaccoon705 RadiantLizard59 QuirkyHeron804 PluckyMeadow2020 SmoothBison804
+246	TrueFerret660 MightyRaven660 DreamyOcelot785 TrueComet104 BriskOtter907 GlitchyDrifter840 MellowMeadow209 QuietSprout81 SlickRaven907 ElectricFerret840 TrueOtter660 LunarLynx93 TrueRover840 FrostyMarble610 LunarOtter315 EpicClover785 DreamyPuffin907 BriskPixel93 NobleMarble840 CozyKestrel502 PeppyNoodle93 EpicOtter610 ShimmerPixel315 QuietBadger347 DreamyOrchid315 CloudySprout266 VividPebble209 MellowSprout721 SunnyTundra81 SlickDrifter907 TrueCoyote315 VividSprout721 AquaViolet502 ChillCoyote48 VividViolet610 ChillMeadow266 NobleRaven81 NoblePixel266 CloudyViolet610 SunnyNoodle660 SlickOrchid907 QuietPebble785 CozyRaven140 MellowLynx721 NobleClover610 KeenDrifter502 MightyRaven785 PeppyOtter785 ZippyMeadow93 TrueOtter502 CozyBadger209 MightyOcelot907 VividRover502 ShimmerRover315 KeenOcelot266 FrostyKestrel502 ZippyTundra104 AquaQuartz315 NoblePixel93 NobleSprout266 LunarLynx660 GlitchyOcelot721 MellowLynx93 LunarOtter48 MellowFerret660 MightyHusky721 DreamyMarble48 LunarPuffin907 MintyBadger907 VividPixel93 AquaClover140 SunnyFerret907 FrostyPuffin660 RapidSprout721 MightyBadger526 CozyCoyote48 RapidClover315 CloudyPebble93 MellowRover502 PeppyNoodle610 LunarComet209 VividQuartz526 PeppyTundra840 RapidOcelot81 SlickPebble840 KeenFerret785 RapidLynx209 TrueRaven660 QuietLynx840 EpicViolet266 TrueFerret266 TrueSprout48 ElectricBadger785 GlitchyPixel526 ElectricMeadow315 ZippyComet347 KeenNoodle266 CloudyFerret785 FrostyPebble907 QuietOrchid526 CozyPanda347 EpicOtter347 ChillRaven502 SunnyNoodle526 MellowMeadow104 CozySprout907 EpicSprout315 CloudyComet104 CozyViolet315 SunnyPuffin785 LunarRover315 KeenFerret48 KeenRover48 QuietNoodle502 ChillTundra502 KeenViolet104 MintyBadger209 SlickNoodle907 KeenHusky209 CloudyPixel785
+247	Booking.com
+248	Private room
+249	Shared room
+250	3:00 PM – 10:00 PM
