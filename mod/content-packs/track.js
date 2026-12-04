@@ -997,8 +997,8 @@
       if (!big) return next();
       const rm = natRes[n.main];
       const rkSel = rankOf(perfS(n, e), "pro");
-      // top three at nationals with the standard, or a top world ranking / wildcard even if nationals went badly
-      const sel = ij.frac < 0.6 && ((rm && rm.place <= 3 && (evScore(n, e) >= 0.72 || rkSel <= 250)) || rkSel <= 120 || (rm && rm.place <= 6 && rkSel <= 200));
+      // top three at the trials / nationals go to the team (like the real thing), or a top world ranking / wildcard even if nationals went badly
+      const sel = ij.frac < 0.6 && ((rm && rm.place <= 3) || rkSel <= 120 || (rm && rm.place <= 6 && rkSel <= 200));
       const label = big === "oly" ? `${yr()} Olympic Games` : `${yr()} World Championships`;
       if (!sel) {
         const pool = relayFor(n) && ij.frac < 0.6 && rankOf(perfS(n, e), "pro") <= 430 && ch(0.6);

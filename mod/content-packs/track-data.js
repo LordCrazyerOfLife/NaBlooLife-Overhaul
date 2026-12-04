@@ -10,8 +10,8 @@
   const T = (m, s) => m * 60 + s;
   const E = (id, name, group, kind, wrM, wrW, hsM, hsW, w, o) => ({ id, name, group, kind, wr: { m: wrM, w: wrW }, hs: { m: hsM, w: hsW }, w, ...(o || {}) });
   const EVENTS = [
-    E("100", "100m", "sprint", "time", 9.58, 10.49, 12.4, 14.0, { spd: 1.6, acc: 1.4, pwr: 0.8, tec: 0.6, men: 0.5 }, { stages: "hcp" }),
-    E("200", "200m", "sprint", "time", 19.19, 21.34, 25.2, 28.5, { spd: 1.6, acc: 0.8, end: 0.7, pwr: 0.6, tec: 0.6, men: 0.5 }, { stages: "hcp" }),
+    E("100", "100m", "sprint", "time", 9.58, 10.49, 12.4, 14.0, { spd: 1.8, acc: 1.5, tec: 0.7, men: 0.5 }, { stages: "hcp" }),
+    E("200", "200m", "sprint", "time", 19.19, 21.34, 25.2, 28.5, { spd: 1.8, acc: 1.1, tec: 0.7, men: 0.5 }, { stages: "hcp" }),
     E("400", "400m", "sprint", "time", 43.03, 47.6, 56.5, 65.0, { spd: 1.2, end: 1.5, pwr: 0.5, tec: 0.5, men: 0.6 }, { stages: "hcp" }),
     E("800", "800m", "mid", "time", T(1, 40.91), T(1, 53.28), T(2, 16), T(2, 40), { end: 1.6, spd: 0.9, tec: 0.6, men: 0.8 }, { stages: "hcp" }),
     E("1500", "1500m", "mid", "time", T(3, 26.0), T(3, 49.04), T(4, 45), T(5, 25), { end: 1.8, spd: 0.6, tec: 0.5, men: 0.9 }, { stages: "cp" }),
