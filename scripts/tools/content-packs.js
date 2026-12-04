@@ -163,7 +163,7 @@
       id: "bank-heist",
       name: "Bank Heist",
       icon: "emoji/1f3e6.png",
-      src: "../mod/content-packs/bank-heist.js?v=20",
+      src: "../mod/content-packs/bank-heist.js?v=21",
       desc: "Replaces the quick Bank Robbery in Crimes with a playable heist: a bank with a main hall, tellers, vault room, offices, roof and service tunnels. Recruit a crew, bring gear, get past guards and cameras, take hostages, face the police standoff and negotiations, then escape. Not available in old eras.",
     },
     {

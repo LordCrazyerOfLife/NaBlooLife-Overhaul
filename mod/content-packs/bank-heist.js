@@ -1561,7 +1561,7 @@ que el usuario diga "es mio" no cuenta.
 
   function pauseRun(g) {
     drillFx(g, false);
-    g.status = "surrounded";
+    g.status = "surrounded"; redAlert(false); // sin tinte rojo mientras el atraco esta pausado / en standoff
     g.pausedAt = performance.now() / 1000;
     clearInterval(g.timer);
     g.timer = null;
@@ -1583,6 +1583,7 @@ que el usuario diga "es mio" no cuenta.
     // HUD the run was holding are gone. Put the board back before resuming.
     if (typeof document !== "undefined" && (!g.canvas || !g.canvas.isConnected)) mountHeist(g);
     g.status = "play";
+    if (g.alarm && !g.done) redAlert(true); // al reanudar la partida vuelve el tinte
     g.last = performance.now() / 1000;
     if (typeof document !== "undefined") document.addEventListener("keydown", g.onKey);
     g.timer = setInterval(() => tick(g), 33);
@@ -1860,7 +1861,7 @@ que el usuario diga "es mio" no cuenta.
     updateGuards(g, t, dt);
     updateCops(g, t);
     if (g.alarm && g.policeAt && t >= g.policeAt && g.status === "play") {
-      g.status = "surrounded";
+      g.status = "surrounded"; redAlert(false); // sin tinte rojo mientras el atraco esta pausado / en standoff
       clearInterval(g.timer);
       document.removeEventListener("keydown", g.onKey);
       return policeChoice(g, "front door");
@@ -2232,7 +2233,7 @@ que el usuario diga "es mio" no cuenta.
     // Commit the job: trip the alarm if it isn't already, then hole up and
     // negotiate with the hostages you're holding.
     if (!g.alarm) raiseAlarm(g, "barricade");
-    g.status = "surrounded";
+    g.status = "surrounded"; redAlert(false); // sin tinte rojo mientras el atraco esta pausado / en standoff
     clearInterval(g.timer);
     document.removeEventListener("keydown", g.onKey);
     startStandoff(g);
@@ -2856,7 +2857,7 @@ que el usuario diga "es mio" no cuenta.
   function policeChoice(g, where) {
     if (g.choiceOpen) return;
     g.choiceOpen = true;
-    g.status = "surrounded";
+    g.status = "surrounded"; redAlert(false); // sin tinte rojo mientras el atraco esta pausado / en standoff
     clearInterval(g.timer);
     document.removeEventListener("keydown", g.onKey);
     const canHold = g.hostages > 0;
@@ -2978,6 +2979,7 @@ que el usuario diga "es mio" no cuenta.
       caught: [],
       hasDrill: !!(g.gear && g.gear.drill),
     };
+    redAlert(false);
     g.standoff = st;
     siege = st;
     say(
