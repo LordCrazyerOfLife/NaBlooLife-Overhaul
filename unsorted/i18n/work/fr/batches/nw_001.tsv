@@ -1,0 +1,250 @@
+1	use strict
+2	Most Wanted
+3	I shot my way out of {1} police officers. {2}
+4	I tried to shoot my way out of {1} police officers and got shot instead.
+5	A patrol car slows beside you. The officer looks at your face, then at the screen on the dash. He knows who you are.
+6	I talked my way out of a police stop.
+7	You keep your voice flat and your hands visible. The officer lets you walk.
+8	The police stopped me and recognized me.
+9	I ran from a police stop and got away.
+10	You cut through a parking lot and lose the car.
+11	I ran from a police stop and they caught me.
+12	I changed my identity and the police lost my trail for now.
+13	I changed my look and the police stopped recognizing me.
+14	The heat around me died down a little.
+15	illegal firearm possession
+16	possession of an automatic weapon
+17	Shooting Range
+18	A new range opened a few blocks away. Lanes, paper targets and a guy selling stale coffee.
+19	Rent a lane
+20	You put every shot in the middle. The guy next to you wants to shake your hand.
+21	I spent the afternoon at the range and hit every target.
+22	Range Day
+23	You burned through a few boxes of ammo and cleared your head.
+24	I went to the shooting range.
+25	Gun Show
+26	There's a gun show in town. Booths full of mags, optics and old-timers who love to haggle.
+27	Browse the booths
+28	Free Magazine
+29	A vendor gave you a magazine to try. It fits your gun.
+30	I got a free magazine at a gun show.
+31	Nothing worth buying today, but you learned a few things.
+32	Haggle for a red dot
+33	Good Deal
+34	You talked the price down. The red dot is in your parts box.
+35	I haggled for a red dot sight at a gun show.
+36	He wouldn't budge and you wasted the afternoon.
+37	Angry Neighbor
+38	Your neighbor knocks on your door. He's tired of hearing gunshots from your backyard.
+39	Peace Made
+40	You promised to keep it down. He nodded and left.
+41	I apologized to my neighbor about the noise.
+42	Tell him to mind his business
+43	My neighbor called the cops on me.
+44	Cops Showed Up
+45	He called the police. Your paperwork was fine, but it cost you a fine and an awkward hour.
+46	My neighbor called the cops about my shooting.
+47	He Backed Off
+48	He grumbled and went home. For now.
+49	Invite him to the range
+50	New Shooting Buddy
+51	He loved it. Now he borrows your ear protection every weekend.
+52	I took my neighbor shooting and we became friends.
+53	Kid Found Your Gun
+54	A kid visiting your place found your gun in a drawer. Luckily an adult caught him in time.
+55	Buy a gun safe
+56	Now your gun is in a safe with a code. Nobody touches it but you.
+57	I bought a gun safe after a scare.
+58	The new hiding spot didn't fool him either. Everyone's shaken up.
+59	A kid found my gun again. That was too close.
+60	Out of Reach
+61	Top shelf, locked box, key on you. Good enough for now.
+62	Don't make a big deal
+63	Scary Moment
+64	It happened again and you barely stopped it. Your family is furious.
+65	A kid almost got hurt with my gun. I felt awful.
+66	You got lucky this time.
+67	Gun Stolen
+68	Someone broke in while you were out. Your gun is gone.
+69	Report it to the police
+70	I reported a stolen gun and they asked where I got it.
+71	Report Filed
+72	They took notes and promised nothing.
+73	Someone stole my gun.
+74	Hunt down the thief
+75	Got It Back
+76	You found him and got it back without a fight.
+77	I tracked down the thief and got my gun back.
+78	I got hurt chasing a gun thief.
+79	He wasn't alone. You got hurt and the gun is gone for good.
+80	Cold Trail
+81	Nobody knew anything. The gun is gone.
+82	You shrugged it off. It was only a thing.
+83	Tell him upfront
+84	I got pulled over with a gun and handled it calmly.
+85	Show your permit
+86	carrying a gun with a fake permit
+87	Expired Papers
+88	Your permit had lapsed. He wrote you a ticket and made you hand the gun over to a friend.
+89	A cop fined me for an expired gun permit.
+90	Your papers checked out. He told you to drive safe.
+91	Gun Found
+92	He spotted it on the seat. Legal or not, hiding it cost you a fine and the gun.
+93	A cop found the gun I tried to hide.
+94	Close One
+95	He glanced around, handed you a warning and left. Your heart is still pounding.
+96	Pawn Shop Offer
+97	A pawn shop owner saw you with your gun and wants to buy it right now.
+98	A pawn shop buyer turned out to be a cop.
+99	Cash on the counter. The gun is gone.
+100	I sold a gun to a pawn shop.
+101	Better Price
+102	He caved and paid more.
+103	I haggled and sold a gun for a good price.
+104	He Walked
+105	He refused and left. You still have your gun.
+106	Gun Jams
+107	Your gun jams mid-session. A round is stuck and the guy next to you is looking.
+108	Clear it calmly
+109	Tap, rack, ready. You learned something today.
+110	My gun jammed but I cleared it like a pro.
+111	Still Stuck
+112	It won't budge. You'll need a gunsmith.
+113	Take it to a gunsmith
+114	He cleaned it and swapped a worn spring. Good as new.
+115	I took my jammed gun to a gunsmith.
+116	Force it
+117	I forced a jammed gun and it hurt me.
+118	It went off in the wrong direction. You got hurt.
+119	It Popped Free
+120	Reckless, but it worked.
+121	Gun Safe Sale
+122	A store is dumping its gun safes at a discount. Fingerprint lock and everything.
+123	Buy a safe
+124	Safe Bought
+125	Your guns are locked down. Kids and thieves can forget about them.
+126	I bought a gun safe.
+127	Ammo Shortage
+128	Every store is out of ammo and the few boxes left cost double. People are panic buying.
+129	Stock up anyway
+130	Stocked Up
+131	Price Gouged
+132	You found a seller and left with a full bag and a spare magazine.
+133	The seller doubled the price again. You left with almost nothing.
+134	I stocked up on ammo during a shortage.
+135	Reload your own
+136	A homemade round blew up in my hand.
+137	A bad load went off in your hand. It hurt a lot.
+138	DIY Ammo
+139	It took all weekend, but it saved you money.
+140	Permit Renewal
+141	Your firearm permit is about to expire. The office has a line out the door.
+142	Renew it
+143	Another few years of being legal. Boring, but safe.
+144	I renewed my gun permit.
+145	They caught the lapse and fined you more than the renewal would've cost.
+146	I got fined for letting my gun permit expire.
+147	Noise at Night
+148	You wake up at 3 AM. Something just hit the floor downstairs.
+149	Grab your gun and check
+150	Just the Cat
+151	The cat knocked a plant off the shelf. You feel ridiculous.
+152	I grabbed my gun to check a noise. It was the cat.
+153	Burglar Fled
+154	I scared off a burglar with my gun.
+155	Police found my illegal gun after a break-in.
+156	I got shot by a burglar in my own home.
+157	He fired first. You hit the floor, got hurt, but he ran.
+158	Cops Came
+159	They searched the house. Nobody there. They told you you did the right thing.
+160	I called the police over a noise at night.
+161	Hide and stay quiet
+162	They Took Cash
+163	Someone really was in the house. They grabbed cash and left.
+164	A burglar stole my cash while I hid.
+165	Silence. Nothing else happened. You barely slept.
+166	Bar Argument
+167	A guy at the bar is in your face over a spilled drink. You have a gun on you.
+168	Cool Head
+169	You left your drink and walked out. The night is saved.
+170	I walked away from a bar fight with a gun on me.
+171	Show him your gun
+172	He went pale and apologized. But everyone saw it.
+173	I showed my gun in a bar and the guy backed off.
+174	The bartender called the cops when I flashed my gun.
+175	brandishing a firearm
+176	One clean hit and he's on the floor. The bouncer throws you both out.
+177	He had friends. You left with a black eye.
+178	Hunting Invite
+179	A coworker invites you on a weekend hunting trip. Cabin, campfire and early mornings.
+180	You couldn't afford the hunting license.
+181	A bad fall in the woods. You came home on a stretcher.
+182	You came home with a trophy and a freezer full of meat.
+183	I went hunting with a coworker and caught something big.
+184	Quiet Weekend
+185	You saw nothing but trees. Still peaceful.
+186	Campfire Stories
+187	You skipped the shooting but drank cocoa and heard some wild stories.
+188	Collector Wants It
+189	A collector spotted your antique and offers way above market price for it.
+190	The collector was an undercover cop.
+191	He paid in cash and handled it like a baby.
+192	I sold an antique gun to a collector.
+193	Hold out for more
+194	He gave in and paid even more.
+195	I sold an antique gun for a fortune.
+196	He found another one somewhere else. Greed bites.
+197	Friend Wants to Borrow
+198	A friend asks to borrow your gun for the weekend. He says he's going to the range.
+199	My friend used my gun in a crime and the cops traced it to me.
+200	accessory to a firearm offense
+201	Never Returned
+202	He stopped answering your calls. So much for friendship.
+203	A friend never gave my gun back.
+204	Returned Clean
+205	He gave it back cleaned and with a box of ammo as thanks.
+206	I lent my gun to a friend and he returned it.
+207	He said he understood. He didn't look like it.
+208	Go to the range together
+209	Good Day
+210	You both shot, laughed and went for burgers after.
+211	I took a friend to the range instead of lending my gun.
+212	Gun Safety Class
+213	A local instructor runs a weekend gun safety class. Handling, storage and what to do under stress.
+214	You walk out calmer and sharper. You'll handle a real emergency better now.
+215	I took a gun safety class.
+216	Gun Pic Goes Viral
+217	You took a great pic of your gun on the table. Your thumb is hovering over 'Post'.
+218	Police saw the pic of my gun online.
+219	Likes Rolling In
+220	Thousands of likes. Nobody official saw it. Keep your luck.
+221	Thousands of likes and a few weirdos in the comments.
+222	I posted a pic of my gun online.
+223	Blur the details
+224	Smart Move
+225	Same flex, no serial numbers, no trouble.
+226	Shots on Your Block
+227	Gunshots outside your house at midnight. Tires screech and everything goes quiet.
+228	You stayed down until the sirens came. Nobody was hurt.
+229	I hid on the floor during a shooting on my block.
+230	Peek through the window
+231	Stray Bullet
+232	Saw Nothing
+233	A dark car sped away. The police asked if you saw anything.
+234	Go out with your gun
+235	Cops arrived and found me outside with an illegal gun.
+236	I got hit going out during a shooting.
+237	Wrong Move
+238	They were still around. You got hit and went back in bleeding.
+239	Empty Street
+240	Nobody there. Just casings on the asphalt and curtains moving.
+241	Switch Offer
+242	A guy you know says he can put a switch on your Glock for cheap. Illegal as hell, and it turns it full auto.
+243	Take the switch
+244	The switch deal was a police trap.
+245	attempted purchase of an automatic weapon part
+246	He took your cash and gave you a piece of plastic.
+247	Switch in Hand
+248	It's in your parts box. Install it from your gun's screen. Careful with that.
+249	I bought an illegal switch for my Glock.
+250	The cops thanked you. Everyone on your block now looks at you funny.

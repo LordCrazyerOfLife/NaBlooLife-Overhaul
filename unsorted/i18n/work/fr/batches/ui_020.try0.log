@@ -1,0 +1,64 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+Instructions are clear. The input has 107 lines, id + English, no header. Let me verify the input structure before translating.
+107 lines, all `id<TAB>english`, ids 1–107, no regex-rule lines. Writing output in chunks of ~100.
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv: 107 in, 107 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv"
+107 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv
+> build · seaglass-alpha-free
+[0m$ [0mwc -c "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv"
+2349 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/ui_020.tsv 
+> build · seaglass-alpha-free
+[0m$ [0mnode -e "const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const lines=s.split(/\r?\n/).filter((l,i,a)=>!(i===a.length-1&&l===''));console.log('lines',lines.length);let maxf=0;for(const l of lines){const f=l.split('\t').length;if(f>maxf)maxf=f;}console.log('max fields',maxf);console.log('ids ok',lines.every((l,i)=>l.split('\t')[0]===String(i+1)));" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv"
+lines 107
+max fields 2
+ids ok true
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/ui_020.out.tsv
+Created file successfully: ../fr/batches/ui_020.out.tsv
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/ui_020_chunk2.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/ui_020_chunk2.tsv
+> build · seaglass-alpha-free
+[0m$ [0mcat "C:\Users\Mxzzy\AppData\Local\Temp\opencode\ui_020_chunk2.tsv" >> "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.out.tsv" && rm "C:\Users\Mxzzy\AppData\Local\Temp\opencode\ui_020_chunk2.tsv"
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mnode -e "
+const fs=require('fs');
+const inp=fs.readFileSync(process.argv[1],'utf8').split(/\r?\n/).filter((l,i,a)=>!(i===a.length-1&&l===''));
+const raw=fs.readFileSync(process.argv[2],'utf8');
+const out=raw.split(/\r?\n/).filter((l,i,a)=>!(i===a.length-1&&l===''));
+const inIds=inp.map(l=>l.split('\t')[0]);
+const outIds=out.map(l=>l.split('\t')[0]);
+const problems=[];
+if(inp.length!==out.length)problems.push('count '+inp.length+' vs '+out.length);
+for(let i=0;i<Math.max(inp.length,out.length);i++){if(inIds[i]!==outIds[i])problems.push('id mismatch at '+i+': '+inIds[i]+' vs '+outIds[i]);}
+out.forEach((l,i)=>{const f=l.split('\t');if(f.length!==2)problems.push('fields at line '+(i+1)+': '+f.length);if(f[1]==='' )problems.push('empty translation line '+(i+1));});
+if(raw.includes('\r'))problems.push('CR found');
+// roundtrip utf8 check
+const buf=fs.readFileSync(process.argv[2]);if(Buffer.compare(buf,Buffer.from(raw,'utf8'))!==0)problems.push('utf8 roundtrip mismatch');
+console.log(problems.length?problems.join('\n'):'OK '+inp.length+' in, '+out.length+' out');
+" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.out.tsv"
+OK 107 in, 107 out
+> build · seaglass-alpha-free
+[0m$ [0mnode -e "
+const fs=require('fs');
+const inp=fs.readFileSync(process.argv[1],'utf8').split(/\r?\n/).filter((l,i,a)=>!(i===a.length-1&&l===''));
+const out=fs.readFileSync(process.argv[2],'utf8').split(/\r?\n/).filter((l,i,a)=>!(i===a.length-1&&l===''));
+const ph=s=>(s.match(/\{[^}]*\}|\$\d+|%[sd]|<br>|@|×|·|%/g)||[]).sort();
+let bad=0;
+for(let i=0;i<inp.length;i++){const a=ph(inp[i].split('\t')[1]||'');const b=ph(out[i].split('\t')[1]||'');const aS=a.join(',');const bS=b.join(',');if(aS!==bS){console.log('line '+(i+1)+': ['+aS+'] vs ['+bS+']');bad++;}}
+console.log(bad?bad+' mismatches':'placeholders OK');
+" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.tsv" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\ui_020.out.tsv"
+placeholders OK
+> build · seaglass-alpha-free
+

@@ -1,0 +1,400 @@
+12801	a bug stored passwords unmasked in an internal log. We fixed it and found no sign anyone misused them, but we recommend changing your password
+12802	some passwords were stored in a readable format on our internal systems. Nobody outside the company saw them, but we recommend changing your password
+12803	the Webkinz World forums were hacked and usernames and scrambled passwords were taken
+12804	a database with usernames, email addresses and scrambled passwords was stolen from a third-party service we use
+12805	a database with account details, including passwords, was stolen and offered for sale
+12806	leaked
+12807	told
+12808	Important: {1} security incident
+12809	Important information about your {1} account
+12810	We recently discovered that
+12811	We recently learned that in {1},
+12812	As a precaution, we've reset your password. You'll need to make a new one next time you sign in.
+12813	If you used the same password on any other site, change it there right away.
+12814	stolen
+12815	exposed
+12816	{1} told me my account data was {2} in a {3}data breach.
+12817	Data breach
+12818	back in {1}
+12819	{1} was hacked{2} and your password leaked.
+12820	You use the same password on {1}{2}. Hackers try leaked passwords everywhere, and whoever gets into your email can get into everything linked to it.
+12821	Change it everywhere
+12822	My {1} password leaked, so I changed it everywhere I used it, including my email.
+12823	Locked down
+12824	You changed your password on {1} account{2}.
+12825	My {1} password leaked in a data breach. I didn't change it anywhere, not even on my email.
+12826	hacked
+12827	caught storing passwords badly
+12828	Your password there was reset, and you don't use it anywhere else, so you're safe.
+12829	Changing your password is a good idea.
+12830	{1} was {2}{3}, and your account was affected.{4}
+12831	You use the same password on {1} other account{2} ({3}). Hackers try leaked passwords everywhere.
+12832	My {1} password leaked, so I changed it everywhere I used it.
+12833	My {1} password leaked in a data breach. I didn't change it anywhere.
+12834	Someone got into my {1} account with a password that leaked in the {2} breach.
+12835	Account hacked
+12836	Someone in {1} logged into your {2} account using the password you also used on {3}, which leaked in its {4} breach. You reset your password and kicked them out.
+12837	Account stolen
+12838	Hackers logged into your {1} account @{2} using the same password you used on {3}, which leaked in its {4} data breach. They moved @{5} to their own account and left you with @{6}.
+12839	Report it to {1}
+12840	{1} gave me back @{2} after hackers stole it with a leaked password.
+12841	{1} support restored @{2} to your account.
+12842	Hackers stole my {1} username @{2} with a password leaked in the {3} breach. Support couldn't help.
+12843	{1} support couldn't do anything. @{2} is gone.
+12844	Hackers stole my {1} username @{2} with a password leaked in the {3} breach.
+12845	@{1} is gone.
+12846	Hackers got into my {1} account with a password leaked in the {2} breach and {3}.
+12847	Someone in {1} logged into your {2} account using the password you also used on {3}, which leaked in its {4} breach. They {5} before you got back in.
+12848	You reset your password.{1}
+12849	You lost {1} {2}.
+12850	you all suck lol
+12851	this game is trash and so r u
+12852	hacked lmao get rekt
+12853	L + ratio + you got hacked
+12854	changed your About Me to swear words
+12855	changed my about me to swear words
+12856	Roblox's filter turned most of it into ####, but you should fix it.
+12857	Change it before a moderator sees it.
+12858	spent all your Robux (R$ {1}) on junk
+12859	spent all my Robux
+12860	traded away your {1} to their own account
+12861	traded away my {1}
+12862	sent rude messages to everyone on your friends list
+12863	sent rude messages to my friends
+12864	changed your avatar to something ridiculous and wore it around every game
+12865	messed with my avatar
+12866	posted a bunch of embarrassing stuff from your account
+12867	posted embarrassing stuff from my account
+12868	messaged all your {1} weird links
+12869	messaged my {1} weird links
+12870	changed your bio to swear words
+12871	changed my bio to swear words
+12872	Change it back before people screenshot it.
+12873	started fights in the comments of famous people's posts as you
+12874	started fights in comments as me
+12875	kicked
+12876	spam
+12877	changed
+12878	locked
+12879	New sign-in to your account
+12880	Someone signed in to your {1} account from a new device. We've signed everyone out and reset your password.
+12881	Someone guessed my {1} password and was watching on my account.
+12882	Someone guessed your {1} password and was watching on your account. {2} signed them out and reset your password.
+12883	There was a sign-in to @{1} from a new device. If this wasn't you, change your password.
+12884	Someone got into my {1} account, but I caught it and kicked them out.
+12885	Hacker kicked out
+12886	Someone guessed your {1} password and logged in, but you got the sign-in alert, changed your password and kicked them out before they did anything.
+12887	Hackers got into my {1} account and {2} before I got it back.
+12888	Someone guessed your {1} password and {2} before you got back in and changed your password.{3}
+12889	swap
+12890	Your account information was changed
+12891	We locked your account to keep it safe
+12892	Your username was also changed from @{1}.
+12893	The email address on your {1} account was changed to {2}.{3} If you didn't make this change, your account may have been compromised. Submit an appeal to recover it.
+12894	We noticed sign-ins to your {1} account that look like someone guessing your password, so we've deactivated it for your safety. Submit an appeal to get it back.
+12895	Someone guessed my {1} password and changed the account's email to {2}.
+12896	{1} locked my account after someone kept guessing my password.
+12897	Account hijacked
+12898	They also took @{1}.
+12899	Someone guessed your {1} password and changed the account's email to {2}.{3}
+12900	The account is disabled until you appeal. Check your email.
+12901	{1} deactivated your account for your safety after someone tried to guess your password.
+12902	Appeal to get it back. Check your email.
+12903	bots
+12904	after waiting {1} years
+12905	Someone changed the email on your {1} account to {2}. Prove the account is yours to get it back.
+12906	{1} deactivated your account for your safety. Prove the account is yours to get it back.
+12907	Send proof of ID
+12908	Answer my security questions
+12909	Send an angry message
+12910	{1} gave my account back after I appealed{2}{3}.
+12911	Your account has been restored
+12912	Your username @{1} was restored.
+12913	Your {1} account is yours again. We've set a new password for you.{2}
+12914	and gave you back @{1}
+12915	{1} restored your account{2}. You have a new, strong password.
+12916	{1} denied my appeal to get my hacked account back.
+12917	{1} couldn't confirm the account is yours. You can try again in {2} year{3}.
+12918	backup
+12919	leak
+12920	guess
+12921	Hackers who got into my backup email {1} used it to reset the password on my main email {2}.
+12922	Someone got into my email {1} with a password that leaked in the {2} breach and changed the password.
+12923	Someone guessed the password to my email {1} and changed it. I can't log in anymore.
+12924	Email hacked
+12925	The hackers who took over {1} saw it was the backup for {2}. They sent a password reset link to it and took over {3} too.
+12926	Someone in {1} signed in to {2} using the password you also used on {3}, which leaked in its {4} breach.
+12927	Someone in {1} guessed the password to {2}.
+12928	They changed the password, so you can't log in anymore.
+12929	Try recovering it in the Email section of Assets.
+12930	Unusual activity on your account
+12931	We detected transfers of {1} out of your accounts to an outside account ending in {2}. We've locked online banking and reset your password. If you didn't make these transfers, file a dispute right away.
+12932	Hackers broke into my {1} account with a password that leaked in the {2} breach and stole {3}.
+12933	Hackers guessed my {1} password and stole {2} from my accounts.
+12934	Bank account hacked
+12935	Someone logged into your {1} account using the password you also used on {2}, which leaked in its {3} breach.
+12936	Someone guessed your {1} online banking password.
+12937	{1} They wired out all of your money: {2}.
+12938	You can dispute the transfers with your bank (Assets → Bank).
+12939	You used the same password for everything, didn't you? Our whole savings is GONE!
+12940	How could you let someone empty OUR bank account?!
+12941	That was our money. Our rent, our groceries, everything!
+12942	I told you to change that password years ago!
+12943	We share that account! You don't get to be careless with it!
+12944	Do you even know how long it took us to save that?
+12945	I can't believe I trusted you with our finances.
+12946	What are we supposed to do now? Live on nothing?
+12947	Your password was probably 'password123', wasn't it?
+12948	Don't you dare tell me this isn't your fault!
+12949	I'm so angry I can't even look at you right now.
+12950	Every cent we had is gone because of you!
+12951	Our kids could have gone to college with that money!
+12952	I am never letting you near our money again.
+12953	My {1}, {2}, was furious that our joint bank account got hacked. {3}
+12954	Relationship ruined
+12955	{1} is livid. Your relationship has hit rock bottom.
+12956	Your {1}, {2}, found out hackers emptied your joint account ({3}).
+12957	Apologize to {1}
+12958	I apologized, but it didn't help.
+12959	Blame the hackers
+12960	{1} said it was still my fault.
+12961	We had a huge fight about it.
+12962	Promise to get it back
+12963	{1} didn't believe me.
+12964	Under review
+12965	{1} is still looking at your last dispute. Try again next year.
+12966	File a fraud claim online
+12967	Call the fraud department
+12968	Go to a branch in person
+12969	Hackers wired {1} out of your {2} accounts. Ask the bank to give it back.
+12970	refund
+12971	Your dispute was resolved
+12972	We've finished investigating and credited {1} back to your checking account.
+12973	{1} investigated and gave me back the {2} hackers stole.
+12974	{1} investigated and returned all {2} to your checking account.
+12975	{1} investigated the stolen {2} but refused to refund it.
+12976	Claim denied
+12977	{1} investigated, but because your correct password was used, they ruled the transfers authorized. The money is gone.
+12978	{1} wouldn't look into the money stolen from my account.
+12979	Not reviewed
+12980	Your case is closed.
+12981	{1} declined to investigate.{2}
+12982	Wrong password. Try again or click Forgot password?
+12983	Send a code to my phone
+12984	Answer my security question
+12985	Send a link to my backup email
+12986	Fill out the recovery form
+12987	Account recovery
+12988	Someone changed the password on {1}. Prove the address is yours to get it back.
+12989	You never set up a recovery phone, security question or backup email, so the recovery form is all you have.
+12990	Recover with:
+12991	Recover account
+12992	{1} won't take another recovery request yet. You can try again at age {2}.
+12993	Your account has been recovered
+12994	You're signed back in to {1}. Check your security settings, and if you used your old password anywhere else, change it there too.
+12995	I got my hacked email {1} back.
+12996	The hacker changed your recovery info. Check your inbox to see what they did, then set it up again in Security.
+12997	Check your inbox to see what happened.
+12998	{1} is yours again with a new password.{2}
+12999	I couldn't get my hacked email {1} back.
+13000	Recovery failed
+13001	Send a code
+13002	The code went to a phone number that isn't yours anymore.
+13003	Your answer didn't match. Someone changed the question.
+13004	Send a link
+13005	The link went to an address you can't get into.
+13006	{1}{2} couldn't confirm {3} is yours. You can try again next year.
+13007	recovery
+13008	secure
+13009	Someone signed in to {1} from {2}. If this wasn't you, your account may be compromised.
+13010	Your password was changed
+13011	The password for {1} was just changed. If you didn't do this, recover your account right away.
+13012	Your recovery phone number was changed
+13013	The recovery phone on {1} was changed to {2}.
+13014	Your backup email was changed
+13015	The backup email for {1} was changed to {2}.
+13016	Your security question was changed
+13017	The security question and answer on {1} were changed.
+13018	Mail forwarding turned on
+13019	All new mail to {1} is now being forwarded to {2}.
+13020	Your contacts were exported
+13021	Your contact list was downloaded from {1}.
+13022	Messages deleted
+13023	{1} messages were moved to the trash from {2}.
+13024	New recovery phone added
+13025	A recovery phone ending in {1} was added to {2}.
+13026	What should your {1} About Me say?
+13027	About me:
+13028	, but the filter turned part of it into ####
+13029	I updated my {1} about me{2}.
+13030	I cleared my {1} about me.
+13031	Your account has been suspended
+13032	Your account @{1} was suspended for inappropriate content in your About Me. You may appeal after a review period.
+13033	{1} suspended my account for what I wrote in my about me.
+13034	Account suspended
+13035	A {1} moderator saw your About Me and suspended @{2} for inappropriate content.
+13036	You can appeal at age {1}.
+13037	Saved, but {1}'s filter tagged it:
+13038	Your About Me now says:
+13039	Your About Me is empty now.
+13040	A username change costs R$ {1}. You have R$ {2}.
+13041	Your {1} username is @{2}.
+13042	Pick a new one ({1}-15 letters, numbers, dots or underscores).{2}
+13043	New username:
+13044	Change username
+13045	Not enough Robux
+13046	Changing your {1} username costs R$ {2}. You only have R$ {3}.
+13047	I tried to change my {1} username to @{2}, but it was taken.
+13048	I changed my {1} username from @{2} to @{3}{4}.
+13049	New name
+13050	That cost R$ {1}.
+13051	You're now @{1} on {2}.{3}
+13052	Say it's not for sale
+13053	I told {rel} {name} that @{h} is not for sale.
+13054	You told {name} that @{h} isn't for sale.
+13055	Hear their offer
+13056	{Rel} {name} passed along an offer for @{h}.
+13057	Tell {name} to ignore them
+13058	I told {rel} {name} to ignore people asking about @{h}.
+13059	{name} will ignore them from now on.
+13060	Tell {name} to block them
+13061	I helped {rel} {name} block the people asking about @{h}.
+13062	You helped {name} block them. It got quieter.
+13063	Report them
+13064	I reported the people bothering {rel} {name} about @{h}.
+13065	You reported the accounts. Some of them got taken down.
+13066	I apologized to {rel} {name} for all the messages about @{h}.
+13067	{name} appreciated the apology.
+13068	I thanked {rel} {name} for being so proud of @{h}.
+13069	Family pride
+13070	Brag a little too
+13071	I bragged about @{h} with {rel} {name}.
+13072	You both had a good laugh.
+13073	Tell {name} to tone it down
+13074	I asked {rel} {name} to stop bragging about @{h}.
+13075	Toned down
+13076	{name} looked a little hurt.
+13077	I reassured {rel} {name} that @{h} is safe.
+13078	All good
+13079	{name} feels better now.
+13080	Lock the account down
+13081	I turned on two-factor login for @{h} after {rel} {name} worried about it.
+13082	Your account is much harder to break into now.
+13083	I brushed off {rel} {name}'s worries about @{h}.
+13084	Brushed off
+13085	{name} still looks worried.
+13086	Think about selling
+13087	{Rel} {name} talked me into hearing offers for @{h}.
+13088	Say you're keeping it
+13089	Keeping it
+13090	{name} sighed but understood.
+13091	Explain what it's worth
+13092	I explained to {rel} {name} why @{h} is worth keeping.
+13093	Long game
+13094	{name} came around to your side.
+13095	I helped {rel} {name} out with @{h}.
+13096	Family first
+13097	{name} was thrilled.
+13098	I told {rel} {name} no about @{h}.
+13099	{name} was disappointed.
+13100	I did an interview about @{h} and gained {1} followers.
+13101	In the news
+13102	The story ran and you gained {1} followers.
+13103	I declined an interview about @{h}.
+13104	You kept a low profile.
+13105	inactive
+13106	evasion
+13107	edgy
+13108	trademark
+13109	offensive
+13110	Your account @{1} has been suspended for inactivity. Rare usernames on inactive accounts may be released to other users.
+13111	Your account @{1} has been suspended. Usernames that reference violence, death or self-harm are no longer allowed under our updated community guidelines.
+13112	Your account @{1} has been deactivated for ban evasion. It is linked to {2}, which was used by a previously suspended account.
+13113	Your account @{1} has been suspended for violating our trademark policy. The username @{2} has been reassigned to {3}'s official account.
+13114	Your account @{1} has been suspended for inappropriate content in your About Me.
+13115	Your account @{1} has been suspended because usernames with spaces or periods are no longer allowed.
+13116	Your account @{1} has been suspended because its username violates our community guidelines.
+13117	{1} You may submit an appeal after a review period.
+13118	{1} suspended my rare username @{2} because I hadn't used it in {3} years.
+13119	{1} suspended my account @{2} for having an edgy username.
+13120	{1} deactivated my account @{2} for ban evasion because my email had a banned account before.
+13121	{1} suspended my account @{2} for what my About Me said.
+13122	Roblox suspended my account @{1} because old usernames with spaces or periods aren't allowed anymore.
+13123	{1} suspended my account @{2} and gave the name to {3}.
+13124	{1} suspended my account @{2} for an offensive username.
+13125	They emailed {1} with the details.
+13126	{1} suspended you and gave @{2} to a company. Appeal the suspension?
+13127	{1} suspended @{2} over what your About Me said. Appeal?
+13128	{1} suspended @{2} because old names with spaces or periods aren't allowed anymore. Appeal to keep it?
+13129	{1} suspended @{2} for being inactive. Appeal before they release the name?
+13130	{1} suspended @{2} because edgy usernames aren't allowed anymore. Appeal?
+13131	{1} deactivated @{2} for ban evasion because your email was tied to a banned account. Appeal?
+13132	{1} suspended you over your username @{2}. Appeal?
+13133	Promise to change the name
+13134	Write a long, angry email
+13135	{1} is still reviewing your case. You can appeal again at age {2}.
+13136	and @{1} is yours again
+13137	Your account is active again{1}.
+13138	{1} restored my account after my appeal{2}.
+13139	Appeal approved
+13140	and gave you back @{1}!
+13141	. It's now @{1}.
+13142	{1} restored your account{2}
+13143	Your appeal was denied
+13144	After review, the suspension will remain in place.
+13145	{1} denied your appeal. You can try again at age {2}.
+13146	{1}'s management team
+13147	A lawyer for {1}
+13148	An anonymous buyer
+13149	A username collector
+13150	You claimed it before {1} got famous, and they want it.
+13151	{1} contacted you from your phone number asking to buy your {2} username @{3}.{4}
+13152	They made an offer of {1}.
+13153	Sell it ({1})
+13154	I sold my {1} username @{2} for {3}.
+13155	You sold @{1} for {2}. Your account is now @{3}.
+13156	I haggled and sold my {1} username @{2} for {3}.
+13157	They agreed to {1} for @{2}. Your account is now @{3}.
+13158	I asked for more money for my {1} username @{2}, and the buyer walked away.
+13159	The buyer wouldn't go higher and stopped replying.
+13160	Someone offered me {1} for my {2} username @{3}. I said no.
+13161	You told them @{1} isn't for sale.
+13162	Def Jam Recordings
+13163	Universal Music Group
+13164	Fans found my {1} account @{2} because it uses my name. I gained {3} {4}.
+13165	My fans found my {1} account @{2}. I gained {3} {4} overnight.
+13166	Your fans found your {1} account @{2}!
+13167	Screenshots of it are everywhere, and you gained {1} {2} overnight.
+13168	Embrace it
+13169	You posted a hello to your new fans on @{1}. They loved it.
+13170	Make it private
+13171	I made my {1} account private after fans found it.
+13172	You locked @{1} down. {2} {3} lost interest.
+13173	{1}, {2}'s record label,
+13174	Payment for @{1}
+13175	Thanks for the transfer of @{1}. {2} has been sent to you.
+13176	I sold my {1} username @{2} to {3}{4} for {5}.
+13177	You sold @{1} to {2} for {3}. Your account is now @{4}.
+13178	A Better Offer
+13179	They came back after you turned them down.
+13180	{1} just blew up, and they want their name.
+13181	{1} reached out about your {2} username @{3}.{4}
+13182	They're offering {1}.
+13183	I asked {1}'s team for more money for @{2}, and they walked away.
+13184	{1}'s team wouldn't go higher.
+13185	{1}{2} offered me {3} for my {4} username @{5}. I said no.
+13186	You told {1}'s team @{2} isn't for sale.
+13187	A random person
+13188	A username reseller
+13189	You don't have @{1} anymore, so there's nothing to sell.
+13190	{1} agreed to buy @{2} for {3}. You transferred the username to them.
+13191	Your @{1} account is banned. They don't seem to know that yet.
+13192	{1} wants to buy your {2} username @{3}.
+13193	They're offering {1}. You'll have to work out a deal with them over email.{2}
+13194	Reply to negotiate
+13195	{1} emailed me offering {2} for my {3} username @{4}. I said no.
+13196	You told {1} that @{2} isn't for sale.
+13197	I asked {1} for more money for my {2} username @{3}, and they stopped replying.
+13198	No reply
+13199	{1} wouldn't go higher and stopped replying.
+13200	I sold my {1} username @{2} to {3} for {4}, but they never paid. I got scammed.

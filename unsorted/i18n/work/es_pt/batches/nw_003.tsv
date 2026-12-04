@@ -1,0 +1,250 @@
+1	You leave him in the alley with nothing.
+2	Rain All Week
+3	The forecast is a wall of storms. Wet streets, slow cruisers, nobody standing outside on a corner.
+4	Use the weather
+5	Police response will be slow in this weather.
+6	Rehearse the escape instead
+7	You walk the route twice in the rain.
+8	The Fire Drill
+9	The building runs a fire drill at ten. For nine minutes the lobby is a yard full of staff smoking.
+10	Slip in during the drill
+11	Half the floor is outside when you walk in.
+12	Count the doors they leave open
+13	You memorize every unlocked door in the building.
+14	A Bigger Bag
+15	The crew's duffels are too small for a vault this size, and the one guy who sells the big ones asks questions.
+16	Buy the big bags anyway
+17	Two more bags, and a man who knows your face.
+18	Stick with what you have
+19	Light bags, quick feet.
+20	The Manager Stays Late
+21	The branch manager is working late again, alone, with the keys to the inner vault on his belt.
+22	Take him on the way in
+23	You start the job with the manager already under control.
+24	Wait him out
+25	He leaves at eleven. You go in at midnight.
+26	The Drill Bit Snaps
+27	The bit in the drill kit is worn smooth. A new one costs money, a borrowed one costs a favour.
+28	Borrow one from the crew
+29	Somebody's cousin comes through with a bit and a story.
+30	Go in without it
+31	You'll drill slower and hope nobody notices.
+32	A Cop At The Counter
+33	A patrol officer is standing at the counter of the bank you're watching, chatting with the teller like he does it every day.
+34	Sit down and listen
+35	You learn their patrol window and the sergeant's name.
+36	Leave before he turns around
+37	You walk out with your face still a stranger.
+38	The Ex-Con With A Map
+39	An old armoured-car man says he has the original blueprints of the building, water stains included.
+40	Pay him in cash and take the map
+41	The blueprints show a service shaft nobody has used in years.
+42	You trust your own eyes more than his paper.
+43	The Silent Alarm Trips
+44	A red light starts blinking under the counter. Somebody hit a hold-up button on the way down.
+45	Rip the panel out of the counter
+46	The panel comes out in your hands. The light dies.
+47	You watch the light and drill faster.
+48	A Teller Runs For The Door
+49	One of the tellers broke loose and is halfway to the side door, screaming for the street.
+50	Grab her and add her to the count
+51	You catch her at the door. Now everybody has seen your hands.
+52	Let her go
+53	She's out the door and on the phone. The cruisers come faster.
+54	A Radio Crackles In The Hall
+55	A guard's radio goes off two rooms away. Whoever is on the other end is asking him to check something.
+56	He walks by the doorway without turning his head.
+57	Get out of that room now
+58	You move fast and make noise doing it.
+59	The Lobby Phone Rings
+60	The phone on the teller counter is ringing. It's the branch line, and only one person calls it.
+61	Answer it and play the teller
+62	You tell him everything's fine in a voice that isn't yours.
+63	It rings eleven times. Somebody on the other end starts to worry.
+64	Someone Films You
+65	A customer on the floor has his phone up, pointing it right at the vault door.
+66	Take the phone
+67	The phone goes in your pocket. He doesn't argue.
+68	Let him keep filming
+69	That video is going to be on every screen by morning.
+70	The Cart Is Already Loaded
+71	A money cart sits by the lift with the straps still on it, ready for the armoured pickup.
+72	Take the whole cart
+73	You wheel the cart into the vault room and empty it into the bags.
+74	Leave it, it's bait
+75	You step around the cart. It stays where it is.
+76	The Crew Starts Arguing
+77	Two of yours are hissing at each other about the split, in a bank, with the alarm one mistake away.
+78	Promise them a bigger cut
+79	Everybody calms down. Everybody remembers what you promised.
+80	They go quiet. The kind of quiet that costs you later.
+81	A Maintenance Man Comes Up
+82	A man in overalls climbs out of the service tunnel with a toolbox and a set of master keys.
+83	The master keys open the vault housing in half the time.
+84	Let him run
+85	He's up the ladder and gone, and he's already calling it in.
+86	The Lights Flicker
+87	The ceiling lights stutter and half the floor goes dim. Somewhere a breaker is deciding.
+88	Kill the rest of them yourself
+89	You find the panel and drop the floor into the dark.
+90	Leave the lights on
+91	You keep your eyes on the cameras and keep moving.
+92	A Cruiser Rolls Past
+93	Through the front glass, a police car slows down outside, then keeps rolling.
+94	Wait it out behind the counter
+95	It disappears up the street. You breathe.
+96	Use the time to move
+97	You move while he's looking the other way.
+98	The Stash Vanishes
+99	Somebody found the bag you hid behind the wall.
+100	You drive past the stash spot and everything is exactly where you left it.
+101	A Detective Comes By
+102	A detective asked the neighbours about you and left a card.
+103	Your Face Goes Online
+104	The bank doubled the reward the same afternoon.
+105	Nobody has a photo of you, so the story dies in a day.
+106	The Crew Wants A Bonus
+107	Two of them asked for more money. You said no. They remember.
+108	A Lawyer Calls
+109	A lawyer took your call and made a few things go away.
+110	The Reward Goes Up
+111	The reward went up again. Somebody wants you badly.
+112	No reward, no poster, no name. A clean job.
+113	A Neighbour Talks
+114	The woman downstairs told a reporter you were home all night.
+115	They Ran The Wrong Photo
+116	The news ran a photo of the wrong man and the country laughed at it.
+117	One Of Them Skips Town
+118	Nobody left to run.
+119	{1} took his cut and left the city.
+120	The Fence Pays Up Front
+121	The fence paid half up front for the gold, no questions.
+122	Before the Job
+123	Inside the Bank
+124	That bank is closed to you until next year.
+125	You come over the parapet onto the roof. The skylight leads down into the offices.
+126	You crawl out of the storm drain into the service tunnels. Find the grate up into the vault.
+127	You walk in like a customer. Cameras are watching, so keep your head down.
+128	Your face is on a wall in the security office: every camera turns faster tonight.
+129	You're known in this town. Security is watching a little closer.
+130	Press “Grab hostage” to take them with you.
+131	The {1} is right there, but you came for the vault. Get the cash first.
+132	hole in the wall
+133	Police outside. You'll have to fight your way out.
+134	Out the {1}?
+135	The alarm is up, but the street is still empty. In less than a minute this door belongs to the police.
+136	Clean exit
+137	Sprint for the {1}
+138	You bolt for the door as the first cruiser hits the curb.
+139	You stay inside. The clock is still running.
+140	There's nobody within arm's reach.
+141	You grab them by the collar. They're a hostage now — and the whole room saw it.
+142	He Fights Back
+143	grabbed a hostage with no gun
+144	Exchange {1}: you put an officer down.
+145	Exchange {1}: your shots go wide.
+146	A round catches you — {1}.
+147	You Shoot Your Way Out
+148	Your odds
+149	Officers down
+150	Rounds you took
+151	Barricade the bank
+152	Get back up
+153	I got into a shootout with the police inside the bank and came out of it standing.
+154	The room is quiet. The officers in here are down, and for now nobody else is coming in.
+155	Your bag is full. Get out before it's too late.
+156	You grab the {1} ({2}).
+157	A silent alarm trips. Police are on the way.
+158	Alarm! Police are coming.
+159	The lights come back on.
+160	Drilling the vault… {1}%
+161	You set off a laser. The alarm is screaming.
+162	A guard spots you up close!
+163	Police are coming in through the front door!
+164	The vault door swings open — and a silent alarm arms itself. {1}s before it calls the police. Grab the cash and get out.
+165	Your hacker loops the camera feed. Eight seconds of blind security.
+166	Too late — the alarm is already screaming.
+167	The vault alarm isn't armed yet.
+168	Your inside man clips the silent alarm before it calls anyone. The clock is gone.
+169	The car is already waiting.
+170	Your driver pulls up at the side door. The way out just got shorter.
+171	Nobody is on your tail right now.
+172	Your negotiator talks the guard down. He lowers his gun and looks the other way.
+173	The lights die. Security is blind for ten seconds.
+174	You have no gun to shoot with.
+175	No cops in your line of fire here.
+176	A cop returns fire and tags you!
+177	One cop down. The rest close in, angrier.
+178	You can only drill a hole in the restroom.
+179	You need a drill to open a hole.
+180	There is already a hole open here.
+181	You drill through the restroom wall. There's a hole into the alley — a clean way out.
+182	You need at least one hostage before you can dig in.
+183	No guard close enough.
+184	Your muscle drops the guard with a chokehold. Nobody heard a thing.
+185	No guard in sight.
+186	A silenced round drops the guard where he stood.
+187	Police Surround the Bank
+188	Hold the bank and negotiate
+189	Teller drawers
+190	Cashier tills
+191	Branch safe
+192	Manager's art collection
+193	Dig an escape tunnel
+194	A tunnel takes about three days.
+195	Rig the back door
+196	Two days to pry the service door open.
+197	Scout the escape route
+198	One day of planning, +10-20% escape plan.
+199	Watch the doors and the hostages
+200	Calms the police a little every day.
+201	Stash part of the loot
+202	Hides cash where the police won't look if this goes wrong.
+203	Day 1: the bank is surrounded.
+204	I held up {1} and took {2} hostage{3}. The police have the place surrounded.
+205	Day 1 — Siege at {1}
+206	Police patience
+207	Loot secured
+208	Advance a day
+209	Day {1} — Hold the Bank
+210	Public sympathy
+211	Still inside
+212	Ransom paid
+213	Escape plan
+214	Best escape
+215	Back door
+216	Gold on us
+217	Crew work
+218	Nobody assigned
+219	In police hands
+220	Negotiate for cash ({1})
+221	Demand a vehicle ({1})
+222	Loot the bank ({1} inside)
+223	Send the crew to work (no crew)
+224	Split the loot ({1}% each)
+225	Empty the Bank
+226	The vault is open and nobody has come through that door yet. Everything on this list is already behind the hostage line — the only cost is time, noise and the weight you carry out.
+227	{1} bag{2} (−{3}% escape)
+228	Back to the day
+229	You empty the {1} for {2}.
+230	I took {1} out of the {2} while the cops waited outside.
+231	Something bangs in the loading bay. The police heard it.
+232	The noise pulled a breach team through the loading bay.
+233	The police decide they've waited long enough.
+234	Crew at Work
+235	Put Them to Work
+236	The crew is sitting on their hands behind a barricade. Give them something to do and the next day counts for more than another cup of coffee.
+237	{1} — recall from {2}
+238	{1} is on it: {2}.
+239	{1}'s job
+240	{1} · skill {2}★ · loyalty {3}%
+241	Those doors unlock a way out
+242	{1} stopped what they were doing.
+243	A guard kicks the wall where they're digging. Everybody freezes.
+244	{1} breaks through. You have a tunnel out.
+245	{1} dug us a tunnel out of the bank.
+246	{1} has the back door open.
+247	The back door is rigged. We can leave through the loading bay.
+248	{1} walked the route and wrote it down.
+249	{1} hid {2} behind the wall.
+250	Cut the Crew In

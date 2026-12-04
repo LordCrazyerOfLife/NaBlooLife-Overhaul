@@ -151,3 +151,11 @@ Bandos/roles/persecucion/noticias cargados y probados en Node. Siguiente: paso 4
 - Helper `window.hardInc` + default `mods.hardMoney` en 25; toggle en Settings -> Mod Workshop -> Difficulty (26). Baja ~35% los ingresos de trabajos, crimenes, negocios, deportes, premios y loteria; apagado = economia original.
 - Tests: `dev/hard_money_test.js` 16/16; packs OK (dock_sports, track_career, nfl_career, nba_events/extras, bank_heist x4). No visto en navegador.
 - Sin tocar por duda: ventas de assets/negocios/anillos, casino (devuelve stake), intereses, stash del banco, acting/musician, gang/politician/rich-life/auctions. i18n pendiente (freebuff): "Difficulty", "Harder Money" y la descripcion.
+
+
+## Military (2026-12-04)
+Hecho: huérfanos enganchados como packs, Military Expanded sin código, Special Forces World (13 unidades data-driven con selección por fases, misiones propias y política). Pendiente: revisar en navegador (draft, ww2 roles, SF World), i18n por freebuff, y sin tocar: Live en real estate, Dexter, update log, horse farm.
+SF World 2: ver MILITARY.md sección 9. Falta: revisar en navegador, i18n por freebuff, logos pa Shayetet/KSK/JTF2/SASR/Naval Spetsnaz.
+SF World 3: campañas (30), Live here, Update Log hechos. En curso con freebuff: packs Dexter y Horse Farm (registrar en content-packs.js al terminar). Falta navegador + i18n.
+DBZ conectado como pack + Start at 18 (ver MAP.md/CONTEXT.md). PENDIENTE navegador: botones en New Life (MutationObserver), arreglo del log Age 0, piloto automático. i18n por freebuff.
+War Front hecho (ver MILITARY.md §12). Pendiente: navegador, i18n.

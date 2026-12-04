@@ -1,7 +1,7 @@
 // leaders.js: datos de gobernantes reales 1800-1979 (solo datos). Valida codigos, rangos y consultas.
 global.window = {};
 require("../countries.js");
-require("../leaders.js");
+require("../../mod/content-packs/leaders.js");
 const C = window.COUNTRIES, F = window.FL_LEADERS;
 let fails = 0;
 const ok = (c, m) => { if (!c) fails++; console.log((c ? "  ok   " : "  FAIL ") + m); };

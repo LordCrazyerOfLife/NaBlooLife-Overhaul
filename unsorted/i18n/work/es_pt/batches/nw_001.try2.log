@@ -1,0 +1,17 @@
+$ opencode run -m opencode/iceman-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\es_pt\batches\nw_001.r2.tsv: 2 in, 2 out
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/INSTRUCTIONS.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_001.r2.tsv 
+> build · iceman-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_001.r2.out.tsv
+Created file successfully: ../es_pt/batches/nw_001.r2.out.tsv
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_001.r2.out.tsv 
+> build · iceman-free
+

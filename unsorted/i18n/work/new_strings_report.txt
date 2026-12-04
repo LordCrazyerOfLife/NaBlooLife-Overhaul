@@ -1,0 +1,21 @@
+extract_new_strings.py report
+files scanned: 245
+raw literals: 166355
+new unique strings: 29499
+
+top 15 files:
+ 2185  mod\content-packs\dictator-data.js
+ 1732  mod\content-packs\ww2-data.js
+ 1335  mod\content-packs\dbz\dbz-fight-events.js
+ 1093  mod\content-packs\sfw-campaigns-data.js
+ 1090  mod\content-packs\war-front\war-front-data.js
+  919  unsorted\email-pool.js
+  749  mod\content-packs\special-forces-world.js
+  712  mod\content-packs\dbz\dbz-attack-events.js
+  635  mod\content-packs\nba-data.js
+  633  mod\content-packs\dbz\dbz-extra-fight-events.js
+  614  mod\content-packs\dbz\dbz-events.js
+  515  mod\content-packs\nba.js
+  505  mod\content-packs\mycartel.js
+  459  mod\content-packs\law-career.js
+  446  mod\content-packs\bank-heist.js

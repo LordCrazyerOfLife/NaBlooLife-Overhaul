@@ -1,0 +1,203 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+Instructions are clear. Reading input, translating in ~100-line chunks, appending to output, then verifying ids/placeholders.
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_007.tsv: 250 in, 250 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_007.tsv 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_007.tsv [90m[offset=251][0m
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_007.out.tsv
+Created file successfully: ../fr/batches/nw_007.out.tsv
+> build · seaglass-alpha-free
+[0m$ [0mcat >> "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_007.out.tsv" <<'EOF'
+101	J'ai regardé son sourire et encaissé le coup.
+102	Le coup de coude lancé
+103	{foe} met tout son corps dans un coup de coude court.
+104	J'ai glissé autour du coude.
+105	Tout son poids s'est posé sur mon épaule.
+106	Je l'ai bloqué, mais le poids m'a secoué.
+107	Je l'ai frappé sur le côté pendant qu'il tombait en avant.
+108	Il s'est posé sur moi.
+109	J'ai été renversé avec lui par-dessus.
+110	La pression dans le coin
+111	{foe} me coince dans le coin et commence à enchaîner.
+112	Je me suis protégé et l'ai fait frapper ma garde.
+113	Je me suis glissé dehors le long des cordes.
+114	Le coin me retenait pendant qu'il me frappait.
+115	Je me suis frayé un chemin pour sortir du coin.
+116	Il m'a plaqué plus fort.
+117	Je suis resté dans le coin et j'ai encaissé tout le combo.
+118	Le coup de tête sale du Duke
+119	{foe} enfonce sa tête dans la mienne pendant que l'arbitre regarde ailleurs.
+120	J'ai mis mon avant-bras entre nos têtes.
+121	J'ai reculé avant que la tête ne descende.
+122	Son crâne a résonné contre le mien.
+123	J'ai rendu le coup de tête et il a titubé.
+124	Il a réussi un coup de tête plus net.
+125	Je me suis fait prendre un coup de tête et j'ai vu des étoiles.
+126	Le coup de pied par-dessus
+127	{foe} saute par-dessus ma garde et frappe vers ma tête.
+128	J'ai bougé et sa botte n'a touché que le tapis.
+129	La botte est tombée sur mon épaule.
+130	J'ai levé les deux bras au-dessus de ma tête.
+131	J'ai attrapé sa jambe en l'air et frappé.
+132	Il m'a claqué en redescendant.
+133	Il a sauté franchement par-dessus ma garde et m'a claqué.
+134	La glissade sur le tapis
+135	{foe} glisse sur le tapis, se rattrape et frappe au sol.
+136	J'ai bloqué le coup sauvage venu d'en bas.
+137	J'ai enjambé son coup et gardé mes pieds.
+138	Il m'a attrapé aux chevilles.
+139	J'ai frappé vers le bas pendant qu'il était baissé.
+140	J'ai glissé aussi et il a atterri le premier.
+141	Je me suis laissé avoir par la glissade et il m'a eu.
+142	Le compte à rebours de l'annonceur
+143	{foe} charge pendant que l'annonceur compte les secondes à voix haute.
+144	J'ai bougé avant que le compte n'atteigne cinq.
+145	La charge a atterri sur quatre.
+146	J'ai tenu la garde pendant le compte.
+147	Je l'ai frappé en plein compte et volé le rythme.
+148	Il m'a atteint avant la fin du compte.
+149	J'ai écouté le compte au lieu de ses pieds.
+150	L'avertissement du rayon du doigt
+151	{foe} me pointe un doigt et un rayon fin sort en hurlant.
+152	Je suis passé sous le rayon du doigt.
+153	Ça a tracé une ligne sur mon bras.
+154	Je l'ai bloqué, mais le rayon a brûlé à travers.
+155	Instant Transmission
+156	Je suis apparu derrière lui et ai frappé avant qu'il se retourne.
+157	Je suis apparu dans le trajet du rayon.
+158	J'ai fixé le doigt et encaissé le rayon.
+159	Le Masenko de la dernière seconde
+160	{foe} lance un Masenko à la toute fin du round.
+161	Je me suis jeté de côté pendant qu'il illuminait le ring.
+162	Ça m'a attrapé à l'épaule.
+163	Mon Masenko a répondu au sien et l'a poussé dehors.
+164	Son Masenko a gagné l'affrontement.
+165	Le round s'est terminé avec moi dans l'explosion.
+166	Le chop aérien
+167	{foe} lève les deux mains et les abat comme une hache.
+168	Je suis sorti et le chop a fendu le tapis.
+169	Les deux mains sont tombées sur ma clavicule.
+170	J'ai croisé les bras au-dessus de la tête.
+171	J'ai frappé par en dessous sous les bras levés.
+172	J'ai été abattu avant que mon coup parte.
+173	J'ai levé les yeux et le chop est tombé.
+174	Le flou poids plume
+175	{foe} devient un flou de petits coups sur mes côtes.
+176	J'ai bloqué la plupart du flou.
+177	J'ai reculé et le flou n'a touché personne.
+178	Cinquante petits coups sont tombés avant que je puisse bouger.
+179	J'ai attrapé un des poignets du flou et frappé.
+180	Il est passé flou juste à côté de ma riposte.
+181	J'ai suivi le flou des yeux et perdu.
+182	Le coup à travers l'éblouissement
+183	{foe} me fixe dans les yeux et lance un coup en même temps.
+184	J'ai brisé le regard fixe et bougé.
+185	Son poing est arrivé avant que je détourne le regard.
+186	J'ai bloqué sans regarder ses yeux.
+187	J'ai frappé à travers l'éblouissement et l'ai fait cligner.
+188	Il a gagné le regard fixe et le coup.
+189	Je l'ai fixé et me suis fait frapper au visage.
+190	Le lancer de ceinture
+191	{foe} arrache la ceinture et la fouette vers mes jambes.
+192	J'ai écarté la ceinture d'un coup de tibia.
+193	J'ai sauté par-dessus la ceinture et l'ai attrapée moi-même.
+194	Ça s'est enroulé autour de mes chevilles.
+195	J'ai tiré la ceinture et l'ai traîné dans un coup.
+196	Il a utilisé la ceinture pour me tirer au sol.
+197	Je me suis emmêlé dans la ceinture et il m'a claqué.
+198	Le bras piégé
+199	{foe} piège mon bras sous le sien et frappe de la main libre.
+200	J'ai libéré mon bras juste avant le coup.
+EOF
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mcat >> "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_007.out.tsv" <<'EOF'
+201	Je me suis tordu pour sortir et l'ai laissé frapper le vide.
+202	Il a gardé mon bras et m'a frappé.
+203	J'ai brisé le piège d'un coup de tête.
+204	Je n'ai pas réussi à libérer mon bras à temps.
+205	Il m'a tenu le bras et m'a frappé de l'autre.
+206	La charge d'épaule
+207	{foe} baisse l'épaule et file droit sur moi.
+208	J'ai fait un pas de côté et il s'est écrasé sur les cordes.
+209	Son épaule m'a renvoyé en arrière.
+210	Je me suis calé et glissé avec le choc.
+211	Je l'ai frappé au rein en passant.
+212	Il m'a roulé dessus et a continué.
+213	Je me suis planté devant une épaule qui charge.
+214	L'explosion du dernier round
+215	{foe} concentre tout ce qu'il a pour une dernière explosion.
+216	Je me suis dégagé pendant que le ring s'illuminait.
+217	La dernière explosion m'a expulsé du ring.
+218	J'ai bloqué avec tout ce que j'avais.
+219	Spirit Bomb
+220	La Spirit Bomb a englouti son attaque finale.
+221	Je n'ai pas tenu la Bombe et elle s'est retournée contre moi.
+222	Je n'ai rien fait et sa dernière explosion a tout terminé.
+223	Le coup d'œil au trophée
+224	{foe} pointe le trophée et frappe à la seconde où je regarde.
+225	J'ai gardé les yeux sur ses mains à la place.
+226	J'ai regardé le trophée et je me suis fait frapper.
+227	J'ai bloqué l'attaque sournoise.
+228	Je l'ai frappé pendant que son bras pointait encore.
+229	Il a utilisé le coup d'œil contre moi.
+230	Je voulais le trophée plus que le coup.
+231	Le coup fourbe du tour de l'honneur
+232	{foe} commence un tour de l'honneur et me lance un coup en arrière.
+233	J'ai bloqué le coup derrière son épaule.
+234	Je me suis baissé et il a continué à se pavaner.
+235	Le coup fourbe m'a attrapé à la mâchoire.
+236	Mon disque a coupé son tour de l'honneur.
+237	Le disque a raté et il m'a frappé dans le dos.
+238	Je l'ai regardé se pavaner et encaissé le coup en arrière.
+239	Le rayon au-dessus du passage piéton
+240	Un boss tire un rayon à travers le passage piéton alors qu'il y a encore des gens dedans.
+241	J'ai tiré le dernier gamin en arrière et le rayon nous a ratés.
+242	Le rayon a frôlé mon épaule.
+243	Je me suis placé devant la foule et encaissé le coup.
+244	Death Beam
+245	J'ai frappé un trou à travers son rayon avec le mien.
+246	Son rayon a poussé le mien dans la rue.
+247	Je me suis figé et le rayon a balayé le passage piéton.
+248	Le morceau de toit
+249	Un boss arrache un morceau de toit et le lance vers la file de l'abri.
+250	J'ai écarté la file et le morceau de toit a tapé une rue vide.
+EOF
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mnode -e '
+const fs=require("fs");
+const IN="C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_007.tsv";
+const OUT="C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_007.out.tsv";
+const inp=fs.readFileSync(IN,"utf8").split(/\r?\n/).filter(l=>l.length>0);
+const out=fs.readFileSync(OUT,"utf8").split(/\r?\n/).filter(l=>l.length>0);
+let bad=0;
+function ph(s){const m=s.match(/\{[^}]*\}/g)||[];return m.sort().join(",");}
+console.log("in",inp.length,"out",out.length);
+for(let i=0;i<inp.length;i++){
+  const inParts=inp[i].split("\t");
+  const idIn=inParts[0];
+  const outLine=out[i]||"";
+  const outParts=outLine.split("\t");
+  if(outParts[0]!==idIn){bad++;console.log("ID MISMATCH at",i,"in",idIn,"out",outParts[0]);}
+  if(outParts.length!==2){bad++;console.log("TAB COUNT",idIn,outParts.length,JSON.stringify(outLine));}
+  const src=inParts.slice(1).join("\t");
+  const dst=outParts.slice(1).join("\t");
+  if(dst.length===0){bad++;console.log("EMPTY TRANSLATION",idIn);}
+  if(ph(src)!==ph(dst)){bad++;console.log("PH MISMATCH",idIn,"["+ph(src)+"] vs ["+ph(dst)+"]");}
+}
+console.log("bad",bad);
+'
+in 250 out 250
+bad 0
+> build · seaglass-alpha-free
+

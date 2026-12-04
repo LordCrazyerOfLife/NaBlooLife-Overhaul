@@ -772,6 +772,9 @@
           }, 3400);
       }
       function deployment() {
+        // a real war this year? the order is to that war (warBrief), not a random minefield
+        const live = typeof activeWars === "function" && state.job && state.job.warYear !== state.age ? activeWars() : [];
+        if (live.length && "function" == typeof warBrief) return marchSnd(), warBrief(pickR(live));
         const e = state.job,
           t = e.c,
           a = MIL_SEA(t),

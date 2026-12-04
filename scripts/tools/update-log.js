@@ -1,0 +1,120 @@
+/* Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados. */
+/* NaBlooLife Update Log (update-log.js). Main Menu > "Update Log": que cambio en cada version y que features trae el juego.
+ * Dos pantallas: UPDATES (entradas, la mas nueva arriba; las ve en detalle al tocarla) y FEATURES (todos los content packs con su
+ * estado Enabled/Disabled; al tocar uno se abre Content Packs). Una insignia NEW avisa de entradas que aun no abriste (localStorage).
+ * Para agregar una entrada: poner un objeto al INICIO de UPDATES. Cargado desde game.html despues de content-packs.js. */
+(() => {
+  "use strict";
+  if (window.UPDATE_LOG) return;
+
+  // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
+  const UPDATES = [
+    {
+      id: "2026-12-04-military", date: "2026-12-04", title: "Military overhaul", icon: "mil/sf-sas.png",
+      items: [
+        "NEW: Live here. Every property can be lived in, rented out or left empty. The first home you buy is where you live, so a new mansion no longer gets squatters.",
+        "NEW: Special Forces World: 18 elite units (SAS, SBS, Spetsnaz, Sayeret Matkal, Foreign Legion, GIGN, SEAL Team 6, Force Recon and more). Each one has its own way in: survivability tests, a loyalty score, an intelligence rating, or coming from another unit. You earn the badge.",
+        "NEW: Missions only that unit can do (Entebbe, Neptune Spear, Nimrod, Kolwezi...) played in steps: planning, approach, entry, clearing. Every choice changes noise, hostage risk, intel and casualties.",
+        "NEW: 30 three-year campaigns based on real operations. They can happen in any life, in any year. What you do in year one opens or closes options in years two and three.",
+        "NEW: A political layer. Standing with the country you work for, offers from foreign services, suspicion if you serve two enemies (Israel and Iran, Russia and the West), blacklists and retaliation. The Legion covers your identity under France.",
+        "NEW: Veterans and consequences: unit reunions, nightmares, private contracts, books and NDAs, boards of inquiry, blackmail.",
+        "NEW: Military Expanded is a normal switch in Content Packs. The code 06061944 is not needed any more.",
+        "NEW: Peacetime Draft, WW2 Roles and Road to Power (off by default) are now Content Packs.",
+        "FIX: Deployments now send you to a real war when one is going on, instead of a random minefield.",
+        "NEW: Horse Farm pack: buy a farm, breed and train horses, hire a trainer and a jockey, race up to the Triple Crown, or become a Horse Trainer for clients.",
+        "NEW: Dexter pack (Serial Killer career only): The Code, hunt other killers, a cover job in forensics or the police, a boat you name, a kill room, and a chance of a sympathetic cop or a not-guilty verdict.",
+        "NEW: Dragon Ball Z is back, as a Content Pack. New Life > Start Dragon Ball Z: pick your race, be born on its planet with a family of your race, and live as a Ki Warrior.",
+        "NEW: Start at 18 (Content Pack). Answer five questions about your childhood and the game lives your first 18 years for you, events included. There is always a Stop button.",
+        "NEW: War Front pack. The combat tour is rebuilt: battles in steps, a squad that stays with you, a front that moves every year, command decisions for officers, moral dilemmas and inquiries, leave, homecoming and trauma.",
+        "NEW: This Update Log.",
+      ],
+    },
+    {
+      id: "2026-12-03-track", date: "2026-12-03", title: "Track & Field, NFL Career, Metals & Minerals", icon: "emoji/1f3c3.png",
+      items: [
+        "NEW: Track & Field career: training, injuries, the Diamond League Final and Conference Championships.",
+        "NEW: NFL Career pack.",
+        "NEW: Metals & Minerals pack.",
+        "CHANGE: Harder money: a difficulty switch for the economy, homeless survival activities, poverty hiring, gun murders and Business Empire with no cap.",
+      ],
+    },
+    {
+      id: "2026-12-02-port", date: "2026-12-02", title: "The overhaul layout", icon: "emoji/1f4e6.png",
+      items: [
+        "CHANGE: The game is split into small files and Content Packs. Every extra feature is a switch you can turn on or off.",
+        "CHANGE: Custom People, Custom Cities and Sports Teams were restyled and follow your theme.",
+        "CHANGE: The screen fills sideways without relying on a script.",
+      ],
+    },
+  ];
+
+  const SEEN_KEY = "nablooLife-updatelog-seen";
+  const seen = () => { try { return localStorage.getItem(SEEN_KEY) || ""; } catch { return ""; } };
+  const markSeen = () => { try { localStorage.setItem(SEEN_KEY, UPDATES[0].id); } catch {} };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const tagOf = (l) => (/^NEW:/.test(l) ? "NEW" : /^FIX:/.test(l) ? "FIX" : /^CHANGE:/.test(l) ? "CHANGE" : "");
+  const unseenCount = () => { const s = seen(), i = UPDATES.findIndex((u) => u.id === s); return i === -1 ? UPDATES.length : i; };
+
+  const row = (attr, img, title, sub) =>
+    `<div class="row" ${attr}><img src="${img}" style="object-fit:contain"><div class="t"><b>${title}</b>${sub ? `<span>${sub}</span>` : ""}</div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
+  const screenOpen = (title, back, html) => {
+    sTitle.textContent = title; sSub.style.display = "none";
+    sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;"; sBack.onclick = back;
+    sList.innerHTML = html; sList.scrollTop = 0;
+    screen.classList.add("open");
+  };
+
+  function openLog() {
+    typeof play === "function" && play("choice");
+    markSeen();
+    const html =
+      row('data-ul="features"', "emoji/2728.png", "Features in the game", "Every pack and what it adds") +
+      '<div class="sec">Updates</div>' +
+      UPDATES.map((u, i) => row(`data-ul="u${i}"`, u.icon, esc(u.title), `${u.date} · ${u.items.length} change${u.items.length > 1 ? "s" : ""}`)).join("") +
+      '<div class="mm-foot" style="padding:10px 14px;text-align:left">Newest on top. Tap an update to read it.</div>';
+    screenOpen("UPDATE LOG", typeof openMainMenu === "function" ? openMainMenu : () => screen.classList.remove("open"), html);
+    sList.querySelectorAll("[data-ul]").forEach((el) => (el.onclick = () => {
+      const k = el.dataset.ul;
+      if (k === "features") return openFeatures();
+      openEntry(UPDATES[+k.slice(1)]);
+    }));
+  }
+  function openEntry(u) {
+    typeof play === "function" && play("choice");
+    const lines = u.items.map((l) => { const t = tagOf(l); return `<div style="text-align:left;margin:6px 0"><b>${t}</b> ${esc(t ? l.slice(t.length + 1).trim() : l)}</div>`; }).join("");
+    jCard({ tag: u.date, iconSrc: u.icon, title: u.title, close: !0, lead: lines, choices: [["Close", () => {}]] });
+  }
+  function openFeatures() {
+    const CP = window.CONTENT_PACKS, mods = (CP && CP.MODS) || [];
+    const html =
+      '<div class="sec">Content Packs</div>' +
+      (mods.length
+        ? mods.map((m) => { const on = CP.isOn ? CP.isOn(m) : true; return row(`data-cp="${esc(m.id)}"`, m.icon || "ui/gear.png", esc(m.name || m.id), `${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${esc(m.desc).slice(0, 140)}${m.desc.length > 140 ? "..." : ""}` : ""}`); }).join("")
+        : '<div class="mm-foot" style="padding:10px 14px">Content Packs are not loaded.</div>') +
+      '<div class="mm-foot" style="padding:10px 14px;text-align:left">Tap a pack to open Content Packs and switch it on or off.</div>';
+    screenOpen("FEATURES", openLog, html);
+    sList.querySelectorAll("[data-cp]").forEach((el) => (el.onclick = () => { CP && CP.open && CP.open(); }));
+  }
+
+  // fila en el Main Menu (arriba), con insignia NEW si hay entradas sin abrir
+  let hooked = false;
+  function hookMenu() {
+    if (hooked || typeof openMainMenu !== "function") return;
+    hooked = true;
+    const orig = openMainMenu;
+    openMainMenu = function () {
+      const r = orig.apply(this, arguments);
+      try {
+        if (!document.getElementById("ulRow")) {
+          const n = unseenCount();
+          sList.insertAdjacentHTML("afterbegin", '<div class="sec">What\'s new</div>' + row('id="ulRow"', "emoji/1f4dc.png", `Update Log${n ? ` <em>(${n} new)</em>` : ""}`, "What changed and what the game has"));
+          document.getElementById("ulRow").onclick = openLog;
+        }
+      } catch (e) { console.warn("[update-log] menu", e); }
+      return r;
+    };
+  }
+  window.UPDATE_LOG = { UPDATES, open: openLog, unseenCount };
+  const boot = () => (typeof openMainMenu === "function" ? hookMenu() : setTimeout(boot, 300));
+  boot();
+})();

@@ -1,0 +1,250 @@
+1	Needs a higher rank
+2	How much do you want to spend? {1}
+3	Empty. Tap to cast
+4	Lock the cast
+5	Start shooting next
+6	You need a lead first
+7	Wants more billing
+8	Your {1} wants their name bigger on the poster and a bump in pay before the first day on set.
+9	Done. Everyone is happy.
+10	Tension with the cast
+11	They stay, but the mood is cold.
+12	A schedule conflict
+13	Your supporting actor has a clash with another shoot and asks to cut their days in half.
+14	Rework the schedule
+15	It costs some money but it works.
+16	Replace the role with a newcomer
+17	That role is open again. Cast it before you shoot.
+18	Cast locked
+19	{1} actors signed{2}
+20	Casting a {1} · {2}
+21	Working actors in {1}
+22	Local unknown actor
+23	Always available · fee {1} · talent around 45-55
+24	· worked together {1}x
+25	· likely to say yes
+26	· might say yes
+27	age {1} (b. {2}) · {3} · star {4} · talent {5} · {6}{7}{8}{9}
+28	Show more
+29	{1} more actors
+30	{1}, a local unknown, takes the {2}.
+31	Over budget
+32	That fee would eat too much of the budget.
+33	{1} is in as your {2}{3}.
+34	They passed
+35	Age {1} (born {2}). {3}. Star power {4}, talent {5}. Asking {6} for the {7}.
+36	Offer the standard fee
+37	Half fee plus profit points
+38	Look at someone else
+39	The shoot is already over.
+40	You need {1} to start shooting.
+41	Principal photography
+42	Cameras roll on "{1}". Expect surprises.
+43	The production went over budget
+44	Ran out of money before the last scenes
+45	That's a wrap
+46	The shoot is over{1}. Time for the edit.
+47	Shoot the film first.
+48	Director's cut
+49	Studio cut
+50	Final cut
+51	(tap to change)
+52	Director's cut, studio cut or a re-edit
+53	Score and sound
+54	Top composer hired
+55	Library music
+56	Hire a composer or save the money
+57	Reshoots and polish
+58	Test screening
+59	{1} · find out what a real audience thinks, then fix it
+60	The film is locked
+61	Lock the film
+62	On to marketing
+63	No more changes after this
+64	Choose a final cut first
+65	Three ways to finish the film.
+66	Director's cut: ambitious, long
+67	Studio cut: tight, commercial
+68	Music can make or break a film.
+69	Use library music
+70	The worst of it is fixed.
+71	A recruited audience watched the film. Preview score: about {1}. {2}
+72	Reshoot the ending ({1})
+73	The new ending lands better.
+74	Trim twelve minutes
+75	Tighter, a little less ambitious.
+76	Your cut runs close to three hours. Some people will love it.
+77	The picture is locked.
+78	Shoot the film before you plan the release.
+79	Release date
+80	Campaigns ({1} covers the bill)
+81	Campaigns (optional)
+82	Premiere day · the campaigns cost {1}
+83	Still needed:
+84	Studio limit
+85	The studio will fund three campaigns, not more.
+86	The trailer
+87	What do you show people?
+88	A teaser: mood and no plot
+89	A full trailer: the whole story
+90	A mystery cut: questions and nothing else
+91	Your campaigns cost {1}. Drop some or raise the cash.
+92	{1}: {2}M viewers in the first week.
+93	It opened to {1}{2} and will end near {3}.
+94	People are starting to recognize you.
+95	Viral meter
+96	See the ratings
+97	You are now a {1}.
+98	Newest first
+99	{1} · RT {2}% · IMDb {3}{4}
+100	No films yet.
+101	Polled audiences
+102	Critics and audiences combined
+103	Box office
+104	Viral meter: {1}/100
+105	No special combination. It played on its own merits.
+106	What went wrong
+107	A clean production.
+108	After the release
+109	Who wants what
+110	No nominations yet. Awards go to well-reviewed films released in prestige slots.
+111	Best Picture
+112	Best Director
+113	Best Screenplay
+114	Best Lead Performance
+115	Best Original Score
+116	Best Visual Effects
+117	"{1}" earned me {2}.
+118	Awards night
+119	"{1}" was in the race.
+120	Your unfinished film sat on the shelf too long. The studio moved on.
+121	Studio writers
+122	{1} has a {2} called "{3}" and wants you to direct it. Budget {4}.
+123	{1} offered me a movie.
+124	I did my compulsory military service.
+125	I was hurt during my service and it left a mark.
+126	Service done
+127	You reported for duty and finished your compulsory military service.
+128	I was caught evading military service.
+129	draft evasion
+130	I was exempted from military service.
+131	The board granted your exemption. You can stay home.
+132	My exemption request was turned down.
+133	The board turned you down. You must report for duty.
+134	Conscientious objector
+135	I refused to bear arms and was given civilian work instead.
+136	You were assigned civilian service instead. Some people look at you differently now.
+137	I refused military service and was sent to prison.
+138	Leave the country
+139	I left the country to avoid military service and kept my head down.
+140	Call-up papers
+141	Military service is compulsory in your country, and your call-up papers have arrived.{1}
+142	Tandem vs
+143	Chase him · bet {1}
+144	Take the bet · {1}
+145	Pit and cool it down · {1}
+146	A session at the circuit costs {1}.
+147	(pointer: coarse)
+148	Drift Boy
+149	Hakone Turnpike
+150	Fuji Speedway
+151	Silvia S15
+152	AE86 Trueno
+153	Skyline 2000GT
+154	Laurel C33
+155	Chaser JZX90
+156	Cefiro A31
+157	Savanna RX-7 FC
+158	Silvia S13
+159	Silvia S14
+160	Mark II JZX100
+161	Skyline GT-R R32
+162	Kaze Tires
+163	Ryu Engine Oil
+164	Hanabi Energy Drink
+165	Torque Garage
+166	Sakura Audio
+167	Tetsu Performance Parts
+168	Mizu Mineral Water
+169	Koga Racing Wear
+170	Aoi Streetwear
+171	Fuji Auto Finance
+172	Raijin Turbochargers
+173	Yamato Motors
+174	Drift God
+175	You get a ticket and a speech about your future. Fine: {1}.
+176	{1} flashes his hazards in respect. {2}
+177	I won a tandem battle against {1} at {2}.
+178	{1} takes it. The crowd cheers for him and you walk back to the car.
+179	I lost a tandem battle against {1}.
+180	Out in the {1}
+181	I won a drift tournament at {1}.
+182	You win the tournament at {1}. The trophy is bigger than the passenger seat.
+183	Through to the {1}
+184	You beat {1}. The next battle starts soon.
+185	I am now a {1}.
+186	You are now a {1}. {2}
+187	{1} "{2}" wants to settle it. Tandem battle, no prize but pride.
+188	{1}'s garage
+189	Your mechanic knows your car and your bad habits. Trust: {1}%.
+190	Repair the car ({1})
+191	The repair costs {1}.
+192	Rating {1}/100. Every level adds grip, control or power, up to 5.
+193	{1} level {2} costs {3}.
+194	{1} level {2} installed. {3}.
+195	I upgraded my {1}: {2}.
+196	{1} is now your drift car.
+197	The {1} {2} costs {3}.
+198	I bought a {1} to start drifting.
+199	The {1} is yours. The tyres are already scared.
+200	It costs {1}.
+201	I found a {1}.
+202	{1} is in the garage. {2}
+203	{1} wants your logo on the car. They want at least {2} win{3} per year.
+204	{1} did not like the attitude and left. Maybe next year.
+205	{1} {2} Yearly pay: {3}.
+206	You parted ways with {1}.
+207	{1}/yr · {2} win{3}
+208	Co-driver: {1} (fire)
+209	Hire a co-driver ({1}/yr)
+210	{1} joins as co-driver. Battles get easier (+5 skill, better odds on every move) and on the track he calls the bends and you score 10% more.
+211	Mechanic: {1} (fire)
+212	Hire {1} as team mechanic ({2}/yr)
+213	{1} joins the team: repairs and parts get cheaper.
+214	A plane ticket, a hotel and a rental trailer: {1}. Where to?
+215	The trip costs {1}.
+216	I trained at {1}.
+217	{1} wanted {2} win{3} and you did not deliver. They cut the contract.
+218	Help him explore a softer side
+219	His name
+220	Moving In
+221	The Person Who Knows
+222	No Label
+223	Another City
+224	{1} moves in. The spare room becomes a closet, then a studio. {2} keeps the name you helped {3} choose, and you keep the first skirt {4} ever bought.
+225	{1} keeps a key to your place. Not as a partner — as the person who knows everything, including the name {2} almost didn't say out loud.
+226	{1} says {2} isn't ready to move in. {3} asks if you'll still be there. You say yes. For now, that's enough.
+227	You don't put a label on it. {1} stays over more nights than not, and the two of you keep figuring it out one conversation at a time.
+228	{1} moves to another city. A year later, a photo arrives: a sunrise, a new apartment, and the name you helped {2} choose.
+229	Where This Goes
+230	Still figuring it out
+231	A Softer Side
+232	{1} has been your friend for a while. Tonight {2} asks a question {3} has clearly rehearsed: "What if I tried dressing more... feminine?" {4} watches you, half-smiling, half-terrified.
+233	Tell him you're in
+234	I told {1} I was in.
+235	Ask what he has in mind
+236	I asked {1} what he had in mind.
+237	Tell him you need to think
+238	I told {1} I needed to think about it.
+239	The Thrift Store Skirt
+240	{1} sends you a photo of a thrift store skirt and asks if {2} should try it on. {3} says it's probably a joke. It doesn't sound like a joke.
+241	Tell him to try it on
+242	{1} tries it on and sends a mirror selfie, grinning so wide the phone shakes. "Okay," {2} says. "This is happening."
+243	Offer to go shopping with him
+244	You go with {1}. {2} spends twenty minutes in the fitting room, then comes out in the skirt and a borrowed top. The two of you laugh at the price tag and buy it anyway.
+245	Ask if he's okay
+246	{1} admits {2} has been thinking about this for months. You listen without making it weird, and {3} looks lighter afterward.
+247	Tell him it's just a skirt
+248	{1} laughs and says you're right. {2} doesn't send another photo for a while.
+249	A Name of His Own
+250	{1} has been signing messages with a different name lately. Tonight {2} asks you to say it out loud.

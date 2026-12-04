@@ -1,0 +1,400 @@
+12001	You already use this password on {1} other account{2}.
+12002	You don't use this password anywhere else.
+12003	Not allowed
+12004	That address isn't allowed. Pick one without bad words.
+12005	Too short
+12006	{1} addresses need at least {2} characters.
+12007	Passwords need at least 6 characters.
+12008	I tried to make the email {1}, but it was taken.
+12009	{1} is already taken.
+12010	Your new address {1} is ready to use.
+12011	I made a new email address: {1}.
+12012	New email
+12013	{1} is yours.
+12014	{1} yours · {2} from strangers
+12015	Change the password for this address
+12016	question
+12017	phone
+12018	Add recovery options (question, phone, backup email)
+12019	Write to family, friends or your partner
+12020	No emails
+12021	Your inbox is empty
+12022	I changed the password on {1}.
+12023	{1} has a new password.
+12024	Strangers keep putting your address in when they sign up for things.
+12025	Accounts using {1}.{2}
+12026	What was the name of your first pet?
+12027	What city were you born in?
+12028	What is your mother's maiden name?
+12029	What was your first school called?
+12030	What is your favorite food?
+12031	What was your childhood nickname?
+12032	Not set
+12033	Each one gives you a better chance of getting back in if {1} is ever hacked
+12034	Pick a question only you know the answer to.
+12035	No answer
+12036	Type an answer first.
+12037	I set a security question on {1}.
+12038	Your security question is set.
+12039	No phone
+12040	Hardly anyone has a cell phone yet.
+12041	You don't have a phone of your own yet.
+12042	Your recovery phone is {1}.
+12043	Add your phone number ({1}) so {2} can text you a code if you get locked out.
+12044	Remove it
+12045	I removed my phone number from {1}.
+12046	I added my phone number to {1}.
+12047	No other address
+12048	Make another email address first, then you can use it as a backup.
+12049	A second address {1} can send a recovery link to.
+12050	I set {1} as the backup for {2}.
+12051	I removed the backup email from {1}.
+12052	I made another {1} account, @{2}.
+12053	New account
+12054	You made a new {1} account, @{2}. Change its username any time.
+12055	I signed up for {1} {2} account as @{3}.
+12056	, even though {1} just launched
+12057	{1} of my fans followed my new {2} account right away{3}.
+12058	Social Media Star
+12059	Get a million followers on social media
+12060	You lost access to {1}, the email on @{2}. Recover the email first (Assets → Email).
+12061	{1} shut down in {2}. Your account @{3} is gone with it.
+12062	appeal
+12063	Appeal your ban
+12064	Start over with another {1} account
+12065	Delete your account
+12066	Buy some {1}
+12067	Monetize your account
+12068	Play {1} and have some fun
+12069	promote
+12070	Promote a product
+12071	Change your username (@{1}){2}
+12072	Request verification
+12073	about
+12074	Write your status or about me
+12075	password
+12076	Change your password
+12077	Move to another email ({1})
+12078	Connect an email
+12079	Your {1} Accounts
+12080	Locked: you lost access to its email
+12081	Make another {1} account
+12082	search
+12083	Look up a {1} username
+12084	Your {1} password is updated.
+12085	No other email
+12086	You don't have another email to move @{1} to. Make a new address in the Email section of Assets.
+12087	Current email: {1}
+12088	Move your {1} account @{2} to a different email.{3}
+12089	This account was bought with stolen crypto, and it sits on the same email as your personal accounts. Moving it to a separate email makes it much harder to trace back to you.
+12090	New email:
+12091	Move my account
+12092	Your {1} email was changed
+12093	The email on your {1} account @{2} was changed to {3}. If this wasn't you, secure your account right away.
+12094	I moved my {1} account @{2} {3}to {4}.
+12095	Email changed
+12096	Your {1} account @{2} is now on {3}.
+12097	Hop on {1} and have some fun!
+12098	Let's play
+12099	Post {1} {2} on {3} today!
+12100	Pick your {1}:
+12101	Buy some {1} on {2} today!
+12102	Pick your followers:
+12103	Buy them
+12104	Request verification on your {1} account today!
+12105	Verify me
+12106	Um, no
+12107	You already asked {1} to verify you this year.
+12108	I asked {1} to verify my account, but they said no.
+12109	Your attempt to verify your {1} account has been rejected.
+12110	My {1} account got verified!
+12111	Your {1} account is now verified!
+12112	Monetize your {1} account today!
+12113	Monetize it
+12114	Your {1} account is already monetized.
+12115	I tried to monetize my {1} account, but I didn't have enough {2}.
+12116	Your request to monetize your {1} account was rejected. You need at least 1,000 {2}.
+12117	I monetized my {1} account.
+12118	Show me the money
+12119	You monetized your {1} account. You'll earn money from it every year.
+12120	You already promoted a product on this account this year.
+12121	No company wants to sponsor an account with so few {1}.
+12122	You've received an offer to promote something on your {1} account.
+12123	Accept the offer
+12124	and some of your fame
+12125	You promoted {1} on your {2} account and earned {3}.
+12126	Your fans hated it. You lost {1} {2}{3}.
+12127	I promoted {1} on my {2} account for {3}, and my fans hated it. I lost {4} {5}.
+12128	Brand deal
+12129	Your fans loved it! You gained {1} {2}.
+12130	I promoted {1} on my {2} account for {3}. My fans loved it, and I gained {4} {5}.
+12131	I promoted {1} on my {2} account and got paid {3}.
+12132	Are you sure you want to delete your {1} account?
+12133	Delete it
+12134	Your {1} account was disabled for buying {2}. How will you appeal?
+12135	Pick your appeal:
+12136	Say I'm sorry
+12137	Claim a misunderstanding
+12138	Submit appeal
+12139	Too soon
+12140	{1} won't look at another appeal yet. You can try again at age {2}.
+12141	{1} reinstated my account after I appealed{2}.
+12142	Welcome back
+12143	{1} accepted your appeal and reinstated your account. All your bought {2} were removed.
+12144	{1} denied my appeal.
+12145	Appeal denied
+12146	after you insulted them
+12147	{1} denied your appeal{2}. You'll have to wait {3} year{4} before you can appeal again.
+12148	Play an obby
+12149	beat an obby
+12150	compete
+12151	Play Work at a Pizza Place
+12152	worked a shift at Work at a Pizza Place
+12153	Play Natural Disaster Survival
+12154	survived a tsunami in Natural Disaster Survival
+12155	robbed the bank in Jailbreak
+12156	Play Adopt Me!
+12157	raised pets in Adopt Me!
+12158	roleplayed in Brookhaven
+12159	Build a place in Studio
+12160	built a place in Roblox Studio
+12161	build
+12162	Trade limiteds
+12163	Hang out in a hangout game
+12164	hung out with strangers
+12165	Build a house
+12166	built a house
+12167	Go mining
+12168	went mining for diamonds
+12169	Survive the first night
+12170	survived the first night
+12171	Fight the Ender Dragon
+12172	fought the Ender Dragon
+12173	Play on a server
+12174	played on a multiplayer server
+12175	Build a redstone machine
+12176	built a redstone machine
+12177	Train a skill
+12178	trained Woodcutting for hours
+12179	Do a quest
+12180	finished a quest
+12181	Fight in the Wilderness
+12182	fought in the Wilderness
+12183	Trade at the Grand Exchange
+12184	traded at the Grand Exchange
+12185	Trade in Varrock
+12186	traded in Varrock square
+12187	Hang out at the bank
+12188	hung out at the Varrock bank
+12189	Go sledding
+12190	Decorate your igloo
+12191	decorated your igloo
+12192	Go to a party
+12193	went to a party at the Night Club
+12194	Feed your puffle
+12195	played with your puffle
+12196	Look for Rockhopper
+12197	searched for Rockhopper
+12198	Hang out in the lobby
+12199	hung out in the hotel lobby
+12200	Decorate your room
+12201	decorated your room
+12202	Trade furni
+12203	Play Falling Furni
+12204	played Falling Furni
+12205	Feed your Neopet
+12206	fed your Neopet
+12207	Play Meerca Chase
+12208	played Meerca Chase
+12209	Spin the Wheel of Excitement
+12210	spun the Wheel of Excitement
+12211	Use the Trading Post
+12212	traded at the Trading Post
+12213	Play Cash Cow
+12214	played Cash Cow
+12215	Decorate your pet's room
+12216	decorated your pet's room
+12217	Work at the Employment Office
+12218	worked at the Employment Office
+12219	Visit the Clubhouse
+12220	chatted in the Clubhouse
+12221	Play a new game
+12222	played a new game
+12223	Grind achievements
+12224	Trade items
+12225	Play with friends
+12226	played with friends
+12227	Play an online match
+12228	played online matches
+12229	Join a party chat
+12230	chatted in a party
+12231	Hunt trophies
+12232	Play 8 Ball Pool
+12233	played 8 Ball Pool
+12234	Play a flash game
+12235	played flash games
+12236	Beat your high score
+12237	tried to beat your high score
+12238	Explore an island
+12239	explored an island
+12240	Finish an island
+12241	finished an island
+12242	Customize your avatar
+12243	customized your avatar
+12244	Feed your monster
+12245	fed your monster
+12246	Do a daily puzzle
+12247	did the daily puzzle
+12248	Visit friends' rooms
+12249	visited friends' rooms
+12250	Play trolley games
+12251	played trolley games
+12252	Do a ToonTask
+12253	did a ToonTask
+12254	Grind levels
+12255	Do a party quest
+12256	did a party quest
+12257	Sell in the Free Market
+12258	traded in the Free Market
+12259	Run a dungeon
+12260	ran a dungeon
+12261	Go on a raid
+12262	went on a raid
+12263	Play battlegrounds
+12264	Farm gold
+12265	Play a ranked match
+12266	Duel in the arena
+12267	dueled in the arena
+12268	did a quest
+12269	Tend your garden
+12270	tended your garden
+12271	Play mini games
+12272	played mini games
+12273	Go on an adventure
+12274	went on an adventure
+12275	Play ranked
+12276	Play normals
+12277	played normal games
+12278	Chat while gaming
+12279	chatted while gaming
+12280	Record a clip
+12281	recorded a clip
+12282	Join a clan
+12283	joined a clan
+12284	Post in the forums
+12285	posted in the forums
+12286	Shop for avatar items
+12287	shopped for avatar items
+12288	Build something
+12289	Go to a club
+12290	went to a virtual club
+12291	Shop for your avatar
+12292	shopped for your avatar
+12293	Dress up dolls
+12294	dressed up dolls
+12295	Decorate your suite
+12296	decorated your suite
+12297	Shop for clothes
+12298	shopped for clothes
+12299	Play a game
+12300	played a game
+12301	Game on
+12302	New friends
+12303	You met some cool people and they added you.
+12304	Someone scammed you in a trade and logged off. You lost your best item.
+12305	Huge trade
+12306	You pulled off an amazing trade!
+12307	You won!
+12308	Rage quit
+12309	You lost badly and rage quit.
+12310	You're really proud of how it turned out.
+12311	Toxic lobby
+12312	Some kid screamed at you the whole time.
+12313	I got scammed in a trade.
+12314	You got {1} new {2}.
+12315	You {1} on {2}.{3}{4}
+12316	I posted {1} on {2}'s {3} account. It got {4} likes, but {5} {6} unfollowed.
+12317	Going viral
+12318	Blowing up
+12319	Huge reach
+12320	and made you {1}
+12321	fans can tell it isn't really {1}
+12322	people are asking if {1} got hacked
+12323	the comments are full of "this isn't {1}"
+12324	You posted {1} on @{2}.
+12325	It got {1} views and {2} likes{3}.
+12326	But {1}. You lost {2} {3}.
+12327	{1}'s team got their {2} account @{3} back and reported me to the police.
+12328	Account recovered
+12329	{1}'s team got @{2} back from {3}. They traced the sale to you and went to the police.
+12330	and made me {1}
+12331	I posted {1} on {2}{3}. It got {4} views{5}.{6}
+12332	You posted {1} on {2}{3}.
+12333	Your {1} got {2} views, but you lost {3} {4}. People only followed you for basketball.
+12334	Hit like & subscribe!
+12335	Let's go viral
+12336	, and you earned {1} new {2}
+12337	Your {1} got {2} views and {3} likes{4}.
+12338	You need {1} to buy {2} {3}.
+12339	{1} disabled my account for buying {2}.
+12340	{1} caught you using bots and disabled your account for buying {2}. You'll have to appeal to get it back.
+12341	I bought {1} {2} on {3}.
+12342	Paid pals
+12343	You bought {1} {2} on {3}.
+12344	Disabled · was @{1}
+12345	rare
+12346	common
+12347	your usual password
+12348	default
+12349	· too long for this site
+12350	focus
+12351	blur
+12352	2015 All Rights Reserved
+12353	It's time to ditch Skype and TeamSpeak. Discord is here.
+12354	All-in-one voice and text chat for gamers that
+12355	s free, secure, and works on both your desktop and phone. Stop paying for TeamSpeak servers and hassling with Skype. Simplify your life.
+12356	You'll never go back.
+12357	Try Discord now, it's free
+12358	required
+12359	must be between 2 and 32 characters
+12360	that username isn't allowed
+12361	Welcome back!
+12362	We're so excited to see you again!
+12363	Need an account?
+12364	Claim your account
+12365	! Add an email and password so you never lose your account.
+12366	Already have an account?
+12367	This account has been disabled.
+12368	Email or password is invalid.
+12369	Password must be at least 6 characters.
+12370	2016 Discord, Inc.
+12371	potion
+12372	bomb
+12373	coin
+12374	cartridge
+12375	desktop
+12376	android
+12377	controller
+12378	s time to ditch Skype and TeamSpeak.
+12379	Download for Windows
+12380	Open Discord in your browser
+12381	No download required
+12382	Learn more
+12383	You can use Discord right in your browser.
+12384	Must be between 2 and 32 characters.
+12385	That username isn't allowed.
+12386	Create an account
+12387	By registering, you agree to Discord's
+12388	Username must be between 2 and 32 characters.
+12389	Forgot your password?
+12390	Check your inbox for a password reset link.
+12391	This field is required
+12392	Login or password is invalid.
+12393	Must be between 2 and 32 in length
+12394	That username isn't allowed
+12395	Must be at least 6 characters long
+12396	servers
+12397	Create an invite-only place where you belong
+12398	Discord servers are organized into topic-based channels where you can collaborate, share, and just talk about your day without clogging up a group chat.
+12399	voice
+12400	Where hanging out is easy

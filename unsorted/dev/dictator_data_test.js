@@ -4,7 +4,7 @@
 const path = require("path");
 
 global.window = {};
-require(path.join(__dirname, "..", "dictator-data.js"));
+require(path.join(__dirname, "..", "..", "mod", "content-packs", "dictator-data.js"));
 const D = global.window.FL_DICT_DATA;
 
 let fails = 0;

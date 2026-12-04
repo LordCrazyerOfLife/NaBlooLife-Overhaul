@@ -1,0 +1,145 @@
+1	Négocier en espèces ($1)
+2	Exiger un véhicule ($1)
+3	Piller la banque ($1)
+4	Partager le butin ($1)
+5	Jour $1 — Tenez la banque
+6	Jour $1 — Siège à $2
+7	Tu portes un <b>$1</b> et $2 officiers avancent vers toi.
+8	Tu es <b>$1</b>. Ils savent exactement qui tu es.
+9	Tu as forcé $1 officiers à reculer et tu as disparu avant l'arrivée des renforts.
+10	Tu es touché et désarmé. Les officiers te traînent dans la voiture.
+11	Une voiture de patrouille ralentit à côté de toi. L'officier te regarde, puis l'écran du tableau de bord. Il sait qui tu es.
+12	Tu gardes la voix plate et les mains visibles. L'officier te laisse partir.
+13	Tu traverses un parking et tu perds la voiture.
+14	Je me suis tiré hors de $1 policiers à balles. $2
+15	J'ai essayé de me tirer hors de $1 policiers à balles et je me suis fait tirer dessus.
+16	J'ai posé mon arme et je les ai laissés m'arrêter.
+17	Je me suis tiré d'un contrôle routier en parlant.
+18	J'ai fui un contrôle routier et je me suis échappé.
+19	J'ai fui un contrôle routier et ils m'ont rattrapé.
+20	J'ai changé d'identité et la police a perdu ma trace pour l'instant.
+21	J'ai changé de look et la police ne me reconnaît plus.
+22	La pression autour de moi s'est un peu calmée.
+23	Je suis devenu capitaine de $1. L'entraîneur m'a remis le brassard.
+24	Je suis devenu capitaine de $1. L'équipe a voté pour moi.
+25	Le vote de l'équipe ne m'a pas été favorable. Je gagnerai le brassard sur le terrain.
+26	J'ai dit à l'entraîneur que je n'étais pas encore prêt à être capitaine.
+27	Lieu de naissance : $1
+28	Choisis où tu nais sur $1 !
+29	$1 · $2
+30	Puissance $1
+31	$1: $2 · Puissance $3
+32	Puissance $1%
+33	Ki $1
+34	$1 (actif)
+35	$1 ($2/$3)
+36	$1 · $2
+37	$1 ($2 puissance)
+38	Tu as éveillé $1 !
+39	Tu as senti $1, mais tu as besoin de plus de puissance.
+40	séance gratuite avec $1
+41	+$1 puissance
+42	-$1 puissance
+43	+$1 ki max
+44	+$1 ki
+45	-$1 ki
+46	+$1% santé
+47	-$1% santé
+48	Ki chargé (+$1).
+49	Rafale de ki : $1% de dégâts.
+50	Coup de poing : $1% de dégâts.
+51	$1 riposte : $2% de dégâts.
+52	$1 ! Puissance ×$2.
+53	Je ne peux pas activer $1 : il me faut $2 puissance et le ki plein ($3).
+54	Je ne peux pas utiliser $1 : pas assez de puissance ou ki pas plein.
+55	J'ai terminé l'entraînement avec $1. J'ai appris $2 et ma puissance a atteint $3.
+56	Je me suis entraîné avec $1 ($2/$3). Puissance : $4.
+57	Je me suis entraîné seul jusqu'à manquer d'air. +$1 puissance.
+58	J'ai battu $1. Ma puissance est montée à $2. Il a lâché une boule de dragon.
+59	J'ai battu $1. Ma puissance est montée à $2.
+60	J'ai perdu contre $1 et je me suis réveillé à l'infirmerie. Le Zenkai m'a boosté à $2.
+61	J'ai perdu contre $1 et je me suis réveillé à l'infirmerie. J'ai appris de ma défaite et je me suis renforcé jusqu'à $2.
+62	Tu as battu $1
+63	$1 t'a battu
+64	Shenron ne peut pas encore me donner $1 : pas assez de puissance ($2).
+65	Shenron ne peut pas me donner $1 : ki pas plein ($2).
+66	Shenron ! Je souhaite la puissance de $1.
+27	Lieu de naissance : $1
+28	Choisis où tu vas naître sur $1 !
+29	$1 · $2
+30	Puissance $1
+31	$1 : $2 · Puissance $3
+32	Puissance $1 %
+33	Ki $1
+34	$1 (actif)
+35	$1 ($2/$3)
+36	$1 · $2
+37	$1 ($2 de puissance)
+38	tu as éveillé $1 !
+39	tu as ressenti $1, mais il te faut plus de puissance
+40	séance gratuite avec $1
+41	+$1 de puissance
+42	-$1 de puissance
+43	+$1 de ki max
+44	+$1 de ki
+45	-$1 de ki
+46	+$1 % de santé
+47	-$1 % de santé
+48	Ki chargé (+$1).
+49	Rafale de ki : $1 % de dégâts.
+50	Coup de poing : $1 % de dégâts.
+51	$1 riposte : $2 % de dégâts.
+52	$1 ! Puissance ×$2.
+53	Je ne peux pas activer $1 : il me faut $2 de puissance et le ki au max ($3).
+54	Je ne peux pas utiliser $1 : pas assez de puissance ou le ki n'est pas au max.
+55	J'ai fini de m'entraîner avec $1. J'ai appris $2 et ma puissance a atteint $3.
+56	Je me suis entraîné avec $1 ($2/$3). Puissance : $4.
+57	Je me suis entraîné seul jusqu'à être à bout de souffle. +$1 de puissance.
+58	J'ai battu $1. Ma puissance est montée à $2. Il a lâché une boule de cristal.
+59	J'ai battu $1. Ma puissance est montée à $2.
+60	J'ai perdu contre $1 et je me suis réveillé à l'infirmerie. Le Zenkai m'a fait monter à $2.
+61	J'ai perdu contre $1 et je me suis réveillé à l'infirmerie. J'ai appris de cette défaite et je suis devenu plus fort : $2.
+62	Tu as battu $1
+63	$1 t'a battu
+64	Shenron ne peut pas encore me donner $1 : pas assez de puissance ($2).
+65	Shenron ne peut pas me donner $1 : il faut le ki au max ($2).
+66	Shenron ! Je souhaite le pouvoir de $1.27	^Lieu de naissance: (.+)$
+28	^Choisis où tu nais sur (.+)!
+29	^(.+) · ([d.,]+[kMBM]*)$
+30	^Puissance ([\d.,]+[kMBM]*)$
+31	^([^:]+): (.+) · Puissance (.+)$
+32	^Puissance (\d+)%$
+33	^Ki (\d+)$
+34	^([^\n]+) \(actif)$
+35	^(.+) $(\d+)/(\d+)$
+36	^(.+) · ([\d.,]+[kMBM]*)$
+37	^(.+) \(([\d.,]+[kMBM]*) puissance)$
+38	^réveillé (.+)!$
+39	^Tu as ressenti (.+), mais tu as besoin de plus de puissance$
+40	^Session gratuite avec (.+)$
+41	^+([\d.,]+[kMBM]*) puissance$
+42	^-([\d.,]+[kMBM]*) puissance$
+43	^+(\d+) ki maximum$
+44	^+(\d+) ki$
+45	^-(\d+) ki$
+46	^+(\d+)% santé$
+47	^-(\d+)% santé$
+48	^Ki chargé (\+(\d+)).$
+49	^Frappe de ki : (\d+)% dégât.$
+50	^Coup de poing : (\d+)% dégât.$
+51	^(.+) contreattaque : (\d+)% dégât.$
+52	^(.+)! Puissance × (\d+).$ 
+53	^Je ne peux pas activer (.+): j'ai besoin de pouvoir (.+) et le ki plein (.+)$
+54	^Je ne peux pas utiliser (.+): pas assez de pouvoir ou le ki plein.$
+55	^J'ai terminé l'entraînement avec (.+). J'ai appris (.+) et mon pouvoir est arrivé à (.+)$
+56	^J'ai entraîné avec (.+) $(\d+)/(\d+). Puissance : (.+)$
+57	^J'ai entraîné seul jusqu'à ce que j'ai manqué d'air \+(.+) puissance.$
+58	^J'ai battu (.+). Mon pouvoir est monté à (.+). Il est tombé une sphère de dragon.$
+59	^J'ai battu (.+). Mon pouvoir est monté à (.+).$
+60	^J'ai perdu contre (.+) et me suis réveillé à l'infirmerie. Le Zenkai m'a poussé à (.+).$
+61	^J'ai perdu contre (.+) et me suis réveillé à l'infirmerie. J'ai appris de la défaite et suis devenu plus fort à (.+).$
+62	^Tu as battu (.+)$
+63	^(.+) t'a battu$
+64	^Shenron ne peut pas me donner (.+) encore: pas assez de pouvoir (.+).$
+65	^Shenron ne peut pas me donner (.+): besoin de ki plein (.+).$
+66	^Shenron! Je souhaite le pouvoir de (.+).$27	Lieu de naissance : $1

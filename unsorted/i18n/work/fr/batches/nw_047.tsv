@@ -1,0 +1,250 @@
+1	Sultan aislacionista; casi sin escuelas ni hospitales
+2	Imam Yahya
+3	Imam aislacionista
+4	Muhammad Ali Pasha
+5	Modernizo Egipto con mano dura
+6	Gamal Abdel Nasser
+7	Nacionalizo el canal de Suez; presos politicos
+8	Anwar Sadat
+9	Guerra de 1973 y paz con Israel
+10	Muammar Gaddafi
+11	Golpe contra el rey Idris; Libro Verde
+12	Houari Boumediene
+13	Socialismo de estado
+14	Hassan II
+15	Anos de plomo; golpes fallidos
+16	Habib Bourguiba
+17	Presidente vitalicio desde 1975
+18	Jaafar Nimeiry
+19	Golpe militar y ley islamica desde 1983
+20	Siad Barre
+21	Golpe militar; represion de clanes
+22	Haile Selassie
+23	Ultimo emperador; hambruna oculta en 1973
+24	Mengistu Haile Mariam
+25	El Derg; Terror Rojo y hambruna
+26	Idi Amin
+27	Jean-Bedel Bokassa
+28	Se corono emperador en 1977
+29	Francisco Macias Nguema
+30	Terror y exilio masivo
+31	Leopoldo II de Belgica
+32	Estado Libre del Congo; trabajo forzado y mutilaciones
+33	Mobutu Sese Seko
+34	Zaire; cleptocracia y culto a la personalidad
+35	Kwame Nkrumah
+36	Primer presidente; detenciones sin juicio
+37	Ahmed Sekou Toure
+38	Campo Boiro; miles de presos politicos
+39	Gnassingbe Eyadema
+40	Golpe militar y partido unico
+41	Moussa Traore
+42	Golpe militar
+43	Hastings Banda
+44	Presidente vitalicio; censura estricta
+45	Ian Smith
+46	Rhodesia de minoria blanca; guerra civil
+47	Daniel Malan
+48	Inicio oficial del apartheid
+49	Hendrik Verwoerd
+50	John Vorster
+51	Porfirio Diaz
+52	Ulises Heureaux
+53	Lilis; endeudamiento y represion
+54	Rafael Leonidas Trujillo
+55	Francois Duvalier
+56	Papa Doc; los Tonton Macoute
+57	Jean-Claude Duvalier
+58	Baby Doc
+59	Gerardo Machado
+60	Represion de estudiantes y obreros
+61	Fulgencio Batista
+62	Golpe de 1952; cae ante la revolucion
+63	Fidel Castro
+64	Revolucion; partido unico, presos politicos y exilio
+65	Anastasio Somoza Garcia
+66	Inicia la dinastia Somoza
+67	Luis Somoza Debayle
+68	Sigue la dinastia
+69	Anastasio Somoza Debayle
+70	Cae ante el Frente Sandinista
+71	Jorge Ubico
+72	Trabajo forzado y policia secreta
+73	Maximiliano Hernandez Martinez
+74	La Matanza de 1932
+75	Tiburcio Carias Andino
+76	Continuismo y represion
+77	Omar Torrijos
+78	Antonio Guzman Blanco
+79	Obras publicas y culto a su persona
+80	Juan Vicente Gomez
+81	Caudillo del petroleo
+82	Marcos Perez Jimenez
+83	Obras monumentales y policia politica
+84	Gustavo Rojas Pinilla
+85	Golpe militar en La Violencia
+86	Manuel Odria
+87	Golpe militar; persecucion del APRA
+88	Juan Velasco Alvarado
+89	Gobierno militar reformista
+90	Hugo Banzer
+91	Golpe y represion; Plan Condor
+92	Augusto Pinochet
+93	Golpe de 1973; desaparecidos y tortura
+94	Juan Manuel de Rosas
+95	La Mazorca y el caudillismo
+96	Juan Domingo Peron
+97	Peronismo; presion sobre prensa y oposicion
+98	Jorge Rafael Videla
+99	Guerra Sucia; 30 000 desaparecidos segun organismos de DDHH
+100	Jose Gaspar Rodriguez de Francia
+101	El Supremo; aislamiento del pais
+102	Alfredo Stroessner
+103	Partido Colorado y Plan Condor
+104	Juan Maria Bordaberry
+105	Disolvio el Parlamento; gobierno civico-militar
+106	Getulio Vargas
+107	Estado Novo (1937)
+108	Emilio Garrastazu Medici
+109	You must be at least {1} years old.
+110	You need the {1} first.
+111	{1} - written exam
+112	I got my {1}!
+113	You are now licensed: {1}. {2}
+114	The exam costs {1} and you can't afford it.
+115	{1}/{2} correct. Now the practical test.
+116	I failed the written exam for my {1}.
+117	You got {1}/{2}. You needed {3}. Retaking costs {4}.
+118	The practical retake costs {1}.
+119	I failed the practical test for my {1}.
+120	{1}/{2} good attempts, {3} needed. Your written exam is still valid. A retake costs {4}.
+121	Take the practical test{1}
+122	Take the written exam ({1})
+123	FINAL WAVE
+124	DOUBLE KILL
+125	TRIPLE KILL
+126	bold 7px monospace
+127	px monospace
+128	Crew alive
+129	9mm Pistol
+130	Cheap, quiet, easy to hide.
+131	Machine Pistol
+132	Sprays a lot of lead in a small package.
+133	Sawed-off Shotgun
+134	Loud. Very convincing at close range.
+135	The workhorse of every cartel on earth.
+136	Sniper Rifle
+137	For the man who likes to work alone.
+138	For when a truck is in the way.
+139	Ballistic Vest
+140	One more second of life per vest.
+141	Night Vision
+142	The dark belongs to whoever can see in it.
+143	Rhino APC
+144	Gun Truck
+145	Jefe de Plaza
+146	Not an image
+147	Choose a PNG, JPG or WebP file from your device.
+148	Could not read
+149	That image could not be processed.
+150	That file is not a valid image.
+151	The file could not be opened.
+152	You cannot run a cartel right now.
+153	You already answer to someone
+154	You work for an existing cartel. Walk away from it first if you want to run your own.
+155	FOUND YOUR CARTEL
+156	You must be at least 18 years old to run a cartel.
+157	Give it a name
+158	Your cartel needs a name of at least 3 characters.
+159	Founding the cartel costs {1}.
+160	I founded my own cartel, {1}. Two rented pistols, one warehouse with a leak in the roof and a name I made up an hour earlier. Every empire starts like this, or it never starts at all.
+161	I founded my own cartel, {1}. The plaza is mine now, or at least the part of it where the streetlights do not work.
+162	CHANGE CREST
+163	Pick an image
+164	Choose an image from your device first.
+165	MY CARTEL
+166	DRUG LAB
+167	A new lab costs {1}.
+168	I set up another lab. The cooks are already fighting over it, and the one who loses will spend the year explaining why the batch tastes like paint.
+169	I opened a second lab. Two chemical fires waiting to happen, except now they can happen in different buildings.
+170	The lab is full
+171	You already have four products. Sell one out before inventing another.
+172	Your product needs a name.
+173	Developing a new product costs {1}.
+174	My cooks came up with {1}. The first batch came out {2} at {3}% purity and the street is already offering around {4} a unit. {5}
+175	A batch of {1} costs {2}.
+176	We cooked {1} units of {2}. The lab smells like a chemical fire, the neighbor's dog has stopped barking and the extractor fan is doing its best.
+177	Nothing left to improve
+178	{1} is already as pure as this lab can make it. Push it any further and it stops being a business and starts being a chemistry award.
+179	Cleaning up a batch of {1} costs {2}.
+180	Bad batch
+181	The new process went wrong: {1} dropped to {2}% purity{3}. The cook says it was the humidity, which is what they always say.
+182	I paid {1} to clean up {2} and the batch came out worse. The cook blamed the weather, the weather blamed the cook.
+183	Purer product
+184	{1} is now {2} at {3}% purity and the street pays {4} a unit. The customers notice without being told.
+185	We cleaned up {1}. Same product, less filler, and now people are willing to pay for the difference.
+186	{1} has an empty stash. Cook a batch first.
+187	I moved {1} units of {2} for {3}. {4}
+188	No more corners
+189	You already have eight camellos. Any more and they start selling each other's product.
+190	A camello wants {1} up front.
+191	I put another kid on a corner with a pocket full of product and a phone that only has my number in it.
+192	Enough tunnels
+193	Three tunnels is already more than the border can explain.
+194	Already yours
+195	You already have that tunnel. Digging a second one next to it just makes the first one easier to find.
+196	That tunnel costs {1}.
+197	The men finished the {1}. Two months, a lot of concrete and three families who think they were building a drainage ditch.
+198	A hole under the border, a driver who does not ask questions and a buyer in the US who pays in dollars and complaints. Trucks in your fleet make a load bigger: {1} in the garage right now.
+199	Product in the stash
+200	This load
+201	Price in the US
+202	Estimated take
+203	Risk of losing it
+204	Already used this year
+205	Run the load
+206	Already used
+207	{1} already moved a load this year. Give the men at both ends time to act like nothing happened.
+208	Nothing to move
+209	The stash is empty. Cook a batch first, or the tunnel has nothing to carry.
+210	The load never came out the other side: {1} units, a driver and a tunnel that will not be safe to use again for a while.
+211	The tunnel is blown
+212	{1} units are gone and somebody at the far end is talking to the border patrol.
+213	Border patrol was waiting at the far end. {1} units disappeared into an evidence locker.
+214	{1} units were seized at the exit of the tunnel. Nobody was arrested, which is the only good news of the day.
+215	tunnel shipment
+216	The load went through the tunnel and came out the other side as money: {1} units for {2}. The man at the far end counted it twice and complained the whole time.
+217	Promote to {1} ({2})
+218	Pay a bonus ({1})
+219	Take the weapon back
+220	{1} with {2} skill and {3}% loyalty. {4}{5}
+221	Promoting them costs {1}.
+222	{1} is my {2} now. He gets a bigger cut, a better chair at the table and more reasons to want mine.
+223	That bonus is {1}.
+224	I gave {1} a bonus. Not because I like him, but because loyalty is cheaper than a funeral.
+225	No more room
+226	25 people is already too many names to keep straight.
+227	Hiring {1} costs {2}.
+228	I hired {1} as a {2}. He shook my hand, asked nothing about benefits and looked at the cash drawer a little too long.
+229	I bought a {1}. The man selling it did not want a receipt and I did not want a conversation.
+230	Empty crates
+231	Buy a weapon in the armory first.
+232	You have nobody to arm.
+233	HAND OUT GEAR
+234	None left
+235	There are none of those left in the crates.
+236	{1} is carrying the {2} now. He holds it like a phone, which is either confidence or a problem I will find out about later.
+237	Not your business
+238	You need to be in a cartel to buy the armored fleet.
+239	You already own the {1}.
+240	The {1} costs {2}.
+241	I bought a {1} for the cartel. Armored, ugly and expensive. The dealer asked no questions, which is exactly what I paid for.
+242	The {1} is ours now. Four tons of metal and bad intentions, parked where the neighbors can see it.
+243	ARMORED FLEET
+244	El Centro
+245	El Mercado
+246	Las Flores
+247	La Colonia
+248	La Presa
+249	Cerro Alto
+250	Corner apartment

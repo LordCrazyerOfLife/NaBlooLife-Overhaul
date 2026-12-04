@@ -1,0 +1,149 @@
+# Lowercase values the game inserts inside sentences (man, boy, cop...).
+# build_i18n.py adds them to the event dictionary (ui.tsv entries always win).
+# Columns: english<TAB>Bahasa Indonesia. Rebuild the .js files with: python build_i18n.py
+man	pria
+men	pria
+boy	cowok
+guy	cowok
+kid	anak
+dude	bro
+lady	wanita
+mom	ibu
+dad	ayah
+mama	mama
+nanny	pengasuh
+babysitter	pengasuh bayi
+toddler	balita
+teenager	remaja
+someone	seseorang
+somebody	seseorang
+neighbor	tetangga
+neighbour	tetangga
+grandparent	kakek-nenek
+stepparent	orang tua tiri
+stepbrother	saudara tiri
+stepsister	saudari tiri
+cop	polisi
+judge	hakim
+cashier	kasir
+waiter	pelayan
+waitress	pelayan
+bartender	bartender
+driver	sopir
+janitor	petugas kebersihan
+tenant	penyewa
+colleague	rekan kerja
+manager	manajer
+intern	anak magang
+employee	karyawan
+customer	pelanggan
+client	klien
+patient	pasien
+busker	pengamen
+juggler	pemain juggling
+vandal	perusak
+influencer	influencer
+bounty hunter	pemburu bayaran
+sperm donor	pendonor sperma
+retiree	pensiunan
+puppy	anak anjing
+kitten	anak kucing
+hamster	hamster
+parrot	burung beo
+turtle	kura-kura
+snake	ular
+cow	sapi
+pig	babi
+fox	rubah
+elk	rusa besar
+rat	tikus
+bat	kelelawar
+drug trafficking	perdagangan narkoba
+drug dealing	pengedaran narkoba
+drug possession	kepemilikan narkoba
+attempted murder	percobaan pembunuhan
+negligent homicide	pembunuhan karena kelalaian
+wire fraud	penipuan transfer
+tax fraud	penipuan pajak
+tax evasion	penggelapan pajak
+bank robbery	perampokan bank
+train robbery	perampokan kereta
+armed robbery	perampokan bersenjata
+identity theft	pencurian identitas
+mail theft	pencurian surat
+account theft	pencurian akun
+horse theft	pencurian kuda
+cattle rustling	pencurian ternak
+home invasion	penyusupan rumah
+public intoxication	mabuk di tempat umum
+organ trafficking	perdagangan organ
+arms trafficking	perdagangan senjata
+money laundering	pencucian uang
+resisting arrest	melawan penangkapan
+witness intimidation	intimidasi saksi
+making threats	membuat ancaman
+reckless driving	mengemudi ugal-ugalan
+unpaid fines	denda belum dibayar
+pickpocketing	copet
+shoplift	mencuri di toko
+embezzle	menggelapkan uang
+escaping prison	kabur dari penjara
+disobeying orders	membangkang perintah
+misbehaving	nakal
+skipping class	bolos kelas
+went fishing	pergi mancing
+went bowling	pergi bowling
+asked out	ngajak kencan
+cheat on	selingkuh
+study for	belajar buat
+the beach	pantai
+the news	berita
+the movies	bioskop
+the weather	cuaca
+the talk	obrolan serius
+the police	polisi
+your mom	ibumu
+your country	negaramu
+your work	pekerjaanmu
+your portfolio	portofoliomu
+their hometown	kampung halaman mereka
+their pets	hewan peliharaan mereka
+their family	keluarga mereka
+their dreams	mimpi mereka
+family drama	drama keluarga
+natural causes	sebab alami
+old age	usia tua
+gas station	pom bensin
+apartment building	gedung apartemen
+living room	ruang tamu
+subway train	kereta bawah tanah
+construction site	lokasi konstruksi
+wheat field	ladang gandum
+cargo ship	kapal kargo
+convenience store	minimarket
+box truck	truk boks
+storage unit	unit penyimpanan
+power station	pembangkit listrik
+police station	kantor polisi
+hair salon	salon rambut
+cell phone	ponsel
+yoga instructor	instruktur yoga
+pro athlete	atlet profesional
+sleeping pills	pil tidur
+sleep gummy	gummy tidur
+cough syrup	sirup batuk
+some catnip	sedikit catnip
+some grapes	beberapa anggur
+treehouse	rumah pohon
+shrooms	jamur ajaib
+meds	obat-obatan
+fentanyl	fentanil
+vaping	vape
+euthanasia	eutanasia
+electrocution	tersengat listrik
+anaphylactic shock	syok anafilaksis
+scarlet fever	demam skarlatina
+ringworm	kurap
+colic	kolik
+sniper school	sekolah penembak jitu
+flight school	sekolah penerbangan

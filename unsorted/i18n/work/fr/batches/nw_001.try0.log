@@ -1,0 +1,61 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_001.tsv: 250 in, 250 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_001.tsv"
+250 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_001.tsv
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.tsv [90m[limit=2000][0m
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv
+Created file successfully: ../fr/batches/nw_001.out.tsv
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/chunk2.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/chunk2.tsv
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/chunk3.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/chunk3.tsv
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv" && tail -c 20 "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv" | od -c
+100 C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv
+0000000       d   e       p   r 303 252   t       s   u   r       g   a
+0000020   g   e   .  \n
+0000024
+> build · seaglass-alpha-free
+[0m$ [0mcat "C:/Users/Mxzzy/AppData/Local/Temp/opencode/chunk2.tsv" >> "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv"
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mcat "C:/Users/Mxzzy/AppData/Local/Temp/opencode/chunk3.tsv" >> "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv"
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mnode -e '
+const fs=require("fs");
+const inp=fs.readFileSync("C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.tsv","utf8").split(/\r?\n/).filter(l=>l.length>0);
+const out=fs.readFileSync("C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv","utf8").split(/\r?\n/).filter(l=>l.length>0);
+console.log("input lines",inp.length,"output lines",out.length);
+let bad=0;
+for(let i=0;i<Math.max(inp.length,out.length);i++){
+  const inId=(inp[i]||"").split("\t")[0];
+  const outParts=(out[i]||"").split("\t");
+  const outId=outParts[0];
+  if(inId!==outId){console.log("ID MISMATCH line",i+1,"in",inId,"out",outId);bad++;}
+  if(outParts.length!==2){console.log("FIELD COUNT line",i+1,"parts",outParts.length,JSON.stringify(out[i]));bad++;}
+}
+// check no blank lines in raw
+const rawOut=fs.readFileSync("C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_001.out.tsv","utf8");
+const lines=rawOut.split(/\r?\n/);
+const last=lines[lines.length-1];
+if(last==="") lines.pop(); // trailing newline
+for(let i=0;i<lines.length;i++){ if(lines[i].trim()===""){console.log("BLANK line",i+1);bad++;} }
+console.log("bad",bad);
+'
+input lines 250 output lines 250
+bad 0
+> build · seaglass-alpha-free
+

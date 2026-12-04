@@ -1,0 +1,250 @@
+1	The city came and went below the rotors.
+2	You spent the day on {1}. {2}
+3	You took your {1} out. {2}
+4	You spent the day on {1} with {2}. Sand, sun and nobody else around.
+5	{1}: where to?
+6	Stay local, or go on a short vacation to a country close to yours.
+7	Local flight
+8	Short vacation abroad
+9	I gave my {1} to {2}, {3}.
+10	The mechanics serviced your {1} for {2}.
+11	The workshop fully repaired your {1} for {2}.
+12	I scrapped my {1} for {2}.
+13	Owned for
+14	Just bought
+15	I sold my {1} {2} for {3}.
+16	I posted an ad to sell my {1} for {2}.
+17	to a {1}
+18	List Price
+19	to a buyer
+20	How do you want to sell your {1}?
+21	to a dealer
+22	Post an ad: {1}
+23	Black market (~{1})
+24	Cars, motorcycles, boats and aircraft
+25	Take it out, alone or with someone
+26	You need a driving license.
+27	You already took your {1} {2} for a drive this year.
+28	stage{1}-base
+29	stage{1}-eye-base
+30	-hair-base
+31	personal diary
+32	graduation cap
+33	cheerleader megaphone
+34	nazar amulet
+35	wind chime
+36	funeral urn
+37	leather briefcase
+38	camping tent
+39	piano keyboard
+40	crystal ball
+41	slot machine
+42	film reel
+43	skeleton key
+44	medieval dagger
+45	antique sextant
+46	mahjong tile
+47	rotary phone
+48	model rocket
+49	miniature sailboat
+50	Blu-ray disc
+51	desk chair
+52	laundry basket
+53	plasma ball
+54	digital telescope
+55	moon globe
+56	UFO model
+57	tinfoil hat
+58	antique astrolabe
+59	et-Kuwahara-bicycle
+60	Stefano-Canturi-Barbie
+61	Heart Brick
+62	Bottled Lightning
+63	Holy Grail
+64	Fabergé Egg
+65	Rosetta Stone
+66	Infinity Gauntlet
+67	Oppenheimer-Blue-diamond
+68	Elder Wand
+69	Elder-Wand
+70	Death Note
+71	Death-Note
+72	Master Sword
+73	Master-Sword
+74	Dragon-Balls
+75	One-ring
+76	Sinister Mask
+77	You have used all four survival actions this year. Age up to get more.
+78	{1} survival action{2} left this year
+79	Dumpster behind restaurant
+80	dumpster behind the restaurant
+81	Park bins
+82	I found something valuable in the {1} and sold it for {2}.
+83	Lucky find
+84	You found something worth selling in the {1}. You got {2} for it.
+85	I got caught by a guard digging through the {1}, and he chased me off.
+86	Caught snooping
+87	A guard saw you digging through the {1} and ran you off.
+88	I ate something rotten from the {1} and got sick.
+89	Food poisoning
+90	You ate something spoiled from the {1} and spent the rest of the day sick.
+91	I cut myself on something sharp in the {1} and the wound got infected.
+92	You cut yourself on something sharp in the {1}. The wound got infected.
+93	I found some leftover food in the {1}. It wasn't pretty, but it was food.
+94	Found food
+95	You found enough food in the {1} to get through the day.
+96	I collected cans and scrap from the {1} and sold it for {2}.
+97	Scrap money
+98	You collected cans and scrap and sold it for {1}.
+99	I searched the {1} and found nothing but trash.
+100	Subway station
+101	at the subway station
+102	Supermarket entrance
+103	outside the supermarket
+104	Church steps
+105	on the church steps
+106	I begged {1} and made {2} before the police moved me along.
+107	Moved along
+108	The police told you to move along {1}. You still made {2}.
+109	I begged {1}. A stranger handed me a sandwich, and I made {2} too.
+110	A kind stranger
+111	Someone gave you food {1}. You also collected {2} in change.
+112	I begged {1} and someone called me a loser. I still made {2}.
+113	A stranger insulted you {1}. You still collected {2}.
+114	I begged {1} and nobody gave me a thing.
+115	I begged {1} and made {2} in change.
+116	I tried to steal from the {1} and got caught.
+117	Caught stealing
+118	You were caught shoplifting at the {1}. The police were called.
+119	I stole some food from the {1} and ate it before anyone noticed.
+120	Stolen meal
+121	You stole food from the {1} and got away with it.
+122	I stole from the {1} and sold the goods for {2}.
+123	You stole goods from the {1} and sold them for {2}.
+124	I fought another homeless person for some change and won {1}.
+125	Won the fight
+126	You won the fight and took {1}.
+127	I lost the fight, got hurt, and woke up in the hospital. They took my {1}.
+128	You lost the fight and woke up in the hospital. They took the {1} you had left.
+129	I lost the fight and got hurt. They took {1} from me.
+130	Lost the fight
+131	You lost the fight and they took {1} from you.
+132	Smash windows
+133	I smashed the windows of an empty building
+134	Flip a food cart
+135	I flipped a food cart
+136	Start a fire in a trash can
+137	I started a fire in a trash can
+138	Scream at traffic
+139	I screamed at passing traffic
+140	{1} and the police grabbed me.
+141	You were arrested for vandalism.
+142	{1}. Some change fell out of the chaos and I grabbed {2}.
+143	Chaos pays
+144	You caused chaos and grabbed {1} that fell out of the mess.
+145	{1} and found half a sandwich in the mess.
+146	Chaos dinner
+147	At least you ate.
+148	{1}. A crowd filmed it and someone yelled, "Do it again!"
+149	A crowd filmed your chaos. At least somebody enjoyed it.
+150	{1}. Nobody cared.
+151	I got to the shelter too late and every bed was taken. I slept outside.
+152	Shelter full
+153	The shelter was full, so you slept outside again.
+154	I slept at the shelter and got a warm bed for the night.
+155	Safe night
+156	You slept in a warm bed at the shelter.
+157	Survival · {1} action{2} left this year
+158	Search dumpsters, bins, junkyards and construction sites
+159	Beg in the street
+160	Ask strangers for spare change
+161	Steal from a shop
+162	Steal food or goods and hope nobody notices
+163	Fight for change
+164	Fight another homeless person for a few coins
+165	Cause chaos
+166	Smash things, flip carts, start fires or scream at traffic
+167	Sleep in a shelter bed for the night
+168	Where do you want to look for food and valuables?
+169	Where do you want to beg for change?
+170	Which store do you want to rob?
+171	What kind of chaos do you want to cause?
+172	Another homeless person has a few coins. Do you want to fight them for it?
+173	Sleep in a shelter bed tonight?
+174	Sleep at the shelter
+175	Fixer-Upper
+176	Mushroom House
+177	Starter Home
+178	Garden Cottage
+179	Suburban Home
+180	A-Frame Cabin
+181	Geodesic Dome
+182	Craftsman Home
+183	Colonial Home
+184	Modern Home
+185	Contemporary Home
+186	Equestrian Property
+187	Victorian Mansion
+188	Tudor Mansion
+189	Victorian Manor
+190	Country Estate
+191	Futuristic Home
+192	Grand Estate
+193	Chic Castle
+194	Vampire Castle
+195	Japanese Castle
+196	Medieval Castle
+197	Ranch Home
+198	Craftsman Bungalow
+199	Brick Ranch
+200	Spanish Ranch
+201	Modern Duplex
+202	Mid-Century Ranch
+203	Cape Cod
+204	Split-Level
+205	Gable Cottage
+206	Two-Story Colonial
+207	Stone Cottage
+208	Flat-Roof Modern
+209	Heritage Ranch
+210	Blue Family Home
+211	Terracotta Ranch
+212	Modern Family Home
+213	Modern Glass Estate
+214	Tuscan Villa
+215	Palm Modern Villa
+216	Southern Plantation
+217	Poolside Modern Villa
+218	Hamptons Estate
+219	Stone & Glass Modern
+220	Stone Chateau
+221	Alpine Lodge
+222	Minimalist Villa
+223	Brick Georgian
+224	Palm Pool Modern
+225	Cliffside Modern
+226	Mediterranean Villa
+227	Fountain Modern Estate
+228	Cape Estate
+229	Fountain Chateau
+230	Palm Balcony Modern
+231	Grand Neoclassical
+232	Timber Lodge Retreat
+233	Resort Pool Villa
+234	Mountain Chalet
+235	Red Brick Manor
+236	Waterfall Estate
+237	Palm Modern Residence
+238	Terracotta Villa
+239	Stone Block Modern
+240	Grand Modern Residence
+241	French Manor
+242	Timber Glass Modern
+243	Columned Manor
+244	A-Frame Estate
+245	Glass Tower Modern
+246	Turret Manor
+247	Pool Terrace Modern
+248	Dormer Manor
+249	Brick Chimney Cottage
+250	Modern Garage Home

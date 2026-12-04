@@ -1,0 +1,26 @@
+$ opencode run -m opencode/iceman-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.tsv: 300 in, 300 out
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/INSTRUCTIONS_ID.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ui_001.tsv 
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ui_001.tsv [90m[offset=301][0m
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.tsv"
+300 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.tsv
+> build · iceman-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/ui_001.out.tsv
+Created file successfully: ../id/batches/ui_001.out.tsv
+> build · iceman-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.tsv" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.out.tsv"
+300 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.tsv
+ 300 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.out.tsv
+ 600 total
+[0m$ [0mdiff <(cut -f1 "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.tsv") <(cut -f1 "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\ui_001.out.tsv") && echo IDS_MATCH
+IDS_MATCH
+> build · iceman-free
+

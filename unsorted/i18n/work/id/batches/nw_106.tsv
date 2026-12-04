@@ -1,0 +1,250 @@
+1	repainted and refreshed
+2	Major renovation ({1})
+3	I paid a contractor to fix the {1} at my {2}.
+4	A contractor fixed the {1} properly.
+5	The handyman got it done for less.
+6	The handyman made it worse. It will cost more to fix now.
+7	A weekend, some swearing and a video tutorial. It works.
+8	It got worse
+9	You bought the wrong parts and made a mess. Call someone.
+10	This one is dangerous. Leaving it can end in a lawsuit.
+11	This will keep getting worse until it is fixed.
+12	Small, but tenants notice.
+13	Cheap handyman
+14	Free (50% works)
+15	Hire a contractor
+16	A {1} living here since age {2}.{3}
+17	{1} year{2} left
+18	Chat with them
+19	Inspect the property
+20	Cash for keys
+21	They show you the plants they put on the balcony.
+22	They ask if the neighbors' dog is going to keep barking all night.
+23	They tell you about their new job and thank you for being fair.
+24	They mention the kitchen faucet drips a little, nothing urgent.
+25	They talk about the neighborhood. You learn where the good tacos are.
+26	They complain about parking, then laugh about it.
+27	They invite you for coffee. It is the best coffee you have had this month.
+28	Already talked
+29	You already caught up with them this year.
+30	Heads up
+31	{1} mentions a {2}. It is on your repair list now.
+32	Already inspected
+33	You checked this year already.
+34	You found: {1}. They are on your repair list now.
+35	Everything looks fine.
+36	There is a cat living here that was not in the lease.
+37	It is messy, and you can smell it.
+38	Lawyers, a court date and a lot of paperwork. It is not guaranteed.
+39	File the eviction
+40	I evicted {1} from my {2}.
+41	The court sided with you. They are gone by the end of the month.
+42	Case lost
+43	The judge sided with the tenant. You pay the fees and they stay.
+44	Pay them to leave quietly. No court, no drama.
+45	I paid {1} to move out of my {2}.
+46	Keys returned
+47	They take the money and are out in a week.
+48	I could not find a tenant for my {1} this year.
+49	Monthly income
+50	Not checked
+51	Background check ($60)
+52	Reject all
+53	{1} moved into my {2}. Rent {3}/mo.
+54	New tenant
+55	{1} signs a {2}-year lease. Rent this year: {3}{4}.
+56	Rent is late
+57	{1} says they lost their hours at work and cannot pay this month.
+58	Give a grace period
+59	They paid
+60	They catch up the next month and thank you.
+61	They could not make it up. You lose a month.
+62	Payment plan
+63	You lose half a month, but they stay.
+64	They pay
+65	They scrape it together and glare at you from then on.
+66	They have nothing to give. You lose a month.
+67	Start an eviction
+68	Wild party
+69	Neighbors send photos. The tenant had a party and the living room paid for it.
+70	Repair cost
+71	Bill the tenant
+72	They pay up
+73	They hand over {1} toward the damage.
+74	They refuse
+75	They say it was already like that.
+76	You swallow it and fix the walls.
+77	Warn them
+78	They promise it will not happen again.
+79	Noise complaints
+80	The neighbors say loud music keeps them awake. They are threatening to call the city.
+81	Warn the tenant
+82	Quiet for a while
+83	It is quiet for a few weeks.
+84	City fine
+85	The city fines you for repeated complaints.
+86	Threaten a fine
+87	The tenant quiets down, annoyed.
+88	Can I get a pet?
+89	{1} wants to adopt a dog.
+90	Allow it (+$40/mo)
+91	The dog is a good boy. The carpet is not so lucky.
+92	They are not happy but accept it.
+93	{1} asks to repaint and replace the old kitchen fixtures. It would make the place nicer.
+94	Pay for it
+95	The place looks better.
+96	Let them do it
+97	The color is... a choice.
+98	They did a decent job for free.
+99	They shrug.
+100	Job transfer
+101	{1} got a job in another city and wants out of the lease early.
+102	{1} moved out of my {2} early.
+103	They leave the place clean and the keys on the counter.
+104	Charge a break fee
+105	Fee paid
+106	They pay {1} and leave.
+107	Hold them to the lease
+108	They stay, unhappy.
+109	Pay the year up front?
+110	{1} got a bonus. They offer next year's rent in one payment if you take 5% off.
+111	Lump sum
+112	Cash in hand
+113	You get {1} now.
+114	They shrug and keep paying monthly.
+115	The back door was forced. Things are missing and the lock is wrecked.
+116	Fix and replace everything
+117	New locks, new door. The tenant feels uneasy.
+118	Cheap lock
+119	Barely fixed
+120	It will do. The tenant is not impressed.
+121	Burst pipe
+122	A pipe burst overnight. Water is everywhere, floors and walls included.
+123	Emergency repair
+124	A plumber fixes it fast. Everything is drying out.
+125	Wait for the plumber
+126	It gets worse before it gets fixed, and mold starts to grow.
+127	A kitchen fire. Nobody is hurt, but the damage is serious.
+128	You cannot cover the repair. It stays damaged.
+129	Insurance picked up most of it. The tenant moved out.
+130	It costs you dearly. The tenant moved out.
+131	Something is off
+132	Weird smells, visitors at night, blacked-out windows. Your tenant is running something illegal in there.
+133	I reported my tenant at my {1}.
+134	The police shut it down. The place smells like a chemistry lab.
+135	A raid hits the house, and the police ask questions about you.
+136	renting to a criminal operation
+137	They slide you {1} extra to keep quiet.
+138	Evict them
+139	Neighbor dispute
+140	A neighbor says {1} damaged their fence and wants money. They are threatening to sue you as the owner.
+141	It ends with a handshake.
+142	The judge dismisses it.
+143	You pay the neighbor and the legal fees.
+144	Make the tenant pay
+145	The tenant covers it, furious.
+146	You end up paying anyway.
+147	City code violation
+148	An inspector flagged the exterior of the property. Fix it or pay a fine.
+149	The inspector signs off.
+150	Pay the fine
+151	The issue is still there. Next year they will be back.
+152	A new baby
+153	{1} is having a baby and the apartment will be tight. They ask if the rent can stay the same.
+154	Keep the rent
+155	Nice gesture
+156	They sign for another year or two.
+157	Raise 5% for the extra person
+158	Fair enough
+159	They pay it, a bit hurt.
+160	{1} skipped out on my {2} owing rent.
+161	They skipped
+162	{1} vanished overnight. The keys are on the counter and two months of rent are missing.
+163	Habitability lawsuit
+164	{1} sued because you never fixed a dangerous problem.
+165	Settle and fix it
+166	You pay and promise to fix the issues.
+167	The judge rules for you.
+168	The judge was not kind.
+169	Great tenant
+170	{1} tells everybody what a good landlord you are.
+171	A friend of the tenant
+172	{1} recommended you to {2}, who needs a place. {3} wants this one.
+173	{1} moved into my {2}.
+174	{1} moves in right away. Rent so far: {2}.
+175	Property tax reassessed
+176	The county reassessed the property. The tax bill went up.
+177	Extra tax
+178	Part of owning property.
+179	Appeal won
+180	The county reduces the bill.
+181	Appeal lost
+182	You pay the bill and the fee.
+183	Somebody broke in and moved into your empty property. They say they have the right to stay.
+184	It takes months, but they are out. The house is a wreck.
+185	Pay them to leave
+186	A grudging deal. They are out by Friday.
+187	Vacant property vandalized
+188	Windows broken and graffiti on the walls. An empty house attracts trouble.
+189	Boarded up and repainted.
+190	{1} moved out of my {2}.
+191	Move-out damage
+192	Tenant left
+193	{1} moved out{2}{3}. Next year you can list it again.
+194	Lease renewal
+195	{1}'s lease is up. {2}
+196	Renew, same rent
+197	They sign again.
+198	Renew, +5% rent
+199	They refuse the increase and move out.
+200	They sign, with a sigh.
+201	Do not renew
+202	I did not renew {1}'s lease.
+203	They have 60 days to move out.
+204	Maintenance request
+205	Estimated cost
+206	Handle it
+207	Rent collected this year: {1}{2}.
+208	{1} came in from your tenants this year.{2}{3}
+209	{1} tenant{2} · {3}/mo
+210	Rent out your houses, manage tenants and repairs
+211	Cancelled Plans
+212	Recess Race
+213	Let {him} win
+214	Sharing Snacks
+215	Give {him} half
+216	Eat it all in front of {him}
+217	{n} understood.
+218	Pet Rock
+219	Bug Hunt
+220	Secret Club
+221	Crush Secret
+222	Bike Adventure
+223	Prank Call
+224	New Driver
+225	Let {him}
+226	College Pact
+227	Help {him} with {his} essay
+228	Pay movers for {him}
+229	Wedding Party
+230	Startup Pitch
+231	Until Payday
+232	Radio Silence
+233	Check on {him}
+234	Ghost {him} back
+235	Gym Buddy
+236	Class Reunion
+237	Golf Lessons
+238	Bake {him} a casserole
+239	Restaurant Dream
+240	Bucket List
+241	Empty Nest
+242	Get {him} a puppy
+243	Pickleball League
+244	{n} gasped.
+245	Bingo Night
+246	Grandkid Photos
+247	Senior Cruise
+248	Hearing Aids
+249	"I CAN HEAR FINE," {n} shouted.
+250	Video Calls

@@ -14,7 +14,7 @@ const fail = (m) => fails.push(m);
 
 global.window = {};
 const load = (file) => {
-  const code = fs.readFileSync(path.join(root, file), "utf8");
+  const code = fs.readFileSync(path.join(root, /^(ww2-data|timeline|leaders).js$/.test(file) ? "../mod/content-packs" : ".", file), "utf8");
   try {
     vm.runInThisContext(code, { filename: file });
   } catch (e) {

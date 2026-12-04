@@ -1,0 +1,253 @@
+1	use strict	use strict
+2	Most Wanted	Most Wanted
+3	I shot my way out of {1} police officers. {2}	Disparé mi camino fuera de {1} policías. {2}
+4	I tried to shoot my way out of {1} police officers and got shot instead.	Intenté disparar mi camino fuera de {1} policías y me dispararon en su lugar.
+5	A patrol car slows beside you. The officer looks at your face, then at the screen on the dash. He knows who you are.	Un auto patrulla se detiene a tu lado. El oficial te mira la cara, luego a la pantalla del tablero. Él sabe quién eres.
+6	I talked my way out of a police stop.	Hablé mi camino fuera de un alto policial.
+7	You keep your voice flat and your hands visible. The officer lets you walk.	Mantén tu voz plana y tus manos visibles. El oficial te deja caminar.
+8	The police stopped me and recognized me.	La policía me detuvo y me reconoció.
+9	I ran from a police stop and got away.	Corrí de un alto policial y me escapé.
+10	You cut through a parking lot and lose the car.	Cortes a través de un estacionamiento y pierdes el carro.
+11	I ran from a police stop and they caught me.	Corrí de un alto policial y me atraparon.
+12	I changed my identity and the police lost my trail for now.	Cambié mi identidad y la policía perdió mi rastro por ahora.
+13	I changed my look and the police stopped recognizing me.	Cambié mi aspecto y la policía dejó de reconocerte.
+14	The heat around me died down a little.	El calor a mi alrededor murió un poco.
+15	illegal firearm possession	posesión ilegal de arma de fuego
+16	possession of an automatic weapon	posesión de arma automática
+17	Shooting Range	Pista de tiro
+18	A new range opened a few blocks away. Lanes, paper targets and a guy selling stale coffee.	Una nueva pista abrió unas cuadras lejos. Carreras, objetivos de papel y un tipo vendiendo café viejo.
+19	Rent a lane	Renta un carril
+20	You put every shot in the middle. The guy next to you wants to shake your hand.	Pones cada tiro en el centro. El tipo al lado tuyo quiere saludarte.
+21	I spent the afternoon at the range and hit every target.	Pasé la tarde en el rango y di en cada blanco.
+22	Range Day	Día de tiro
+23	You burned through a few boxes of ammo and cleared your head.	Te quemaste unas cajas de munición y aclaraste tu cabeza.
+24	I went to the shooting range.	Fui al rango de tiro.
+25	Gun Show	Exhibición de Armas
+26	There's a gun show in town. Booths full of mags, optics and old-timers who love to haggle.	Hay un show de armas en la ciudad. Puestos llenos de fuzis, ópticas y veteranos que aman regatear.
+27	Browse the booths	Navega por los puestos
+28	Free Magazine	Revista Gratis
+29	A vendor gave you a magazine to try. It fits your gun.	Un vendedor te dio una revista para probar. Ajusta a tu arma.
+30	I got a free magazine at a gun show.	Me conseguí una revista gratis en un show de armas.
+31	Nothing worth buying today, but you learned a few things.	Nada vale la pena comprar hoy, pero aprendiste algunas cosas.
+32	Good Deal	Buena Oferta
+33	You talked the price down. The red dot is in your parts box.	Hablaste el precio abajo. El punto rojo está en tu caja de partes.
+34	He wouldn't budge and you wasted the afternoon.	No se movió y desperdiciaste la tarde.
+35	Angry Neighbor	Vecino Enojado
+36	Your neighbor knocks on your door. He's tired of hearing gunshots from your backyard.	Tu vecino golpea en tu puerta. Está cansado de oír disparos de tu patio.
+37	Peace Made	Paz Lograda
+38	You promised to keep it down. He nodded and left.	Prometiste bajar el ruido. Asintió y se fue.
+39	I apologized to my neighbor about the noise.	Me disculpé con mi vecino sobre el ruido.
+40	Tell him to mind his business	Dile que se ocupe de sus asuntos
+41	My neighbor called the cops on me.	Mi vecino llamó a la policía contra mí.
+42	Cops Showed Up	Llegaron los Cops
+43	He called the police. Your paperwork was fine, but it cost you a fine and an awkward hour.	Llamó la policía. Tu papelera estaba bien, pero te costó una multa y una hora incómoda.
+44	My neighbor called the cops about my shooting.	Mi vecino llamó a la policía sobre mi tiroteo.
+45	He Backed Off	Se Retrocedió
+46	He grumbled and went home. For now.	Murmuró y fue a casa. Por ahora.
+47	Invite him to the range	Invítalo al rango
+48	He loved it. Now he borrows your ear protection every weekend.	Lo adoró. Ahora protector auditivo cada fin de semana.
+49	New Shooting Buddy	Nuevo Compañero de Tiro
+50	I took my neighbor shooting and we became friends.	Tomé a mi vecino de tiro y nos hicimos amigos.
+51	Kid Found Your Gun	Un niño encontró tu gun
+52	A kid visiting your place found your gun in a drawer. Luckily an adult caught him in time.	Un niño visiting tu place encontró tu gun en un cajón. Afortunadamente un adulto lo atrapó a tiempo.
+53	Buy a gun safe	Compra un gun safe
+54	Now your gun is in a safe with a code. Nobody touches it but you.	Now tu gun está en un safe con un código. Nadie lo toca pero tú.
+55	I bought a gun safe after a scare.	Compré un gun safe después de un susto.
+56	The new hiding spot didn't fool him either. Everyone's shaken up.	El nuevo esconderijo tampoco lo enganó. Everyone's shaken up.
+57	A kid found my gun again. That was too close.	Un niño encontró mi gun again. That was too close.
+58	Out of Reach	Fuera de alcance
+59	Top shelf, locked box, key on you. Good enough for now.	Top shelf, locked box, key on you. Good enough for now.
+60	Don't make a big deal	No hagas un gran deal
+61	Scary Moment	Momento Scary
+62	It happened again and you barely stopped it. Your family is furious.	Volvió a suceder y casi lo detuviste. Tu familia está furiosa.
+63	A kid almost got hurt with my gun. I felt awful.	Un niño casi se lastimó con mi gun. Felt awful.
+64	You got lucky this time.	Te fue bien esta vez.
+65	Gun Stolen	Gun Robado
+66	Someone broke in while you were out. Your gun is gone.	Alguien break in mientras estuviste out. Tu gun está gone.
+67	Report it to the police	Reporta a la policía
+68	I reported a stolen gun and they asked where I got it.	Reporté un gun robado y preguntaron dónde lo consiguieron.
+69	Report Filed	Report Filed
+70	They took notes and promised nothing. Toma notas y prometido nothing.
+71	Someone stole my gun.	Alguien stole mi gun.
+72	Hunt down the thief	Caza al ladrón
+73	Got It Back	Lo conseguí de vuelta
+74	You found him and got it back without a fight.	Lo encontraste y lo conseguiste de vuelta sin pelear.
+75	I tracked down the thief and got my gun back.	Rastree al ladrón y conseguí mi gun de vuelta.
+76	I got hurt chasing a gun thief.	Me lastimé persiguiendo un ladrón de gun.
+77	He wasn't alone. You got hurt and the gun is gone for good.	No estaba solo. Te lastimaste y el gun se fue para siempre.
+78	Cold Trail	Sendero frío
+79	Nobody knew anything. The gun is gone. Nadie sabía nada. El gun está gone.
+80	You shrugged it off. It was only a thing.	Te encogiste de hombros. Solo era una cosa.
+81	Tell him upfront	Di esto upfront
+82	I got pulled over with a gun and handled it calmly.	Me detuvieron con un gun y lo manejé calmado.
+83	Show your permit	Muestra tu permit
+84	carrying a gun with a fake permit	Llevando un gun con un permit falso
+85	Expired Papers	Papers Expirados
+86	Your permit had lapsed. He wrote you a ticket and made you hand the gun over to a friend.	Tu permit had lapsed. Él te escribió un ticket y te hizo entregar el gun a un amigo.
+87	A cop fined me for an expired gun permit.	Un policía me multó por un gun permit expirado.
+88	Your papers checked out. He told you to drive safe.	Tus papers check out. Te dijo que conduzca seguro.
+90	Gun Found	Gun Encontrado
+91	He spotted it on the seat. Legal or not, hiding it cost you a fine and the gun.	Lo spotted en el seat. Legal or not, esconderlo te costó una fine y el gun.
+92	A cop found the gun I tried to hide.	Un policía encontró el gun que intenté hide.
+93	Close One	Close One
+94	He glanced around, handed you a warning and left. Your heart is still pounding.	Él glanced around, te handed una warning y se fue. Tu corazón still pounding.
+95	Pawn Shop Offer	Oferta de Pawn Shop
+96	A pawn shop owner saw you with your gun and wants to buy it right now.	Un pawn shop owner saw you con tu gun y quiere comprarlo right now.
+97	A pawn shop buyer turned out to be a cop.	Un pawn shop buyer resultó ser un cop.
+98	Cash on the counter. The gun is gone.	Cash en el counter. El gun está gone.
+99	I sold a gun to a pawn shop.	Vendi un gun a un pawn shop.
+100	Better Price	Mejor Price
+101	He caved and paid more.	Él cedió y pagó más.
+102	I haggled and sold a gun for a good price.	Regateé y vendí un gun por un buen price.
+103	He Walked	Se fue
+104	He refused and left. You still have your gun.	Él se negó y se fue. Todavía tienes tu gun.
+105	Gun Jams	El gun se traba
+106	Your gun jams mid-session. A round is stuck and the guy next to you is looking.	Tu gun se traba mid-session. Una round está atascado y el tipo al lado te está looking.
+107	Clear it calmly	Límpialo calmly
+108	Tap, rack, ready. You learned something today.	Tap, rack, ready. Aprendiste algo today.
+109	My gun jammed but I cleared it like a pro.	Mi gun se trabó pero lo limpié como un pro.
+110	Still Stuck	Aún atascado
+111	It won't budge. You'll need a gunsmith.	No se moverá. Necesitarás un gunsmith.
+112	Take it to a gunsmith	Llévalo a un gunsmith
+113	He cleaned it and swapped a worn spring. Good as new.	Límpio y cambió una spring gastada. Good as new.
+114	Force it	Force it
+115	I forced a jammed gun and it hurt me.	Fuercé un gun atascado y me lastimé.
+116	It went off in the wrong direction. You got hurt.	Se fue en la dirección equivocada. Te lastimaste.
+117	It Popped Free	Se soltó
+118	Reckless, but it worked.	Reckless, pero funcionó.
+119	Gun Safe Sale	Venta de gun safe
+120	A store is dumping its gun safes at a discount. Fingerprint lock and everything.	Una tienda está vaciando sus gun safes a discount. Huella dactilar lock y everything.
+121	Buy a safe	Compra un safe
+122	Safe Bought	Safe Bought
+123	Your guns are locked down. Kids and thieves can forget about them.	Tus guns están locked down. Kids y thieves pueden olvidarse de them.
+124	I bought a gun safe.	Compré un gun safe.
+127	Ammo Shortage	Escasez de ammo
+128	Every store is out of ammo and the few boxes left cost double. People are panic buying.	Cada tienda está out of ammo y las pocas boxes left cuestan double. People are panic buying.
+129	Stock up anyway	Stock up anyway
+130	Stocked Up	Stocked Up
+131	Price Gouged	Price Gouged
+132	You found a seller and left with a full bag and a spare magazine.	Encontraste un seller y te fuiste con una full bag y una spare magazine.
+133	The seller doubled the price again. You left with almost nothing.	El seller dobló el price again. Te fuiste con casi nada.
+134	I stocked up on ammo during a shortage.	Stocké ammo durante una shortage.
+135	Reload your own	Recarga your own
+136	A homemade round blew up in my hand.	Una homemade round explotó en mi hand.
+137	A bad load went off in your hand. It hurt a lot.	Una bad load se fue en tu hand. Duele mucho.
+138	DIY Ammo	DIY Ammo
+139	It took all weekend, but it saved you money.	Tomó todo el weekend, pero te ahorró money.
+140	Permit Renewal	Renovación de permit
+141	Your firearm permit is about to expire. The office has a line out the door.	Tu permit de firearm está por expirar. La oficina tiene una línea out the door.
+142	Renew it	Renovarlo
+143	Another few years of being legal. Boring, but safe.	Another few years de being legal. Aburrido, pero safe.
+144	I renewed my gun permit.	Renové mi gun permit.
+145	They caught the lapse and fined you more than the renewal would've cost.	They caught the lapse y te multaron más que el renewal would've cost.
+146	I got fined for letting my gun permit expire.	Me multaron por dejar mi gun permit expire.
+147	Noise at Night	Ruido en la noche
+148	You wake up at 3 AM. Something just hit the floor downstairs.	Te despiertas a las 3 AM. Algo acabo de hit el floor downstairs.
+149	Grab your gun and check	Agarra tu gun y checkea
+150	Just the Cat	Solo el gato
+151	The cat knocked a plant off the shelf. You feel ridiculous.	El gato knockó una planta off the shelf. Te sientes ridiculous.
+152	I grabbed my gun to check a noise. It was the cat.	Grabé mi gun para checkear un noise. Era el gato.
+153	Burglar Fled	El ladrón huyó
+154	I scared off a burglar with my gun.	Asusté a un burglar con mi gun.
+155	Police found my illegal gun after a break-in.	La policía found mi gun ilegal después de un break-in.
+156	I got shot by a burglar in my own home.	Me dispararon un burglar en mi propia home.
+157	He fired first. You hit the floor, got hurt, but he ran.	Él fired first. Te hit el suelo, te lastimaste, pero corrió.
+158	Cops Came	Los cops llegaron
+159	They searched the house. Nobody there. They told you you did the right thing.	They searched the house. Nadie there. Te dijeron que lo right.
+160	I called the police over a noise at night.	Llamé a la policía por un ruido en la noche.
+161	Hide and stay quiet	Escondete y stay quiet
+162	They Took Cash	Se llevaron cash
+163	Someone really was in the house. They grabbed cash and left.	Alguien really estaba en la house. Tomaron cash y se fueron.
+164	A burglar stole my cash while I hid.	Un burglar stole mi cash mientras me escondí.
+165	Silence. Nothing else happened. You barely slept.	Silencio. Nada más sucedió. Practicamente dormiste.
+166	Bar Argument	Discusión en el bar
+167	A guy at the bar is in your face over a spilled drink. You have a gun on you.	Un tipo en el bar está en tu face por un drink derramado. Tienes un gun en ti.
+168	Cool Head	Frío head
+169	You left your drink and walked out. The night is saved.	Te drink left y caminaste out. La night está saved.
+170	I walked away from a bar fight with a gun on me.	Caminé away de una pelea de bar con un gun en mí.
+171	Show him your gun	Muestra tu gun
+172	He went pale and apologized. But everyone saw it.	Se puso pale y apologized. Pero everyone lo saw.
+173	I showed my gun in a bar and the guy backed off.	Mostré mi gun en un bar y el tipo se backed off.
+174	The bartender called the cops when I flashed my gun.	El bartender llamó a los cops cuando flashé mi gun.
+175	brandishing a firearm	brandishing a firearm
+176	One clean hit and he's on the floor. The bouncer throws you both out.	One clean hit y está en el floor. El bouncer te throws a both out.
+177	He had friends. You left with a black eye.	Tenía friends. Te fuiste con un black eye.
+178	Hunting Invite	Caza Invite
+179	A coworker invites you on a weekend hunting trip. Cabin, campfire and early mornings.	Un compañero de trabajo te invita en un fin de semana hunting trip. Cabin, campfire y early mornings.
+180	You couldn't afford the hunting license.	No podías affording the hunting license.
+181	A bad fall in the woods. You came home on a stretcher.	Una mala caída en los woods. Te fuiste en una stretcher.
+182	You came home with a trophy and a freezer full of meat.	Viniste a casa con un trophy y un freezer full de meat.
+183	I went hunting with a coworker and caught something big.	I went hunting with un coworker y catch something big.
+184	Quiet Weekend	Fin de semanaquieto
+185	You saw nothing but trees. Still peaceful.	Viste nothing but trees. Still peaceful.
+186	Campfire Stories	Historias de campfire
+187	You skipped the shooting but drank cocoa and heard some wild stories.	Te saltaste the shooting pero tomaste cocoa y heard some wild stories.
+188	Collector Wants It	Collector quiere It
+189	A collector spotted your antique and offers way above market price for it.	Un collector spotted tu antique y ofrece way above market price por it.
+190	The collector was an undercover cop.	El collector era un undercover cop.
+191	He paid in cash and handled it like a baby.	Pagó en cash y handled it like a baby.
+192	I sold an antique gun to a collector.	Vendi un antique gun a un collector.
+193	Hold out for more	Espera more
+194	He gave in and paid even more.	Se rindió y pagó even more.
+195	I sold an antique gun for a fortune.	Vendi un antique gun por una fortune.
+196	He found another one somewhere else. Greed bites.	Encontró another one somewhere else. Greed bites.
+197	Friend Wants to Borrow	Friend quiere tomar prestado
+198	A friend asks to borrow your gun for the weekend. He says he's going to the range.	Un friend asks to borrow tu gun para el fin de semana. Dice que va al range.
+199	My friend used my gun in a crime and the cops traced it to me.	Mi friend usó mi gun en un crime y los cops traced it a mí.
+200	accessory to a firearm offense	acceso a offense de firearm
+201	Never Returned	Never Returned
+202	He stopped answering your calls. So much for friendship.	Dejó de responder tus llamadas. So much for friendship.
+203	A friend never gave my gun back.	Un friend nunca dio back mi gun.
+204	Returned Clean	Returned Clean
+205	He gave it back cleaned and with a box of ammo as gracias.	Te lo dio cleaned y con una caja de ammo como gracias.
+206	I lent my gun to a friend and he returned it.	Presté mi gun a un friend y él regresó.
+207	He said he understood. He didn't look like it.	Dijo que entendía. No se veía like it.
+208	Go to the range together	Ve al range together
+209	Good Day	Buen día
+210	You both shot, laughed and went for burgers after.	Disparasteis, te reísteis y fuisteis a burgers after.
+211	I took a friend to the range instead of lending my gun.	Levé un amigo al range en vez de prestar mi gun.
+212	Gun Safety Class	Clase de seguridad de gun
+213	A local instructor runs a weekend gun safety class. Handling, storage and what to do under stress.	Un instructor local runs un weekend gun safety class. Handling, storage y qué hacer under stress.
+214	You walk out calmer and sharper. You'll handle a real emergency better now.	Caminas out más calmado y sharpened. Manejarás una emergency real better now.
+215	I took a gun safety class.	Tomé un gun safety class.
+216	Gun Pic Goes Viral	Foto de gun Goes Viral
+217	You took a great pic of your gun on the table. Your thumb is hovering over 'Post'.	Tomaste una great pic de tu gun en la table. Tu thumb está hovering over 'Post'.
+218	Police saw the pic of my gun online.	La policía saw la pic de mi gun online.
+219	Likes Rolling In	Like$s Rolling In
+220	Thousands of likes. Nobody official saw it. Keep your luck.	Thousands of likes. Nadie official lo saw. Keep your luck.
+221	Thousands of likes and a few weirdos in the comments.	Thousands of likes y some weirdos en los comments.
+222	I posted a pic of my gun online.	Publicé una pic de mi gun online.
+223	Blur the details	Borrura los detalles
+224	Smart Move	Movimiento inteligente
+225	Same flex, no serial numbers, no trouble.	mismo flex, no serial numbers, no trouble.
+226	Shots on Your Block	Disparos en tu block
+227	Gunshots outside your house at midnight. Tires screech and everything goes quiet.	Disparos outside tu house a medianoche. Tires screech y everything goes quiet.
+228	You stayed down until the sirens came. Nobody was hurt.	Te quedaste down hasta que llegaron los sirens. Nadie estaba hurt.
+229	I hid on the floor during a shooting on my block.	Me escondí en el floor durante un shooting en mi block.
+230	Peek through the window	Mira a través del window
+231	Stray Bullet	Bala perdida
+232	Saw Nothing	Vi Nothing
+233	A dark car sped away. The police asked if you saw anything.	Un carro oscuro se fue rápido. La policía asked if you saw anything.
+234	Go out with your gun	Sale con tu gun
+235	Cops arrived and found me outside with an illegal gun.	Cops llegaron y me found outside con un gun ilegal.
+236	I got hit going out during a shooting.	Me lastimé going out during un shooting.
+237	Wrong Move	Mal movimiento
+238	They were still around. You got hit and went back in bleeding.	Aún estaban alrededor. Te lastimaste y te fuiste bleeding de vuelta adentro.
+239	Empty Street	Calle vacía
+240	Nobody there. Just casings on the asphalt and curtains moving.	Nadie there. Solo casings en el asphalt y cortinas moving.
+241	Switch Offer	Oferta de switch
+242	A guy you know says he can put a switch on your Glock for cheap. Illegal as hell, and it turns it full auto.	Un tipo que conoces dice que puede poner un switch en tu Glock barato. Illegal as hell, y it turns it full auto.
+243	Take the switch	Toma el switch
+244	The switch deal was a police trap.	La operación de switch fue una trampa de policía.
+245	attempted purchase of an automatic weapon part	Intenta compra de pieza de weapon automático
+246	He took your cash and gave you a piece of plastic.	Te took cash y gave una pieza de plastic.
+247	Switch in Hand	Switch en la mano
+248	It's in your parts box. Install it from your gun's screen. Careful with that.	Está en tu parts box. Instálalo desde tu gun's screen. Careful with that.
+249	I bought an illegal switch for my Glock.	Compré un switch ilegal para mi Glock.
+250	The cops thanked you. Everyone on your block now looks at you funny.	Los cops te thank. Everyone en tu block now te looks funny.70	Reporté un arma robada y me preguntaron de dónde la conseguí.	Reportei uma arma roubada e me perguntaram de onde eu consegui.
+79	No estaba solo. Saliste herido y el arma se perdió para siempre.	Ele não estava sozinho. Você se machucou e a arma sumiu pra sempre.
+89	Un policía me multó porque mi permiso de armas estaba vencido.	Um policial me multou porque meu porte de arma estava vencido.
+125	Tus armas están bajo llave. Los niños y los ladrones pueden olvidarse de ellas.	Suas armas estão trancadas. Crianças e ladrões podem esquecer delas.
+126	Compré una caja fuerte para armas.	Comprei um cofre para armas.
+70	Reporté un arma robada y me preguntaron dónde la conseguí.	Denunciei uma arma roubada e me perguntaram onde eu consegui.
+250	Los polis te lo agradecieron. Ahora todos en tu cuadra te miran raro.	Os policiais te agradeceram. Agora todo mundo na sua rua te olha estranho.

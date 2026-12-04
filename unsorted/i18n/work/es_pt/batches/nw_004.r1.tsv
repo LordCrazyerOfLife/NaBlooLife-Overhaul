@@ -1,0 +1,250 @@
+1	Everybody behind this barricade knows what the bags weigh. Decide what they get before somebody decides for you. A crew that feels robbed talks to the police; a crew that was paid well does not.
+2	You keep
+3	10% each — greedy
+4	12% each — standard
+5	20% each — generous
+6	You promised the crew a fifth each.
+7	You told the crew a tenth each.
+8	You settled on the usual twelfth each.
+9	I told the crew they each get {1}%.
+10	{1} was grabbed by the police {2}.
+11	The police got {1} {2}.
+12	Talked to the police
+13	Kept quiet
+14	The police dropped {1} for the hostages.
+15	The police delivered {1} to the bank.
+16	The police refused to pay. Negotiations are going badly.
+17	You already have a vehicle waiting.
+18	A van is waiting out back with the keys in it.
+19	They won't give you a vehicle.
+20	I released a hostage. The police backed off slightly.
+21	You have nobody to threaten.
+22	You put a gun to a hostage's head. The police go quiet.
+23	I threatened a hostage. The police went quiet, but the clock is ticking.
+24	You rest, check your gear and plan the escape.
+25	The police ran out of patience after {1} days.
+26	A breach team takes the front door.
+27	Nobody in the crew is talking.
+28	{1} panicked and walked out with {2}.
+29	{1} betrayed me during the standoff and ran with {2}.
+30	{1} wanted to give up, but stayed.
+31	Police tried the back door. You showed a hostage and they retreated.
+32	Police rush the back entrance.
+33	when the breach team came through
+34	Rooftop zipline
+35	Up the stairs, across the roof and off the line.
+36	A narrow window over the alley.
+37	Service ducts
+38	Crawl out through the tunnels.
+39	Walk out through the police line.
+40	Rooftop helicopter
+41	The van they promised, but with rotors.
+42	Escape tunnel
+43	The hole your crew dug under the wall.
+44	The service door, already open.
+45	How do you get out?
+46	They're inside. Pick a way out and move.
+47	The police are at the doors. Pick a way out.
+48	Win condition
+49	two clean stages out of three
+50	Police are sweeping the hall. Flashlights cut through the dark.
+51	Sneak behind the counters
+52	Sprint for the stairs
+53	Use a hostage as cover
+54	A cop steps into the corridor and raises his radio.
+55	Slip into the ducts
+56	The exit is in sight. So is the police line.
+57	Blend into the evacuating crowd
+58	Jump the fence
+59	I got out of the bank through the {1} with the money.
+60	I tried to escape through the {1} and the police grabbed me.
+61	escape failed
+62	A masked crew
+63	{1} ARRESTED IN {2} ROBBERY
+64	MASKED ROBBERS ARRESTED AT {1}
+65	{1} NAMED IN {2} HEIST — {3} MISSING
+66	MASKED CREW HITS {1} — {2} GONE, NO SUSPECTS
+67	I was fired from {1}. My face was on the news.
+68	I robbed {1} and got away with {2}. The vault had {3} in it.
+69	Vault cash
+70	Crew cuts
+71	{1}'s cut
+72	Fired from {1}
+73	Bank Heist
+74	Out Through the {1}
+75	Clean Getaway
+76	The masks held. Every screen in the country is running the story — the haul, the crew and not one face.{1}
+77	The news is running your name. {1} and {2} are all over every screen in the country.{3}
+78	I walked into {1} and walked right back out.
+79	You left {1} empty-handed.{2}
+80	armed bank robbery and a shootout with police
+81	armed bank robbery with hostages
+82	I was caught robbing {1}.
+83	Loot on me
+84	Stash they missed
+85	You made it to the last stretch and then a flashlight hit your face.
+86	You traded shots with the police and lost the exchange. They cuff you on the marble.
+87	You grabbed a stranger with nothing but your hands. It went exactly how it sounds.
+88	You put the gun down and walked out with your hands up.
+89	There's nowhere left to run.
+90	Go down shooting
+91	After basketball
+92	NBA system not ready.
+93	GM / President
+94	Franchise owner
+95	TV Analyst
+96	Start an academy
+97	Current path:
+98	Your playing days are over. Pick your next path.
+99	Assistant Coach
+100	Los Angeles
+101	New York
+102	Coaching career
+103	You start as an assistant coach for
+104	Run season
+105	Head Coach
+106	Season finished:
+107	You were promoted to Head Coach.
+108	You won Coach of the Year!
+109	You were fired.
+110	Coach season
+111	Assistant GM
+112	GM career
+113	You start as Assistant GM for
+114	Cap space
+115	Make a trade
+116	You made a smart trade. Your team got better.
+117	The trade didn't work out well.
+118	Promoted to GM.
+119	Your team won the championship!
+120	GM season
+121	Buying a franchise requires serious money. Entry cost:
+122	Buy a team
+123	Las Vegas
+124	San Diego
+125	Kansas City
+126	You bought into
+127	Sell team
+128	Your franchise made
+129	this season.
+130	Your franchise lost
+131	Financial pressure is high.
+132	Owner season
+133	Sports Network
+134	Hoops TV
+135	Court Central
+136	Sports Analyst
+137	You joined
+138	as a sports analyst.
+139	You work at
+140	Work season
+141	Analyst season
+142	Another year on TV. Your profile keeps growing.
+143	to start an academy.
+144	Basketball academy
+145	You opened
+146	Prospects produced
+147	Close academy
+148	Your academy earned
+149	A prospect with your last name made headlines.
+150	Academy level up.
+151	Academy season
+152	Life after basketball
+153	Retirement is here. Want to stay in the game?
+154	Coach, GM, owner, analyst or academy
+155	Tel Aviv
+156	Oklahoma City
+157	Rio Grande
+158	South Bay
+159	Motor City
+160	Santa Cruz
+161	Sioux Falls
+162	Long Island
+163	Windy City
+164	United States
+165	EuroLeague contract
+166	G-League deal
+167	WNBA contract
+168	I signed with
+169	You signed with
+170	No active career.
+171	G-League:
+172	Euro league:
+173	Other leagues
+174	You can keep your career going in another league.
+175	season got attention. An NBA team wants to sign you.
+176	Take the NBA shot
+177	Your season with
+178	is over.
+179	Find another team
+180	retired from
+181	Your national team wants you for the Olympics.
+182	NO MEDAL
+183	Olympics finished
+184	You represented
+185	Olympics: Group stage
+186	You advanced out of the group stage.
+187	Your team was eliminated in the group stage.
+188	group exit
+189	You won the semi-final and go to the gold medal game.
+190	You lost the semi-final.
+191	gold medal game win
+192	gold medal game loss
+193	Olympic final
+194	Gold medal on the line
+195	World All-Stars
+196	Gold medal game. This is the biggest shot of your international career.
+197	Play the final shot
+198	Sim the final
+199	Another path
+200	The NBA door closed for now, but other leagues are interested.
+201	See other leagues
+202	Gold Jesus Piece Chain
+203	Panther Pendant Chain
+204	Diamond Cross Chain
+205	I bought a {1} on the black market.
+206	Paid {1} · not appraised
+207	selling stolen goods
+208	I sold a {1} to a fence.
+209	You do not have enough to make this go away.
+210	Football (soccer)
+211	Ice hockey
+212	You play basketball, right?
+213	A stranger stops you in the street: "You're huge, do you play basketball?" You're {1} cm tall. What do you say?
+214	Tell them you do
+215	Say you don't
+216	I told the stranger the truth: I just eat my vegetables.
+217	Head pat
+218	Someone pats your head and calls you "cute" in front of everyone. You're {1} cm tall.
+219	I laughed off the head pat.
+220	I told them to stop treating me like a kid.
+221	Long arms
+222	The jar on the top shelf is out of everyone's reach. Your {1} cm wingspan grabs it without a ladder.
+223	I reached the top shelf for the whole family.
+224	The doctor's scale
+225	The doctor says your weight is {1} kg for {2} cm and it is starting to cost you. What do you do?
+226	Start walking every day
+227	I started walking every day to lose some weight.
+228	I ignored the doctor and kept eating the same.
+229	Light-headed
+230	You get dizzy standing up too fast. At {1} kg for {2} cm, you are not eating enough.
+231	Eat more, train less
+232	I started eating more and feeling stronger.
+233	I pushed through the dizziness.
+234	insufficient material
+235	50-move rule
+236	threefold repetition
+237	FIDE suspended you until age {1}.
+238	You've already played {1} tournaments this year. Rest up!
+239	You need {1} to enter (fee{2}).
+240	First rating: {1}
+241	I played the {1} and scored {2}/{3}, finishing {4}.
+242	I won {1}.
+243	I earned an {1} norm!
+244	I earned the title of {1}!
+245	You won the {1}!
+246	A solid tournament at the {1}.
+247	A rough tournament at the {1}.
+248	M. Carlsen-Reyes
+249	A. Volkov
+250	D. Nakashima

@@ -1,0 +1,66 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+Let me check whether any lines have extra tabs (the "rules" format mentioned in the instructions).
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.tsv: 250 in, 250 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/INSTRUCTIONS_FR.md 
+> build · seaglass-alpha-free
+[0m$ [0mwc -l "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.tsv"
+250 C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.tsv
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/fr/batches/nw_005.tsv 
+> build · seaglass-alpha-free
+[0m$ [0mawk -F'\t' '{print NF}' "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.tsv" | sort | uniq -c
+250 2
+> build · seaglass-alpha-free
+[0m$ [0mmkdir -p "C:\Users\Mxzzy\AppData\Local\Temp\opencode\nw005"
+(no output)
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/nw005/chunk1.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/nw005/chunk1.tsv
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/nw005/chunk2.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/nw005/chunk2.tsv
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/AppData/Local/Temp/opencode/nw005/chunk3.tsv
+Created file successfully: C:/Users/Mxzzy/AppData/Local/Temp/opencode/nw005/chunk3.tsv
+> build · seaglass-alpha-free
+[0m$ [0mcat "C:\Users\Mxzzy\AppData\Local\Temp\opencode\nw005\chunk1.tsv" "C:\Users\Mxzzy\AppData\Local\Temp\opencode\nw005\chunk2.tsv" "C:\Users\Mxzzy\AppData\Local\Temp\opencode\nw005\chunk3.tsv" > "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.out.tsv"
+(no output)
+> build · seaglass-alpha-free
+[0m$ [0mIN="C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.tsv"; OUT="C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.out.tsv"; echo "in=$(wc -l < "$IN") out=$(wc -l < "$OUT")"; diff <(cut -f1 "$IN") <(cut -f1 "$OUT") && echo "ids OK"; awk -F'\t' 'NF!=2{print "bad NF line "NR; bad=1} /^$/{print "blank line "NR; bad=1} END{if(!bad)print "fields OK"}' "$OUT"; grep -nP '\t\t' "$OUT" || echo "no double tabs"
+in=250 out=250
+ids OK
+fields OK
+no double tabs
+> build · seaglass-alpha-free
+[0m$ [0mnode -e '
+const fs=require("fs");
+const inp=fs.readFileSync(process.argv[1],"utf8").split("\n").filter(l=>l.length);
+const out=fs.readFileSync(process.argv[2],"utf8").split("\n").filter(l=>l.length);
+const ph=s=>(s.match(/\{[^}]*\}|\$\d+|%[sd]|<br>/g)||[]).sort();
+const pronoun=/\{(he|He|she|She|him|his|His|her|Her|himself|herself|T_him|he2|they|them|their)\}/;
+let bad=0;
+for(let i=0;i<inp.length;i++){
+  const a=inp[i].split("\t")[1], b=out[i].split("\t")[1];
+  const pa=ph(a).filter(x=>!pronoun.test(x));
+  const pb=ph(b);
+  // input had no pronoun placeholders in this file; compare preserved ones
+  const missing=pa.filter(x=>!pb.includes(x));
+  if(missing.length){console.log("MISSING",out[i].split("\t")[0],missing,JSON.stringify(a),JSON.stringify(b));bad=1;}
+  const leftover=pb.filter(x=>pronoun.test(x));
+  if(leftover.length){console.log("PRONOUN LEFT",out[i].split("\t")[0],leftover);bad=1;}
+}
+console.log(bad?"PLACEHOLDER ISSUES":"placeholders OK");
+' "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.tsv" "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.out.tsv"
+placeholders OK
+> build · seaglass-alpha-free
+[0m$ [0mfile "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.out.tsv"; head -c 3 "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.out.tsv" | xxd
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\fr\batches\nw_005.out.tsv: Unicode text, UTF-8 text
+00000000: 3109 49                                  1.I
+> build · seaglass-alpha-free
+

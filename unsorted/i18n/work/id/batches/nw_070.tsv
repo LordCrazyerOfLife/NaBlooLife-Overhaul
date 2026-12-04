@@ -1,0 +1,250 @@
+1	Stop competing
+2	Scholarship offers
+3	Every top program wants you.
+4	Several programs have you on their board.
+5	A couple of coaches have called.
+6	Few coaches know your name yet.
+7	I signed a track scholarship with {1}.
+8	Professional contract
+9	No pro offers
+10	You are around #{1} in the world. No club or shoe company wants to sign you yet. You can keep racing unattached (prize money only, no salary) and hope to improve, or retire.
+11	World rank (est.)
+12	Needed for a club
+13	Race unattached
+14	I kept racing as an unattached athlete.
+15	Retire from competition
+16	I turned professional with the {1}.
+17	Turning professional
+18	The {1} sign you to a {2}-year deal. From now on there is prize money, appearance fees and the real stage.
+19	You pick up {1}. {2}
+20	Season lost
+21	DNS (injured)
+22	{1} in the {2}{3}: {4}{5}.
+23	You cannot compete this season because of injury.
+24	{1} · Regional meet
+25	{1} · State Championships
+26	State champion · {1}
+27	State champion in the {1}
+28	I won the state title in the {1}.
+29	All-State · {1}
+30	{1} · Prep Nationals
+31	Prep All-American · {1}
+32	National Prep Athlete of the Year
+33	{1} · Season wrap
+34	You finish the season ranked {1} nationally in the {2} among high schoolers.
+35	Season best
+36	Redshirt year. You train with the group, add strength and do not compete.
+37	{1} · Conference Championships
+38	Conference champion · {1}
+39	NCAA qualification
+40	You are hurt and cannot go to the NCAA Championships.
+41	You are ranked {1} nationally. Only the top 145 in the country qualify for the NCAA Championships.
+42	{1} · NCAA Championships
+43	NCAA All-American · {1}
+44	NCAA champion · {1}
+45	NCAA champion in the {1}
+46	I won the NCAA title in the {1}.
+47	Collegiate Athlete of the Year
+48	{1} NCAA Championships
+49	You are ranked about {1} in the world. A shoe company and a pro club want you now instead of a final year of college.
+50	Finish college
+51	An elite rival
+52	Grand Prix
+53	Injured: you cannot race the {1} this year.
+54	Three meets on the circuit. You score {1} points.
+55	You are not on the main circuit yet. Three Continental Tour meets for {1} points.
+56	Appearance fees
+57	{1} · Olympic Trials
+58	{1} · National Championships
+59	National champion in the {1}
+60	I won the national title in the {1}.
+61	{1} Olympic Games
+62	{1} World Championships
+63	Injury keeps you off the national team this year.
+64	You finish in the top three, but you do not have the qualifying standard.
+65	You miss the top three. The team goes without you.
+66	Relay pool
+67	But the relay coach names you to the relay pool.
+68	National team selection
+69	You are on the team for the {1}. Heats, semifinals and the final are on three different days.
+70	Olympic {1} in the {2}
+71	I won Olympic {1} in the {2}.
+72	World champion in the {1}
+73	I became world champion in the {1}.
+74	World champion · {1}
+75	World Championships {1} · {2}
+76	{1} · Diamond League Final
+77	Diamond League champion · {1}
+78	World Athlete of the Year
+79	I was named World Athlete of the Year.
+80	World rank
+81	You finish the year ranked #{1} in the world in the {2}.{3}{4}
+82	{1}. YOUR TEAM
+83	The baton drops on the last exchange. Your team is disqualified.
+84	{1} in the {2}: {3}.
+85	{1} medal in the {2}
+86	I won {1} with the {2} team.
+87	Your country sends a relay team to the {1}. You run a leg and the baton exchanges have to be perfect.
+88	Run the anchor leg
+89	I signed with the {1}.
+90	Club offer
+91	The {1} sign you for {2} years at {3} a year. You are no longer unattached.
+92	Your club does not renew you. You can still race for prize money, but the paychecks stop.
+93	{1} offer a new {2}-year deal: {3} a year.
+94	{1} want to put your name on their kit: {2} a year for {3} years.
+95	I signed a sponsorship with {1}.
+96	You lead {1} {2}-{3} in their races. The press builds it as a rivalry.
+97	{1} leads the head-to-head {2}-{3}. The press says you cannot beat them when it matters.
+98	The rivalry
+99	The next meet sells out because of you two.
+100	Keep it respectful
+101	You shake hands after every race. People respect it.
+102	Post-race interview
+103	A reporter sticks a microphone in your face right after a hard race.
+104	Say something honest
+105	It becomes the quote of the week.
+106	It is taken out of context.
+107	Thank the team
+108	Safe and classy.
+109	A popular running podcast wants an hour of your time.
+110	People share the clip.
+111	You rest instead.
+112	A fan thread says you are overrated.
+113	Reply with your PB
+114	The thread flips on its head.
+115	I retired from track and field.
+116	You retire as a {1}. You are eligible for the Hall of Fame in five years.
+117	Pro seasons
+118	Olympic medals
+119	World medals
+120	National titles
+121	World records
+122	The times are not coming back. It is time to hang up the spikes.
+123	You walk away from competition. You cannot come back.
+124	Keep competing
+125	I was inducted into the Track & Field Hall of Fame.
+126	The committee votes you in. A plaque, a ceremony and a standing ovation from the sport you gave everything to.
+127	You fall short of the votes this time. Your name will come up again.
+128	My events
+129	Personal bests
+130	{1} event{2} on record
+131	Records and rankings
+132	National and world records, your rank
+133	Contract and sponsors
+134	Medals and awards
+135	Olympic {1} · Worlds {2}
+136	Hang up the spikes
+137	Start a track and field career
+138	High school, college, pro and the Olympics (age 14-30)
+139	Make it my main event
+140	Add it to my events
+141	World record {1}. Your main event gets the big-race minigame.
+142	Physio and doctors · {1} · cuts the recovery by a season
+143	Event drill: the grade gives skill points
+144	You put in the work on your {1}{2}.
+145	Treatment costs {1}.
+146	Your {1} is fully healed. You are cleared to compete.
+147	The treatment on your {1} helps. You are closer to full recovery.
+148	No mark yet
+149	Head to head: {1} wins, {2} losses · level {3}
+150	{1} a year · {2} year{3} left
+151	{1} gold · {2} silver · {3} bronze
+152	Sprints, jumps, throws, distance: from high school to the Olympics
+153	Reach age {1}.
+154	Have {1} in cash at once.
+155	Get {1} to {2} or higher.
+156	Owned {1} Cars
+157	Own {1} cars at the same time.
+158	Drift Stable {1}
+159	Own {1} drift cars (JDM Mods shop or Drift Boy).
+160	Bolt-On {1}
+161	Install {1} JDM parts on one car.
+162	Mixed Garage {1}
+163	Own cars from {1} different classes.
+164	Luxury Stock {1}
+165	Own {1} boats, planes, helicopters or bikes from the showrooms.
+166	Island Owner {1}
+167	Own {1} islands from Archipelago Estates.
+168	Have {1} friends at once.
+169	Family Tree {1}
+170	Have {1} living family members.
+171	Bonded Friend {1}
+172	Get a friend's relationship to {1}.
+173	Family Bond {1}
+174	Get a family member's relationship to {1}.
+175	Pet Parent {1}
+176	Have {1} pets.
+177	Run {1} businesses at once.
+178	Property Owner {1}
+179	Own {1} properties.
+180	Have {1} children.
+181	Have {1} lovers at once.
+182	Collect {1} medals.
+183	Reach a kill count of {1}.
+184	Zoo Regular {1}
+185	Go on {1} Zoo Trips in one life.
+186	Zoo Stories {1}
+187	See {1} different Zoo Trip events.
+188	Clocked In {1}
+189	Have a job for {1} in total.
+190	Time Served {1}
+191	Spend {1} in prison in total.
+192	Millionaire for {1}
+193	Hold at least $1M for {1} in total.
+194	Peak Joy {1}
+195	Spend {1} with Happiness at 90 or higher.
+196	Earn {1} across all your lives.
+197	Lives Lived {1}
+198	Start {1} lives.
+199	Lived {1} Years
+200	Live {1} years across all your lives.
+201	Have all four stats at {1} or higher.
+202	Become a billionaire before you turn 30.
+203	Self-Made at 25
+204	Become a billionaire before you turn 25.
+205	Rich Forever
+206	Be 100 or older with $100M or more in cash.
+207	Fit at 100
+208	Be 100 or older with Health and Happiness both at 90 or higher.
+209	Old Money
+210	Hold at least $1M for 50 years in total.
+211	Dynasty of Dynasties
+212	Have 20 living family members at once.
+213	Run 12 businesses at once.
+214	Landlord of the World
+215	Own 20 properties.
+216	Garage of Legends
+217	Own 30 cars at the same time.
+218	Drift Empire
+219	Own 15 drift cars at once.
+220	Inmate for Life
+221	Spend 25 years in prison in total.
+222	Career Man
+223	Have a job for 50 years in total.
+224	Bullion Baron
+225	Hold $100M in metals and minerals at once.
+226	Midas Touch
+227	Hold $1B in metals and minerals at once.
+228	Grandmaster of Fate
+229	Become world chess champion.
+230	Renaissance Athlete
+231	Start a career in all four sports: NFL, NBA, Track & Field and football.
+232	Win 3 Super Bowls in one NFL career.
+233	Seven Rings
+234	Win 7 Super Bowls in one NFL career.
+235	Three-Time MVP
+236	Win NFL MVP three times.
+237	The Triple Crown
+238	Win NFL MVP, Super Bowl MVP and an Offensive or Defensive Player of the Year.
+239	The Complete Story
+240	Win the Heisman, go #1 overall, win NFL MVP and a Super Bowl.
+241	Nobody's Pick
+242	Go undrafted and still be named First-Team All-Pro.
+243	Throw for 50,000 career passing yards.
+244	Ground Pounder
+245	Run for 12,000 career rushing yards.
+246	Hands of Glue
+247	Catch for 14,000 career receiving yards.
+248	Sack Master
+249	Record 120 career sacks.
+250	Ball Hawk

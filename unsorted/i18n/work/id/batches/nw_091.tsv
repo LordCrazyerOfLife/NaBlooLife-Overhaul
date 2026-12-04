@@ -1,0 +1,250 @@
+1	Timișoara
+2	Novi Sad
+3	Nizhny Novgorod
+4	Saint Petersburg
+5	Anse Boileau
+6	Beau Vallon
+7	Port Sudan
+8	Ang Mo Kio
+9	Banská Bystrica
+10	Borgo Maggiore
+11	City of San Marino
+12	Saint-Louis
+13	Nieuw Nickerie
+14	Santo Antonio
+15	Sao Tome
+16	La Libertad
+17	San Miguel
+18	San Salvador
+19	Santa Ana
+20	Santa Tecla
+21	Deir ez-Zor
+22	N'Djamena
+23	Chiang Mai
+24	Chiang Rai
+25	Khon Kaen
+26	Nakhon Ratchasima
+27	Port of Spain
+28	San Fernando
+29	New Taipei
+30	Dar es Salaam
+31	Fort Portal
+32	New York City
+33	Salt Lake City
+34	San Antonio
+35	Washington, D.C.
+36	Colonia del Sacramento
+37	Las Piedras
+38	Punta del Este
+39	Port Elizabeth
+40	Ciudad Guayana
+41	Ho Chi Minh City
+42	Nha Trang
+43	Vung Tau
+44	Port Vila
+45	Al Hudaydah
+46	Cape Town
+47	East London
+48	Victoria Falls
+49	Artsy Kids
+50	Band Geeks
+51	Brainy Kids
+52	Drama Kids
+53	Mean Girls
+54	Popular Kids
+55	Social Floaters
+56	Talented Kids
+57	Inkjet Printer
+58	PhotoJet Pro
+59	Printing Press
+60	Intaglio Press
+61	Inkjet Ink
+62	Laser Toner
+63	Press Ink
+64	Starch-Free Coating
+65	Security Feature
+66	UV-Reactive Ink
+67	Watermark Molds
+68	Basement Mint
+69	Street Dealer
+70	Biker Gang
+71	Mob Fence
+72	Cartel Buyer
+73	a burger
+74	some aspirin
+75	some groceries
+76	a jacket
+77	a deposit
+78	The Printer
+79	Ben Franklin
+80	The Artist
+81	The Forger
+82	Ink Master
+83	The Mint
+84	The Engraver
+85	Funny Money
+86	Batch Printed
+87	Main Street
+88	detector pens
+89	UV lights
+90	bill scanners
+91	Use ${1}s ({2})
+92	{1} × ${2} for {3}
+93	New Contact
+94	Test Results
+95	close looks
+96	Antigua and Barbuda
+97	Burkina Faso
+98	DR Congo
+99	Central African Republic
+100	Republic of the Congo
+101	Cabo Verde
+102	The Gambia
+103	Equatorial Guinea
+104	Guinea-Bissau
+105	Saint Kitts and Nevis
+106	North Korea
+107	Saint Lucia
+108	Sri Lanka
+109	Marshall Islands
+110	North Macedonia
+111	New Zealand
+112	Puerto Rico
+113	Saudi Arabia
+114	Solomon Islands
+115	San Marino
+116	South Sudan
+117	Sao Tome and Principe
+118	Timor-Leste
+119	Saint Vincent and the Grenadines
+120	South Africa
+121	De la Cruz
+122	de Vries
+123	van den Berg
+124	van Dijk
+125	de Groot
+126	van Leeuwen
+127	de Graaf
+128	van der Meer
+129	van der Linden
+130	Al-Sayed
+131	Al-Farsi
+132	Al-Rashid
+133	Al-Mansouri
+134	Al-Qahtani
+135	Al-Harbi
+136	Al-Otaibi
+137	Al-Zahrani
+138	Ben-David
+139	Hyun-woo
+140	Sung-min
+141	Dong-hyun
+142	Tae-yang
+143	Seung-ho
+144	Kyung-soo
+145	Sang-hoon
+146	Young-ho
+147	Jae-hyun
+148	Hyun-jin
+149	Chan-yeol
+150	Tae-hyun
+151	Seok-jin
+152	Seo-yeon
+153	Chae-won
+154	Hyun-joo
+155	Mi-young
+156	Eun-young
+157	Yeon-woo
+158	Mary Joy
+159	Dela Cruz
+160	Bat-Erdene
+161	Munkh-Erdene
+162	van der Merwe
+163	du Plessis
+164	Dos Santos
+165	Jean-Baptiste
+166	Jean-Louis
+167	Saint-Fleur
+168	Bien-Aime
+169	Al-Khalifa
+170	Al-Mahmood
+171	Al-Noaimi
+172	al-Barasi
+173	al-Gaddafi
+174	al-Misrati
+175	al-Balushi
+176	al-Harthy
+177	al-Hinai
+178	al-Lawati
+179	al-Maskari
+180	al-Saadi
+181	al-Bashir
+182	al-Mahdi
+183	al-Ahdal
+184	al-Houthi
+185	al-Saleh
+186	Office Birthday
+187	Give {him} a gift
+188	Coffee Run
+189	I bought {first} a coffee.
+190	Lunch Invite
+191	Office Gossip
+192	Comfort {him}
+193	Give {him} space
+194	I ignored {first} crying.
+195	Credit Stealer
+196	Confront {him} privately
+197	Office Crush
+198	Ask {him} out
+199	I lent {first} $50.
+200	Covering Shift
+201	Napping Coworker
+202	Wake {him} up
+203	Report {him}
+204	Secret Santa
+205	Phone Number
+206	Loud Music
+207	Microwave Fish
+208	Great Idea
+209	After-Work Game
+210	Happy Hour
+211	Confront {him}
+212	I ignored {first}'s rumors.
+213	Show {him} around
+214	Mistake Spotted
+215	Quietly tell {him}
+216	Inside Joke
+217	I declined {first}'s challenge.
+218	Rude Comment
+219	Homemade Treats
+220	Eat a bunch and compliment {him}
+221	Embarrassing Photo
+222	Sick Coworker
+223	I caught {first}'s cold.
+224	Gaming Buddy
+225	Raise Rumor
+226	Congratulate {him}
+227	I congratulated {first} on {his} raise.
+228	Lunch Thief
+229	Tech Help
+230	Teach {him}
+231	Do it for {him}
+232	Laugh at {him}
+233	Karaoke Night
+234	Interview Advice
+235	Help {him} prep
+236	Book Club
+237	Fantasy League
+238	Listen and support {him}
+239	Messy Workspace
+240	I helped {first} clean {his} workspace.
+241	Heated Argument
+242	Prank {him} back
+243	Vacation Swap
+244	Family Emergency
+245	Cover {his} work
+246	Wedding Invite
+247	I skipped {first}'s wedding.
+248	New Baby
+249	Know-It-All
+250	Thank {him} sarcastically

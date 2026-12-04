@@ -1,0 +1,40 @@
+387	^Tempat Lahir: (.+)$
+388	^Pilih tempat lahir (.+)!$
+389	^(.+) · ([d.,]+[kMBM]*)$
+390	^Kekuatan ([\d.,]+[kMBM]*)$
+391	^([^:]+): (.+) · Kekuatan (.+)$
+392	^Kekuatan (\d+)%$
+393	^Ki (\d+)$
+394	^([^\n]+) \(aktif\)$
+395	^(.+) $(\d+)/(\d+)$
+396	^(.+) · ([\d.,]+[kMBM]*)$
+397	^(.+) \(([\d.,]+[kMBM]*) kekuatan$
+398	^terbangun (.+)!$
+399	^Merasa (.+), tapi kamu butuh daya lebih banyak$
+400	^gratis sesi dengan (.+)$
+401	^+([\d.,]+[kMBM]*) kekuatan$
+402	^-([\d.,]+[kMBM]*) kekuatan$
+403	^+(\d) maksimal ki$
+404	^+(\d) ki$
+405	^-(\d) ki$
+406	^+(\d)% kesesuan$
+407	^-(\d)% kesesuan$
+408	^termodalkan ki \(\+(\d+)\)\.$
+409	^Ki ledakan: (\d+)% kerusakan\.$
+410	^Pukulan: (\d+)% kerusakan\.$
+411	^(.+) balas: (\d+)% kerusakan\.$
+412	^(.+)! Kekuatan ×(\d+)\.$
+413	^Gak bisa mengaktifkan (.+): Aku butuh (.+) kekoatan dan Ki penuh \((.+)\)\.$
+414	^Gak bisa pakai (.+): kekurangan kekoatan atau Ki penuh\.$
+415	^Aku selesai melatih dengan (.+). Aku dapat (.+) dan kekuatan aku mencapai (.+)\.$
+416	^Aku sudah latih dengan (.+) (\d+)/(\d+)\. Kekuatan: (.+)\.$
+417	^Aku latih sendirian hingga napas habis \+(.+) kekoatan\.$
+418	^Aku kalahkan (.+)\. Kekuatan aku naik ke (.+)\. Keluar bola naga\.$
+419	^Aku kalahkan (.+)\. Kekuatan aku naik ke (.+)\.$
+420	^Kalah melawan (.+) dan terbangun di rumah sakit\. Zenkai naik ke (.+)\.$
+421	^Kalah melawan (.+) dan terbangun di rumah sakit\. Aku belajar dari kekalahan dan naik ke (.+)\.$
+422	^Kamu kalahkan (.+)$
+423	^(.+) kalahkan kamu$
+424	^Shenron gak bisa memberiku (.+) belum: kekurangan kekoatan \((.+)\)\.$
+425	^Shenron gak bisa memberiku (.+): butuh ki penuh \((.+)\)\.$
+426	^Shenron! Aku menginginkan kekoatan dari (.+)\.$

@@ -1,0 +1,250 @@
+1	use strict
+2	Les plus recherchés
+3	Je me suis frayé un passage au tir à travers {1} policiers. {2}
+4	J'ai essayé de me frayer un passage au tir à travers {1} policiers et je me suis fait tirer dessus à la place.
+5	Une voiture de patrouille ralentit à côté de toi. L'officier te regarde, puis regarde l'écran au tableau de bord. Il sait qui tu es.
+6	Je me suis sorti d'un contrôle de police par la parole.
+7	Tu gardes ta voix plate et tes mains visibles. L'officier te laisse repartir.
+8	La police m'a arrêté et m'a reconnu.
+9	J'ai fui un contrôle de police et je me suis échappé.
+10	Tu traverses un parking et perds la voiture.
+11	J'ai fui un contrôle de police et ils m'ont rattrapé.
+12	J'ai changé d'identité et la police a perdu ma trace pour l'instant.
+13	J'ai changé de look et la police ne me reconnaît plus.
+14	La chaleur autour de moi s'est calmée un peu.
+15	détention illégale d'une arme à feu
+16	possession d'une arme automatique
+17	Stand de tir
+18	Un nouveau stand de tir a ouvert à quelques pâtés de maisons. Couloirs, cibles en papier et un mec qui vend du café périmé.
+19	Louer un couloir
+20	Tu mets chaque tir au centre. Le mec à côté de toi veut te serrer la main.
+21	J'ai passé l'après-midi au stand de tir et j'ai touché toutes les cibles.
+22	Journée au stand
+23	Tu as brûlé quelques boîtes de munitions et dégagé ta tête.
+24	Je suis allé au stand de tir.
+25	Salon des armes
+26	Il y a un salon des armes en ville. Des stands pleins de chargeurs, d'optiques et de vieux qui adorent négocier.
+27	Parcourir les stands
+28	Chargeur gratuit
+29	Un vendeur t'a donné un chargeur à essayer. Il rentre dans ton arme.
+30	J'ai eu un chargeur gratuit à un salon des armes.
+31	Rien d'intéressant à acheter aujourd'hui, mais tu as appris des trucs.
+32	Négocier un viseur à point rouge
+33	Bonne affaire
+34	Tu as négocié le prix. Le viseur à point rouge est dans ta boîte de pièces.
+35	J'ai négocié un viseur à point rouge à un salon des armes.
+36	Il n'a pas bougé d'un centimètre et tu as gâché l'après-midi.
+37	Voisin énervé
+38	Ton voisin toque à ta porte. Il en a marre d'entendre des coups de feu depuis ta cour.
+39	Paix faite
+40	Tu as promis de baisser le son. Il a hoché la tête et est parti.
+41	Je me suis excusé auprès de mon voisin pour le bruit.
+42	Dis-lui de se mêler de ses affaires
+43	Mon voisin a appelé les flics sur moi.
+44	Les flics sont arrivés
+45	Il a appelé la police. Tes papiers étaient en règle, mais ça t'a coûté une amende et une heure gênante.
+46	Mon voisin a appelé les flics à cause de mes coups de feu.
+47	Il a reculé
+48	Il a grogné et est rentré. Pour l'instant.
+49	L'inviter au stand de tir
+50	Nouveau pote de tir
+51	Il a adoré. Maintenant il emprunte ta protection auditive chaque week-end.
+52	J'ai emmené mon voisin au stand de tir et nous sommes devenus amis.
+53	Un gamin a trouvé ton arme
+54	Un gamin qui rendait visite chez toi a trouvé ton arme dans un tiroir. Heureusement un adulte l'a rattrapé à temps.
+55	Acheter un coffre-fort à armes
+56	Maintenant ton arme est dans un coffre-fort avec un code. Personne d'autre n'y touche.
+57	J'ai acheté un coffre-fort à armes après une frayeur.
+58	Le nouveau endroit de cachette ne l'a pas eu non plus. Tout le monde est sous le choc.
+59	Un gamin a retrouvé mon arme. C'était trop près.
+60	Hors de portée
+61	Étagère du haut, boîte verrouillée, clé sur toi. Ça suffit pour l'instant.
+62	Pas de drame
+63	Moment effrayant
+64	Ça s'est reproduit et tu l'as évité de justesse. Ta famille est furieuse.
+65	Un gamin a failli se blesser avec mon arme. Je me sentais horrible.
+66	Tu as eu de la chance cette fois.
+67	Arme volée
+68	Quelqu'un s'est introduit pendant ton absence. Ton arme a disparu.
+69	Déclarer à la police
+70	J'ai déclaré une arme volée et ils m'ont demandé où je l'avais eue.
+71	Déclaration déposée
+72	Ils ont pris note et n'ont rien promis.
+73	Quelqu'un a volé mon arme.
+74	Traquer le voleur
+75	Récupérée
+76	Tu l'as trouvé et tu l'as récupérée sans bagarre.
+77	J'ai traqué le voleur et j'ai récupéré mon arme.
+78	Je me suis blessé en poursuivant un voleur d'arme.
+79	Il n'était pas seul. Tu t'es blessé et l'arme est perdue pour de bon.
+80	Piste froide
+81	Personne ne savait rien. L'arme a disparu.
+82	Tu as haussé les épaules. Ce n'était qu'un objet.
+83	Lui dire franchement
+84	On m'a arrêté avec une arme et je l'ai géré calmement.
+85	Montrer ton permis
+86	port d'arme avec faux permis
+87	Papiers expirés
+88	Ton permis avait expiré. Il t'a mis une amende et t'a obligé à confier ton arme à un ami.
+89	Un flic m'a mis une amende pour permis d'arme expiré.
+90	Tes papiers étaient en règle. Il t'a dit de conduire prudemment.
+91	Arme trouvée
+92	Il l'a repérée sur le siège. Légale ou pas, la cacher t'a coûté une amende et l'arme.
+93	Un flic a trouvé l'arme que j'essayais de cacher.
+94	C'était chaud
+95	Il a regardé autour, t'a remis un avertissement et est parti. Ton cœur bat encore la chamade.
+96	Offre de prêt sur gage
+97	Le patron d'un magasin de prêt sur gage t'a vu avec ton arme et veut la racheter tout de suite.
+98	L'acheteur du magasin de prêt sur gage s'est révélé être un flic.
+99	Du cash sur le comptoir. L'arme a disparu.
+100	J'ai vendu une arme à un magasin de prêt sur gage.
+101	Meilleur prix
+102	Il a cédé et a payé plus.
+103	J'ai négocié et vendu une arme à bon prix.
+104	Il est reparti
+105	Il a refusé et est parti. Tu as toujours ton arme.
+106	Arme enrayée
+107	Ton arme se bourre en pleine séance. Une balle est coincée et le mec à côté te regarde.
+108	Débourrer calmement
+109	Tape, arme, prêt. Tu as appris quelque chose aujourd'hui.
+110	Mon arme s'est bourrée mais je l'ai débourrée comme un pro.
+111	Toujours coincée
+112	Ça ne bouge pas. Il te faudra un armurier.
+113	La porter à un armurier
+114	Il l'a nettoyée et a changé un ressort usé. Comme neuve.
+115	J'ai porté mon arme bourrée à un armurier.
+116	Forcer
+117	J'ai forcé une arme bourrée et ça m'a blessé.
+118	Elle s'est déclenchée dans la mauvaise direction. Tu t'es blessé.
+119	Ça s'est débloqué
+120	Téméraire, mais ça a marché.
+121	Vente de coffre-fort à armes
+122	Un magasin brade ses coffres-forts à armes. Verrouillage par empreinte et tout.
+123	Acheter un coffre-fort
+124	Coffre-fort acheté
+125	Tes armes sont sous clé. Les gamins et les voleurs peuvent oublier.
+126	J'ai acheté un coffre-fort à armes.
+127	Pénurie de munitions
+128	Tous les magasins sont en rupture de munitions et les quelques boîtes restantes coûtent le double. Les gens achètent dans la panique.
+129	Faire le plein quand même
+130	Réapprovisionné
+131	Spéculation
+132	Tu as trouvé un vendeur et tu repars avec un sac plein et un chargeur de rechange.
+133	Le vendeur a encore doublé le prix. Tu repars avec presque rien.
+134	Je me suis réapprovisionné en munitions pendant une pénurie.
+135	Recharger toi-même
+136	Une balle maison a explosé dans ma main.
+137	Une mauvaise charge s'est déclenchée dans ta main. Ça a fait très mal.
+138	Munitions faites maison
+139	Ça a pris tout le week-end, mais ça t'a économisé de l'argent.
+140	Renouvellement de permis
+141	Ton permis d'arme est sur le point d'expirer. Le bureau a une file jusqu'à la porte.
+142	Renouveler
+143	Encore quelques années de légalité. Ennuyeux, mais sans risque.
+144	J'ai renouvelé mon permis d'arme.
+145	Ils ont repéré le délai et t'ont mis une amende plus chère que le renouvellement.
+146	J'ai été amendé parce que j'ai laissé mon permis d'arme expirer.
+147	Bruit la nuit
+148	Tu te réveilles à 3 AM. Quelque chose vient de taper le sol en bas.
+149	Prendre ton arme et vérifier
+150	C'était juste le chat
+151	Le chat a fait tomber une plante de l'étagère. Tu te sens ridicule.
+152	J'ai sorti mon arme pour vérifier un bruit. C'était le chat.
+153	Cambrioleur en fuite
+154	J'ai fait fuir un cambrioleur avec mon arme.
+155	La police a trouvé mon arme illégale après un cambriolage.
+156	Je me suis fait tirer dessus par un cambrioleur chez moi.
+157	Il a tiré le premier. Tu t'es jeté par terre, tu t'es blessé, mais il s'est enfui.
+158	Les flics sont venus
+159	Ils ont fouillé la maison. Personne là. Ils t'ont dit que tu avais fait ce qu'il fallait.
+160	J'ai appelé la police à cause d'un bruit la nuit.
+161	Se cacher et rester tranquille
+162	Ils ont pris le cash
+163	Quelqu'un était vraiment dans la maison. Ils ont attrapé du cash et sont partis.
+164	Un cambrioleur m'a volé mon cash pendant que je me cachais.
+165	Silence. Rien d'autre ne s'est passé. Tu as à peine dormi.
+166	Dispute au bar
+167	Un mec au bar te colle au nez à cause d'un verre renversé. Tu as une arme sur toi.
+168	Sang-froid
+169	Tu as laissé ton verre et tu es sorti. La nuit est sauvée.
+170	Je me suis écarté d'une bagarre de bar avec une arme sur moi.
+171	Lui montrer ton arme
+172	Il est devenu pâle et s'est excusé. Mais tout le monde a vu.
+173	J'ai montré mon arme dans un bar et le mec a reculé.
+174	Le barman a appelé les flics quand j'ai brandi mon arme.
+175	brandissement d'arme à feu
+176	Un coup net et il est par terre. Le videur vous sort tous les deux.
+177	Il avait des potes. Tu repars avec un œil au beurre noir.
+178	Invitation à la chasse
+179	Un collègue t'invite à une partie de chasse le week-end. Cabane, feu de camp et matins tôt.
+180	Tu n'as pas pu te payer le permis de chasse.
+181	Une mauvaise chute dans les bois. Tu rentres à la maison sur un brancard.
+182	Tu rentres à la maison avec un trophée et un congélateur plein de viande.
+183	Je suis parti chasser avec un collègue et j'ai eu quelque chose de gros.
+184	Week-end tranquille
+185	Tu n'as vu que des arbres. Toujours paisible.
+186	Histoires autour du feu de camp
+187	Tu as sauté le tir mais bu du chocolat chaud et écouté des histoires dingues.
+188	Un collectionneur le veut
+189	Un collectionneur a repéré ton objet d'antan et offre bien au-dessus du prix du marché.
+190	Le collectionneur s'est révélé être un flic infiltré.
+191	Il a payé en liquide et l'a manipulée comme un bébé.
+192	J'ai vendu une arme ancienne à un collectionneur.
+193	Tenir pour plus
+194	Il a cédé et a payé encore plus.
+195	J'ai vendu une arme ancienne pour une fortune.
+196	Il en a trouvé une autre ailleurs. La cupidité vous punit.
+197	Un ami veut emprunter
+198	Un ami te demande d'emprunter ton arme pour le week-end. Il dit qu'il va au stand de tir.
+199	Mon ami a utilisé mon arme dans un crime et les flics m'ont tracé.
+200	complicité d'infraction impliquant une arme à feu
+201	Jamais rendue
+202	Il a arrêté de répondre à tes appels. Fin de l'amitié.
+203	Un ami ne m'a jamais rendu mon arme.
+204	Rendue propre
+205	Il l'a rendue nettoyée et avec une boîte de munitions en remerciement.
+206	J'ai prêté mon arme à un ami et il me l'a rendue.
+207	Il a dit qu'il comprenait. Ça n'en avait pas l'air.
+208	Aller au stand de tir ensemble
+209	Belle journée
+210	Vous avez tiré, ri et sont allés manger un burger après.
+211	J'ai emmené un ami au stand de tir au lieu de prêter mon arme.
+212	Cours de sécurité aux armes
+213	Un moniteur local anime un cours de sécurité aux armes le week-end. Maniement, rangement et quoi faire sous le stress.
+214	Tu repars plus calme et plus vif. Tu géreras mieux une vraie urgence maintenant.
+215	J'ai suivi un cours de sécurité aux armes.
+216	Une photo d'arme devient virale
+217	Tu as pris une super photo de ton arme sur la table. Ton pouce flotte au-dessus de 'Post'.
+218	La police a vu la photo de mon arme en ligne.
+219	Les likes pleuvent
+220	Des milliers de likes. Rien d'officiel ne l'a vu. Garde ta chance.
+221	Des milliers de likes et quelques tarés dans les commentaires.
+222	J'ai posté une photo de mon arme en ligne.
+223	Flouter les détails
+224	Bonne idée
+225	Même flex, pas de numéros de série, pas de problème.
+226	Coups de feu dans ton quartier
+227	Des coups de feu devant chez toi à minuit. Les pneus crissent et tout se tait.
+228	Tu es resté au sol jusqu'à l'arrivée des sirènes. Personne n'a été blessé.
+229	Je me suis caché par terre pendant une fusillade dans mon quartier.
+230	Regarder par la fenêtre
+231	Balle perdue
+232	Rien vu
+233	Une voiture sombre s'est enfuie. La police a demandé si tu avais vu quelque chose.
+234	Sortir avec ton arme
+235	Les flics sont arrivés et m'ont trouvé dehors avec une arme illégale.
+236	Je me suis fait toucher en sortant pendant une fusillade.
+237	Mauvais coup
+238	Ils étaient toujours là. Tu t'es fait toucher et tu rentres en saignant.
+239	Rue vide
+240	Personne là. Juste des douilles sur l'asphalte et des rideaux qui bougent.
+241	Offre de switch
+242	Un mec que tu connais dit qu'il peut mettre un switch sur ton Glock pas cher. Illégal à souhait, et ça passe le full auto.
+243	Prendre le switch
+244	Le marché du switch était un piège de la police.
+245	tentative d'achat d'une pièce d'arme automatique
+246	Il a pris ton cash et t'a donné un bout de plastique.
+247	Switch en main
+248	C'est dans ta boîte de pièces. Installe-le depuis l'écran de ton arme. Attention avec ça.
+249	J'ai acheté un switch illégal pour mon Glock.
+250	Les flics te remercient. Tout le monde dans ton quartier te regarde bizarre maintenant.

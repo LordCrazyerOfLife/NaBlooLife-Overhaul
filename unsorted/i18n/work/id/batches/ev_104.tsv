@@ -1,0 +1,400 @@
+41201	{1} is no longer your familiar.
+41202	You need at least 30% Essence to petition the Vampire Council. You have {1}%.
+41203	As a Vampire Lord, you may petition to join the Vampire Council, the ancient body that governs all vampires.
+41204	Will you join?
+41205	Join the Council
+41206	Keeper of the Crypt
+41207	Warden of the Night
+41208	strict
+41209	liberal
+41210	I joined the Vampire Council.
+41211	Welcome to the Council
+41212	The elders have accepted you into the Vampire Council.
+41213	You've had your eye on {1}, who would make a loyal human servant.
+41214	Will you hypnotize {1} into becoming your familiar?
+41215	hypnotize a familiar
+41216	I failed to hypnotize {1} into becoming my familiar.
+41217	{1} resisted your hypnosis.
+41218	Your bloodline is full.
+41219	convert your familiar
+41220	I converted my familiar, {1}, into a vampire.
+41221	From servant to progeny
+41222	You turned {1} into a vampire. {2} is now one of your progeny, and you'll need a new familiar.
+41223	Request a Snack
+41224	What kind of human should {1} bring you?
+41225	Pick your snack:
+41226	Bring it to me
+41227	{1} already brought you a snack this year.
+41228	{1} came back empty-handed.
+41229	My familiar brought me {1} for a snack.
+41230	Go on a hunt with {1}
+41231	sacrifice
+41232	Bring {1} a human sacrifice
+41233	You already tried to befriend {1} this year.
+41234	I bonded with my maker, {1}.
+41235	You and {1} spent a night trading stories from the centuries. {2} is warming up to you.
+41236	My maker, {1}, brushed me off.
+41237	{1} isn't interested in being your friend. Yet.
+41238	You already brought {1} a sacrifice this year.
+41239	You've captured {1} to offer to your maker, {2}.
+41240	Will you go through with it?
+41241	Offer the sacrifice
+41242	I brought my maker, {1}, a human sacrifice: {2}.
+41243	A worthy offering
+41244	{1} drained {2} and is very pleased with you.
+41245	I let a would-be sacrifice go.
+41246	You let {1} go. {2} would not approve.
+41247	Your Progeny ({1}/50)
+41248	No progeny yet
+41249	Convert humans while hunting to build your bloodline
+41250	Spend time together
+41251	You already spent time with {1} this year.
+41252	I spent time with my progeny, {1}.
+41253	Family bonding
+41254	You and {1} haunted the town together.
+41255	Sever connection
+41256	I severed my connection with my progeny, {1}.
+41257	You severed your bond with {1}. {2} will have to fend for {3}self.
+41258	Vampires may drink spoiled blood
+41259	Vampires must never feed on children
+41260	Every new vampire must be registered with the Council
+41261	Vampires may reveal themselves to their human spouses
+41262	Hunting is banned within 100 miles of the Council seat
+41263	Familiars may be converted without a Lord's permission
+41264	Coffins must be made of solid oak
+41265	Vampires may run for human political office
+41266	Blood banks are off limits
+41267	Vampires may keep humans as pets
+41268	Hunters must be killed on sight
+41269	No feeding on holy ground
+41270	(Council Member)
+41271	bath
+41272	Spend time with a Council member
+41273	audit
+41274	Review and judge another vampire
+41275	Already threw one this year
+41276	Host a gathering for the Council
+41277	code
+41278	Voting restricted until age {1}
+41279	Already voted this year
+41280	Vote on a proposed rule
+41281	Opinion of You
+41282	You already shared a blood bath with {1} this year.
+41283	I shared a blood bath with {1} of the Vampire Council.
+41284	You and {1} soaked in a tub of warm blood and talked Council politics.
+41285	Who do you want to share a blood bath with?
+41286	Pick a Council member:
+41287	rewarded
+41288	punished
+41289	I {1} {2} in a Crimson Audit.
+41290	nodded in approval
+41291	exchanged dark looks
+41292	You {1} {2}. Some of the elders {3}.
+41293	The Council has asked you to audit {1}.
+41294	Will you reward or punish {1}?
+41295	Vampire Hunters Killed
+41296	Intimate soirée
+41297	Masquerade ball
+41298	Blood moon gala
+41299	Throw a party for the Vampire Council!
+41300	Pick your party:
+41301	You need {1} for a {2}.
+41302	I threw {1} {2} for the Vampire Council.
+41303	Party of the century
+41304	The elders are still talking about your {1}.
+41305	The elders were so offended that they restricted your voting rights for two years.
+41306	rejected
+41307	The Vampire Council {1} the rule "{2}". I {3} it.
+41308	Rule passed
+41309	Rule rejected
+41310	The Council voted {1}–{2}. "{3}" was {4}.{5}
+41311	A Council member has proposed a new rule:
+41312	Will you support or denounce it?
+41313	Your familiar, {1}, is begging you to make {2} a vampire too.
+41314	Agree to convert them
+41315	I threatened my familiar, {1}, for asking to be converted.
+41316	{1} won't be asking again any time soon.
+41317	Tell them "not yet"
+41318	I told my familiar, {1}, that I'd convert {2} someday.
+41319	{1} is willing to wait.
+41320	I am starving for blood.
+41321	My maker, {1}, was killed by vampire hunters.
+41322	starvation (no blood)
+41323	A customer hands you a $100 bill that feels... papery.
+41324	Check it with the pen
+41325	I caught a counterfeit $100 bill at my register.
+41326	Just take it
+41327	I accepted a sketchy $100 bill.
+41328	My drawer came up $100 short because of a fake bill.
+41329	Your cash drawer is $20 short at the end of the shift.
+41330	Recount carefully
+41331	I recounted my drawer and found the missing $20.
+41332	My drawer was $20 short and I got written up.
+41333	Cover it with my own money
+41334	I paid $20 to cover my short drawer.
+41335	A customer unloads three carts and a binder full of coupons.
+41336	Scan every coupon patiently
+41337	I rang up an extreme couponer for 45 minutes.
+41338	Call a manager
+41339	I called a manager for an extreme couponer.
+41340	A toddler is screaming for candy at your checkout lane.
+41341	Make funny faces
+41342	I calmed a screaming toddler with funny faces.
+41343	Ring them up faster
+41344	I rang up a family with a screaming toddler in record time.
+41345	A customer pays a $47.83 total entirely in pennies.
+41346	Count every penny
+41347	I counted 4,783 pennies at my register.
+41348	Weigh them on the scale
+41349	I weighed a bag of pennies to count them. Genius.
+41350	A nervous-looking teen tries to buy beer with an obviously fake ID.
+41351	Refuse the sale
+41352	I refused to sell beer to a teen with a fake ID.
+41353	I sold beer to a teen with a fake ID.
+41354	It was a sting operation. I was fired for selling to a minor.
+41355	Short on Cash
+41356	An elderly customer is $3 short for groceries.
+41357	Pay the $3 myself
+41358	I covered $3 for an elderly customer's groceries.
+41359	Help them put items back
+41360	I helped a customer put a few items back.
+41361	On the Phone
+41362	A customer is having a loud phone call and won't acknowledge you.
+41363	Wait silently
+41364	I waited on a customer glued to their phone.
+41365	Start scanning loudly
+41366	I scanned items extra loudly at a phone-talker.
+41367	Your lane light is on but nobody comes for 20 minutes.
+41368	Tidy the candy rack
+41369	I organized the candy rack during a slow stretch.
+41370	I read tabloid magazines at my register.
+41371	20 Items or Less
+41372	A customer with 60 items is in the express lane.
+41373	Ring them up anyway
+41374	I rang up 60 items in the express lane.
+41375	Send them to another lane
+41376	I sent a customer out of the express lane.
+41377	A customer threw a box of cereal at me for enforcing the express lane.
+41378	A customer's card is declined four times in a row.
+41379	Quietly suggest another card
+41380	I handled a declined card gracefully.
+41381	Announce it loudly
+41382	I loudly announced a customer's card was declined.
+41383	Loss prevention asks you to watch for a suspected shoplifter.
+41384	Keep a close eye
+41385	I helped loss prevention catch a shoplifter.
+41386	I ignored a loss prevention request.
+41387	A customer slips you their phone number with the receipt.
+41388	Text them later
+41389	A customer gave me their number and we went out.
+41390	Toss it
+41391	I threw away a customer's phone number.
+41392	Your register freezes in the middle of a huge order.
+41393	Restart it calmly
+41394	I fixed a frozen register.
+41395	Smack the monitor
+41396	I smacked a frozen register.
+41397	I broke a register screen hitting it.
+41398	Your manager announces a contest for the fastest items-per-minute.
+41399	Go for the record
+41400	I won the fastest cashier contest!
+41401	I lost the fastest cashier contest.
+41402	I sat out the cashier speed contest.
+41403	You have 40 carts to push across a packed parking lot.
+41404	Push all 40 at once
+41405	I pushed a 40-cart train across the parking lot!
+41406	My cart train crashed into a parked car.
+41407	Do smaller trips
+41408	I safely brought carts in a few at a time.
+41409	It's 104 degrees in the parking lot.
+41410	Keep collecting carts
+41411	I collected carts in a brutal heat wave.
+41412	Take a water break
+41413	I took a water break during a heat wave.
+41414	There's a foot of snow and carts are buried everywhere.
+41415	Dig them out
+41416	I dug carts out of the snow.
+41417	Build a snowman from the pile
+41418	I built a snowman in the Walmart parking lot.
+41419	A runaway cart is rolling toward a brand-new sports car.
+41420	Sprint after it
+41421	I saved a sports car from a runaway cart!
+41422	I tripped chasing a runaway cart.
+41423	Let fate decide
+41424	A runaway cart dented a sports car.
+41425	You find a cart with a $20 bill stuck in the child seat.
+41426	I turned in $20 I found in a cart.
+41427	Pocket it
+41428	I found $20 in a shopping cart.
+41429	Parking Lot Dog
+41430	A dog is locked in a hot car in the parking lot.
+41431	Get the store manager
+41432	I helped rescue a dog from a hot car.
+41433	I called the police about a dog in a hot car.
+41434	Nobody is watching. The carts are lined up like a rollercoaster.
+41435	Ride the cart down the slope
+41436	I rode a shopping cart down the parking lot slope!
+41437	I wiped out riding a shopping cart.
+41438	I resisted riding a shopping cart.
+41439	A sudden downpour soaks you halfway through a cart run.
+41440	Finish the run
+41441	I finished a cart run in the pouring rain.
+41442	Run for cover
+41443	I ran inside during a downpour.
+41444	An elderly customer is struggling to load heavy bags into their car.
+41445	Help load the car
+41446	I helped an elderly customer load their car.
+41447	Keep pushing carts
+41448	I kept to my carts.
+41449	Broken Cart Wheel
+41450	Half the carts have wobbly, screeching wheels.
+41451	Report them to maintenance
+41452	I reported broken carts to maintenance.
+41453	Ignore the screeching
+41454	I pushed screeching carts all day.
+41455	Your phone says you walked 28,000 steps today.
+41456	Feel proud
+41457	I walked 28,000 steps collecting carts.
+41458	Parking Lot Fender Bender
+41459	Two drivers are arguing after a fender bender in the lot.
+41460	Calm them down
+41461	I calmed down two drivers after a fender bender.
+41462	A driver shoved me during a parking lot argument.
+41463	Get a manager
+41464	I got a manager for a parking lot accident.
+41465	You're tempted to listen to music while collecting carts.
+41466	Play a podcast
+41467	I listened to a podcast on cart duty.
+41468	I got written up for wearing earbuds.
+41469	Stay alert
+41470	I stayed alert on cart duty.
+41471	A customer left a full bag of groceries in a cart.
+41472	Run it to their car
+41473	I returned forgotten groceries to a customer.
+41474	Bring it to customer service
+41475	I turned in forgotten groceries.
+41476	Cart Corral Inspection
+41477	The district manager is inspecting the cart corrals today.
+41478	Make them perfect
+41479	My cart corrals impressed the district manager.
+41480	Do the bare minimum
+41481	The district manager noticed messy cart corrals.
+41482	A massive truck just arrived with 2,000 boxes to unload.
+41483	Unload at full speed
+41484	I unloaded a massive truck in record time.
+41485	Pace myself
+41486	I unloaded the truck at a steady pace.
+41487	Product needs to go on the top shelf and the ladder is missing.
+41488	Climb the shelving
+41489	I climbed the shelves to stock the top row.
+41490	I fell climbing the shelves.
+41491	Find a ladder
+41492	I tracked down a ladder before stocking.
+41493	A case of eggs slips off your pallet.
+41494	Try to catch it
+41495	I caught a falling case of eggs!
+41496	I dropped 30 dozen eggs on the floor.
+41497	Let it fall and mop
+41498	A case of eggs smashed on the floor.
+41499	You find a shelf full of expired yogurt.
+41500	Pull and rotate everything
+41501	I pulled expired products and rotated stock.
+41502	Push them to the back
+41503	I hid expired yogurt at the back of the shelf.
+41504	A customer complained about expired yogurt I left out.
+41505	The new planogram says to move every cereal box three feet left.
+41506	Follow it exactly
+41507	I reset the cereal aisle to the new planogram.
+41508	Eyeball it
+41509	I eyeballed the new cereal layout.
+41510	My manager made me redo the cereal aisle.
+41511	Where Is It?
+41512	A customer asks where the toilet paper is for the third time today.
+41513	Walk them there
+41514	I walked a customer to the toilet paper aisle.
+41515	Point vaguely
+41516	I pointed vaguely toward the back of the store.
+41517	A package of cookies is already ripped open. They look delicious.
+41518	I ate a cookie from a damaged package.
+41519	I got caught eating damaged merchandise.
+41520	Mark it as damaged
+41521	I marked a damaged package correctly.
+41522	The walk-in freezer door slams shut behind you.
+41523	Use the emergency handle
+41524	I got stuck in the freezer but used the emergency release.
+41525	I was trapped in the freezer for 20 minutes.
+41526	{first} is stocking the same aisle and wants to race.
+41527	I beat {first} in a stocking race.
+41528	{first} beat me in a stocking race.
+41529	Work at my own pace
+41530	I declined a stocking race.
+41531	The overstock pile in the back is leaning dangerously.
+41532	Restack it safely
+41533	I fixed a dangerous overstock pile.
+41534	Walk past quickly
+41535	I walked past a leaning overstock pile.
+41536	The overstock pile collapsed on me.
+41537	The overnight stocking crew is short-staffed.
+41538	Cover the overnight
+41539	I covered an overnight stocking shift.
+41540	I turned down the overnight shift.
+41541	A juice box pallet is leaking sticky juice everywhere.
+41542	Clean it all up
+41543	Leave it for the next shift
+41544	I left a juice mess for the next shift.
+41545	The inventory app says there are 400 TVs in stock. There are 3.
+41546	Report the error
+41547	I reported a major inventory error.
+41548	I ignored a broken inventory count.
+41549	Toy Aisle Chaos
+41550	Kids have destroyed the toy aisle.
+41551	Rebuild it
+41552	I rebuilt the destroyed toy aisle.
+41553	Play with a toy first
+41554	I played with a remote control car in the toy aisle.
+41555	Your manager notices you stocked twice as much as anyone else.
+41556	Accept the praise
+41557	I was recognized as the fastest stocker.
+41558	A customer asks you to explain the difference between two nearly identical TVs.
+41559	Explain honestly
+41560	I helped a customer pick the right TV.
+41561	Push the expensive one
+41562	I upsold a customer to a pricier TV.
+41563	The customer returned the expensive TV I pushed.
+41564	The clothing tables look like a tornado hit them.
+41565	Fold everything perfectly
+41566	I refolded the entire clothing section.
+41567	Fold just the front
+41568	I folded the front of the clothing tables.
+41569	A customer wants you to price match a competitor's ad.
+41570	Check the policy
+41571	I handled a price match by the book.
+41572	Just give the discount
+41573	I gave a customer a discount without checking.
+41574	I got in trouble for an unapproved discount.
+41575	Credit Card Signups
+41576	Your manager wants five store credit card signups today.
+41577	Pitch every customer
+41578	I hit my store card signup goal.
+41579	I only got one credit card signup.
+41580	Skip the pitch
+41581	I skipped the credit card pitch.
+41582	Game Console Shortage
+41583	A parent begs you to find a sold-out game console for their kid's birthday.
+41584	Check every store nearby
+41585	I found a sold-out console for a customer's kid.
+41586	Say it's sold out
+41587	I told a parent the console was sold out.
+41588	A customer tries on 31 pairs of shoes and buys none.
+41589	Stay patient
+41590	I helped a customer try on 31 pairs of shoes.
+41591	Hide in the stockroom
+41592	I hid from a shoe-obsessed customer.
+41593	You're asked to make announcements over the intercom.
+41594	Use a radio DJ voice
+41595	I made the store announcements in a radio DJ voice.
+41596	My manager told me to stop doing the DJ voice.
+41597	Read it normally
+41598	I read the store announcements.
+41599	A customer asks if you can gift wrap a giant inflatable pool.
+41600	Give it a shot

@@ -1,0 +1,400 @@
+23601	The {1} defaulted.
+23602	The {1} defaulted. I lost the {2} invested.
+23603	My {1} matured, paying back {2}.
+23604	My bonds paid me {1}.
+23605	My financial advisor, {1}, {2}.
+23606	I automatically sent {1} to my financial advisor.
+23607	{1} resigned as your advisor. Your holdings are now self-managed.
+23608	My financial advisor, {1}, quit.
+23609	unless your balance gets back above
+23610	{1} warned that {2} may drop you as a client{3}.
+23611	My investment portfolio returned {1} last year, a gain of {2}.
+23612	My investment portfolio lost {1}% last year, a loss of {2}.
+23613	My {1} investment rose {2}%.
+23614	The government audited my finances and found {1} in unreported investment earnings.
+23615	and {1} other investment{2}
+23616	The {1} audited your finances and discovered you never reported the profits from selling your {2}{3}!
+23617	You're being charged with tax evasion.
+23618	Stocks, gold and silver
+23619	Gold and silver coins and bars
+23620	Your {1} ({2}) wallet address was copied:
+23621	Paste it in an email to someone who wants to pay you in {1}.
+23622	{1} has your seed phrase.
+23623	Anyone with these words can still move your {1}. Make a new wallet to lock them out.
+23624	Anyone who has these words can take every {1} in this wallet and send it to their own address. Never give them to anyone.
+23625	These 12 words control your {1} wallet. They were copied.{2}{3}
+23626	Make a new wallet
+23627	I made a new {1} wallet so nobody else had my seed phrase.
+23628	New wallet
+23629	Your {1} wallet has a new address and a new seed phrase. The old one is useless now.
+23630	{1} {2} was sent from your wallet {3}
+23631	This transaction was signed with your wallet's seed phrase and can't be reversed.
+23632	no-reply@wallet.app
+23633	Someone used my old {1} seed phrase to empty my wallet again.
+23634	Wallet emptied
+23635	Every {1} in your {2} wallet was sent to
+23636	{1} still has your seed phrase. Make a new wallet to stop it.
+23637	Crypto this week
+23638	Your Portfolio · Weeks 1-{1}
+23639	Week {1} · {2} · Day {3}/7
+23640	Paycheck (1 week)
+23641	I got paid {1}.
+23642	Week {1}: {2}My investments {3} {4} this week.
+23643	Week {1} of 52
+23644	The markets are closed for the rest of the year. Age up to keep trading.
+23645	Week {1}: I got paid {2}.
+23646	Run That Chain
+23647	A man in a ski mask steps out of an alley, shoves a pistol into your chest and says, "Run that {item}. Now."
+23648	I handed my {item} to a masked gunman. I was shaking for hours.
+23649	Grab the gun
+23650	I grabbed the gun, twisted it out of his hand and he ran off. I kept my {item}.
+23651	I went for the gun and it went off. He tore my {item} off my neck while I was on the ground.
+23652	I sprinted into a crowded store and lost him. My {item} is safe.
+23653	I ran and he fired. He caught up and ripped my {item} away.
+23654	Talk him down
+23655	I talked to him calmly until he lost his nerve and walked away. I kept my {item}.
+23656	He didn't want to talk. He pressed the gun harder and took my {item}.
+23657	Snatch and Grab
+23658	A guy on a scooter rips your {item} right off you and speeds down the sidewalk.
+23659	Chase him down
+23660	I chased him two blocks, tackled him off the scooter and took my {item} back.
+23661	I chased him but tripped hard on the curb. He got away with my {item}.
+23662	Throw something at him
+23663	I hurled my water bottle and knocked him off the scooter. I got my {item} back.
+23664	My throw missed by a mile. He disappeared with my {item}.
+23665	A scooter thief snatched my {item} and I just watched him go.
+23666	Red Light Ambush
+23667	Two men surround your car at a red light. One taps a gun against your window and points at your {item}.
+23668	Roll down the window and hand it over
+23669	I handed my {item} through the car window to a gunman at a red light.
+23670	Floor it through the light
+23671	I floored it through the intersection and left them standing there. I kept my {item}.
+23672	I floored it and they shot out my back window. I crashed into a pole and they took my {item}.
+23673	Ram them
+23674	I swung my door open into one of them and drove off. My {item} stayed with me.
+23675	I tried to ram them, but they dragged me out of the car and took my {item}.
+23676	Gas Station Stickup
+23677	You're pumping gas when a car pulls up beside you. A man jumps out with a gun and yells for your {item}.
+23678	I was robbed of my {item} at a gas station.
+23679	Spray him with the gas nozzle
+23680	I sprayed gas in his face and he stumbled back to his car blind. I kept my {item}.
+23681	I sprayed him, but his partner hit me from behind. They took my {item}.
+23682	Duck behind the pump
+23683	I ducked behind the pump and screamed until the clerk hit the alarm. They fled.
+23684	He came around the pump, pistol-whipped me and took my {item}.
+23685	Garage Welcome Party
+23686	You pull into your garage. Before the door closes, two masked men roll under it with guns drawn. They want your {item}.
+23687	Two masked men followed me into my garage and took my {item}.
+23688	Hit the reverse
+23689	I hit reverse, but one of them fired into the windshield. They took my {item}.
+23690	Lean on the horn
+23691	I leaned on the horn until the neighbors came out. They ran.
+23692	Nobody came. They yanked me out of the car and took my {item}.
+23693	Followed From the Club
+23694	A car has been tailing you since you left the club. At your door, three men jump out and one points a gun at your {item}.
+23695	I was followed home from the club and robbed of my {item}.
+23696	I swung on the first one and they panicked and ran. I kept my {item}.
+23697	I swung, but there were three of them. They beat me and took my {item}.
+23698	Run inside and lock the door
+23699	I got inside and locked the door before they reached me. My {item} is safe.
+23700	They caught me on the steps and ripped my {item} away.
+23701	Someone runs up asking for a selfie. While you pose, two of their friends grab you from behind and one pulls a knife. They want your {item}.
+23702	A fake fan set me up and their friends took my {item} at knifepoint.
+23703	Elbow the guy holding you
+23704	I threw an elbow, broke free and ran. I kept my {item}.
+23705	I broke free, but the knife caught my arm. They got my {item}.
+23706	Scream for help
+23707	I screamed and a crowd turned around. They ran off empty-handed.
+23708	I screamed, but they were gone in seconds with my {item}.
+23709	Parking Garage Jump
+23710	A man steps out from behind a pillar in the parking garage holding a knife. "Nice {item}," he says. "Take it off."
+23711	Take it off and toss it
+23712	A man with a knife took my {item} in a parking garage.
+23713	Get in the car and lock it
+23714	I dove into my car, locked the doors and drove off. My {item} is safe.
+23715	He got to the door before I could lock it and took my {item}.
+23716	Fight him
+23717	I fought him off with my car keys. He ran.
+23718	I fought him, but he cut me and took my {item}.
+23719	Bump and Rob
+23720	An SUV rear-ends you on a quiet road. When you get out to check the damage, the driver walks up with a gun and points at your {item}.
+23721	I was rear-ended on purpose and robbed of my {item}.
+23722	Jump back in and drive
+23723	I jumped back in my car and peeled off. I kept my {item}.
+23724	He shot at me as I got in. I stopped and handed over my {item}.
+23725	Pretend to call 911
+23726	I yelled that the cops were already on the way. He bought it and drove off.
+23727	He laughed, slapped the phone away and took my {item}.
+23728	A car with a flashing dash light pulls you over. Two "officers" with no badge numbers say your {item} matches a stolen item report and they need to take it.
+23729	Two fake cops pulled me over and took my {item} as "evidence".
+23730	Ask for their badge numbers
+23731	I asked for badge numbers and called the real police. The fakes drove off fast.
+23732	They got angry, dragged me out of the car and took my {item}.
+23733	Drive to the nearest station
+23734	I told them I would follow them to the station. They vanished at the next turn.
+23735	They boxed me in and took my {item} anyway.
+23736	Your rideshare driver locks the doors and takes a wrong turn. A man in the back row leans forward with a gun and says, "The {item}. Slowly."
+23737	My rideshare was a setup. A gunman in the back seat took my {item}.
+23738	Grab the wheel
+23739	I grabbed the wheel and swerved into a curb. I jumped out and ran with my {item}.
+23740	I grabbed the wheel and we crashed. They took my {item} while I was dazed.
+23741	Jump out at the next light
+23742	I unlocked the door at a red light and rolled out. My {item} came with me.
+23743	He caught my collar as I tried to jump and ripped my {item} off.
+23744	Leaving the Jeweler
+23745	You notice the same two men who were outside the jeweler are still following you, three blocks later. They are closing in on you and your {item}.
+23746	Duck into a busy restaurant
+23747	I ducked into a packed restaurant and waited until they left. My {item} is safe.
+23748	They waited outside and jumped me when I left. They took my {item}.
+23749	Turn and confront them
+23750	I turned and squared up. They decided I wasn't worth it.
+23751	I confronted them and got knocked down. They took my {item}.
+23752	Hand them the {item} before it gets ugly
+23753	I gave two men who were following me my {item} before it got ugly.
+23754	You're at an ATM late at night when a gun presses into your back. "Card, cash and that {item}," a voice says.
+23755	Give him everything
+23756	I was robbed at an ATM. He took my cash and my {item}.
+23757	Spin around and fight
+23758	I spun and knocked the gun loose. He ran.
+23759	I spun around and he fired. He took my {item} and ran.
+23760	Offer only the cash
+23761	I handed over my cash and he ran before noticing my {item}.
+23762	He took the cash and then ripped my {item} off too.
+23763	Masked men burst into the restaurant you're eating at. One of them walks straight to your table and points at your {item}.
+23764	Masked men robbed the restaurant I was eating at and took my {item}.
+23765	Flip the table on him
+23766	I flipped the table into him and the whole crew fled. I kept my {item}.
+23767	I flipped the table but his partner shot at me. They took my {item}.
+23768	Slip it into your food
+23769	I slipped my {item} into my soup and swore I wasn't wearing any. They moved on.
+23770	He saw me hide it and fished my {item} right out of the bowl.
+23771	Two men follow you into the club bathroom and block the door. One flicks open a knife and nods at your {item}.
+23772	Give it to them
+23773	Two men cornered me in a club bathroom and took my {item}.
+23774	Fight your way out
+23775	I fought my way to the door and got the bouncer. They were thrown out.
+23776	I fought, but the knife caught me. They left with my {item}.
+23777	Yell for security
+23778	I yelled for security and the bouncers stormed in.
+23779	The music was too loud. Nobody heard me and they took my {item}.
+23780	There's a knock on your hotel room door. "Room service." When you open it, a man pushes in with a gun and goes straight for your {item}.
+23781	A fake room service waiter robbed me of my {item} in my hotel room.
+23782	Slam the door on his arm
+23783	I slammed the door on his gun arm and he ran down the hall. I kept my {item}.
+23784	I slammed the door, but he forced it open and took my {item}.
+23785	Lock yourself in the bathroom
+23786	I locked myself in the bathroom with my {item} and called the front desk. He fled.
+23787	He kicked in the bathroom door and took my {item}.
+23788	You wake up to a flashlight in your face. Three masked men are standing over your bed with guns. They want all your jewelry: {item}.
+23789	Show them where it is
+23790	Masked men broke into my home at night and took my {item}.
+23791	Grab the gun under your pillow
+23792	I pulled out my gun and they scattered out the window. Everything is still here.
+23793	I reached for my gun and they opened fire. They left with my {item}.
+23794	Hit the panic button
+23795	I hit the panic button. The alarm screamed and they ran.
+23796	The alarm went off, but they grabbed my {item} on the way out.
+23797	You come home early and hear drilling. Two burglars are cracking your safe, where you keep your {item}.
+23798	Sneak out and call the police
+23799	I called the police and they caught two burglars at my safe. My {item} is safe.
+23800	They heard the sirens and were gone with my {item} before the police arrived.
+23801	Charge in yelling
+23802	I charged in yelling and they dropped everything and ran.
+23803	I charged in and one hit me with the drill. They took my {item}.
+23804	Hide until they leave
+23805	I hid while burglars cracked my safe and took my {item}.
+23806	A delivery driver needs a signature. When you open the door, he pushes inside, pulls a gun and grabs at your {item}.
+23807	Let him take it
+23808	A fake delivery driver forced his way in and took my {item}.
+23809	Shove him back out the door
+23810	I shoved him back outside and bolted the door. I kept my {item}.
+23811	I shoved him, but he caught himself and fired. He took my {item}.
+23812	Sic your dog on him
+23813	My dog went for his leg and he ran screaming.
+23814	My dog just wagged its tail. He took my {item}.
+23815	You come back from a trip to find your bedroom tossed. Only your {item} is missing. Whoever did it knew exactly where to look.
+23816	The police traced my stolen {item} to a pawn shop and got it back.
+23817	The police took a report, but my {item} was never found.
+23818	Hire a private investigator
+23819	A private investigator found out my housekeeper set it up. I got my {item} back.
+23820	The private investigator came up empty. My {item} is gone.
+23821	Someone I trusted stole my {item}. I never found out who.
+23822	Pool Party Thief
+23823	After your house party, your {item} is gone from the bathroom counter. Somebody at the party took it.
+23824	Check the security cameras
+23825	The cameras caught a guest pocketing my {item}. I got it back.
+23826	The camera was pointed the wrong way. My {item} is gone.
+23827	Call everyone and accuse them
+23828	One guest cracked and returned my {item}.
+23829	I accused everybody and lost some friends. My {item} never turned up.
+23830	A guest at my party stole my {item}.
+23831	Smash and Grab
+23832	You hear glass shatter downstairs. Someone threw a brick through your window and is grabbing your {item} from the display case.
+23833	Go downstairs and fight
+23834	I ran downstairs and chased him out the broken window.
+23835	I ran downstairs and took a fist to the face. He got away with my {item}.
+23836	Stay upstairs and call 911
+23837	The police arrived fast and caught him in the yard with my {item}.
+23838	By the time the police came, he was gone with my {item}.
+23839	A burglar smashed my window and took my {item}.
+23840	The power goes out. A moment later, flashlights sweep across your living room and a voice says, "We know about the {item}. Where is it?"
+23841	Tell them where it is
+23842	Robbers cut my power and took my {item}.
+23843	Say you sold it
+23844	I swore I sold it last month. They tore the place apart, found nothing and left.
+23845	They didn't believe me and found my {item} in ten minutes.
+23846	Fight in the dark
+23847	I knew my house in the dark and they didn't. They fled.
+23848	I swung in the dark and got shot at. They left with my {item}.
+23849	Social Media Flex
+23850	Your last post showed off your {item}. Now a crew that tracked the location in the photo has you cornered outside your building.
+23851	A crew tracked me down from my social media post and took my {item}.
+23852	Run for the lobby
+23853	I sprinted into the lobby and the doorman locked them out.
+23854	They caught me at the door and ripped my {item} away.
+23855	I fought back hard and they took off.
+23856	There were too many of them. They took my {item}.
+23857	At home you realize your {item} is gone. You remember the stranger who bumped into you on the subway.
+23858	Report it to the transit police
+23859	Transit police caught a pickpocket with my {item}.
+23860	The transit police never found my {item}.
+23861	Search pawn shops yourself
+23862	I found my {item} in a pawn shop window and bought it back.
+23863	I searched every pawn shop in town and found nothing.
+23864	A pickpocket stole my {item} on the subway.
+23865	Hostage in the Kitchen
+23866	hostage
+23867	You walk into the kitchen and freeze. A masked man has a gun to {who}'s head. "All the jewelry," he says. "Or your {rel} dies." He means your {item}.
+23868	A gunman held my {rel} {who} hostage in our kitchen. I gave him my {item}.
+23869	Rush him
+23870	I rushed him and tackled him to the floor. {who} is safe.
+23871	I rushed him and he fired. He ran off with my {item}.
+23872	Signal {who} to drop
+23873	{who} dropped to the floor and I hit him with a pan. He was knocked out cold.
+23874	{who} hesitated. He panicked, fired and ran with my {item}.
+23875	Your phone rings. A distorted voice says they have {who}. You hear your {rel} crying in the background. The ransom is your {item}, dropped at the train station at midnight.
+23876	Drop off the jewelry
+23877	Kidnappers took my {rel} {who}. I paid the ransom with my {item} and {he} came home safe.
+23878	I refused to pay. Two days later {who} escaped and walked home.
+23879	I refused to pay. The kidnappers didn't bluff.
+23880	Call the FBI
+23881	The FBI traced the call and rescued {who}. The kidnappers were arrested.
+23882	The kidnappers spotted the agents. It went horribly wrong.
+23883	Track the phone yourself
+23884	I tracked the phone to a warehouse and got {who} out myself.
+23885	I found the warehouse, but they were waiting for me.
+23886	Carjacked With Family
+23887	Two men yank open your car doors at a stoplight. One holds a gun to {who}'s head in the passenger seat. "The {item}, now."
+23888	Carjackers held a gun to my {rel} {who} and took my {item}.
+23889	I floored it and threw them off the car. {who} is shaken but safe.
+23890	I floored it and he fired into the car.
+23891	I begged and they let {who} out before running off. They didn't get my {item}.
+23892	They didn't care. They took my {item}.
+23893	At dinner, a man grabs {who} from the table, puts a gun to {his} neck and backs toward the door. "The {item} or I take {him} with me."
+23894	A man grabbed my {rel} {who} at dinner. I threw him my {item} and he let {him} go.
+23895	Lunge at him
+23896	I lunged at him and the whole restaurant piled on. {who} is safe.
+23897	I lunged and he fired before anyone could stop him.
+23898	Stall until the police arrive
+23899	I stalled him until the police burst in and arrested him.
+23900	He heard the sirens and panicked.
+23901	A video call comes in from an unknown number. {who} is tied to a chair. A man steps into frame: "Leave the {item} in the dumpster behind the mall in one hour."
+23902	Leave the jewelry
+23903	Kidnappers held my {rel} {who} on a video call. I left my {item} in a dumpster and {he} was released.
+23904	Leave fakes instead
+23905	I left fake jewelry. By the time they noticed, the police had found {who}.
+23906	They checked the jewelry on the spot. They knew it was fake.
+23907	The police staked out the dumpster and grabbed the kidnapper. {who} was found safe.
+23908	The kidnapper spotted an unmarked car.
+23909	A van screeches up as {who} walks to the car. Two men drag your {rel} inside and one points a gun at you. "Toss the {item} in the van and nobody gets hurt."
+23910	Toss it in
+23911	Men in a van grabbed my {rel} {who}. I gave them my {item} and they pushed {him} out.
+23912	Jump into the van
+23913	I jumped in after {who} and fought them until they threw us both out.
+23914	I jumped in and they shot at me. They drove off with my {item}.
+23915	Get the plate number
+23916	I memorized the plate. The police pulled them over a mile away and freed {who}.
+23917	The police found the van too late.
+23918	Family Dinner Raid
+23919	Masked men kick in the door during family dinner. One drags {who} out of {his} chair and holds a gun to {him}. "Every piece of jewelry in the house," he says. That means your {item}.
+23920	Give them all of it
+23921	Masked men held my {rel} {who} at gunpoint during dinner. I gave them my {item}.
+23922	I fought back and the whole family piled on. They fled.
+23923	I fought back and shots were fired.
+23924	Offer cash instead
+23925	I offered them all my cash and they took it and left. They never got my {item}.
+23926	They took the cash and my {item}.
+23927	Gunmen crash a party you're at. One grabs {who} by the hair and points at you. "We saw the {item} on your page. Hand it over or say goodbye."
+23928	Gunmen crashed a party and held my {rel} {who} hostage until I gave them my {item}.
+23929	I rushed him and guests helped pin him down. {who} is safe.
+23930	I rushed him and he fired into the crowd.
+23931	Offer yourself instead
+23932	I offered myself instead. In the swap {who} got away and the police caught him outside.
+23933	He laughed, shoved me down and took my {item}.
+23934	Home Hostage Standoff
+23935	You come home to find the front door open. A man holds {who} at gunpoint in the living room. "Open the safe with your {item} in it or I pull the trigger."
+23936	Open the safe
+23937	A gunman held my {rel} {who} hostage in our living room until I opened the safe. He took my {item}.
+23938	Pretend to forget the code
+23939	I stalled with the wrong code until the police arrived and arrested him.
+23940	He lost his patience.
+23941	Grab a weapon and fight
+23942	I grabbed a lamp and knocked him out cold.
+23943	He saw me reach for the lamp and fired.
+23944	On vacation, {who} goes missing. A note slipped under your hotel door says your {rel} will be returned in exchange for your {item}.
+23945	Make the trade
+23946	My {rel} {who} was kidnapped on vacation. I traded my {item} for {his} life.
+23947	Go to the local police
+23948	The local police found {who} in a rented villa and arrested the kidnappers.
+23949	The local police were in on it.
+23950	Hire a rescue team
+23951	A private rescue team got {who} out in the middle of the night.
+23952	The rescue went wrong.
+23953	lover
+23954	I couldn't come up with the money.
+23955	It went wrong
+23956	{1} was killed.
+23957	{1} survived, but barely.
+23958	The joke's on them. It was fake.
+23959	a gunshot wound during a robbery
+23960	injuries from a robbery
+23961	clear
+23962	pearl
+23963	14K White Gold
+23964	earrings
+23965	pendant
+23966	{1} Pendant Necklace
+23967	{1} Tennis Bracelet
+23968	The Polar Star
+23969	Heart of Scarlet
+23970	Moon of Persia
+23971	Raven's Tear
+23972	Sapphire of the Seas
+23973	Star of the North
+23974	Dragon's Blood
+23975	Heart of the Deep
+23976	The Pink Legacy
+23977	The Goliath Link
+23978	chain
+23979	Glacier Tennis Chain
+23980	Rosé Monarch Link
+23981	Golden Rope of Midas
+23982	Triple Crown Cuban
+23983	Ruby Royale Collar
+23984	King of the Jungle
+23985	Holy Ice Cross
+23986	Rose Vault Pendant
+23987	The Money Bag
+23988	Diamond Monarch Butterfly
+23989	Emerald Serpent Cuban
+23990	Waterfall of Light
+23991	Solid Gold Cuban
+23992	Silver Bullet Cuban
+23993	Iced Out Cuban
+23994	Golden Frost Cuban
+23995	Pink Lemonade Cuban
+23996	Thorn Crown Collar
+23997	Golden Faith Cross
+23998	Ghost Rider Skull
+23999	Lion King Crest
+24000	Big Money Sign

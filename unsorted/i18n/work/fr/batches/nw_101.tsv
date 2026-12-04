@@ -1,0 +1,250 @@
+1	Tuscan Family Villa
+2	Log Cabin
+3	Modern Townhouse
+4	Stone-Base Ranch
+5	Georgian Colonial
+6	Flat-Roof Garage Home
+7	Green Farmhouse
+8	Shed-Roof Modern
+9	Italianate Villa
+10	Adobe Ranch
+11	Modern Terrace Home
+12	Mediterranean Two-Story
+13	Wood-Panel Modern
+14	Gray Craftsman
+15	Brick Rowhouse
+16	Stone Ranch
+17	Stone-Tower Modern
+18	Lodge Cabin
+19	Skylight Modern
+20	Sage Cottage
+21	Grand Italianate
+22	Modern Shed-Roof Home
+23	Robin Blvd
+24	Murcielago St
+25	Trinity Blvd
+26	Canyon Ct
+27	Crimson Rd
+28	Dogwood Lane
+29	Muse Ave
+30	Maple Dr
+31	Sunset Blvd
+32	Harbor View
+33	Willow Way
+34	Cedar Ln
+35	Lakeshore Dr
+36	Hillcrest Ave
+37	Juniper Ct
+38	Bayside Rd
+39	Português (Brasil)
+40	Bahasa Indonesia
+41	Raw Brass
+42	Bass Guitar
+43	Electric Guitar
+44	MIDI Keyboard
+45	Black Plastic
+46	Silver Plastic
+47	White Plastic
+48	Gold Brass
+49	Steel Drum
+50	Pan Flute
+51	Times Played
+52	Sell Instrument
+53	Six-Figure Profit
+54	Seven-Figure Profit
+55	Eight-Figure Profit
+56	Nine-Figure Profit
+57	Ten-Figure Profit
+58	Send {him} a gift
+59	Give {him} {ask}
+60	Market Health
+61	BOND MARKET
+62	Penny Stocks
+63	Shiba Inu
+64	Ford Motor
+65	Wal-Mart
+66	../freelife/stocks/{1}{2}
+67	Brokenhurst Motors
+68	Fizzco Beverages
+69	Glider Airlines
+70	Hamburger Planet
+71	Nova Biotech
+72	Pixelworks Software
+73	Quantum Chips
+74	Solaris Energy
+75	Trendy Apparel
+76	Vaporwave Media
+77	Zoomer Social
+78	Apple Computer
+79	Cisco Systems
+80	Tesla Motors
+81	Meta Platforms
+82	Zoom Video
+83	Sunrise Laundromat
+84	Corner Comics
+85	Rite Aid
+86	Eastman Kodak
+87	Sears Holdings
+88	Plug Power
+89	Sirius XM
+90	AMC Entertainment
+91	Blue Apron
+92	Bethlehem Steel
+93	LTV Corp
+94	Zenith Electronics
+95	Avon Products
+96	Lehman Brothers
+97	Circuit City
+98	Borders Group
+99	Bed Bath & Beyond
+100	../freelife/crypto/{1}
+101	Bitcoin Cash
+102	NEAR Protocol
+103	Ethereum Classic
+104	Pudgy Penguins
+105	Vanguard 500 Index (VFIAX)
+106	Vanguard Total Stock Market (VTSAX)
+107	Vanguard Total International (VTIAX)
+108	Vanguard Emerging Markets (VEMAX)
+109	Fidelity Contrafund (FCNTX)
+110	Vanguard Total Bond Market (VBTLX)
+111	Technology Select Sector SPDR (XLK)
+112	Health Care Select Sector SPDR (XLV)
+113	Energy Select Sector SPDR (XLE)
+114	Financial Select Sector SPDR (XLF)
+115	Consumer Staples Select Sector SPDR (XLP)
+116	Industrial Select Sector SPDR (XLI)
+117	Materials Select Sector SPDR (XLB)
+118	Communication Services Select Sector SPDR (XLC)
+119	SPDR S&P 500 ETF (SPY)
+120	Invesco QQQ (QQQ)
+121	Vanguard Total Stock Market ETF (VTI)
+122	Vanguard S&P 500 ETF (VOO)
+123	iShares Russell 2000 ETF (IWM)
+124	SPDR Dow Jones Industrial Average ETF (DIA)
+125	Vanguard Growth ETF (VUG)
+126	Schwab U.S. Dividend Equity ETF (SCHD)
+127	Vanguard Real Estate ETF (VNQ)
+128	ARK Innovation ETF (ARKK)
+129	SPDR Gold Shares (GLD)
+130	iShares 20+ Year Treasury Bond ETF (TLT)
+131	iShares Core U.S. Aggregate Bond ETF (AGG)
+132	iShares MSCI Emerging Markets ETF (EEM)
+133	iShares MSCI EAFE ETF (EFA)
+134	JPMorgan Equity Premium Income ETF (JEPI)
+135	South Korean
+136	South African
+137	Editorial Group
+138	img.inv-cyc
+139	Financial News
+140	i.ffc-adv
+141	Lifetime Stats
+142	Investment Value
+143	Unrealized Profit
+144	Best Year
+145	Worst Year
+146	Years Invested
+147	Penny Stock
+148	Portfolio Report
+149	Portfolio Value
+150	Opening Value
+151	Market Gain
+152	Advisor Fees
+153	Closing Value
+154	Best Holding
+155	Worst Holding
+156	1-Yr Return
+157	Holding Value
+158	Cost Basis
+159	Confirm Purchase
+160	Cash Left
+161	Current Holding
+162	Live Chart
+163	Small-time investor
+164	no-reply@{1}.com
+165	{1} ({2} a year)
+166	Current Value
+167	Managed By
+168	Exchange Fee
+169	Confirm Swap
+170	Swapped Out
+171	New Holding
+172	fund shares
+173	Confirm Sale
+174	Sold Amount
+175	Realized Loss
+176	Sold For
+177	Analysts bullish on {n}
+178	Insiders snapping up {n}
+179	Retail demand strengthens for {n}
+180	Analysts bearish on {n}
+181	Investors flee {n}
+182	your barber
+183	three orthodontists
+184	FINANCIAL ADVISORS
+185	i.cand-f
+186	Investment Style
+187	Minimum Balance
+188	Hire Advisor
+189	bought {1}s
+190	Managed Value
+191	Discuss Performance
+192	Risk Preference
+193	Automatic Contributions
+194	Fee Rate
+195	Fire Advisor
+196	Your Holding
+197	pulled out
+198	Unreported Earnings
+199	Taxes Owed
+200	i.adv-rf
+201	abandon ability absorb accident acid acoustic across actor adapt address admit adult advice afraid again agent agree airport alarm album alcohol alien alley almost alpha amazing anchor angle animal ankle answer antenna anxiety apple april arena armor arrow artist ask aspect athlete atom auction august aunt autumn avocado awake badge bamboo banana banner barrel basket battle beach beauty bench berry bicycle bird blanket blossom board bonus border bottle bounce brain brave bread brick bridge broccoli bronze brush bubble buffalo burger butter cabin cactus camera canal candy canvas captain carbon carpet castle catalog cattle ceiling cereal chair chalk champion chaos cherry chicken chimney circle citizen clarify claw clever cliff clock cloud coconut coffee comet copper coral cotton cousin coyote cradle crane crater crystal cupboard curtain cushion dancer dawn debris decade deer dentist desert diamond dinosaur dolphin donkey dragon drama drift eagle earth echo eclipse eight elbow elephant ember empire engine enjoy equal estate evening exile fabric falcon family famous fancy feather fence festival fiber fiction filter finger flame flavor forest fossil fragile frozen galaxy garden garlic gauge genius ghost giant ginger giraffe glacier globe goose gorilla gospel gravity guitar hammer harbor harvest hawk hazard helmet hero hobby honey horizon hover hundred hybrid icon island ivory jacket jaguar jelly jungle kangaroo kettle kitten ladder lantern laptop lava lemon leopard liberty lizard lobster lumber lyrics magnet mammal mango marble meadow melody mercy meteor mirror monkey mosquito motor mountain museum mushroom napkin nectar nephew noodle oak ocean olive orange orbit orchard ostrich oven oyster paddle palace panda panther paper parade parrot peanut pelican pepper piano pigeon pilot planet pony popcorn potato pulse pumpkin puzzle pyramid quantum rabbit raccoon radar rainbow raven razor ribbon rocket rubber saddle salmon satoshi scatter scorpion shadow shrimp silver sketch slogan snake soccer spider spirit squirrel stadium submarine sugar sunset swallow symbol tiger timber tobacco tomato tornado tortoise tractor trumpet tulip tunnel turtle twelve umbrella unicorn uranium valley velvet violin volcano walnut walrus whale whisper wizard wolf yellow zebra
+202	Seed Phrase
+203	Fake Fan
+204	Give them the {item}
+205	Fake Cops
+206	Rideshare Trap
+207	ATM Ambush
+208	Dinner Interrupted
+209	Nightclub Bathroom
+210	Room Service
+211	Safe Crackers
+212	Inside Job
+213	Power Cut
+214	Pickpocket Pro
+215	Ransom Call
+216	Restaurant Grab
+217	Throw him the {item}
+218	Snatched Outside
+219	Party Crashers
+220	Kidnapped Abroad
+221	I took off my {1}.
+222	I put on my {1}.
+223	Black Diamond
+224	Fire Opal
+225	Pink Diamond
+226	Paraiba Tourmaline
+227	Yellow Diamond
+228	14K Gold
+229	Sterling Silver
+230	Luxury Gems
+231	Crimson Empress
+232	Verdant Throne
+233	Midnight Regent
+234	Blushing Teardrop
+235	Glacier Crown
+236	Imperial Violet
+237	Purple Diamond
+238	Obsidian Night
+239	Blackened Platinum
+240	Natural Pearl
+241	Aurora Opal
+242	Black Opal
+243	Silver Comet
+244	Forest Tear
+245	Ceylon Sovereign
+246	Burma Flame
+247	Sakura Dream
+248	Golden Sun
+249	Paraiba Lagoon
+250	Rose Heart

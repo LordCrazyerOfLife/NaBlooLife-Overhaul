@@ -1,0 +1,250 @@
+1	Mod Menu
+2	Edit career and job stats, change success and acceptance odds, skip hiring checks, and search or edit anything in your saved life.
+3	Display Fix (Scale + Safe Area)
+4	VERIFIED MODS
+5	Switch the verified mods on or off
+6	Couldn't Save
+7	That source wasn't saved — local storage may be full. Try removing an old source first.
+8	Custom Mod
+9	Off after reload
+10	Custom source · picked file
+11	Custom source · {1}
+12	CUSTOM MOD SOURCES
+13	Source Enabled
+14	Source Disabled
+15	{1} is off.
+16	{1} is off. If it changed your save or things already on screen, those changes stay until you reload.
+17	{1} couldn't switch itself off, so it may keep running until you reload the game.
+18	{1} couldn't be started. Try reloading the game.
+19	Remove "{1}" from your custom sources?
+20	Source Removed
+21	{1} was removed. Reload to clear anything it left behind.
+22	This will run that JavaScript automatically every time you play, with no sandboxing or review — it can do anything a mod can do, including things you wouldn't want. Only add sources from people you actually trust. Add this source?
+23	No File Loaded
+24	Couldn't read that file. Try a different one.
+25	Name this source:
+26	Source Added
+27	"{1}" has been started. If nothing changes, the file may have an error or need a reload.
+28	"{1}" was saved. Reload the game to try running it.
+29	Add your own mods from a file on this device
+30	Military overhaul
+31	NEW: Live here. Every property can be lived in, rented out or left empty. The first home you buy is where you live, so a new mansion no longer gets squatters.
+32	NEW: Special Forces World: 18 elite units (SAS, SBS, Spetsnaz, Sayeret Matkal, Foreign Legion, GIGN, SEAL Team 6, Force Recon and more). Each one has its own way in: survivability tests, a loyalty score, an intelligence rating, or coming from another unit. You earn the badge.
+33	NEW: Missions only that unit can do (Entebbe, Neptune Spear, Nimrod, Kolwezi...) played in steps: planning, approach, entry, clearing. Every choice changes noise, hostage risk, intel and casualties.
+34	NEW: 30 three-year campaigns based on real operations. They can happen in any life, in any year. What you do in year one opens or closes options in years two and three.
+35	NEW: A political layer. Standing with the country you work for, offers from foreign services, suspicion if you serve two enemies (Israel and Iran, Russia and the West), blacklists and retaliation. The Legion covers your identity under France.
+36	NEW: Veterans and consequences: unit reunions, nightmares, private contracts, books and NDAs, boards of inquiry, blackmail.
+37	NEW: Military Expanded is a normal switch in Content Packs. The code 06061944 is not needed any more.
+38	NEW: Peacetime Draft, WW2 Roles and Road to Power (off by default) are now Content Packs.
+39	FIX: Deployments now send you to a real war when one is going on, instead of a random minefield.
+40	NEW: Horse Farm pack: buy a farm, breed and train horses, hire a trainer and a jockey, race up to the Triple Crown, or become a Horse Trainer for clients.
+41	NEW: Dexter pack (Serial Killer career only): The Code, hunt other killers, a cover job in forensics or the police, a boat you name, a kill room, and a chance of a sympathetic cop or a not-guilty verdict.
+42	NEW: Start at 18 (Content Pack). Answer five questions about your childhood and the game lives your first 18 years for you, events included. There is always a Stop button.
+43	NEW: War Front pack. The combat tour is rebuilt: battles in steps, a squad that stays with you, a front that moves every year, command decisions for officers, moral dilemmas and inquiries, leave, homecoming and trauma.
+44	NEW: This Update Log.
+45	Track & Field, NFL Career, Metals & Minerals
+46	NEW: Track & Field career: training, injuries, the Diamond League Final and Conference Championships.
+47	NEW: NFL Career pack.
+48	NEW: Metals & Minerals pack.
+49	CHANGE: Harder money: a difficulty switch for the economy, homeless survival activities, poverty hiring, gun murders and Business Empire with no cap.
+50	The overhaul layout
+51	CHANGE: The game is split into small files and Content Packs. Every extra feature is a switch you can turn on or off.
+52	CHANGE: Custom People, Custom Cities and Sports Teams were restyled and follow your theme.
+53	CHANGE: The screen fills sideways without relying on a script.
+54	Features in the game
+55	Every pack and what it adds
+56	UPDATE LOG
+57	Update Log{1}
+58	What changed and what the game has
+59	canvas.avatar
+60	{1} piece{2} to choose from · tap to change
+61	Stop wearing {1}
+62	Tap to wear it
+63	Unlocks at age {1}
+64	Illegally Blonde
+65	Untrue Grit
+66	Pulp Friction
+67	Jurassic Parking
+68	The Godmother
+69	Forrest Jump
+70	Mean Ghouls
+71	Toy Saga
+72	Finding Nemesis
+73	Inception Deception
+74	Knives Down
+75	Dune Buggy
+76	Whiplash Lite
+77	The Hangunder
+78	Step Brothers-in-Law
+79	Interstellar Overdrive
+80	Spider-Mann
+81	Iron Woman
+82	Breaking Bread
+83	Stranger Tings
+84	Desperate Housepets
+85	Mad Women
+86	Succession Planning
+87	Ted Lassoed
+88	Atlas Pictures
+89	Crescent Films
+90	Northstar Entertainment
+91	Bluebird Studios
+92	Meridian Pictures
+93	Redwood Studios
+94	Orchid Pictures
+95	Lantern Films
+96	Chicago Studios
+97	Atlanta Films
+98	Beacon Broadcasting
+99	Vista TV
+100	Prime Channel
+101	Paragon Network
+102	A Waiter
+103	A Barista
+104	Taxi Driver
+105	Party Guest
+106	A Reporter
+107	Mall Shopper
+108	Golden Statuette
+109	Lifetime Laurel
+110	says he knows where all the big directors eat lunch and can easily get you an audition
+111	Kevin Bacone
+112	Meryl Strap
+113	Tom Hankerchief
+114	Scarlett Johanssen
+115	Denzel Washingtown
+116	Keanu Breeves
+117	Emma Rockstone
+118	Brad Pitts
+119	Jennifer Lawrenz
+120	Will Smithers
+121	Film Studio
+122	Acting Classes
+123	Acting Skill
+124	Talent Agent
+125	Agent Reputation
+126	Practice Lines
+127	Quit Acting
+128	Your Craft
+129	Your Agent
+130	Famous Clients
+131	Script Quality
+132	Contract Offer
+133	Agent Commission
+134	Breakout Star
+135	Best Actress
+136	Best Actor
+137	Lifetime Achievement
+138	Critical Reception
+139	Sell Award
+140	Disney Channel
+141	Network TV
+142	Contest Winner
+143	Camp Kid
+144	Little Cousin
+145	Lost Kid
+146	Classroom Extra
+147	Guest Star
+148	Recurring Role
+149	Series Regular
+150	Background Extra
+151	Supporting Role
+152	Lead Role
+153	Pine Hollow
+154	Starfall Bay
+155	Maple Creek
+156	Camp Wildwood
+157	Crystal Lake
+158	Harbor Point
+159	Willow Falls
+160	Echo Valley
+161	Lost Robot
+162	Secret Map
+163	Dragon Egg
+164	Magic Phone
+165	Last Arcade
+166	Missing Comet
+167	Golden Skateboard
+168	Shadow Portal
+169	Invisible Dog
+170	DreamWorks Pictures
+171	Fantasy Sitcom
+172	Superhero Sitcom
+173	Musical Comedy
+174	Sketch Comedy
+175	The {1}s
+176	TV Shows
+177	Auditions Left
+178	On-Set Performance
+179	I left '{1}'.
+180	Table Read
+181	Prank War
+182	Stunt Day
+183	On-Set Tutor
+184	Sad Co-Star
+185	Silly Costume
+186	Wrap Party
+187	Dance Number
+188	Stage Parent
+189	Award Show
+190	Scene Stealer
+191	Improv Scene
+192	Autograph Request
+193	Lunch Table
+194	Photo Request
+195	Jealous Kid
+196	Party Invite
+197	Class President
+198	Locker Note
+199	Big Dreams
+200	Borrowing Money
+201	School Assembly
+202	Talent Show
+203	Group Project
+204	Fake Friend
+205	Online Post
+206	Field Trip
+207	Hallway Poster
+208	Fan Club
+209	Career Advice
+210	Older Kids
+211	Snack Trade
+212	Substitute Teacher
+213	School Newspaper
+214	Fake Cousin
+215	Bus Ride
+216	Pencil Thief
+217	Spelling Bee
+218	Video Request
+219	Broken Arm
+220	Read Lines
+221	Picture Day
+222	Science Fair
+223	Ignored Fan
+224	Lunch Lady
+225	School Play
+226	Hall Pass
+227	Gift Box
+228	Award Brag
+229	dz ao bj bw bf bi cm cv cf td km cd cg ci dj eg gq er sz et ga gm gh gn gw ke ls lr ly mg mw ml mr mu ma mz na ne ng rw st sn sc sl so za ss sd tz tg tn ug zm zw
+230	cn jp kr kp mn tw hk mo vn th la kh mm my sg id ph bn tl
+231	in pk bd lk np bt mv af
+232	sa ae qa kw bh om ye iq ir sy jo lb il tr ps
+233	mx gt hn sv ni cr pa co ve ec pe bo br py uy ar cl cu do ht jm tt bb bs bz gy sr
+234	{1} lived with family who could no longer care for them. A familiar face would mean a lot.
+235	{1} has moved between foster homes and has learned not to get too comfortable. They need stability more than anything.
+236	{1} was placed with the agency at birth. A birth family chose adoption and asked for a loving home.
+237	{1} grew up in a children's home in {2}. A new country, a new language and a new family are a lot to take in, and it takes time.
+238	{1} year{2} old · {3} · {4}
+239	You must be at least 21 years old to adopt a child.
+240	{1} year{2} old
+241	Adopt {1} (my surname)
+242	Adopt {1} (keep {2})
+243	The adoption of {1} costs {2} and you have {3}.
+244	I adopted a {1}-year-old {2} from {3} named {4} {5}.
+245	You adopted {1} {2}, age {3}, from {4}. {5} is now part of your family.{6}
+246	Glock 19 Gen 4
+247	Glock 34 · Ported
+248	Glock 19X · Coyote
+249	Glock 17 Gen 5
+250	Glock 19 · Red Trigger

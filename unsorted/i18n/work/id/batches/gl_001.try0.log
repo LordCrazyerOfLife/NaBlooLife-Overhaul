@@ -1,0 +1,284 @@
+$ opencode run -m opencode/iceman-free
+returncode=0
+--- stdout ---
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\gl_001.tsv: 146 in, 146 out
+
+--- stderr ---
+[0m
+> build · iceman-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/INSTRUCTIONS_ID.md 
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.tsv 
+> build · iceman-free
+[0m$ [0mNew-Item -ItemType Directory -Force -Path "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches" | Out-Null; @'
+1	pria
+2	pria
+3	cowok
+4	cowok
+5	anak
+6	bro
+7	wanita
+8	ibu
+9	ayah
+10	mama
+11	pengasuh
+12	pengasuh bayi
+13	balita
+14	remaja
+15	seseorang
+16	seseorang
+17	tetangga
+18	tetangga
+19	kakek-nenek
+20	orang tua tiri
+21	saudara tiri
+22	saudari tiri
+23	polisi
+24	hakim
+25	kasir
+26	pelayan
+27	pelayan
+28	bartender
+29	sopir
+30	petugas kebersihan
+31	penyewa
+32	rekan kerja
+33	manajer
+34	anak magang
+35	karyawan
+36	pelanggan
+37	klien
+38	pasien
+39	pengamen
+40	pemain juggling
+41	vandal
+42	influencer
+43	pemburu bayaran
+44	pendonor sperma
+45	pensiunan
+46	anak anjing
+47	anak kucing
+48	hamster
+49	burung beo
+50	kura-kura
+51	ular
+52	sapi
+53	babi
+54	rubah
+55	elk
+56	tikus
+57	kelelawar
+58	perdagangan narkoba
+59	pengedaran narkoba
+60	kepemilikan narkoba
+61	percobaan pembunuhan
+62	pembunuhan karena kelalaian
+63	penipuan transfer
+64	penipuan pajak
+65	penggelapan pajak
+66	perampokan bank
+67	perampokan kereta
+68	perampokan bersenjata
+69	pencurian identitas
+70	pencurian surat
+71	pencurian akun
+72	pencurian kuda
+73	pencurian ternak
+74	penyusupan rumah
+75	mabuk di tempat umum
+76	perdagangan organ
+77	perdagangan senjata
+78	pencucian uang
+79	melawan penangkapan
+80	intimidasi saksi
+81	membuat ancaman
+82	mengemudi ugal-ugalan
+83	denda belum dibayar
+84	copet
+85	mencuri di toko
+86	menggelapkan uang
+87	kabur dari penjara
+88	membangkang perintah
+89	nakal
+90	bolos kelas
+91	pergi mancing
+92	pergi bowling
+93	diajak kencan
+94	selingkuh
+95	belajar buat
+96	pantai
+97	berita
+98	bioskop
+99	cuaca
+100	obrolan serius
+'@ | Set-Content -Path "C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\gl_001.out.tsv" -Encoding UTF8
+/usr/bin/bash: line 1: New-Item: command not found
+/usr/bin/bash: line 1: Out-Null: command not found
+/usr/bin/bash: line 102: $'@\n1\tpria\n2\tpria\n3\tcowok\n4\tcowok\n5\tanak\n6\tbro\n7\twanita\n8\tibu\n9\tayah\n10\tmama\n11\tpengasuh\n12\tpengasuh bayi\n13\tbalita\n14\tremaja\n15\tseseorang\n16\tseseorang\n17\ttetangga\n18\ttetangga\n19\tkakek-nenek\n20\torang tua tiri\n21\tsaudara tiri\n22\tsaudari tiri\n23\tpolisi\n24\thakim\n25\tkasir\n26\tpelayan\n27\tpelayan\n28\tbartender\n29\tsopir\n30\tpetugas kebersihan\n31\tpenyewa\n32\trekan kerja\n33\tmanajer\n34\tanak magang\n35\tkaryawan\n36\tpelanggan\n37\tklien\n38\tpasien\n39\tpengamen\n40\tpemain juggling\n41\tvandal\n42\tinfluencer\n43\tpemburu bayaran\n44\tpendonor sperma\n45\tpensiunan\n46\tanak anjing\n47\tanak kucing\n48\thamster\n49\tburung beo\n50\tkura-kura\n51\tular\n52\tsapi\n53\tbabi\n54\trubah\n55\telk\n56\ttikus\n57\tkelelawar\n58\tperdagangan narkoba\n59\tpengedaran narkoba\n60\tkepemilikan narkoba\n61\tpercobaan pembunuhan\n62\tpembunuhan karena kelalaian\n63\tpenipuan transfer\n64\tpenipuan pajak\n65\tpenggelapan pajak\n66\tperampokan bank\n67\tperampokan kereta\n68\tperampokan bersenjata\n69\tpencurian identitas\n70\tpencurian surat\n71\tpencurian akun\n72\tpencurian kuda\n73\tpencurian ternak\n74\tpenyusupan rumah\n75\tmabuk di tempat umum\n76\tperdagangan organ\n77\tperdagangan senjata\n78\tpencucian uang\n79\tmelawan penangkapan\n80\tintimidasi saksi\n81\tmembuat ancaman\n82\tmengemudi ugal-ugalan\n83\tdenda belum dibayar\n84\tcopet\n85\tmencuri di toko\n86\tmenggelapkan uang\n87\tkabur dari penjara\n88\tmembangkang perintah\n89\tnakal\n90\tbolos kelas\n91\tpergi mancing\n92\tpergi bowling\n93\tdiajak kencan\n94\tselingkuh\n95\tbelajar buat\n96\tpantai\n97\tberita\n98\tbioskop\n99\tcuaca\n100\tobrolan serius\n@': command not found
+/usr/bin/bash: line 102: Set-Content: command not found
+> build · iceman-free
+[0m$ [0mpython3 - <<'PY'
+lines = r'''1	pria
+2	pria
+3	cowok
+4	cowok
+5	anak
+6	bro
+7	wanita
+8	ibu
+9	ayah
+10	mama
+11	pengasuh
+12	pengasuh bayi
+13	balita
+14	remaja
+15	seseorang
+16	seseorang
+17	tetangga
+18	tetangga
+19	kakek-nenek
+20	orang tua tiri
+21	saudara tiri
+22	saudari tiri
+23	polisi
+24	hakim
+25	kasir
+26	pelayan
+27	pelayan
+28	bartender
+29	sopir
+30	petugas kebersihan
+31	penyewa
+32	rekan kerja
+33	manajer
+34	anak magang
+35	karyawan
+36	pelanggan
+37	klien
+38	pasien
+39	pengamen
+40	pemain juggling
+41	perusak
+42	influencer
+43	pemburu bayaran
+44	pendonor sperma
+45	pensiunan
+46	anak anjing
+47	anak kucing
+48	hamster
+49	burung beo
+50	kura-kura
+51	ular
+52	sapi
+53	babi
+54	rubah
+55	rusa besar
+56	tikus
+57	kelelawar
+58	perdagangan narkoba
+59	pengedaran narkoba
+60	kepemilikan narkoba
+61	percobaan pembunuhan
+62	pembunuhan karena kelalaian
+63	penipuan transfer
+64	penipuan pajak
+65	penggelapan pajak
+66	perampokan bank
+67	perampokan kereta
+68	perampokan bersenjata
+69	pencurian identitas
+70	pencurian surat
+71	pencurian akun
+72	pencurian kuda
+73	pencurian ternak
+74	penyusupan rumah
+75	mabuk di tempat umum
+76	perdagangan organ
+77	perdagangan senjata
+78	pencucian uang
+79	melawan penangkapan
+80	intimidasi saksi
+81	membuat ancaman
+82	mengemudi ugal-ugalan
+83	denda belum dibayar
+84	copet
+85	mencuri di toko
+86	menggelapkan uang
+87	kabur dari penjara
+88	membangkang perintah
+89	nakal
+90	bolos kelas
+91	pergi mancing
+92	pergi bowling
+93	ngajak kencan
+94	selingkuh
+95	belajar buat
+96	pantai
+97	berita
+98	bioskop
+99	cuaca
+100	obrolan serius
+101	polisi
+102	ibumu
+103	negaramu
+104	pekerjaanmu
+105	portofoliomu
+106	kampung halaman mereka
+107	hewan peliharaan mereka
+108	keluarga mereka
+109	mimpi mereka
+110	drama keluarga
+111	sebab alami
+112	usia tua
+113	pom bensin
+114	gedung apartemen
+115	ruang tamu
+116	kereta bawah tanah
+117	lokasi konstruksi
+118	ladang gandum
+119	kapal kargo
+120	minimarket
+121	truk boks
+122	unit penyimpanan
+123	pembangkit listrik
+124	kantor polisi
+125	salon rambut
+126	ponsel
+127	instruktur yoga
+128	atlet profesional
+129	pil tidur
+130	gummy tidur
+131	sirup batuk
+132	sedikit catnip
+133	beberapa anggur
+134	rumah pohon
+135	jamur ajaib
+136	obat-obatan
+137	fentanil
+138	vape
+139	eutanasia
+140	tersengat listrik
+141	syok anafilaksis
+142	demam skarlatina
+143	kurap
+144	kolik
+145	sekolah penembak jitu
+146	sekolah penerbangan'''
+path = r'C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\id\batches\gl_001.out.tsv'
+with open(path, 'w', encoding='utf-8', newline='\n') as f:
+    f.write(lines + '\n')
+print('ok')
+PY
+
+no se encontr� Python; ejecutar sin argumentos para instalar desde el Microsoft Store o deshabilitar este acceso directo desde Configuraci�n > Aplicaciones > Configuraci�n avanzada de aplicaciones > Alias de ejecuci�n de aplicaciones.
+> build · iceman-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.out.tsv
+Created file successfully: ../id/batches/gl_001.out.tsv
+> build · iceman-free
+[0m$ [0mwc -l "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.tsv" "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.out.tsv" && echo "---" && cut -f1 "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.tsv" > /tmp/in.ids && cut -f1 "C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.out.tsv" > /tmp/out.ids && diff -u /tmp/in.ids /tmp/out.ids && echo "IDS_MATCH"
+146 C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.tsv
+ 146 C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/id/batches/gl_001.out.tsv
+ 292 total
+---
+IDS_MATCH
+> build · iceman-free
+

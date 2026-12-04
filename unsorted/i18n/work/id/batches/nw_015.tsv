@@ -1,0 +1,250 @@
+1	Power Level Read
+2	I try to measure how much {foe} has left in the tank.
+3	Use scan
+4	The scan showed his drop. I pressed hard.
+5	Test with a jab
+6	My jab told me enough. He flinched.
+7	He didn't flinch at all.
+8	Save energy
+9	I rested and watched.
+10	I got distracted reading him.
+11	Scan Weak Point
+12	There's something off about {foe}'s stance.
+13	Scan for weakness
+14	I found the weak point and struck it.
+15	Go for the legs
+16	I swept his legs.
+17	He jumped over my sweep.
+18	He corrected his stance and hit me.
+19	Sacred Water Sip
+20	I have a moment. The sacred water could sharpen me.
+21	Drink sacred water
+22	The sacred water cleared my mind and body.
+23	Attack instead
+24	I went on offense and landed a hit.
+25	Catch my breath
+26	I breathed slowly and recovered a bit.
+27	Mystic Drop
+28	My body is screaming, but I feel the sacred water in my pack.
+29	Use sacred water
+30	Warm power flowed through me. I'm back!
+31	Push through pain
+32	I fought through it and hit hard.
+33	The pain slowed me down.
+34	Guard carefully
+35	I played defense to survive.
+36	The pain cost me an opening.
+37	Sacred Water Flash
+38	A quick sip could turn this fight around.
+39	Sip sacred water
+40	One sip and my ki surged!
+41	I landed a quick punch.
+42	He dodged easily.
+43	I fumbled the moment.
+44	Regeneration Breath
+45	Focus regen
+46	I felt my body recover mid-fight.
+47	Stay aggressive
+48	I ignored the pain and hit him.
+49	I pushed too hard and got hurt.
+50	I backed away to breathe.
+51	{foe} punished my slow movement.
+52	Healing Surge
+53	My wounds tingle. I can push my regeneration now.
+54	Trigger regen
+55	My body healed while I blocked.
+56	I countered through the pain.
+57	The pain made me sloppy.
+58	I guarded and waited.
+59	He hit me before I could recover.
+60	Regrow and Strike
+61	I can feel myself healing. Time to use it.
+62	Regen and rush
+63	I healed up and rushed him!
+64	I took the safe route and recovered.
+65	I hesitated and took a hit.
+66	Kamehameha Focus
+67	I plant my feet and feel the blue energy building.
+68	Release Kamehameha
+69	A clean Kamehameha blasted {foe} away!
+70	I lost focus and the beam fizzled.
+71	Fire smaller blasts
+72	Small blasts kept him busy.
+73	He dodged my small blasts.
+74	I held the energy in.
+75	{foe} rushed me while I charged.
+76	Masenko Burst
+77	I raise my hands above my head. Masenko time.
+78	My Masenko exploded right on target!
+79	{foe} dodged and I wasted ki.
+80	Dodge and punch
+81	I dodged in and punched hard.
+82	He caught me coming in.
+83	I got hit while raising my hands.
+84	Galick Pride
+85	The Galick Gun landed with brutal force!
+86	The beam missed and I was open.
+87	Close combat
+88	I went in close and landed a combo.
+89	He outboxed me up close.
+90	Power up
+91	I powered up and glared at him.
+92	{foe} interrupted my charge.
+93	Death Beam Precision
+94	The Death Beam punched through clean!
+95	He twitched aside and I missed.
+96	Quick blast
+97	A quick blast hit his side.
+98	He blocked the blast.
+99	I waited for a better angle.
+100	He closed in while I aimed.
+101	Kienzan Edge
+102	I form a spinning disc of ki above my hand.
+103	The Kienzan sliced the air and hit him!
+104	He ducked under the disc.
+105	Rush attack
+106	I rushed in and landed a punch.
+107	He countered my rush.
+108	I kept the disc ready but didn't throw.
+109	{foe} hit me while I shaped the disc.
+110	Spirit Bomb Plea
+111	I raise my hands to the sky. Lend me your energy!
+112	Throw Spirit Bomb
+113	The Spirit Bomb landed with holy force!
+114	The energy scattered and I got hit.
+115	Abort and block
+116	I dropped it and guarded.
+117	{foe} slammed me while I charged.
+118	Pole Strike Sweep
+119	I swing the Power Pole low at {foe}'s legs.
+120	Sweep with pole
+121	The pole sweep knocked him down!
+122	He jumped over the pole.
+123	Kick instead
+124	A quick kick landed.
+125	He stepped on the pole and punched me.
+126	Solar Flare Blindside
+127	I can blind {foe} and turn this around.
+128	Blinding flash! {foe} can't see!
+129	Punch through
+130	I punched through his guard.
+131	He caught my fist.
+132	Back away
+133	I backed away to reset.
+134	{foe} attacked while I hesitated.
+135	Instant Transmission Feint
+136	I lock onto {foe}'s ki. I can be anywhere in a blink.
+137	Teleport and strike
+138	I appeared behind him and struck!
+139	My aim was off and I got clipped.
+140	Fake him out
+141	The fake worked and I landed a hit.
+142	He didn't buy the fake.
+143	I charged ki instead of teleporting.
+144	I lost his ki signature and got hit.
+145	Ki Sense Read
+146	I quiet my mind and read {foe}'s next move.
+147	Read and counter
+148	I felt his attack coming and countered!
+149	Guess left
+150	Lucky guess! I dodged right.
+151	Wrong way. He nailed me.
+152	I blocked safely.
+153	He hit me while I was sensing.
+154	Scan Battle Data
+155	I scan {foe} for a pattern in his attacks.
+156	Scan and exploit
+157	The scan exposed his pattern. I hit hard!
+158	Attack now
+159	I attacked without waiting for data.
+160	He read me first.
+161	I stared too long at the data.
+162	Sacred Water Resolve
+163	A drop of sacred water can clear my head.
+164	Sacred water surged through me!
+165	I fought on without it.
+166	I was too worn out.
+167	I guarded and caught my breath.
+168	{foe} didn't give me time.
+169	Regen Focus
+170	My body knitted itself back together.
+171	Attack through pain
+172	Pain slowed me down.
+173	{foe} took the free hit.
+174	Death Beam Snap
+175	I snap my finger up for a quick Death Beam.
+176	The quick Death Beam nailed him!
+177	He dodged the snap shot.
+178	Punch instead
+179	A quick punch landed.
+180	He blocked it.
+181	I was too slow on the trigger.
+182	Pole Strike Counter
+183	{foe} lunges in. The Power Pole is ready.
+184	Counter with pole
+185	I jabbed the pole right into his chest!
+186	He slapped the pole aside.
+187	I sidestepped and reset.
+188	His lunge connected.
+189	Kamehameha Last Push
+190	I have one clean shot. I put everything into the Kamehameha.
+191	My full-power Kamehameha rocked him!
+192	It drained me and missed.
+193	I held back and breathed.
+194	{foe} punished my hesitation.
+195	Masenko High Angle
+196	I jump high and aim a Masenko down at {foe}.
+197	Fire Masenko
+198	The Masenko rained down on him!
+199	He rolled away from the blast.
+200	Dive kick
+201	My dive kick landed!
+202	He caught my leg.
+203	He blasted me out of the air.
+204	Galick Cannon
+205	I charge a Galick Gun point blank. Risky, but strong.
+206	Point blank Galick Gun
+207	Point blank Galick Gun! Massive hit!
+208	He headbutted me before I fired.
+209	I backed off and reset my stance.
+210	Too close. He punched me hard.
+211	Kienzan Snipe
+212	{foe} is distracted. I quietly form a Kienzan.
+213	The silent Kienzan cut deep!
+214	He sensed it and dodged.
+215	Throw a rock
+216	I threw a rock to keep him distracted.
+217	He noticed me and attacked.
+218	Spirit Bomb Sky
+219	The sky opens up. I can feel energy all around me.
+220	Gather Spirit Bomb
+221	A huge Spirit Bomb crushed him!
+222	I lost control and took the backlash.
+223	Take only a little
+224	I took a small boost of energy.
+225	{foe} blasted me while I looked up.
+226	Instant Transmission Mixup
+227	I can teleport around {foe} and confuse him.
+228	Teleport mixup
+229	I blinked around him and landed three hits!
+230	He predicted my last teleport.
+231	Simple rush
+232	A straight rush caught him off guard.
+233	He sidestepped me.
+234	I telegraphed my move and got hit.
+235	Ki Sense Ambush
+236	I feel {foe} circling behind me. I keep calm.
+237	Counter by ki
+238	I sensed him perfectly and countered!
+239	Turn and swing
+240	I got lucky and clipped him.
+241	I swung at nothing.
+242	He got me from behind.
+243	Scan Battle Read
+244	I scan {foe}'s movements for one clear weakness.
+245	Scan weakness
+246	Scan complete. I hit the weak spot!
+247	I rushed in and landed a hit.
+248	He caught me rushing.
+249	I waited and watched.
+250	He attacked while I scanned.

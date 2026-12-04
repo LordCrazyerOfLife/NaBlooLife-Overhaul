@@ -1,0 +1,250 @@
+1	An airliner sits on the runway at Marseille with hijackers aboard
+2	the hijackers
+3	a Moscow theatre
+4	850 people are held in a Moscow theatre by armed militants
+5	the militants
+6	a North Sea platform
+7	Armed men hold an oil platform in the North Sea
+8	the gunmen
+9	Domodedovo airport
+10	A hijacked airliner at Domodedovo
+11	a printing works at Dammartin
+12	Two armed men are barricaded in a printing works with one hostage
+13	A US aid worker is held in a camp in Somalia
+14	the kidnappers
+15	Lod airport
+16	A hijacked airliner on the runway at Lod
+17	an embassy abroad
+18	Israeli diplomats are held in an embassy abroad
+19	An aid team is held in a Port-au-Prince compound
+20	the gang
+21	An insurgent cell sits in a compound in Kandahar
+22	A commander sleeps in a compound
+23	the Taliban
+24	Rebels hold a mining town with 3,000 civilians
+25	a ridge in the dark
+26	Dug-in positions on a ridge, attacked at night over open ground
+27	the defenders
+28	a hostile airfield
+29	A battalion drops onto a hostile airfield before first light
+30	the garrison
+31	a palace in a foreign capital
+32	A night attack on a palace guarded by loyal troops
+33	the guard
+34	a foreign port
+35	A foreign port hides a weapons depot guarded from shore and sea
+36	the guards
+37	a tanker at sea
+38	A hijacked tanker rides at anchor with armed men aboard
+39	an island airstrip
+40	Aircraft sit on a remote island airstrip the task force wants gone
+41	a river bridge
+42	A key bridge lets a rebel column advance and your team has to drop it
+43	the sentries
+44	A courier crosses Beirut with a laptop
+45	the courier
+46	The alarm went up early.
+47	Good intelligence kept you a step ahead.
+48	The hostages were in real danger at one point.
+49	You kept the hostages out of the line of fire.
+50	{1}: a clean success.
+51	Clean success
+52	Success, at a cost
+53	{1}: the operation failed.
+54	Operation failed
+55	the service
+56	Unit reunion
+57	Men from the {1} are meeting in a pub with no sign on the door.{2}
+58	Go and stay until closing
+59	I met the old unit for a drink.
+60	You laughed more than you have in years, and a few things you could never tell anyone else were said out loud.
+61	Send a card and skip it
+62	I skipped the unit reunion.
+63	the teammate you could not bring home
+64	the hostages you could not protect
+65	You wake at 3 a.m., soaked in sweat, and you were back in {1}. It was {2}.
+66	See a therapist who works with veterans
+67	I started seeing a veterans' therapist.
+68	It takes months to say any of it. Then it gets a little lighter.
+69	Call a friend from the unit
+70	I called a friend from the unit at 3 a.m.
+71	He picks up
+72	He does not say much. He does not need to.
+73	Drink until it goes away
+74	I drank to get through the night.
+75	It comes back
+76	It is quiet until morning. Then it starts again.
+77	A private contract
+78	A man in a rented suite offers {1} for six months of work protecting a convoy in a country you have to look up. Your unit's name is on his file. The contract says nothing about who the client is.
+79	Take the contract
+80	I was killed on a private contract.
+81	a private security contract abroad
+82	The client turns out to be someone you would not have worked for. Your name is on the paperwork.
+83	I took a private security contract.
+84	Six months later you are home with {1}.
+85	I turned down a private contract.
+86	Book, film or consultant
+87	A publisher wants your story. A studio wants a technical adviser for a film about the {1}. You signed a secrecy agreement. Both are offering {2}.
+88	Tell the real story
+89	I was sued for breaking my secrecy agreement.
+90	Your old unit's lawyers read the book before the public did. You lose the advance and pay costs.
+91	I published a book about my service.
+92	A bestseller
+93	The unit's name is on every shelf. Nobody sues.
+94	Advise the film and say nothing real
+95	I advised a film about my unit.
+96	Cut and print
+97	The film gets everything wrong on purpose and you take the cheque.
+98	Decline both
+99	A veteran in trouble
+100	You find out that a man who served with you has been sleeping in his car outside the city. He has not asked for help and he will not.
+101	Drive out and bring him home
+102	I took a fellow veteran in off the street.
+103	He stays a month
+104	He finds work and a flat. He sends you a postcard.
+105	Send money and a number
+106	I sent money to a veteran in trouble.
+107	Look the other way
+108	I did not help a veteran in trouble.
+109	You hear later
+110	He did not make it through the winter.
+111	It is the anniversary of the day you lost a man on {1}. His family sent a note: they would like to meet the people who were there.
+112	Go and meet the family
+113	I met the family of a teammate I lost.
+114	What you say
+115	You tell them what he was like. His mother holds your hand for a long time.
+116	I sent flowers to the family of a teammate I lost.
+117	A medal, late
+118	The ministry writes: after a review of the files from {1}, they would like to present you with a decoration in person.
+119	late honour
+120	I received a decoration for my old service.
+121	Pinned on
+122	A general you do not know pins it on. Your old unit is there in the back row.
+123	I declined a late decoration.
+124	Foreign Legion
+125	Pension de la Légion
+126	A letter from Aubagne: a legionnaire who served five years is owed a retirement grant, and a place at the Legion's home for veterans if he ever needs one.
+127	Claim it
+128	I claimed my Legion pension.
+129	You receive {1}.
+130	Board of inquiry
+131	Two officers you do not know ask you to walk them through {1}, minute by minute. They say it is routine. It never is.
+132	Take responsibility for what you decided
+133	I took responsibility at the inquiry into {1}.
+134	They write down what you said. Your honesty is in the report.
+135	Blame the intelligence
+136	I blamed the intelligence at the inquiry.
+137	The intelligence officer takes the weight. You never speak again.
+138	The inquiry caught me blaming someone else.
+139	They checked
+140	The intelligence was fine. Your career just got a lot slower.
+141	Say you cannot remember
+142	They close the file and mark it.
+143	The man who paid you {1} in {2} sends a one-line message: a copy of the transfer, and a request. He has been patient. He would like more.
+144	Give him what he wants
+145	I gave {1} more secrets.
+146	It never ends
+147	The next request comes faster than this one.
+148	Go to security and confess
+149	I confessed to security that I had sold secrets.
+150	A hard year
+151	You keep your uniform, barely. They put you on a short leash for the rest of your career.
+152	Refuse and wait
+153	I refused to be blackmailed.
+154	A copy of the transfer reaches your commander. It is a bad week.
+155	Nothing comes of it. For now.
+156	{1} has not forgotten
+157	You were burned with {1}. A letter arrives with no stamp and no sender: it names your street, your car and your usual coffee shop.
+158	Move and change your routine
+159	I moved after threats from {1}.
+160	A few months later it stops.
+161	Go to the police and your old unit
+162	I reported threats from {1}.
+163	Two plainclothes officers look after you for a month.
+164	I was killed by agents of {1}.
+165	a targeted killing by agents of {1}
+166	A near miss
+167	Someone has been in your flat. Nothing is taken.
+168	Survivability score
+169	Loyalty score
+170	Intelligence rating
+171	Special Air Service
+172	Soldiers come from other units to try the SAS. Test Week in the Brecon Beacons, then jungle and escape-and-evasion. If you fail a phase you are RTU'd: returned to your own unit.
+173	Test Week: Fan Dance
+174	Pen y Fan, 4 a.m., with a 55 lb Bergen, in the Welsh rain. Nobody tells you the time and nobody tells you the distance.
+175	Keep a steady pace and do not race anyone
+176	You came in under time without looking at your watch.
+177	You were a few minutes over. RTU.
+178	Push hard on the climb
+179	You took the hill first and still had legs for the descent.
+180	You blew up halfway down and missed the cut-off.
+181	Jungle phase (Brunei)
+182	Weeks in the Borneo jungle: heat, leeches, navigation by compass and map, little food. The directing staff watch from far away.
+183	Move slow and conserve calories
+184	You kept your weight and your head.
+185	You lost too much weight and got confused on a bearing.
+186	Move fast and bank the time
+187	You found every checkpoint early.
+188	You walked in circles and missed the final RV.
+189	Escape & Evasion
+190	You get 36 hours to evade a hunter force across the countryside with nothing but what you wear. If they catch you, you go to the next part.
+191	Hide up and move only at night
+192	They never saw you. You walked into the RV.
+193	A dog team found your lying-up point.
+194	Make a bold run for the road
+195	You crossed the road and left no tracks.
+196	A checkpoint caught you in the open.
+197	Tactical Questioning
+198	Hooded, in stress positions, with white noise in your ears and a voice that already knows your name. You are allowed to give name, rank and number. That is all.
+199	Name, rank, number. Nothing else.
+200	You gave them nothing. The hood came off and an instructor nodded.
+201	You started explaining. They wrote every word.
+202	Give them something small to chew on
+203	Your cover story held. They moved on.
+204	Your story had a hole and they pulled on it.
+205	You are given the sand-coloured beret and the winged-dagger badge. Who Dares Wins.
+206	Stealth and sabotage missions go better
+207	Operation Nimrod
+208	Six gunmen hold 26 hostages in the Iranian Embassy at Princes Gate, London, live on every TV in Britain. The Home Office hands you the building.
+209	Princes Gate, London
+210	embassy gunmen
+211	Abseil to the balcony windows and breach together
+212	You went in through the windows together and the siege ended in 17 minutes.
+213	A frame charge started a fire and the room turned into chaos.
+214	Wait for negotiations to run out
+215	The gunmen walked into the open and you took them down.
+216	They killed a hostage and everything accelerated.
+217	Pebble Island raid
+218	Argentine Pucara aircraft sit on a Falklands airstrip. The task force wants them gone before the landings.
+219	Falkland Islands
+220	Argentine garrison
+221	Plant charges on the aircraft and slip out
+222	Eleven aircraft burned and nobody on your team was hurt.
+223	Your team was spotted on the way in and had to run.
+224	Draw the garrison off with a diversion
+225	The garrison chased the diversion and you finished the job.
+226	The diversion went off early.
+227	Operation Barras
+228	Eleven British soldiers are held by the West Side Boys in the Sierra Leone jungle. The clock is running.
+229	Sierra Leone
+230	West Side Boys
+231	Hit the camp from helicopters at first light
+232	You took the compound and brought every hostage home.
+233	The landing zone was hot and you took casualties.
+234	Insert at night by river
+235	You came up the river unseen.
+236	The boats ran aground and the plan fell apart.
+237	Deep recon, Helmand
+238	A four-man patrol goes behind the lines to watch a bomb-maker's compound for a week.
+239	Helmand, Afghanistan
+240	Taliban cell
+241	Dig a hide and watch in silence
+242	You called in the strike and walked away.
+243	A shepherd saw you and your hide was blown.
+244	Raid the compound on the fifth night
+245	You hit the compound and took the cell.
+246	The bomb-maker was warned.
+247	Special Boat Service
+248	Recruited from the Royal Marines and the Navy. The diving and boat phases are what set it apart. Fail a phase and you are returned to your own unit.
+249	Swimming & endurance
+250	Pool tests, cold water and long runs in wet kit. Instructors take points for panic.

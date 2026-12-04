@@ -1,0 +1,304 @@
+# Bahasa Indonesia UI dictionary. Columns: english<TAB>Bahasa Indonesia. Lines starting with # are comments.
+# Matching is case-insensitive; ALL-CAPS screen titles are upper-cased automatically.
+# Trailing ":" "!" "?" "." "..." are handled automatically, so "Name" also covers "Name:".
+# Rebuild the .js files with: python build_i18n.py
+Age	Umur
+1 Week	1 Minggu
+Assets	Aset
+Relationships	Hubungan
+Activities	Aktivitas
+Occupation	Pekerjaan
+Infant	Bayi
+Bank Balance	Saldo Bank
+Cash	Tunai
+Pray	Doa
+Happiness	Kebahagiaan
+Health	Kesehatan
+Smarts	Kecerdasan
+Looks	Penampilan
+JOIN OUR DISCORD	GABUNG DISCORD KAMI
+JOIN OUR REDDIT	GABUNG REDDIT KAMI
+New Heirloom!	Pusaka Baru!
+Become a	Jadi seorang
+TIME TRAVELER	PENJELAJAH WAKTU
+Reverse age	Balikkan umur
+Menu	Menu
+Tap anywhere to continue	Ketuk di mana saja untuk lanjut
+Become someone else in YourLife.	Jadi orang lain di YourLife.
+Start by picking a gender.	Mulai dengan pilih jenis kelamin.
+Now, pick someone to become.	Sekarang, pilih orang yang mau kamu jadiin.
+How are you playing?	Kamu main di mana?
+Play on PC	Main di PC
+Play on Mobile	Main di HP
+LAST USED	TERAKHIR DIPAKAI
+Already open	Sudah terbuka
+Play here	Main di sini
+YourLife is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.	YourLife sudah terbuka di tab lain. Main di sini akan menyimpan dan menjeda tab satunya biar hidup kamu nggak ketimpa.
+We All Started Somewhere	Kita Semua Mulai dari Suatu Tempat
+Age up for the first time	Tambah umur untuk pertama kali
+Loading	Memuat
+Loading assets	Memuat aset
+Loading sounds	Memuat suara
+Building the world	Membangun dunia
+Generating people	Membuat orang-orang
+Setting up your life	Menyiapkan hidup kamu
+Almost ready	Hampir siap
+Ready	Siap
+Done	Selesai
+Starting your life	Memulai hidup kamu
+You	Kamu
+Profile	Profil
+Gender	Jenis Kelamin
+Male	Laki-laki
+Female	Perempuan
+Education	Pendidikan
+None	Tidak ada
+Location	Lokasi
+Name	Nama
+Status	Status
+Title	Gelar
+Rank	Pangkat
+Type	Jenis
+Price	Harga
+Cost	Biaya
+Salary	Gaji
+Income	Pendapatan
+Net Worth	Kekayaan Bersih
+Properties	Properti
+Cars	Mobil
+Condition	Kondisi
+Quality	Kualitas
+Amount	Jumlah
+Balance	Saldo
+Money	Uang
+Year	Tahun
+This Year	Tahun Ini
+Day	Hari
+Alive	Hidup
+♥ Alive	♥ Hidup
+Deceased	Meninggal
+Famous	Terkenal
+★ FAMOUS	★ TERKENAL
+Royal	Bangsawan
+Here's where you stand financially.	Ini kondisi keuangan kamu.
+My finances	Keuanganku
+Social media	Media sosial
+Social Media	Media Sosial
+Manage your online identity	Kelola identitas online kamu
+OK	OK
+Yes	Ya
+No	Tidak
+Back	Kembali
+Next	Lanjut
+Continue	Lanjutkan
+Cancel	Batal
+Confirm	Konfirmasi
+Close	Tutup
+Save	Simpan
+Edit	Edit
+Delete	Hapus
+Rename	Ganti nama
+Search	Cari
+Help	Bantuan
+Start	Mulai
+Play	Main
+Accept	Terima
+Accept it	Terima saja
+Decline	Tolak
+Declined	Ditolak
+Refuse	Tolak
+Refused	Ditolak
+Rejected	Ditolak
+Denied	Ditolak
+Never mind	Nggak jadi
+Actually, never mind	Eh, nggak jadi deh
+Not now	Nggak sekarang
+Not today	Nggak hari ini
+Not yet	Belum dulu
+Not interested	Nggak tertarik
+No thanks	Nggak usah, makasih
+Not again	Jangan lagi
+Maybe later	Nanti aja
+Surprise me!	Kasih kejutan!
+Pick Random	Pilih Acak
+Let's go!	Gas!
+Ignore it	Abaikan saja
+Ignore them	Abaikan mereka
+Ignored	Diabaikan
+Walk away	Pergi aja
+Walked away	Pergi begitu saja
+Say no	Bilang tidak
+Stay home	Di rumah aja
+Let it go	Biarin aja
+Skip it	Lewatin
+Laugh it off	Ketawain aja
+Leave it alone	Biarin aja
+Leave them alone	Biarin mereka aja
+Hand it over	Kasih aja
+Buy it	Beli
+Buy it with cash	Beli pakai tunai
+Sell	Jual
+Sell it	Jual
+Sold	Terjual
+Sold!	Terjual!
+Keep it	Simpan
+Lend it	Pinjemin
+Steal it	Curi
+Eat it	Makan
+Report it	Laporkan
+Done deal	Deal
+No deal	Nggak jadi
+Deal	Deal
+Offer	Tawaran
+Trade Offer	Tawaran Tukar
+Fight back	Lawan balik
+Fought back	Melawan balik
+Run	Lari
+Run away	Kabur
+Run for it	Kabur
+Give up	Menyerah
+Surrender	Menyerah
+Surrender...	Menyerah...
+Apologize	Minta maaf
+Compliment	Puji
+Insult	Hina
+Argue	Berdebat
+Laugh	Ketawa
+Laugh along	Ikut ketawa
+Cry	Nangis
+Scream	Teriak
+Change the subject	Ganti topik
+Confront them	Konfrontasi
+Scare them	Takut-takutin
+Stay quiet	Diem aja
+Say thanks	Bilang makasih
+Snitch	Ngadu
+Bad idea	Ide buruk
+Not enough money	Uang nggak cukup
+Not Enough Money	Uang Nggak Cukup
+Not enough	Nggak cukup
+Flat broke	Bokek banget
+Broke	Bokek
+Too young	Terlalu muda
+Too Young	Terlalu Muda
+Not allowed	Nggak boleh
+Coming soon	Segera hadir
+What will you do?	Kamu mau ngapain?
+Will you take it?	Kamu mau ambil?
+Will you drink it?	Kamu mau minum?
+Welcome back!	Selamat datang kembali!
+Welcome	Selamat datang
+Error	Error
+Failed	Gagal
+Success	Berhasil
+Victory	Menang
+No luck	Nggak beruntung
+Unknown	Tidak diketahui
+Nothing	Tidak ada
+Free	Gratis
+New	Baru
+Gone	Hilang
+You own this	Kamu punya ini
+Not for sale	Nggak dijual
+Pick your target	Pilih target kamu
+Pick your victim	Pilih korban kamu
+Pick your method	Pilih cara kamu
+Pick your move	Pilih langkah kamu
+Pick your time	Pilih waktu kamu
+Investments	Investasi
+Manage your investment portfolio	Kelola portofolio investasi kamu
+Bank	Bank
+Payment Apps	Aplikasi Pembayaran
+PayPal, Venmo, Cash App and more	PayPal, Venmo, Cash App, dan lainnya
+Family	Keluarga
+View Family Tree	Lihat Silsilah Keluarga
+Your bloodline, back to your great-great-great-grandparents	Garis keturunan kamu, sampai kakek-buyut-buyut-buyut
+Misc.	Lain-lain
+Email	Email
+Make an email address	Buat alamat email
+Gaming Platforms	Platform Gaming
+Manage your gaming accounts	Kelola akun gaming kamu
+Subscription Services	Layanan Langganan
+Manage your streaming subscriptions	Kelola langganan streaming kamu
+Go Shopping	Pergi Belanja
+Vehicles	Kendaraan
+Bicycles	Sepeda
+Instruments	Alat Musik
+Jewelry	Perhiasan
+Property	Properti
+Deposit	Setor
+Withdraw	Tarik
+Deposit Cash	Setor Tunai
+Withdraw Cash	Tarik Tunai
+Stock	Saham
+Current Price	Harga Saat Ini
+Realized Profit	Keuntungan Realisasi
+FAMILY TREE	SILSILAH KELUARGA
+Family Tree	Silsilah Keluarga
+Map	Peta
+Traits	Sifat
+All	Semua
+Ancestors	Leluhur
+WORLD MAP	PETA DUNIA
+World map	Peta dunia
+Drag to spin · tap a country	Seret buat muter · ketuk negara
+Where your family came from	Asal keluarga kamu
+Your Generation	Generasi Kamu
+Modern Day	Zaman Modern
+Parents, Aunts & Uncles	Orangtua, Paman & Bibi
+Grandparents	Kakek-Nenek
+Great-Grandparents	Kakek-Nenek Buyut
+Great-Great-Grandparents	Kakek-Nenek Buyut-Buyut
+Great-Great-Great-Grandparents	Kakek-Nenek Buyut-Buyut-Buyut
+Stone Age Ancestors	Leluhur Zaman Batu
+Stone Age · Ice Age hunter-gatherers	Zaman Batu · Pemburu-pengumpul Zaman Es
+Mid-Century · Post-War America	Pertengahan Abad · Amerika Pasca-Perang
+1970s–90s · Disco to Dial-Up	1970-an–90-an · Dari Disco ke Dial-Up
+Early 1900s · Jazz Age & World Wars	Awal 1900-an · Zaman Jazz & Perang Dunia
+Late 1800s · Victorian Era	Akhir 1800-an · Era Victoria
+Early 1800s · Romantic Era	Awal 1800-an · Era Romantis
+1700s · Age of Enlightenment	1700-an · Zaman Pencerahan
+★ Famous Generation · Early 1800s · Romantic Era	★ Generasi Terkenal · Awal 1800-an · Era Romantis
+Family History	Riwayat Keluarga
+Life Story	Kisah Hidup
+Hereditary Traits	Sifat Turunan
+No Hereditary Traits	Tidak Ada Sifat Turunan
+All Inheritable Traits	Semua Sifat yang Bisa Diwariskan
+Military Service	Dinas Militer
+No family history	Tidak ada riwayat keluarga
+Famous History	Riwayat Terkenal
+She got lucky in the family lottery	Dia beruntung banget dapet keluarga ini
+He got lucky in the family lottery	Dia beruntung banget dapet keluarga ini
+Father	Ayah
+Mother	Ibu
+Your Father	Ayahmu
+Your Mother	Ibumu
+Parents	Orangtua
+Son	Anak Laki-laki
+Daughter	Anak Perempuan
+Children	Anak-anak
+Baby	Bayi
+Brother	Saudara Laki-laki
+Siblings	Saudara Kandung
+Older Brother	Kakak Laki-laki
+Older Sister	Kakak Perempuan
+Younger Brother	Adik Laki-laki
+Younger Sister	Adik Perempuan
+Grandpa	Kakek
+Grandma	Nenek
+Grandfather	Kakek
+Grandmother	Nenek
+Your Grandfather	Kakekmu
+Great-Grandfather	Kakek Buyut
+Great-Grandmother	Nenek Buyut
+Uncle	Paman
+Aunt	Bibi
+Your Uncle	Pamanmu
+Aunts & Uncles	Paman & Bibi
+Cousin	Sepupu
+Friend	Teman
+Best Friend	Sahabat
+New Friend	Teman Baru
+Classmate	Teman Sekelas
+Coworker	Rekan Kerja
+Co-Workers	Rekan Kerja

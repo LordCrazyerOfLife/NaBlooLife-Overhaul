@@ -1,0 +1,250 @@
+1	Brian Stepanek
+2	Allison Munn
+3	Rowan Blanchard
+4	Peyton Meyer
+5	Corey Fogelmanis
+6	Game Shakers
+7	Cree Cicchino
+8	Madisyn Shipman
+9	Thomas Kuc
+10	K.C. Undercover
+11	Spy Comedy
+12	Veronica Dunne
+13	Kamil McFadden
+14	Trinitee Stokes
+15	Tammy Townsend
+16	Kadeem Hardison
+17	Miranda May
+18	Stranger Things
+19	Finn Wolfhard
+20	Gaten Matarazzo
+21	Caleb McLaughlin
+22	Noah Schnapp
+23	Sadie Sink
+24	Winona Ryder
+25	David Harbour
+26	Ronni Hawk
+27	Isaak Presley
+28	Cerina Vincent
+29	Joe Nieves
+30	Navia Robinson
+31	Jason Maybaum
+32	Andi Mack
+33	Joshua Rush
+34	Sofia Wylie
+35	Asher Angel
+36	Lilan Bowden
+37	Young Sheldon
+38	Iain Armitage
+39	Raegan Revord
+40	Montana Jordan
+41	Zoe Perry
+42	Lance Barber
+43	Annie Potts
+44	Ava Kolker
+45	Jackie Hoffman
+46	Musical Drama
+47	Joshua Bassett
+48	Matt Cornett
+49	Julia Lester
+50	Kate Reinders
+51	Danger Force
+52	Havan Flores
+53	Dana Heath
+54	Luca Luhan
+55	Jules LeBlanc
+56	Jayden Bartels
+57	Isaiah Crews
+58	Mitchell Whitfield
+59	Comedy-Drama
+60	Sophie Grace
+61	Momona Tamada
+62	Shay Rudolph
+63	Malia Baker
+64	Alicia Silverstone
+65	Mark Feuerstein
+66	Alaya High
+67	Emma Myers
+68	Hunter Doohan
+69	Gwendoline Christie
+70	Catherine Zeta-Jones
+71	Wolfgang Schaeffer
+72	Jahzir Bruno
+73	Sydney Mikayla
+74	Walker Scobell
+75	Aryan Simhadri
+76	Virginia Kull
+77	Glynn Turman
+78	Alkaio Thiele
+79	Max Matenko
+80	Mimi Gianopulos
+81	Home Alone
+82	Macaulay Culkin
+83	Joe Pesci
+84	Daniel Stern
+85	The Sandlot
+86	Tom Guiry
+87	Mike Vitar
+88	Patrick Renna
+89	Denis Leary
+90	TriStar Pictures
+91	Robin Williams
+92	Kirsten Dunst
+93	Bradley Pierce
+94	Bonnie Hunt
+95	Mara Wilson
+96	Danny DeVito
+97	Rhea Perlman
+98	Embeth Davidtz
+99	Lindsay Lohan
+100	Dennis Quaid
+101	Natasha Richardson
+102	Stuart Little
+103	Columbia Pictures
+104	Jonathan Lipnicki
+105	Geena Davis
+106	Hugh Laurie
+107	Daniel Radcliffe
+108	Rupert Grint
+109	Emma Watson
+110	Alan Rickman
+111	Maggie Smith
+112	Spy Kids
+113	Dimension Films
+114	Alexa Vega
+115	Daryl Sabara
+116	Antonio Banderas
+117	Carla Gugino
+118	Kenneth Branagh
+119	Sigourney Weaver
+120	Jon Voight
+121	Khleo Thomas
+122	Jack Black
+123	Joan Cusack
+124	Kevin Clark
+125	Freaky Friday
+126	Steve Martin
+127	Tom Welling
+128	Gary Oldman
+129	Freddie Highmore
+130	Johnny Depp
+131	AnnaSophia Robb
+132	Josh Hutcherson
+133	Jonah Bobo
+134	Kristen Stewart
+135	Dax Shepard
+136	Zac Efron
+137	Vanessa Hudgens
+138	Corbin Bleu
+139	Lucas Grabeel
+140	Ben Stiller
+141	Jake Cherry
+142	Zooey Deschanel
+143	Camp Rock
+144	Joe Jonas
+145	Nick Jonas
+146	Kevin Jonas
+147	Zachary Gordon
+148	Robert Capron
+149	Devon Bostick
+150	Rachael Harris
+151	Logan Lerman
+152	Alexandra Daddario
+153	Asa Butterfield
+154	Ben Kingsley
+155	Liam Hemsworth
+156	Amandla Stenberg
+157	Quvenzhané Wallis
+158	Jamie Foxx
+159	Cameron Diaz
+160	Jacob Tremblay
+161	Owen Wilson
+162	Jaeden Martell
+163	Sophia Lillis
+164	Jacob Batalon
+165	Michael Keaton
+166	Enola Holmes
+167	Sam Claflin
+168	Alisha Weir
+169	Emma Thompson
+170	Lashana Lynch
+171	Calah Lane
+172	Hugh Grant
+173	Olivia Colman
+174	Sebastian Hansen
+175	young professional
+176	Works in tech
+177	family with kids
+178	Two incomes
+179	Pension and savings
+180	Both employed
+181	group of roommates
+182	Splitting the rent
+183	remote worker
+184	Fully remote job
+185	shady tenant
+186	Self-employed, cash only
+187	Leaky roof
+188	Broken water heater
+189	Clogged plumbing
+190	Broken air conditioning
+191	Mold in the bathroom
+192	Pest infestation
+193	Faulty wiring
+194	Dead appliance
+195	Cracked windows
+196	Foundation crack
+197	Broken garage door
+198	Sewer backup
+199	Heater failure
+200	Rotting deck
+201	You live here{1}
+202	Listed at {1}/mo · vacant{2}
+203	Living here
+204	Renting it out
+205	Tap to choose: live here, rent it out or leave it empty
+206	Rent: {1}/mo
+207	Market {1} · {2}% of market
+208	{1} · {2} · lease {3}y left
+209	Looking for tenants at the next Age up
+210	Not rented
+211	Nothing broken that you know of
+212	Raise condition and what it can rent for
+213	Property manager: hired
+214	Property manager: none
+215	Takes 10% of rent, screens tenants, fixes small things
+216	Hire one to skip the hassle
+217	Landlord insurance: on
+218	Landlord insurance: off
+219	{1}/yr, covers 75% of damage
+220	No tenant
+221	Applicants show up at the next Age up.
+222	You live here, so there is no tenant.
+223	Turn renting on first.
+224	I hired a property manager for my {1}.
+225	I fired the property manager at my {1}.
+226	I gave {1} notice and stopped renting my {2}.
+227	I moved into my {1}.
+228	I put my {1} up for rent.
+229	I left my {1} empty.
+230	Change how you use it?
+231	{1} lives here. They get a notice and move out.
+232	Give notice
+233	Keep renting
+234	How do you use it?
+235	Living here means no tenant and no squatters. {1}
+236	Live here (current)
+237	Live here
+238	Rent it out (current)
+239	Rent it out
+240	Leave it empty (current)
+241	Leave it empty
+242	{1} moved out after I raised the rent on my {2}.
+243	They left
+244	{1} refused the new rent and moved out.
+245	Set the rent
+246	Rent above the market makes tenants unhappy and hard to find. Below it, they stay and applicants line up.
+247	Market rate
+248	The work is finished. The place looks much better (+{1} condition).
+249	Better condition means a higher value, higher rent and happier tenants.
+250	Cosmetic refresh ({1})

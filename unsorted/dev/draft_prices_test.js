@@ -1,7 +1,7 @@
 // conscription.js + prices.js: datos de draft y precios (solo datos). Valida forma y consultas clave.
 global.window = {};
 require("../countries.js");
-require("../conscription.js");
+require("../../mod/content-packs/conscription.js");
 require("../prices.js");
 const C = window.COUNTRIES, D = window.FL_DRAFT, P = window.FL_PRICES;
 let fails = 0;

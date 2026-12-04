@@ -1,0 +1,40 @@
+27	^Birthplace: (.+)$	Lugar de nacimiento: 
+28	^Pick where you are born on (.+)!$	¡Elige dónde nacer en !
+29	^(.+) · ([d.,]+[kMBM]*)$	 · 
+30	^Power ([\d.,]+[kMBM]*)$	Poder 
+31	^([^:]+): (.+) · Power (.+)$	:  · Poder 
+32	^Power (\d+)%$	Poder %
+33	^Ki (\d+)$	Ki 
+34	^([^\n]+) \(active\)$	 (activa)
+35	^(.+) \((\d+)/(\d+)\)$	 (/)
+36	^(.+) · ([\d.,]+[kMBM]*)$	 · 
+37	^(.+) \(([\d.,]+[kMBM]*) power\)$	 (poder )
+38	^awakened (.+)!$	¡despertaste !
+39	^felt (.+), but you need more power$	sentiste , pero necesitas más poder
+40	^free session with (.+)$	sesión gratis con 
+41	^+([\d.,]+[kMBM]*) power$	+ de poder
+42	^-([\d.,]+[kMBM]*) power$	- de poder
+43	^+(\d+) max ki$	+ de ki máximo
+44	^+(\d+) ki$	+ de ki
+45	^-(\d+) ki$	- de ki
+46	^+(\d+)% health$	+% de salud
+47	^-(\d+)% health$	-% de salud
+48	^Charged ki \(\+(\d+)\)\.$	Ki cargado (+).
+49	^Ki blast: (\d+)% damage\.$	Ráfaga de ki: % de daño.
+50	^Punch: (\d+)% damage\.$	Puñetazo: % de daño.
+51	^(.+) fires back: (\d+)% damage\.$	 contraataca: % de daño.
+52	^(.+)! Power ×(\d+)\.$	¡! Poder ×.
+53	^I can't activate (.+): I need (.+) power and full ki \((.+)\)\.$	No puedo activar : necesito  de poder y el ki lleno ().
+54	^I can't use (.+): not enough power or full ki\.$	No puedo usar : no tengo suficiente poder o el ki no está lleno.
+55	^I finished training with (.+)\. I learned (.+) and my power reached (.+)\.$	Terminé de entrenar con . Aprendí  y mi poder llegó a .
+56	^I trained with (.+) \((\d+)/(\d+)\)\. Power: (.+)\.$	Entrené con  (/). Poder: .
+57	^I trained alone until I ran out of breath\. \+(.+) power\.$	Entrené solo hasta quedarme sin aire. + de poder.
+58	^I beat (.+)\. My power rose to (.+)\. It dropped a dragon ball\.$	Le gané a . Mi poder subió a . Soltó una esfera del dragón.
+59	^I beat (.+)\. My power rose to (.+)\.$	Le gané a . Mi poder subió a .
+60	^I lost to (.+) and woke up in the infirmary\. Zenkai boosted me to (.+)\.$	Perdí contra  y me desperté en la enfermería. El Zenkai me subió a .
+61	^I lost to (.+) and woke up in the infirmary\. I learned from the defeat and got stronger to (.+)\.$	Perdí contra  y me desperté en la enfermería. Aprendí de la derrota y me hice más fuerte: .
+62	^You beat (.+)$	Le ganaste a 
+63	^(.+) beat you$	 te ganó
+64	^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron todavía no puede darme : no tengo suficiente poder ().
+65	^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron no puede darme : necesito el ki lleno ().
+66	^Shenron! I wish for the power of (.+)\.$	¡Shenron! Deseo el poder de .

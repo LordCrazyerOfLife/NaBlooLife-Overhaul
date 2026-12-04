@@ -66,3 +66,6 @@ Los archivos están en `unsorted/dbz/` (`dbz-world.js`, `dbz.js`, `dbz-events.js
 - Los `scripts/core/*.js` grandes (`24-...` 330 KB, `29-...` 190 KB) tienen líneas enormes: `grep -n` + `cut -c1-150`, y `Read` con `offset`/`limit` (máx 60 líneas).
 - No leas `CONTEXT.md` (2000+ líneas) ni `GUIA-TECNICA.md` completos: `grep -n "^## " CONTEXT.md | tail -15`.
 - Los .md de la raíz están duplicados en `unsorted/` (copias viejas del port). La fuente buena es la de la raíz.
+
+## DBZ ya está conectado (2026-12-04)
+Pack `dragon-ball-z` en `content-packs.js`: JS en `mod/content-packs/dbz/` (arte sigue en `unsorted/dbz/`). New Life lo engancha `mod/content-packs/dbz/dbz-newlife.js` vía el helper `mod/content-packs/newlife-extras.js` (`FL_NEWLIFE.add`, mezcla extras en el pick de `bitlifepp-pick`, `PICK.fx` llega al otro lado del reload). Pack `start-at-18` usa el mismo helper. Tests: `unsorted/dev/start18_test.js`.

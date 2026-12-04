@@ -1,0 +1,23 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=0
+--- stdout ---
+Entendido. El input tiene 5 líneas. Las traduzco siguiendo las reglas (placeholders intactos, sin placeholders de pronombres, ES LATAM informal tú, PT brasileño "você", ids exactos, orden igual, chunks ~200 líneas; acá un solo chunk).
+C:\Users\Mxzzy\Downloads\NaBlooLife-overhaul\unsorted\i18n\work\es_pt\batches\nw_001.r1.tsv: 5 in, 5 out
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/INSTRUCTIONS.md 
+> build · seaglass-alpha-free
+[0m→ [0mRead C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_001.r1.tsv 
+> build · seaglass-alpha-free
+[0m← [0mWrite C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_001.r1.out.tsv
+Created file successfully: ../es_pt/batches/nw_001.r1.out.tsv
+> build · seaglass-alpha-free
+[0m$ [0min='C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_001.r1.tsv'; out='C:/Users/Mxzzy/Downloads/NaBlooLife-overhaul/unsorted/i18n/work/es_pt/batches/nw_001.r1.out.tsv'; echo "in=$(wc -l < "$in") out=$(wc -l < "$out")"; diff <(cut -f1 "$in") <(cut -f1 "$out") && echo "ids OK"; awk -F'\t' 'NF!=3{print "bad field count line "NR; bad=1} END{if(!bad) print "3 fields OK"}' "$out"; grep -n '^$' "$out" || echo "no blank lines"
+in=5 out=5
+ids OK
+3 fields OK
+no blank lines
+> build · seaglass-alpha-free
+

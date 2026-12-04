@@ -1,0 +1,250 @@
+1	Tout le monde derrière cette barricade sait ce que pèsent les sacs. Décide ce qu'ils reçoivent avant que quelqu'un ne décide pour toi. Une équipe qui se sent volée parle à la police ; une équipe bien payée, non.
+2	Tu gardes
+3	10% chacun — cupide
+4	12% chacun — standard
+5	20% chacun — généreux
+6	Tu as promis à l'équipe un cinquième pour chacun.
+7	Tu as dit à l'équipe qu'elle recevrait un dixième pour chacun.
+8	Tu es tombé d'accord sur le douzième habituel pour chacun.
+9	J'ai dit à l'équipe que chacun touche {1}%.
+10	{1} s'est fait prendre par la police {2}.
+11	La police a récupéré {1} {2}.
+12	Parler à la police
+13	Garder le silence
+14	La police a lâché {1} pour les otages.
+15	La police a livré {1} à la banque.
+16	La police refuse de payer. Les négociations dérapent.
+17	Tu as déjà un véhicule qui t'attend.
+18	Un fourgon attend derrière avec les clés dedans.
+19	Ils ne te donneront pas de véhicule.
+20	J'ai relâché un otage. La police a reculé un peu.
+21	Tu n'as personne à menacer.
+22	Tu mets une arme contre la tête d'un otage. La police se tait.
+23	J'ai menacé un otage. La police s'est tue, mais le temps file.
+24	Tu te reposes, tu vérifies ton équipement et tu planifies l'évasion.
+25	La police a perdu patience après {1} jours.
+26	Une équipe d'assaut prend la porte d'entrée.
+27	Personne dans l'équipe ne parle.
+28	{1} a paniqué et s'est barré avec {2}.
+29	{1} m'a trahi pendant l'affrontement et s'est barré avec {2}.
+30	{1} voulait abandonner, mais est resté.
+31	La police a essayé la porte arrière. Tu as montré un otage et ils ont reculé.
+32	La police fonce sur l'entrée arrière.
+33	quand l'équipe d'assaut a pénétré
+34	Tyrolienne sur le toit
+35	Par les escaliers, à travers le toit et par la tyrolienne.
+36	Une fenêtre étroite au-dessus de l'allée.
+37	Conduits de service
+38	Sors en rampant à travers les tunnels.
+39	Sors à pied à travers la ligne de police.
+40	Hélicoptère sur le toit
+41	Le fourgon promis, mais avec des rotors.
+42	Tunnel d'évasion
+43	Le trou que ton équipe a creusé sous le mur.
+44	La porte de service, déjà ouverte.
+45	Comment tu sors ?
+46	Ils sont à l'intérieur. Choisis une sortie et bouge.
+47	La police est aux portes. Choisis une sortie.
+48	Condition de victoire
+49	deux étapes propres sur trois
+50	La police balaie le hall. Des lampes-torches percent l'obscurité.
+51	Se faufiler derrière les comptoirs
+52	Sprinter vers les escaliers
+53	Utiliser un otage comme bouclier
+54	Un flic entre dans le couloir et lève sa radio.
+55	Se faufiler dans les conduits
+56	La sortie est en vue. La ligne de police aussi.
+57	Se fondre dans la foule qui évacue
+58	Sauter la clôture
+59	Je suis sorti de la banque avec l'argent par {1}.
+60	J'ai essayé de m'échapper par {1} et la police m'a attrapé.
+61	évasion ratée
+62	Une équipe masquée
+63	{1} ARRÊTÉ POUR BRAQUAGE DE {2}
+64	BRAQUEURS MASQUÉS ARRÊTÉS À {1}
+65	{1} MÊLÉ À UN BRAQUAGE DE {2} — {3} PORTÉ DISPARU
+66	ÉQUIPE MASQUÉE FRAPPE {1} — {2} DISPARU, AUCUN SUSPECT
+67	J'ai été viré de {1}. Mon visage était aux infos.
+68	J'ai braqué {1} et je me suis enfui avec {2}. Le coffre contenait {3}.
+69	Argent du coffre
+70	Parts de l'équipe
+71	Part de {1}
+72	Viré de {1}
+73	Braquage de banque
+74	Sortie par {1}
+75	Évasion propre
+76	Les masques ont tenu. Tous les écrans du pays diffusent l'histoire — le magot, l'équipe et pas un seul visage.{1}
+77	Les infos diffusent ton nom. {1} et {2} sont sur tous les écrans du pays.{3}
+78	Je suis entré dans {1} et je suis ressorti aussitôt.
+79	Tu as quitté {1} les mains vides.{2}
+80	braquage de banque armé et fusillade avec la police
+81	braquage de banque armé avec otages
+82	Je me suis fait prendre en braquant {1}.
+83	Butin sur moi
+84	Planque qu'ils ont ratée
+85	Tu as atteint le dernier tronçon et puis une lampe-torche t'a frappé au visage.
+86	Tu as échangé des coups de feu avec la police et tu as perdu l'échange. Ils te passent les menottes sur le marbre.
+87	Tu as attrapé un inconnu à mains nues. Ça s'est passé exactement comme ça en a l'air.
+88	Tu poses l'arme et tu sors les mains en l'air.
+89	Il n'y a plus nulle part où courir.
+90	Tomber en tirant
+91	Après le basket
+92	Système NBA pas prêt.
+93	Directeur sportif / Président
+94	Propriétaire de franchise
+95	Analyste TV
+96	Créer une académie
+97	Parcours actuel :
+98	Ta carrière de joueur est finie. Choisis ta prochaine voie.
+99	Entraîneur adjoint
+100	Los Angeles
+101	New York
+102	Carrière d'entraîneur
+103	Tu commences comme entraîneur adjoint pour
+104	Lancer la saison
+105	Entraîneur principal
+106	Saison terminée :
+107	Tu as été promu entraîneur principal.
+108	Tu as remporté le titre d'Entraîneur de l'année !
+109	Tu as été viré.
+110	Saison d'entraîneur
+111	Directeur sportif adjoint
+112	Carrière de directeur sportif
+113	Tu commences comme directeur sportif adjoint pour
+114	Masse salariale disponible
+115	Faire un échange
+116	Tu as fait un bon échange. Ton équipe s'est améliorée.
+117	L'échange n'a pas marché.
+118	Promu directeur sportif.
+119	Ton équipe a remporté le championnat !
+120	Saison de directeur sportif
+121	Acheter une franchise demande de sérieux moyens. Coût d'entrée :
+122	Acheter une équipe
+123	Las Vegas
+124	San Diego
+125	Kansas City
+126	Tu as investi dans
+127	Vendre l'équipe
+128	Ta franchise a rapporté
+129	cette saison.
+130	Ta franchise a perdu
+131	La pression financière est forte.
+132	Saison de propriétaire
+133	Sports Network
+134	Hoops TV
+135	Court Central
+136	Analyste sportif
+137	Tu as rejoint
+138	en tant qu'analyste sportif.
+139	Tu travailles chez
+140	Saison de travail
+141	Saison d'analyste
+142	Une année de plus à la télé. Ton profil continue de grandir.
+143	pour créer une académie.
+144	Académie de basket
+145	Tu as ouvert
+146	Espoirs formés
+147	Fermer l'académie
+148	Ton académie a gagné
+149	Un espoir avec ton nom de famille a fait les titres.
+150	L'académie monte de niveau.
+151	Saison d'académie
+152	La vie après le basket
+153	La retraite arrive. Tu veux rester dans le jeu ?
+154	entraîneur, directeur sportif, propriétaire, analyste ou académie
+155	Tel Aviv
+156	Oklahoma City
+157	Rio Grande
+158	South Bay
+159	Motor City
+160	Santa Cruz
+161	Sioux Falls
+162	Long Island
+163	Windy City
+164	États-Unis
+165	Contrat EuroLeague
+166	Contrat G-League
+167	Contrat WNBA
+168	J'ai signé avec
+169	Tu as signé avec
+170	Aucune carrière active.
+171	G-League :
+172	Euro league :
+173	Autres ligues
+174	Tu peux continuer ta carrière dans une autre ligue.
+175	saison a attiré l'attention. Une équipe NBA veut t'engager.
+176	Tenter sa chance à la NBA
+177	Ta saison avec
+178	est terminée.
+179	Trouver une autre équipe
+180	a pris sa retraite de
+181	Ta sélection nationale te veut pour les Jeux olympiques.
+182	PAS DE MÉDAILLE
+183	Jeux olympiques terminés
+184	Tu as représenté
+185	Jeux olympiques : Phase de poules
+186	Tu as passé la phase de poules.
+187	Ton équipe a été éliminée en phase de poules.
+188	sortie en poules
+189	Tu as gagné la demi-finale et tu vas au match pour la médaille d'or.
+190	Tu as perdu la demi-finale.
+191	victoire au match pour la médaille d'or
+192	défaite au match pour la médaille d'or
+193	Finale olympique
+194	Médaille d'or en jeu
+195	World All-Stars
+196	Match pour la médaille d'or. C'est le plus gros enjeu de ta carrière internationale.
+197	Jouer le dernier tir
+198	Simuler la finale
+199	Une autre voie
+200	La porte NBA est fermée pour l'instant, mais d'autres ligues s'intéressent.
+201	Voir les autres ligues
+202	Chaîne en or avec médaillon Jésus
+203	Chaîne avec pendentif panthère
+204	Chaîne croix diamant
+205	J'ai acheté {1} au marché noir.
+206	Payé {1} · non expertisé
+207	vente de biens volés
+208	J'ai vendu {1} à un receleur.
+209	Tu n'as pas assez pour arranger ça.
+210	Football
+211	Hockey sur glace
+212	Tu joues au basket, non ?
+213	Un inconnu t'arrête dans la rue : "T'es énorme, tu joues au basket ?" Tu fais {1} cm. Qu'est-ce que tu dis ?
+214	Leur dire que oui
+215	Dire que non
+216	J'ai dit la vérité à l'inconnu : je mange juste mes légumes.
+217	Caresse sur la tête
+218	Quelqu'un te caresse la tête et te traite de "mignon" devant tout le monde. Tu fais {1} cm.
+219	J'ai ri de la caresse sur la tête.
+220	J'ai dit d'arrêter de me traiter comme un mioche.
+221	Bras longs
+222	Le bocal sur l'étagère du haut est hors de portée de tout le monde. Ton envergure de {1} cm l'attrape sans échelle.
+223	J'ai atteint l'étagère du haut pour toute la famille.
+224	La balance du médecin
+225	Le médecin dit que tu pèses {1} kg pour {2} cm et que ça commence à te coûter. Qu'est-ce que tu fais ?
+226	Marcher tous les jours
+227	J'ai commencé à marcher tous les jours pour perdre du poids.
+228	J'ai ignoré le médecin et j'ai continué à manger pareil.
+229	Étourdi
+230	Tu as la tête qui tourne quand tu te lèves trop vite. À {1} kg pour {2} cm, tu ne manges pas assez.
+231	Manger plus, bouger moins
+232	J'ai commencé à manger plus et je me sens plus fort.
+233	J'ai poussé malgré les vertiges.
+234	matériel insuffisant
+235	règle des 50 coups
+236	triple répétition
+237	La FIDE t'a suspendu jusqu'à l'âge de {1}.
+238	Tu as déjà joué {1} tournois cette année. Repose-toi !
+239	Tu as besoin de {1} pour entrer (frais{2}).
+240	Premier classement : {1}
+241	J'ai joué le {1} et fait {2}/{3}, terminant {4}.
+242	J'ai gagné {1}.
+243	J'ai obtenu une norme {1} !
+244	J'ai obtenu le titre de {1} !
+245	Tu as gagné le {1} !
+246	Un bon tournoi à {1}.
+247	Un tournoi difficile à {1}.
+248	M. Carlsen-Reyes
+249	A. Volkov
+250	D. Nakashima

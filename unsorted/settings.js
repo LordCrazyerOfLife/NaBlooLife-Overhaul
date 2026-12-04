@@ -79,9 +79,11 @@
   ];
   // [mod] language picker; the choice is stored as settings.lang and applied by i18n.js on reload
   function openLanguages() {
-    const L = window.FL_I18N ? FL_I18N.LANGS : { en: "English" },
+    const L = window.FL_I18N
+        ? FL_I18N.LANGS
+        : { en: "English", es: "Español", pt: "Português (Brasil)", fr: "Français", id: "Bahasa Indonesia" },
       cur = t.lang || "en",
-      FLAG = { en: "flags/us.png", es: "flags/es.png", pt: "flags/br.png" };
+      FLAG = { en: "flags/us.png", es: "flags/es.png", pt: "flags/br.png", fr: "flags/fr.png", id: "flags/id.png" };
     (sTitle.textContent = "LANGUAGES"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = () => y());
     sList.innerHTML = Object.entries(L)
       .map(

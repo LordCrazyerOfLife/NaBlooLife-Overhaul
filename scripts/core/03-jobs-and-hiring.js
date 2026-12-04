@@ -1514,11 +1514,12 @@
           "Coast Guard": "26f5",
         },
         milLogo = (e) =>
-          isOldEra()
+          (window.FL_SFWORLD && FL_SFWORLD.logoFor(e)) ||
+          (isOldEra()
             ? `freelife/apple/${OLD_MIL_LOGO[e] || "1f396-fe0f"}.png`
             : mods.militaryExpanded
               ? `mil/${MIL_LOGO[e]}.png`
-              : `job-emoji/${MIL_BRANCHES.find((t) => t[0] === e)[1]}.png`;
+              : `job-emoji/${MIL_BRANCHES.find((t) => t[0] === e)[1]}.png`);
       let milLadder = (e, t) => {
         const a = MIL_BRANCHES.find((t) => t[0] === e)[1],
           o = MIL_RANKS[e][t ? 1 : 0].map((o, n) => ({

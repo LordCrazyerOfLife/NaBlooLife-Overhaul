@@ -2183,3 +2183,19 @@ Estado previo de ropa: el avatar es solo una cabeza (250x250, capas `faces/` por
 - Tests: `unsorted/dev/hard_money_test.js` (16/16 OK). `dock_sports_test`, `track_career_test`, `nfl_career_test`, `nba_events_test`, `nba_extras_test`, `bank_heist_test`, `bank_heist_art_test`, `bank_heist_siege_test` y `bank_heist_ui_test` OK. `node --check` OK en los 19 archivos tocados. **No visto en navegador.**
 - `?v`: 03=3, 17=1, 18=1, 19=3, 21=1, 23=1, 25=1, 26=1; sim-swapping=17, bizempire=8, basketball=31, fighter=9; content-packs.js=16; packs chess=7, special-life=4, nba=9, track=8, nfl=5, bank-heist=20.
 - i18n pendiente (freebuff): "Difficulty", "Harder Money" y la descripcion de la fila.
+
+
+## Military: huérfanos con casa + Special Forces World (2026-12-04, sin commit, solo Node, NO visto en navegador)
+Detalle en `MILITARY.md` sección 8. Packs nuevos en `content-packs.js` (v19): Military Expanded (flags, ya sin código), Special Forces World, Peacetime Draft, WW2 Roles, Road to Power (apagado por defecto). Archivos movidos a `mod/content-packs/`. `deployment()` respeta `activeWars()`. 13 logos nuevos `unsorted/mil/sf-*.png`. Test `unsorted/dev/sfworld_test.js`. Pendiente i18n (freebuff).
+
+## SF World 2: veteranos, ops por pasos, más unidades, consecuencias (2026-12-04, sin commit, solo Node, NO visto en navegador)
+Packs nuevos (content-packs.js v21): `sfw-more-units`, `sfw-ops`, `sfw-veterans` (dependen de `special-forces-world.js?v=3`, que ahora expone `FL_SFWORLD.EXT`). Detalle en `MILITARY.md` sección 9. 5 unidades nuevas sin logo propio. i18n pendiente (freebuff).
+
+## SF World 3: campañas, Live here, Update Log (2026-12-04, sin commit, solo Node, NO visto en navegador)
+Pack `sfw-campaigns` (+ data), `landlord.js?v=3` con modo "live", `scripts/tools/update-log.js` (game.html lo carga tras content-packs v22). Tests nuevos: `sfw_campaigns_test`, `sfw_campaign_engine_test`, `landlord_live_test`, `update_log_test`. Detalle: `MILITARY.md` sección 10. i18n pendiente (freebuff).
+
+## DBZ conectado + Start at 18 (2026-12-04, sin commit, solo Node, NO visto en navegador)
+`mod/content-packs/newlife-extras.js` (helper: botones en New Life + extras al pick), packs `dragon-ball-z` (JS movidos a `mod/content-packs/dbz/`, `dbz-newlife.js` = botón/raza/ciudad + arreglo del log del Age 0) y `start-at-18` (5 preguntas + piloto automático con Stop, detección de atasco y tope). `content-packs.js` v25, `update-log.js` v3. Test `dev/start18_test.js`. Falta: navegador (sobre todo el piloto de Start at 18 y los botones de New Life), i18n (freebuff), y la UI de selector de raza usa jCard (antes era un panel propio de New Life).
+
+## War Front (2026-12-04, sin commit, solo Node, NO visto en navegador)
+Pack `war-front` (content-packs.js v26). Detalle en `MILITARY.md` sección 12. Datos (`war-front-data.js`) ampliados por freebuff: validar con `node dev/war_front_data_test.js`.

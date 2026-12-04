@@ -1,0 +1,9 @@
+$ opencode run -m opencode/seaglass-alpha-free
+returncode=1
+--- stdout ---
+
+--- stderr ---
+[0m
+> build · seaglass-alpha-free
+[91m[1mError: [0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+
