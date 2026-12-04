@@ -10609,3 +10609,24 @@
         border-radius: calc(18px * var(--ui-size));
         color: #fff;
       }
+
+      /* [hidden settings] Settings rows hidden on purpose (their code and saved values are kept; delete a line here
+         to bring a row back):
+         - Snow & Ice, Accessibility, Announce Challenges, the classic loading theme and the classic red mode
+         - the whole Mods section (header, Mod Workshop, Redeem Code and any redeemed mods)
+         - the whole Packs section (header, UI Pack, Sound Pack, Icon Pack) */
+      #sList .set-row[data-st="snow"],
+      #sList .set-row[data-st="accessibility"],
+      #sList .set-row[data-st="challenges"],
+      #sList .set-row[data-st="bitlifeLoader"],
+      #sList .set-row[data-st="bitlifeMode"],
+      #sList .sec:has(+ #setWorkshop),
+      #setWorkshop,
+      #setRedeem,
+      #setRedeem ~ .row[data-mod],
+      #sList .sec:has(+ #pkUi),
+      #pkUi,
+      #pkSnd,
+      #pkIco {
+        display: none !important;
+      }
