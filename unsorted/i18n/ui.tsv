@@ -26,7 +26,7 @@ Reverse age	Retroceder edad	Voltar idade
 Menu	Menú	Menu
 Tap anywhere to continue	Toca en cualquier parte para continuar	Toque em qualquer lugar para continuar
 ## --- new life ---
-Become someone else in YourLife.	Conviértete en otra persona en YourLife.	Torne-se outra pessoa no YourLife.
+Become someone else in NaBlooLife.	Conviértete en otra persona en NaBlooLife.	Torne-se outra pessoa no NaBlooLife.
 Start by picking a gender.	Empieza eligiendo un género.	Comece escolhendo um gênero.
 Now, pick someone to become.	Ahora, elige en quién convertirte.	Agora, escolha quem você vai ser.
 How are you playing?	¿Cómo estás jugando?	Como você está jogando?
@@ -35,7 +35,7 @@ Play on Mobile	Jugar en el móvil	Jogar no celular
 LAST USED	ÚLTIMO USADO	ÚLTIMO USADO
 Already open	Ya está abierto	Já está aberto
 Play here	Jugar aquí	Jogar aqui
-YourLife is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.	YourLife ya está abierto en otra pestaña. Si juegas aquí, se guardará y pausará la otra pestaña para que tu vida no se sobrescriba.	O YourLife já está aberto em outra aba. Jogar aqui vai salvar e pausar a outra aba para que sua vida não seja sobrescrita.
+NaBlooLife is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.	NaBlooLife ya está abierto en otra pestaña. Si juegas aquí, se guardará y pausará la otra pestaña para que tu vida no se sobrescriba.	O NaBlooLife já está aberto em outra aba. Jogar aqui vai salvar e pausar a outra aba para que sua vida não seja sobrescrita.
 We All Started Somewhere	Todos empezamos en algún lugar	Todos começamos de algum lugar
 Age up for the first time	Cumple años por primera vez	Envelheça pela primeira vez
 Loading	Cargando	Carregando
@@ -419,7 +419,7 @@ Pets	Mascotas	Animais de estimação
 Get a pet	Consigue una mascota	Arrume um bichinho
 Plastic Surgery	Cirugía plástica	Cirurgia plástica
 Go under the knife	Pasa por el quirófano	Entre na faca
-Pray to the YourLife devs	Rézale a los devs de YourLife	Reze para os devs do YourLife
+Pray to the NaBlooLife devs	Rézale a los devs de NaBlooLife	Reze para os devs do NaBlooLife
 Rehab	Rehabilitación	Reabilitação
 Battle your addictions	Lucha contra tus adicciones	Lute contra seus vícios
 Salon & Spa	Salón y spa	Salão e spa
@@ -470,10 +470,10 @@ Announce Challenges	Anunciar desafíos	Anunciar desafios
 Display new challenges	Muestra los desafíos nuevos	Mostra novos desafios
 Bigger Text	Texto más grande	Texto maior
 Increase log text size	Agranda el texto del registro	Aumenta o texto do registro
-BitLife Loading Theme	Pantalla de carga de BitLife	Tela de carregamento do BitLife
-Use the classic BitLife loading screen	Usa la pantalla de carga clásica de BitLife	Usa a tela de carregamento clássica do BitLife
-BitLife Mode	Modo BitLife	Modo BitLife
-The classic red BitLife++ look and loading screen	El look rojo clásico de BitLife++ y su pantalla de carga	O visual vermelho clássico do BitLife++ e sua tela de carregamento
+Classic Loading Theme	Pantalla de carga clásica	Tela de carregamento clássica
+Use the classic loading screen	Usa la pantalla de carga clásica	Usa a tela de carregamento clássica
+Classic Red Mode	Modo rojo clásico	Modo vermelho clássico
+The classic red look and loading screen	El look rojo clásico y su pantalla de carga	O visual vermelho clássico e sua tela de carregamento
 Boosts	Impulsos	Impulsos
 Show boost opportunities	Muestra oportunidades de impulso	Mostra oportunidades de impulso
 Half-Year Age Up	Cumplir medio año	Envelhecer meio ano
@@ -3360,21 +3360,21 @@ Gala donor piece	Pieza donada de la gala	Peça doada da gala
 Painting from the attic	Cuadro del ático	Pintura do sótão
 Garage sale find (art)	Hallazgo de venta de garaje	Achado de venda de garagem
 Your provenance	Tu procedencia	Sua procedência
-YourLife Mode	Modo YourLife	Modo YourLife
+Classic Red Mode	Modo rojo clásico	Modo vermelho clássico
 Snowy blue look and the penguin loading screen	Aspecto azul nevado y la pantalla de carga del pingüino	Visual azul nevado e a tela de carregamento do pinguim
-YourLife Dark Mode	Modo oscuro YourLife	Modo escuro YourLife
+NaBlooLife Dark Mode	Modo oscuro NaBlooLife	Modo escuro NaBlooLife
 The snowy blue look on a dark background	El aspecto azul nevado sobre fondo oscuro	O visual azul nevado em fundo escuro
-Falling snow, snow caps and icicles in YourLife	Nieve cayendo, copos en los tejados y carámbanos en YourLife	Neve caindo, neve nos telhados e pingentes no YourLife
+Falling snow, snow caps and icicles in NaBlooLife	Nieve cayendo, copos en los tejados y carámbanos en NaBlooLife	Neve caindo, neve nos telhados e pingentes no NaBlooLife
 New Hairstyles	Peinados nuevos	Novos penteados
 Shop for cars	Comprar autos	Comprar carros
 Shop for luxury and exotic cars	Comprar autos de lujo y exóticos	Comprar carros de luxo e exóticos
 Luxury Car Dealers	Concesionarios de autos de lujo	Concessionárias de carros de luxo
 This job needs a commercial driver's license (CDL). Get one at the License Office in Activities.	Este trabajo necesita una licencia comercial de conducir (CDL). Sácala en la Oficina de licencias, en Actividades.	Este emprego precisa de uma carteira comercial (CDL). Tire no Departamento de licenças, em Atividades.
 WELCOME TO YOURLIFE!	¡BIENVENIDO A YOURLIFE!	BEM-VINDO AO YOURLIFE!
-YourLife is a	YourLife es un	YourLife é um
-life simulator with no in-game purchases, made for entertainment and heavily inspired by BitLife. It was recoded from scratch by a single person. YourLife isn't made for profit: it's entirely self-funded by one person.	simulador de vida sin compras dentro del juego, hecho para entretener y muy inspirado en BitLife. Fue reescrito desde cero por una sola persona. YourLife no es para lucrar: lo financia una sola persona.	simulador de vida sem compras dentro do jogo, feito para entreter e fortemente inspirado no BitLife. Foi recodificado do zero por uma única pessoa. O YourLife não é para lucrar: é financiado inteiramente por uma pessoa.
-YourLife will never charge you for in-game features or show ads. If you'd like to support the project and get your name on the site and in the Discord, click the button below. You may also get early access to features being tested.	YourLife nunca te cobrará por funciones dentro del juego ni te mostrará anuncios. Si quieres apoyar el proyecto y que tu nombre aparezca en el sitio y en el Discord, haz clic en el botón de abajo. También podrías tener acceso anticipado a funciones en pruebas.	O YourLife nunca vai cobrar por recursos dentro do jogo nem mostrar anúncios. Se você quiser apoiar o projeto e ter seu nome no site e no Discord, clique no botão abaixo. Você também pode ganhar acesso antecipado a recursos em teste.
-Support YourLife	Apoyar YourLife	Apoiar o YourLife
+NaBlooLife is a	NaBlooLife es un	NaBlooLife é um
+life simulator with no in-game purchases, made for entertainment and heavily inspired by BitLife. It was recoded from scratch by a single person. NaBlooLife isn't made for profit: it's entirely self-funded by one person.	simulador de vida sin compras dentro del juego, hecho para entretener y muy inspirado en BitLife. Fue reescrito desde cero por una sola persona. NaBlooLife no es para lucrar: lo financia una sola persona.	simulador de vida sem compras dentro do jogo, feito para entreter e fortemente inspirado no BitLife. Foi recodificado do zero por uma única pessoa. O NaBlooLife não é para lucrar: é financiado inteiramente por uma pessoa.
+NaBlooLife will never charge you for in-game features or show ads. If you'd like to support the project and get your name on the site and in the Discord, click the button below. You may also get early access to features being tested.	NaBlooLife nunca te cobrará por funciones dentro del juego ni te mostrará anuncios. Si quieres apoyar el proyecto y que tu nombre aparezca en el sitio y en el Discord, haz clic en el botón de abajo. También podrías tener acceso anticipado a funciones en pruebas.	O NaBlooLife nunca vai cobrar por recursos dentro do jogo nem mostrar anúncios. Se você quiser apoiar o projeto e ter seu nome no site e no Discord, clique no botão abaixo. Você também pode ganhar acesso antecipado a recursos em teste.
+Support NaBlooLife	Apoyar NaBlooLife	Apoiar o NaBlooLife
 Take off	Quitar	Retirar
 Wear	Poner	Usar
 Wear Jewelry	Usar joyas	Usar joias
@@ -3388,7 +3388,7 @@ Mod Disabled	Mod desactivado	Mod desativado
 Enabled	Activado	Ativado
 Disabled	Desactivado	Desativado
 is loaded now	ya está cargado	já está carregado
-will be off the next time YourLife loads	estará apagado la próxima vez que cargues YourLife	ficará desligado na próxima vez que o YourLife carregar
+will be off the next time NaBlooLife loads	estará apagado la próxima vez que cargues NaBlooLife	ficará desligado na próxima vez que o NaBlooLife carregar
 Play chess from childhood to the World Championship: FIDE rating, titles from CM to GM, norms, tournaments, coaches, lessons, puzzles and the Pawnder site. Find it in Occupation, Special Careers.	Juega ajedrez desde la infancia hasta el Campeonato Mundial: rating FIDE, títulos de CM a GM, normas, torneos, entrenadores, clases, problemas y el sitio Pawnder. Está en Ocupación, Carreras especiales.	Jogue xadrez da infância ao Campeonato Mundial: rating FIDE, títulos de CM a GM, normas, torneios, treinadores, aulas, problemas e o site Pawnder. Está em Ocupação, Carreiras especiais.
 Join a street gang, rise from Prospect to Boss, hustle, fight for turf and keep the police heat down. Find it in Occupation, Special Careers.	Únete a una pandilla callejera, sube de Prospect a Boss, busca dinero, pelea por territorio y mantén baja la presión policial. Está en Ocupación, Carreras especiales.	Entre numa gangue de rua, suba de Prospect a Boss, faça dinheiro, lute por território e mantenha a pressão policial baixa. Está em Ocupação, Carreiras especiais.
 Help an adult male friend explore his feminine side: clothes, a new name, coming out, transition, and a few very direct attempts to seduce you. Find it on an adult male friend in Relationships.	Ayuda a un amigo adulto a explorar su lado femenino: ropa, un nombre nuevo, salir del clóset, transición y algunos intentos muy directos de seducirte. Está en un amigo adulto, en Relaciones.	Ajude um amigo adulto a explorar o lado feminino: roupas, um nome novo, assumir-se, transição e algumas tentativas bem diretas de te seduzir. Está num amigo adulto, em Relacionamentos.
@@ -3407,7 +3407,7 @@ MOS careers (sniper, medic, pilot and more), Special Forces selection, wars, rea
 Any hairstyle and color, rainbow hair and 100+ hair effects, plus 61 new hairstyles (afros, twists, locs, braids and more) in Barber Expanded.	Cualquier peinado y color, pelo arcoíris y más de 100 efectos de pelo, además de 61 peinados nuevos (afros, twists, locs, trenzas y más) en Barbería ampliada.	Qualquer penteado e cor, cabelo arco-íris e mais de 100 efeitos de cabelo, além de 61 penteados novos (afros, twists, locs, tranças e mais) na Barbearia expandida.
 Face tattoo packs: forehead lettering, cheek pieces and teardrops. Pick them in New Life, Appearance or Salon & Spa.	Paquetes de tatuajes faciales: letras en la frente, piezas en la mejilla y lágrimas. Elígelos en Nueva vida, Apariencia o Salón y spa.	Pacotes de tatuagens faciais: letras na testa, peças na bochecha e lágrimas. Escolha em Nova vida, Aparência ou Salão e spa.
 Going to prison for murder makes you famous. More kills means more fame: a huge count stays at 100% for years, then slowly fades but never fully goes away.	Ir a la cárcel por asesinato te hace famoso. Más asesinatos significan más fama: una cifra enorme se queda en 100% durante años, luego se desvanece despacio pero nunca desaparece del todo.	Ir para a prisão por assassinato te torna famoso. Mais mortes significam mais fama: um número enorme fica em 100% por anos, depois some devagar mas nunca desaparece de vez.
-Use every theme in Main Menu, Themes: Superstar, Halloween, Christmas, Famous, Rainbow and 2018 BitLife.	Usa todos los temas en el menú principal, Temas: Superestrella, Halloween, Navidad, Famoso, Arcoíris y BitLife 2018.	Use todos os temas no menu principal, Temas: Superestrela, Halloween, Natal, Famoso, Arco-íris e BitLife 2018.
+Use every theme in Main Menu, Themes: Superstar, Halloween, Christmas, Famous and Rainbow.	Usa todos los temas en el menú principal, Temas: Superestrella, Halloween, Navidad, Famoso y Arcoíris.	Use todos os temas no menu principal, Temas: Superestrela, Halloween, Natal, Famoso e Arco-íris.
 Extended Family (grandparents, aunts, uncles, cousins and 150 family events), the Family Tree in Assets going back 5 generations with a famous ancestor, and your late ancestors in Relationships.	Familia extendida (abuelos, tíos, primos y 150 eventos familiares), el árbol genealógico en Bienes que llega 5 generaciones atrás con un antepasado famoso, y tus antepasados difuntos en Relaciones.	Família estendida (avós, tios, primos e 150 eventos familiares), a árvore genealógica em Bens que vai 5 gerações atrás com um antepassado famoso, e seus antepassados falecidos em Relacionamentos.
 Date as many people as you want at once, with no limit. Your partner never finds out!	Sal con todas las personas que quieras a la vez, sin límite. ¡Tu pareja nunca se entera!	Saia com quantas pessoas quiser ao mesmo tempo, sem limite. Seu parceiro nunca descobre!
 Loads extra mod scripts from a simple list in modloader.js, no 8-digit code needed per mod. Also on by default via Settings -> Mod Workshop -> Mods.	Carga scripts de mods extra desde una lista simple en modloader.js, sin código de 8 dígitos por mod. También viene activado por defecto en Ajustes -> Taller de mods -> Mods.	Carrega scripts de mods extras de uma lista simples em modloader.js, sem código de 8 dígitos por mod. Também vem ativado por padrão em Configurações -> Oficina de mods -> Mods.
@@ -3623,7 +3623,7 @@ Stick to the contract	Ceñirte al contrato	Ficar no contrato
 They grumble and respect it.	Refunfuñan y lo respetan.	Resmungam e respeitam.
 National team titles	Títulos de selección	Títulos de seleção
 Correct so far	Correctas hasta ahora	Corretas até agora
-Every mod lives here now: turn them on or off. Script mods apply the next time YourLife loads.	Todos los mods viven aquí ahora: actívalos o desactívalos. Los mods de script se aplican la próxima vez que cargues YourLife.	Todos os mods ficam aqui agora: ative ou desative. Os mods de script se aplicam na próxima vez que o YourLife carregar.
+Every mod lives here now: turn them on or off. Script mods apply the next time NaBlooLife loads.	Todos los mods viven aquí ahora: actívalos o desactívalos. Los mods de script se aplican la próxima vez que cargues NaBlooLife.	Todos os mods ficam aqui agora: ative ou desative. Os mods de script se aplicam na próxima vez que o NaBlooLife carregar.
 Enable or disable installed mods	Activa o desactiva los mods instalados	Ative ou desative os mods instalados
 Chess Career	Carrera de ajedrez	Carreira de xadrez
 Femboy Journey	Camino femboy	Jornada femboy
@@ -3641,14 +3641,14 @@ That code doesn't match any mod.	Ese código no coincide con ningún mod.	Esse c
 Mod Ported	Mod portado	Mod portado
 Match the theme	Combina con el tema	Combina com o tema
 The whole look of the game: menus, bars, buttons and popups.	Todo el aspecto del juego: menús, barras, botones y ventanas.	Todo o visual do jogo: menus, barras, botões e pop-ups.
-YourLife (penguin theme)	YourLife (tema del pingüino)	YourLife (tema do pinguim)
-BitLife (classic red)	BitLife (rojo clásico)	BitLife (vermelho clássico)
+NaBlooLife (penguin theme)	NaBlooLife (tema del pingüino)	NaBlooLife (tema do pinguim)
+Classic (red)	Clásico (rojo)	Clássico (vermelho)
 Which sounds the game plays, whatever the look.	Qué sonidos reproduce el juego, sea cual sea el aspecto.	Quais sons o jogo toca, qualquer que seja o visual.
-YourLife sounds	Sonidos de YourLife	Sons do YourLife
-BitLife sounds	Sonidos de BitLife	Sons do BitLife
+NaBlooLife sounds	Sonidos de NaBlooLife	Sons do NaBlooLife
+Classic sounds	Sonidos clásicos	Sons clássicos
 Which icons and emoji the game shows, whatever the look.	Qué íconos y emojis muestra el juego, sea cual sea el aspecto.	Quais ícones e emojis o jogo mostra, qualquer que seja o visual.
-YourLife (Apple emoji and YourLife art)	YourLife (emojis de Apple y arte de YourLife)	YourLife (emojis da Apple e arte do YourLife)
-BitLife icons	Íconos de BitLife	Ícones do BitLife
+NaBlooLife (Apple emoji and NaBlooLife art)	NaBlooLife (emojis de Apple y arte de NaBlooLife)	NaBlooLife (emojis da Apple e arte do NaBlooLife)
+Classic icons	Iconos clásicos	Ícones clássicos
 Delete Mod	Eliminar mod	Excluir mod
 Mod Deleted	Mod eliminado	Mod excluído
 A new special career: join a street gang, rise from Prospect to Boss, hustle, fight for turf and keep the police heat down. Find it in Occupation, Special Careers.	Una nueva carrera especial: únete a una pandilla callejera, sube de Prospect a Boss, busca dinero, pelea por territorio y mantén baja la presión policial. Está en Ocupación, Carreras especiales.	Uma nova carreira especial: entre numa gangue de rua, suba de Prospect a Boss, faça dinheiro, lute por território e mantenha a pressão policial baixa. Está em Ocupação, Carreiras especiais.

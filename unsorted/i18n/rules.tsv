@@ -241,8 +241,8 @@
 ^with provenance ~(.+)$	con procedencia ~$1	com procedência ~$1
 ^Wear (.+) on your (.+)$	Poner $1 en tu $2	Usar $1 no seu $2
 ^(.+) is loaded now\.$	$1 ya está cargado.	$1 já está carregado.
-^(.+) will be off the next time YourLife loads\.$	$1 estará apagado la próxima vez que cargues YourLife.	$1 ficará desligado na próxima vez que o YourLife carregar.
-^(.+) will be skipped the next time YourLife loads\.$	$1 se omitirá la próxima vez que cargues YourLife.	$1 será ignorado na próxima vez que o YourLife carregar.
+^(.+) will be off the next time NaBlooLife loads\.$	$1 estará apagado la próxima vez que cargues NaBlooLife.	$1 ficará desligado na próxima vez que o NaBlooLife carregar.
+^(.+) will be skipped the next time NaBlooLife loads\.$	$1 se omitirá la próxima vez que cargues NaBlooLife.	$1 será ignorado na próxima vez que o NaBlooLife carregar.
 ^BIDDING WAR! (.+) bids (.+)\.$	¡GUERRA DE PUJAS! $1 puja $2.	GUERRA DE LANCES! $1 dá lance de $2.
 ^Keeping up my lifestyle cost me (.+) this year \(staff, security, memberships\)\.$	Mantener mi estilo de vida me costó $1 este año (personal, seguridad, membresías).	Manter meu estilo de vida me custou $1 este ano (equipe, segurança, mensalidades).
 ^Happiness \+(\d+)\.$	Felicidad +$1.	Felicidade +$1.

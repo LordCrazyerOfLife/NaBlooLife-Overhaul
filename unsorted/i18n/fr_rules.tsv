@@ -235,8 +235,8 @@
 ^with provenance ~(.+)$	avec provenance ~$1
 ^Wear (.+) on your (.+)$	Porter $1 sur ton $2
 ^(.+) is loaded now\.$	$1 est chargé maintenant.
-^(.+) will be off the next time YourLife loads\.$	$1 sera désactivé la prochaine fois que tu lanceras YourLife.
-^(.+) will be skipped the next time YourLife loads\.$	$1 sera ignoré la prochaine fois que tu lanceras YourLife.
+^(.+) will be off the next time NaBlooLife loads\.$	$1 sera désactivé la prochaine fois que tu lanceras NaBlooLife.
+^(.+) will be skipped the next time NaBlooLife loads\.$	$1 sera ignoré la prochaine fois que tu lanceras NaBlooLife.
 ^BIDDING WAR! (.+) bids (.+)\.$	GUERRE DES ENCHÈRES ! $1 enchérit $2.
 ^Keeping up my lifestyle cost me (.+) this year \(staff, security, memberships\)\.$	Maintenir mon train de vie m'a coûté $1 cette année (personnel, sécurité, abonnements).
 ^Happiness \+(\d+)\.$	Bonheur +$1.
