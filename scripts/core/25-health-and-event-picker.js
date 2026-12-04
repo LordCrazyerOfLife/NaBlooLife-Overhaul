@@ -3180,7 +3180,7 @@ function showAchievementNow(title, text) {
     localStorage.setItem("bitlifepp-welcomed", "1");
   } catch {}
   if (!first) {
-    setTimeout(() => showAchievement("NABLOO", "Nabloo, enjoy and expect bugs!"), 400);
+    setTimeout(() => showAchievement("NABLOOLIFE", "NaBlooLife, enjoy and expect bugs!"), 400);
   }
 })();
 document.getElementById("ageBtn").addEventListener("click", () => {
