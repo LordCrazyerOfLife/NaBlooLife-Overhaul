@@ -19,14 +19,13 @@
     fr: "Français",
     de: "Deutsch",
     it: "Italiano",
-    // still being translated (switched on when their menus are done):
-    // tr: "Türkçe",
-    // pl: "Polski",
-    // id: "Bahasa Indonesia",
-    // ru: "Русский",
-    // ja: "日本語",
-    // ko: "한국어",
-    // zh: "简体中文",
+    tr: "Türkçe",
+    pl: "Polski",
+    id: "Bahasa Indonesia",
+    ru: "Русский",
+    ja: "日本語",
+    ko: "한국어",
+    zh: "简体中文",
   };
   let lang = "en";
   try {

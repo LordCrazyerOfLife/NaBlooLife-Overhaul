@@ -60,8 +60,6 @@ def needs(batch, lang):
         return False
     old = os.path.join(HERE, "work2", lang, os.path.basename(batch))  # same batches in the old pipeline (menus)
     taken2 = set(open(os.path.join(HERE, "work2", "assigned.txt")).read().split()) if os.path.exists(os.path.join(HERE, "work2", "assigned.txt")) else set()
-    if kind != "events" and (old in taken2 or os.path.exists(os.path.join(HERE, "work2", lang, "done", os.path.basename(batch)))):
-        return False
     got = have(lang, kind)
     return any(l.rstrip("\n").split("\t")[1] not in got for l in open(batch, encoding="utf-8") if l.strip())
 
