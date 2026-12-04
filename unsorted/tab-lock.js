@@ -46,7 +46,7 @@
         (o = !1),
         i(
           "Playing in another tab",
-          "You opened BitLife++ in another tab, so this one was paused and your life was saved.",
+          "You opened NaBlooLife in another tab, so this one was paused and your life was saved.",
         ),
         e.postMessage({ type: "released", from: t });
     }
@@ -59,7 +59,7 @@
       ((s = !0),
       i(
         "Already open",
-        "BitLife++ is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.",
+        "NaBlooLife is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.",
       ));
   };
   e.addEventListener("message", d),

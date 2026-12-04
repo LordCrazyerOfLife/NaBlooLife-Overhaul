@@ -105,7 +105,7 @@ function socIcon(soc) {
   return `social/eras/${soc}-${[...eras].reverse().find((startYear) => year >= startYear) || eras[0]}.png`;
 }
 const VIDEO_KINDS = [
-  "BitLife",
+  "NaBlooLife",
   "Challenge",
   "Dance",
   "Educational",
@@ -394,7 +394,7 @@ const SOC_GAMES = [
   "Solitaire",
   "Minecraft",
   "Fortnite",
-  "BitLife",
+  "NaBlooLife",
   "Tetris",
   "Among Us",
   "Roblox",
@@ -403,7 +403,7 @@ const SOC_GAMES = [
   "chess",
 ];
 const SOC_TAIL = {
-  BitLife: () => " of you playing BitLife mindlessly",
+  BitLife: () => " of you playing NaBlooLife mindlessly",
   Gaming: () => ` of you playing ${pickR(SOC_GAMES)}`,
   "How-To": () =>
     ` showing how to ${pickR(["tie a tie", "fold a fitted sheet", "make pancakes", "change a tire", "grow a beard", "cook rice"])}`,

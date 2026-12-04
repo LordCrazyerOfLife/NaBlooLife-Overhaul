@@ -825,7 +825,7 @@ const MOVIES = [
 
 /** What a Conversation can be about. */
 const TALK_TOPICS = [
-  "the secret ribbons on BitLife",
+  "the secret ribbons on NaBlooLife",
   "the weather",
   "politics",
   "your future",

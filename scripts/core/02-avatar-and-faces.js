@@ -1228,7 +1228,7 @@ const NPC_GLASSES = ACCESSORIES.eyewear
 
 ACCESSORIES.eyewear.unshift({
   id: "bitlifepp-aviators",
-  name: "BitLife++ Aviators",
+  name: "NaBlooLife Aviators",
   strip: 120,
   glow: "rgba(255,24,24,.95)",
 });

@@ -343,7 +343,7 @@
   // pintar el Marketplace para volver a mostrarlos como comprables.
   function decorateMarket() {
     try {
-      if (isOn() || typeof sTitle === "undefined" || sTitle.textContent !== "BITLIFE++ MARKETPLACE") return;
+      if (isOn() || typeof sTitle === "undefined" || sTitle.textContent !== "NABLOOLIFE MARKETPLACE") return;
       if (document.getElementById("vipPremiumPacks")) return;
       const owned = readOwned();
       sList.insertAdjacentHTML(

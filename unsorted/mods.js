@@ -169,7 +169,7 @@
       const c = o(),
         p = window.SETTINGS_UI,
         f = p ? p.settings : {},
-        u = (e) => ("bitlife" === e ? "BitLife" : "freelife" === e ? "NaBlooLife" : "Match the theme");
+        u = (e) => ("bitlife" === e ? "NaBlooLife" : "freelife" === e ? "NaBlooLife" : "Match the theme");
       (t.outerHTML =
         `<div class="sec">Mods</div><div class="row" id="setWorkshop"><img src="ui/gear.png"><div class="t"><b>Mod Workshop</b><span>Built-in game extras and options</span></div>${CHEV}</div><div class="row" id="setRedeem"><img src="emoji/2b50.png"><div class="t"><b>Redeem Code</b><span>Redeem a mod with an 8-digit code</span></div>${DOTS}</div>` +
         c
@@ -179,7 +179,7 @@
           })
           .join("") +
         '<div class="sec">Packs</div>' +
-        `<div class="row" id="pkUi"><img src="ui/navbarNabloo.png" style="object-fit:contain"><div class="t"><b>UI Pack</b><span>${f.bitlifeMode ? "BitLife" : "NaBlooLife"} look</span></div>${DOTS}</div>` +
+        `<div class="row" id="pkUi"><img src="ui/navbarNabloo.png" style="object-fit:contain"><div class="t"><b>UI Pack</b><span>${f.bitlifeMode ? "NaBlooLife" : "NaBlooLife"} look</span></div>${DOTS}</div>` +
         `<div class="row" id="pkSnd"><img src="settings/sound.png" style="object-fit:contain"><div class="t"><b>Sound Pack</b><span>${u(f.soundPack)} sounds</span></div>${DOTS}</div>` +
         `<div class="row" id="pkIco"><img src="emoji/1f60a.png" style="object-fit:contain"><div class="t"><b>Icon Pack</b><span>${u(f.iconPack)} icons</span></div>${DOTS}</div>`),
         (document.getElementById("setWorkshop").onclick = () => {
@@ -209,7 +209,7 @@
               "The whole look of the game: menus, bars, buttons and popups.",
               [
                 [!1, "NaBlooLife (penguin theme)"],
-                [!0, "BitLife (classic red)"],
+                [!0, "Classic (red)"],
               ],
               !!f.bitlifeMode,
               (e) => p.set("bitlifeMode", e),
@@ -224,7 +224,7 @@
                 [
                   ["auto", "Match the theme"],
                   ["freelife", "NaBlooLife sounds"],
-                  ["bitlife", "BitLife sounds"],
+                  ["bitlife", "Classic sounds"],
                 ],
                 f.soundPack || "auto",
                 (e) => p.set("soundPack", e),
@@ -239,7 +239,7 @@
                 [
                   ["auto", "Match the theme"],
                   ["freelife", "NaBlooLife (Apple emoji and NaBlooLife art)"],
-                  ["bitlife", "BitLife icons"],
+                  ["bitlife", "Classic icons"],
                 ],
                 f.iconPack || "auto",
                 (e) => p.set("iconPack", e),
@@ -268,7 +268,7 @@
                           notice(
                             "Mod Enabled",
                             e
-                              ? `${c.name} will be back on the next time BitLife++ loads.`
+                              ? `${c.name} will be back on the next time NaBlooLife loads.`
                               : `${c.name} is now on.`,
                             null,
                             !0,
@@ -280,7 +280,7 @@
                         notice(
                           "Mod Disabled",
                           a.has(t)
-                            ? `${c.name} will be turned off the next time BitLife++ loads.`
+                            ? `${c.name} will be turned off the next time NaBlooLife loads.`
                             : `${c.name} is now off.`,
                           null,
                           !0,
@@ -297,7 +297,7 @@
                             l(),
                             notice(
                               "Mod Deleted",
-                              `${c.name} was deleted.${a.has(t) ? " It will be fully removed the next time BitLife++ loads." : ""}`,
+                              `${c.name} was deleted.${a.has(t) ? " It will be fully removed the next time NaBlooLife loads." : ""}`,
                               null,
                               !0,
                             );

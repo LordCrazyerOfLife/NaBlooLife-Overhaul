@@ -24,7 +24,7 @@
 // 1. MARKETPLACE
 // =================================================================================================
 function openMarketplace() {
-  sTitle.textContent = "BITLIFE++ MARKETPLACE";
+  sTitle.textContent = "NABLOOLIFE MARKETPLACE";
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   screen.classList.add("mkt");

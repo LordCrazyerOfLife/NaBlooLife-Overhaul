@@ -38,7 +38,7 @@ function openMainMenu() {
   const accCount = Object.values(state.acc).filter(Boolean).length;
   sList.innerHTML =
     '<div class="sec">Store</div>' +
-    row("market", menuIcon("cart"), "BitLife++ Marketplace", "Discover new ways to play!", CHEV, "mm-gold") +
+    row("market", menuIcon("cart"), "NaBlooLife Marketplace", "Discover new ways to play!", CHEV, "mm-gold") +
     '<div class="sec">My Lives</div>' +
     row("newlife", menuIcon("bang"), "New Life", "Save this life and start a new one", DOTS) +
     row("save", menuIcon("floppy-disk"), "Save Life", "Save this life in this browser", DOTS) +
@@ -49,8 +49,8 @@ function openMainMenu() {
     row(
       "community",
       "emoji/1f5e3-fe0f.png",
-      "BitLife++ Community",
-      "See what other BitLife players are doing",
+      "NaBlooLife Community",
+      "See what other NaBlooLife players are doing",
     ) +
     '<div class="sec">Collectibles</div>' +
     row("acc", menuIcon("hat-womens"), `Accessories <em>(${accCount})</em>`, "Own them all") +
@@ -182,7 +182,7 @@ function openMainMenu() {
 function openCommunity(back) {
   syncProfile();
   sProfile.replaceChildren();
-  sTitle.textContent = "BITLIFE COMMUNITY";
+  sTitle.textContent = "NABLOOLIFE COMMUNITY";
   sSub.style.display = "none";
   sBack.innerHTML = back ? BACK_ICON : X_ICON;
   sBack.onclick = back || (() => screen.classList.remove("open"));
@@ -190,13 +190,13 @@ function openCommunity(back) {
     `<div class="row cm" data-cm><img src="community/${icon}.png"><div class="t"><b>${handle}${count ? ` <em>(${count})</em>` : ""}</b><span>${label}</span></div>${DOTS}</div>`;
   sList.innerHTML =
     '<div class="sec">Social Media</div>' +
-    socialRow("social-instagram", "@BitLifeApp", "Instagram", "Enjoy our favorite BitLife memes") +
-    socialRow("social-snapchat", "BitLifeApp", "Snapchat", "Get your BitLife news in a Snap") +
+    socialRow("social-instagram", "@BitLifeApp", "Instagram", "Enjoy our favorite NaBlooLife memes") +
+    socialRow("social-snapchat", "BitLifeApp", "Snapchat", "Get your NaBlooLife news in a Snap") +
     socialRow("social-tiktok", "@BitLifeApp", "TikTok", "Follow our official TikTok account") +
-    socialRow("social-twitter", "@BitLifeApp", "Twitter", "Keep up on news from BitLife HQ") +
-    socialRow("social-youtube", "/BitLifeApp", "YouTube", "View our favorite BitLife videos") +
-    socialRow("help-center", "BitLife Support", "", "Visit our help center") +
-    socialRow("help-center", "BitLife Account", "", "Request account deletion") +
+    socialRow("social-twitter", "@BitLifeApp", "Twitter", "Keep up on news from NaBlooLife HQ") +
+    socialRow("social-youtube", "/BitLifeApp", "YouTube", "View our favorite NaBlooLife videos") +
+    socialRow("help-center", "NaBlooLife Support", "", "Visit our help center") +
+    socialRow("help-center", "NaBlooLife Account", "", "Request account deletion") +
     '<div class="act-surrender cm-tell" data-cm><img src="community/shout.png" alt=""><span>Tell a Friend...</span></div>';
   sList.querySelectorAll("[data-cm]").forEach((row) => (row.onclick = () => comingSoon()));
   sList.scrollTop = 0;
@@ -465,7 +465,7 @@ function styleRows(style, mark) {
     themeRow(
       "freelife",
       "freelife/penguin1.png",
-      "NaBlooLife Mode",
+      "Classic Red Mode",
       "Snowy blue look and the penguin loading screen",
       !bitlifeMode && !dark,
     ) +
@@ -479,8 +479,8 @@ function styleRows(style, mark) {
     themeRow(
       "bitlife",
       "splash/sperm0.png",
-      "BitLife Mode",
-      "The classic red BitLife++ look and loading screen",
+      "Classic Red Mode",
+      "The classic red look and loading screen",
       bitlifeMode,
     )
   );
@@ -3717,7 +3717,7 @@ const MKT = [
     ],
   ],
   [
-    "BitLife Essentials",
+    "NaBlooLife Essentials",
     "#5e2b5e",
     "#ebe9fb",
     [
@@ -3744,7 +3744,7 @@ const MKT = [
     "#fdf6dc",
     [
       ["fame", "Fame & Fortune Bundle", "Live a life of pure luxury!", null, "$22.99"],
-      ["crimepays", "Crime Pays Bundle", "Become BitLife's wealthiest crime lord!", null, "$15.99"],
+      ["crimepays", "Crime Pays Bundle", "Become NaBlooLife's wealthiest crime lord!", null, "$15.99"],
       ["party", "Party Animal Bundle", "Take a walk on the WILD side of life!", null, "$27.99"],
     ],
   ],
@@ -3775,7 +3775,7 @@ const MKT = [
     [
       ["streak", "Streak Savers (x5)", "Keep your streak alive!"],
       ["vault", "Challenge Vault", "Gain access to past challenges!"],
-      ["superstar", "Superstar", "Unlock an exclusive BitLife theme!"],
+      ["superstar", "Superstar", "Unlock an exclusive NaBlooLife theme!"],
     ],
   ],
 ];

@@ -51,12 +51,12 @@
       { err: !0, shown: !0 },
     ],
     ["bigText", "settings/bigtext.png", "Bigger Text", "Increase log text size"],
-    ["bitlifeLoader", "splash/sperm0.png", "NaBlooLife Loading Theme", "Use the classic BitLife loading screen"],
+    ["bitlifeLoader", "splash/sperm0.png", "Classic Loading Theme", "Use the classic loading screen"],
     [
       "bitlifeMode",
       "ui/navbarNabloo.png",
-      "NaBlooLife Mode",
-      "The classic red NaBlooLife look and loading screen",
+      "Classic Red Mode",
+      "The classic red look and loading screen",
     ],
     ["boosts", "settings/boosts.png", "Boosts", "Show boost opportunities"],
     [

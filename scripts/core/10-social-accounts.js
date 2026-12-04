@@ -807,7 +807,7 @@ function socialPost(key5, kind3) {
   renderStats();
   const special = key5 === "youtube" || key5 === "tiktok";
   const phrase = special
-    ? kind3 === "BitLife" || kind3 === "Vlog"
+    ? kind3 === "NaBlooLife" || kind3 === "Vlog"
       ? kind3 === "Vlog"
         ? "a vlog"
         : "a video"

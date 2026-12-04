@@ -1,7 +1,7 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
   const e = "Basketball",
-    t = "BitLife Basketball Association",
+    t = "NaBlooLife Basketball Association",
     a = [
       "Los Angeles Lickers",
       "Houston Blasters",

@@ -1378,7 +1378,7 @@
         const r = origAssets.apply(this, arguments);
         try {
           let el = sList.querySelector('[data-soon="Zoo"]');
-          if (!el && !document.querySelector(".phone").classList.contains("y2018")) {
+          if (!el) {
             const anchor = sList.querySelector("#assetPay") || sList.querySelector("#assetBank");
             if (anchor) {
               anchor.insertAdjacentHTML("afterend", `<div class="row" data-soon="Zoo"><img src="${iconUrl("lion")}" alt=""><div class="t"><b>Zoo</b><span>${Z().biz ? esc(Z().biz.name) : "Purchase a zoo"}</span></div>${chev()}</div>`);

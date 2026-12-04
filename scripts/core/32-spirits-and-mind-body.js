@@ -825,7 +825,7 @@ function prayCard() {
     iconSrc: "act/pray.png",
     title: "Pray",
     close: true,
-    lead: `Pray to the BitLife devs today!<label class="hr-lab" style="text-align:left;margin-top:16px">Pick your wish:</label><div class="hr-sel"><select id="praySel">${PRAY_WISHES.map((wish) => `<option>${wish}</option>`).join("")}</select></div>`,
+    lead: `Pray to the NaBlooLife devs today!<label class="hr-lab" style="text-align:left;margin-top:16px">Pick your wish:</label><div class="hr-sel"><select id="praySel">${PRAY_WISHES.map((wish) => `<option>${wish}</option>`).join("")}</select></div>`,
     choices: [
       [
         '<img src="heirloom/ui-video.png" alt="" style="height:20px;vertical-align:-4px;margin-right:8px">Pray to the BitLife devs',
@@ -834,7 +834,7 @@ function prayCard() {
       ],
       [
         "Curse them instead",
-        () => iosConfirm("Confirm", "Are you sure you want to curse the BitLife devs?", curseDevs),
+        () => iosConfirm("Confirm", "Are you sure you want to curse the NaBlooLife devs?", curseDevs),
       ],
     ],
   });
@@ -847,14 +847,14 @@ function prayCard() {
 function answerPrayer(wish) {
   showPrayOffer(false);
   if (state.prayedAt === state.age) {
-    say("I prayed to the BitLife devs again, but they were done listening for the year.");
-    return notice("Unanswered prayers", "The BitLife devs already answered your prayers this year.");
+    say("I prayed to the NaBlooLife devs again, but they were done listening for the year.");
+    return notice("Unanswered prayers", "The NaBlooLife devs already answered your prayers this year.");
   }
   state.prayedAt = state.age;
-  say(`I prayed to the BitLife devs for ${wish === "General" ? "a better life" : wish.toLowerCase()}.`);
+  say(`I prayed to the NaBlooLife devs for ${wish === "General" ? "a better life" : wish.toLowerCase()}.`);
   // 30% of prayers go unanswered.
   if (!chance(0.7)) {
-    return notice("Unanswered prayers", "The BitLife devs didn't answer your prayers.");
+    return notice("Unanswered prayers", "The NaBlooLife devs didn't answer your prayers.");
   }
   const stats = state.stats;
   const boost = () => rint(10, 25);
@@ -862,7 +862,7 @@ function answerPrayer(wish) {
     Wealth: () => {
       const money = rint(5, 50) * (state.age >= 18 ? 1000 : 100);
       state.money += money;
-      return `The BitLife devs blessed you with ${usd(money)}!`;
+      return `The NaBlooLife devs blessed you with ${usd(money)}!`;
     },
     General: () => {
       for (const stat in stats) {
@@ -922,9 +922,9 @@ function curseDevs() {
   showPrayOffer(false);
   say(
     any([
-      "I cursed the BitLife devs and spat at the ground.",
-      "I cursed the BitLife devs at the top of my lungs.",
-      "While at a hockey game, I thought about the BitLife devs and spat at the ground.",
+      "I cursed the NaBlooLife devs and spat at the ground.",
+      "I cursed the NaBlooLife devs at the top of my lungs.",
+      "While at a hockey game, I thought about the NaBlooLife devs and spat at the ground.",
     ]),
   );
   devStrike();
@@ -934,17 +934,17 @@ function curseDevs() {
   if (roll < 0.35 && state.money > 0) {
     const taken = Math.round(state.money * (0.3 + Math.random() * 0.7));
     state.money -= taken;
-    say(`The BitLife devs took ${usd(taken)} from me.`);
+    say(`The NaBlooLife devs took ${usd(taken)} from me.`);
     note = `<br><br>The devs took ${usd(taken)} from your bank account.`;
   } else if (roll < 0.6) {
     for (const stat in state.stats) {
       state.stats[stat] = rint(0, 12);
     }
-    say("The BitLife devs wrecked my life.");
+    say("The NaBlooLife devs wrecked my life.");
     note = "<br><br>The devs struck back and wrecked all of your stats.";
   }
   renderStats();
-  setTimeout(() => notice("How the turns have tabled", `You cursed the BitLife devs!${note}`), 1900);
+  setTimeout(() => notice("How the turns have tabled", `You cursed the NaBlooLife devs!${note}`), 1900);
 }
 /** The heirloom button opens the prayer card while a prayer offer is showing. */
 heirBtn.addEventListener(
