@@ -480,38 +480,296 @@
     steps.push((next) => { fireHook("onSeasonEnd", n); next(); });
     chain(steps);
   }
-  // podium ceremony: 1st, 2nd and 3rd get their medals hung round the neck
-  function podiumSvg(all) {
-    const MED = ["#f5c518", "#c9ced6", "#cd7f32"], SK = ["#f1c9a0", "#d9a577", "#b07d54"];
-    const slots = [{ i: 1, x: 55, h: 56 }, { i: 0, x: 150, h: 78 }, { i: 2, x: 245, h: 40 }];
-    const base = 150, esc = (t) => String(t).replace(/[<>&"]/g, "");
-    let out = '<svg viewBox="0 0 300 190" width="100%" style="display:block;margin:6px 0 2px" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="0" y="0" width="300" height="190" rx="10" fill="#1f2a44"/>' +
-      '<g opacity=".35" fill="#ffd966"><circle cx="30" cy="22" r="2"/><circle cx="90" cy="14" r="1.6"/><circle cx="210" cy="18" r="2"/><circle cx="270" cy="30" r="1.6"/><circle cx="150" cy="10" r="1.4"/></g>';
-    slots.forEach((sl, k) => {
-      const a = all[sl.i]; if (!a) return;
-      const top = base - sl.h, cx = sl.x, d = (0.25 + k * 0.35).toFixed(2);
-      const nm = a.you ? "YOU" : esc(String(a.name || "").split(" ").slice(-1)[0]).slice(0, 11);
-      const shirt = a.you ? "#e8453c" : ["#3b82c4", "#4aa86b", "#8a63c7"][sl.i];
-      out += '<rect x="' + (cx - 38) + '" y="' + top + '" width="76" height="' + sl.h + '" fill="' + (a.you ? "#ffffff" : "#d8dde6") + '" opacity="' + (a.you ? 1 : 0.92) + '"/>' +
-        '<text x="' + cx + '" y="' + (top + 28) + '" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="26" fill="#1f2a44">' + (sl.i + 1) + '</text>' +
-        '<g><animateTransform attributeName="transform" type="translate" from="0 70" to="0 0" begin="' + d + 's" dur=".5s" fill="freeze"/>' +
-        '<rect x="' + (cx - 11) + '" y="' + (top - 38) + '" width="22" height="30" rx="7" fill="' + shirt + '"/>' +
-        '<rect x="' + (cx - 11) + '" y="' + (top - 10) + '" width="22" height="10" fill="#33384a"/>' +
-        '<path d="M' + (cx - 11) + ' ' + (top - 32) + ' L' + (cx - 20) + ' ' + (top - 52) + ' M' + (cx + 11) + ' ' + (top - 32) + ' L' + (cx + 20) + ' ' + (top - 52) + '" stroke="' + shirt + '" stroke-width="6" stroke-linecap="round" fill="none"/>' +
-        '<circle cx="' + cx + '" cy="' + (top - 50) + '" r="11" fill="' + SK[sl.i] + '"/>' +
-        '<circle cx="' + (cx - 4) + '" cy="' + (top - 51) + '" r="1.3" fill="#222"/><circle cx="' + (cx + 4) + '" cy="' + (top - 51) + '" r="1.3" fill="#222"/>' +
-        '<path d="M' + (cx - 4) + ' ' + (top - 46) + ' Q' + cx + ' ' + (top - 43) + ' ' + (cx + 4) + ' ' + (top - 46) + '" stroke="#222" stroke-width="1.3" fill="none"/>' +
-        '<path d="M' + (cx - 7) + ' ' + (top - 40) + ' L' + cx + ' ' + (top - 26) + ' L' + (cx + 7) + ' ' + (top - 40) + '" stroke="' + MED[sl.i] + '" stroke-width="2.4" fill="none"/>' +
-        '<g transform="translate(' + cx + ' ' + (top - 24) + ')"><circle r="0" fill="' + MED[sl.i] + '" stroke="#7a5b12" stroke-width="1.2"><animate attributeName="r" from="0" to="7" begin="' + (+d + 0.5).toFixed(2) + 's" dur=".3s" fill="freeze"/></circle></g></g>' +
-        '<text x="' + cx + '" y="' + (base + 18) + '" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="' + (a.you ? "#ffd966" : "#c9d3e6") + '">' + nm + '</text>';
-    });
-    return out + '<rect x="12" y="' + base + '" width="276" height="4" fill="#0e1424"/></svg>';
+  // medal ceremony: you walk in, get the medal hung round your neck and jump onto your step
+  // tfpod:start (podium-preview.html is generated from this block)
+  const TFPOD_B = [{ x: 160, h: 60 }, { x: 95, h: 42 }, { x: 225, h: 30 }], TFPOD_BASE = 204, TFPOD_Y = 226;
+  const TFPOD_MC = [["#ffd447", "#a87708", "GOLD"], ["#e4e9ef", "#7d8796", "SILVER"], ["#e3975a", "#8a5124", "BRONZE"]];
+  const TFPOD_CSS = `
+.tfpod{position:relative;margin:6px 0 10px;border-radius:14px;overflow:hidden;background:#0b1533;box-shadow:0 8px 22px rgba(8,12,36,.38),inset 0 0 0 1px rgba(255,255,255,.08);user-select:none;-webkit-user-select:none;line-height:0}
+.tfpod svg{display:block;width:100%;height:auto}
+.tfpod-skip{position:absolute;top:8px;right:8px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 11px/1.2 system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.05em;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity .3s}
+.tfpod-skip:active{background:rgba(255,255,255,.3)}
+.tfpod-skip.off{opacity:0;pointer-events:none}
+.tfpod-ban{position:absolute;left:50%;top:7%;padding:6px 15px;border-radius:10px;font:900 13px/1 system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.14em;white-space:nowrap;color:#3b2600;background:linear-gradient(#fff0a0,#f2b81c);box-shadow:0 4px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.75);opacity:0;transform:translate(-50%,-12px) scale(.6);transition:transform .5s cubic-bezier(.2,1.7,.4,1),opacity .3s}
+.tfpod-ban.s2{color:#262b35;background:linear-gradient(#ffffff,#b5bfcc)}
+.tfpod-ban.s3{color:#371b05;background:linear-gradient(#f6c08e,#b8692e)}
+.tfpod-ban.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.tfpod-star{animation:tfpod-tw 3.2s ease-in-out infinite}
+.tfpod-fb{opacity:0;animation:tfpod-fb 2.8s linear infinite}
+.tfpod-glow{animation:tfpod-glow 2.6s ease-in-out infinite}
+.tfpod-sp{transform-box:fill-box;transform-origin:center;animation:tfpod-sp 1.2s ease-in-out infinite}
+@keyframes tfpod-tw{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes tfpod-fb{0%,90%,100%{opacity:0}93%{opacity:1}}
+@keyframes tfpod-glow{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes tfpod-sp{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.tfpod *{animation:none!important;transition:none!important}.tfpod-sp{opacity:1}}`;
+  function tfpodCss() {
+    if (document.getElementById("tfpod-css")) return;
+    const s = document.createElement("style");
+    s.id = "tfpod-css";
+    s.textContent = TFPOD_CSS;
+    document.head.appendChild(s);
   }
+  // medal with the disc at 0,0; loop = ribbon held up as a loop (before it goes over the head)
+  function tfpodMedal(i, loop) {
+    const [c, r] = TFPOD_MC[i], rib = loop ? "M-1,-3.4C-9,-13-8.4,-25 0,-25 8.4,-25 9,-13 1,-3.4" : "M-6.6,-13.6L0,-2.8 6.6,-13.6";
+    return `<path d="${rib}" stroke="#d63a47" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>` +
+      `<path d="${rib}" stroke="#fff" stroke-opacity=".6" stroke-width=".7" fill="none"/>` +
+      `<circle r="4.5" fill="${c}" stroke="${r}" stroke-width=".9"/><circle r="2.8" fill="none" stroke="${r}" stroke-width=".5" stroke-opacity=".8"/>` +
+      `<ellipse cx="-1.5" cy="-1.6" rx="1.4" ry=".85" fill="#fff" fill-opacity=".8"/>`;
+  }
+  // cartoon figure, feet at 0,0; limbs are separate groups so tfpodPlay can pose them
+  function tfpodFig(o) {
+    const sk = o.skin, sh = o.shirt, lc = o.pants || sk, hr = o.hair, g = o.gid;
+    const leg = (c, x) => `<g class="${c}"><rect x="${x}" y="-23" width="6" height="20" rx="3" fill="${lc}"/>` +
+      (o.pants ? "" : `<rect x="${x}" y="-9.5" width="6" height="4" fill="#f4f6fa"/>`) +
+      `<ellipse cx="${x + 3}" cy="-2.6" rx="4.8" ry="2.7" fill="${o.shoe || "#262a3b"}"/>` +
+      `<rect x="${x - 1.6}" y="-1.4" width="9.2" height="1.3" rx=".65" fill="#fff" fill-opacity=".5"/></g>`;
+    const arm = (c, x) => `<g class="${c}"><rect x="${x}" y="-44.5" width="5.6" height="${o.long ? 18 : 9}" rx="2.8" fill="${sh}"/>` +
+      (o.long ? "" : `<rect x="${x + 0.4}" y="-37.6" width="4.8" height="11.6" rx="2.4" fill="${sk}"/>`) +
+      `<circle cx="${x + 2.8}" cy="-25.6" r="3" fill="${sk}"/></g>`;
+    const hair = [
+      `<path d="M-10.4,-58.6C-10.8,-66.4-5.2,-70 .4,-69.8 6.6,-69.6 11,-65.6 10.4,-58.6 8.2,-62.8 4.2,-64 0,-63.8-4.2,-64-8,-62.4-10.4,-58.6Z" fill="${hr}"/>`,
+      `<g fill="${hr}"><circle cx="-6" cy="-65" r="5"/><circle cx="0" cy="-67.6" r="5.4"/><circle cx="6" cy="-65" r="5"/><circle cx="-9.2" cy="-60" r="3.4"/><circle cx="9.2" cy="-60" r="3.4"/></g>`,
+      `<path d="M-10.6,-57C-11.4,-67-5,-70.4 .4,-70.2 6.8,-70 11.6,-66 10.6,-57 9,-61.6 5,-64.6-.6,-64.4-5,-64.2-8.6,-61.8-10.6,-57Z" fill="${hr}"/>`,
+      `<path d="M-9.8,-60.5C-9,-66.5-4.4,-68.6 0,-68.6 4.4,-68.6 9,-66.5 9.8,-60.5 6,-63.4 3,-64 0,-64-3,-64-6,-63.4-9.8,-60.5Z" fill="${hr}" fill-opacity=".92"/>`,
+    ][o.style || 0];
+    const back = o.style === 2 ? `<path d="M-10,-60C-12,-50-10,-44-6,-43H6C10,-44 12,-50 10,-60Z" fill="${hr}"/>` : "";
+    const neckline = o.suit
+      ? `<path d="M-4.4,-46.5L0,-38.4 4.4,-46.5Z" fill="#fff"/><path d="M0,-44.8l-1.4,1.6 1.4,7.6 1.4,-7.6Z" fill="#c8323f"/>` +
+        `<path d="M-4.4,-46.3L-1.6,-35M4.4,-46.3L1.6,-35" stroke="#000" stroke-opacity=".25" stroke-width=".8"/>`
+      : `<path d="M-4.2,-46.2q4.2,4.2 8.4,0" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" fill="none"/>` +
+        `<rect x="-9.5" y="-34" width="19" height="1.4" fill="#fff" fill-opacity=".22"/>`;
+    const cc = o.cc ? `<text x="0" y="-25.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="4.6" font-weight="900" fill="#fff" fill-opacity=".92" letter-spacing=".3">${o.cc}</text>` : "";
+    const med = o.medal >= 0 ? `<g class="tfpod-md"${o.hideMedal ? ' opacity="0"' : ""}><g transform="translate(0 -32.6)">${tfpodMedal(o.medal)}</g></g>` : "";
+    return `<g class="${o.cls || ""}"${o.id ? ` id="${o.id}"` : ""} data-x="${o.x}" data-y="${o.y}" transform="translate(${o.x} ${o.y})">` +
+      `<ellipse class="tfpod-shd" cx="0" cy="0" rx="12.5" ry="3" fill="#000" fill-opacity=".32"/><g class="tfpod-sq">` +
+      leg("tfpod-ll", -6.4) + leg("tfpod-lr", 0.4) +
+      `<g class="tfpod-up">${back}<rect x="-2.7" y="-51" width="5.4" height="7" rx="2" fill="${sk}"/>` +
+      `<rect x="-8.6" y="-28" width="17.2" height="9.5" rx="3" fill="${o.shorts || lc}"/>` +
+      `<rect x="-9.5" y="-46.5" width="19" height="22.5" rx="5.6" fill="${sh}"/><rect x="-9.5" y="-46.5" width="19" height="22.5" rx="5.6" fill="url(#${g}-ts)"/>` +
+      neckline + cc + med + arm("tfpod-al", -12.6) + arm("tfpod-ar", 7) +
+      `<g class="tfpod-hd"><circle cx="-9.9" cy="-57.4" r="2.4" fill="${sk}"/><circle cx="9.9" cy="-57.4" r="2.4" fill="${sk}"/>` +
+      `<circle cy="-58" r="10" fill="${sk}"/><circle cy="-58" r="10" fill="url(#${g}-hs)"/>${hair}` +
+      `<g class="tfpod-fc"><ellipse cx="-3.6" cy="-58.2" rx="1.35" ry="1.8" fill="#1e2030"/><ellipse cx="3.6" cy="-58.2" rx="1.35" ry="1.8" fill="#1e2030"/>` +
+      `<circle cx="-3.1" cy="-58.9" r=".5" fill="#fff"/><circle cx="4.1" cy="-58.9" r=".5" fill="#fff"/>` +
+      `<path d="M-5.6,-62q2-1.2 3.6-.3M2,-62.3q1.6-.9 3.6.3" stroke="${hr}" stroke-width=".9" fill="none" stroke-linecap="round"/>` +
+      `<circle cx="-6" cy="-54.8" r="1.8" fill="#ff6b6b" fill-opacity=".28"/><circle cx="6" cy="-54.8" r="1.8" fill="#ff6b6b" fill-opacity=".28"/>` +
+      `<path class="tfpod-m1" d="M-3,-54q3,2.8 6,0" stroke="#6b2a22" stroke-width="1.15" fill="none" stroke-linecap="round"/>` +
+      `<path class="tfpod-m2" d="M-3.3,-54.5q3.3,5.4 6.6,0z" fill="#7d2331" opacity="0"/></g></g></g></g></g>`;
+  }
+  function tfpodHtml(all, place, id) {
+    const esc = (t) => String(t == null ? "" : t).replace(/[<>&"']/g, "");
+    let sd = 20240611;
+    const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, f1 = (v) => v.toFixed(1);
+    const hash = (t) => { let h = 7; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+    const SK = ["#f6d2b0", "#e7b48c", "#c98e62", "#9a6440", "#6e4528"], HR = ["#2b1d16", "#5a3a22", "#1b1b1f", "#b5793a", "#e2c07a"];
+    const SH = ["#2f7fd6", "#21a06b", "#7b58d6", "#f08a24", "#14a3b8"];
+    const you = all.find((a) => a.you) || {}, oth = all.filter((a) => !a.you).slice(0, 2);
+    const cc = (a) => esc(a && a.cc).toUpperCase().slice(0, 3);
+    const P = TFPOD_B[place - 1], PX = P.x - 4, Y = TFPOD_Y, BASE = TFPOD_BASE;
+    let s = `<div class="tfpod" id="${id}"><svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>` +
+      `<linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a20"/><stop offset=".5" stop-color="#16245a"/><stop offset="1" stop-color="#3a3f88"/></linearGradient>` +
+      `<radialGradient id="${id}-gl"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".22" stop-color="#fff2c0" stop-opacity=".45"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="${id}-bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".2"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="${id}-tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9503a"/><stop offset="1" stop-color="#7e3122"/></linearGradient>` +
+      `<linearGradient id="${id}-cp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5bb4"/><stop offset="1" stop-color="#16306e"/></linearGradient>` +
+      `<radialGradient id="${id}-sp"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="${id}-fc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c5ccda"/></linearGradient>` +
+      `<linearGradient id="${id}-ts" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>` +
+      `<radialGradient id="${id}-hs" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient>` +
+      `<radialGradient id="${id}-fl"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff6b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>` +
+      `</defs><rect width="320" height="250" fill="url(#${id}-sky)"/>`;
+    for (let i = 0; i < 16; i++) s += `<circle class="tfpod-star" cx="${f1(rnd() * 320)}" cy="${f1(4 + rnd() * 40)}" r="${f1(0.5 + rnd() * 0.8)}" fill="#fff" style="animation-delay:-${f1(rnd() * 3)}s"/>`;
+    // stands with the crowd
+    s += `<path d="M0,60Q160,42 320,60V166H0Z" fill="#121a3c"/>`;
+    const CR = ["#2e3d73", "#384a86", "#2a3566", "#45417a", "#3a5a8c", "#5a3f6e", "#4b5a96"];
+    for (let j = 0; j < 4; j++) {
+      const ty = 70 + j * 21, rr = 2.5 + j * 0.4;
+      s += `<rect y="${ty}" width="320" height="21" fill="${j % 2 ? "#1b2752" : "#17214a"}"/>`;
+      for (let x = -3 + rnd() * 4; x < 324; x += 8 + rr + rnd() * 2.5) {
+        const c = CR[(rnd() * CR.length) | 0], hy = ty + 9 + rnd() * 1.5;
+        s += `<circle cx="${f1(x)}" cy="${f1(hy)}" r="${f1(rr)}" fill="${c}"/><path d="M${f1(x - rr * 1.7)},${f1(hy + rr * 3.4)}q0,-${f1(rr * 2.6)} ${f1(rr * 1.7)},-${f1(rr * 2.6)}q${f1(rr * 1.7)},0 ${f1(rr * 1.7)},${f1(rr * 2.6)}z" fill="${c}"/>`;
+        if (rnd() < 0.18) s += `<path d="M${f1(x + rr)},${f1(hy + 2)}l${f1(1.5 + rnd() * 2)},-${f1(rr * 2.6)}" stroke="${c}" stroke-width="${f1(rr * 0.7)}" stroke-linecap="round"/>`;
+      }
+      s += `<rect y="${ty + 19}" width="320" height="2" fill="#0a1029"/>`;
+    }
+    for (let i = 0; i < 13; i++) s += `<g class="tfpod-fb" transform="translate(${f1(rnd() * 320)} ${f1(76 + rnd() * 80)})" style="animation-delay:-${f1(rnd() * 3)}s;animation-duration:${f1(2 + rnd() * 2.6)}s"><circle r="4.5" fill="#fff" fill-opacity=".28"/><circle r="1.4" fill="#fff"/></g>`;
+    // floodlights
+    [26, 294].forEach((cx) => {
+      s += `<rect x="${cx - 1.5}" y="24" width="3" height="46" fill="#0b1230"/><circle class="tfpod-glow" cx="${cx}" cy="20" r="60" fill="url(#${id}-gl)"/>` +
+        `<rect x="${cx - 18}" y="11" width="36" height="17" rx="3" fill="#0f1838" stroke="#33467e" stroke-width="1"/>`;
+      for (let a = 0; a < 4; a++) for (let b = 0; b < 2; b++) s += `<circle cx="${cx - 12 + a * 8}" cy="${16 + b * 7}" r="2.6" fill="#fffbe8"/>`;
+    });
+    // ad board, track, carpet, light beams
+    s += `<rect y="156" width="320" height="10" fill="#0e1a44"/><rect y="156" width="320" height="1" fill="#5d7fe0" fill-opacity=".7"/>` +
+      `<text x="160" y="163.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6" font-weight="700" letter-spacing="1.4" fill="#9fc0ff" fill-opacity=".85">TRACK &amp; FIELD · CHAMPIONSHIPS · TRACK &amp; FIELD</text>` +
+      `<rect y="166" width="320" height="84" fill="url(#${id}-tr)"/>`;
+    [172, 180, 190, 203, 218, 236].forEach((ly) => (s += `<rect y="${ly}" width="320" height=".9" fill="#fff" fill-opacity=".3"/>`));
+    s += `<path d="M46,196H274L304,238H16Z" fill="url(#${id}-cp)"/><path d="M46,196H274L304,238M46,196L16,238" stroke="#f2cf63" stroke-opacity=".75" stroke-width="1.2" fill="none"/>` +
+      `<ellipse cx="160" cy="208" rx="135" ry="28" fill="url(#${id}-sp)"/>` +
+      `<polygon points="14,24 38,24 236,208 96,208" fill="url(#${id}-bm)"/><polygon points="282,24 306,24 224,208 84,208" fill="url(#${id}-bm)"/>` +
+      `<ellipse cx="160" cy="205" rx="108" ry="5" fill="#000" fill-opacity=".28"/>`;
+    // podium blocks
+    [1, 2, 0].forEach((k) => {
+      const b = TFPOD_B[k], top = BASE - b.h, [mc, mr] = TFPOD_MC[k];
+      s += `<polygon points="${b.x - 32},${top} ${b.x + 32},${top} ${b.x + 27},${top - 6} ${b.x - 27},${top - 6}" fill="#eef1f7"/>` +
+        `<rect x="${b.x - 32}" y="${top}" width="64" height="${b.h}" fill="url(#${id}-fc)"/><rect x="${b.x - 32}" y="${top}" width="64" height="2" fill="#fff"/>` +
+        `<rect x="${b.x - 32}" y="${BASE - 3}" width="64" height="3" fill="#000" fill-opacity=".14"/>` +
+        `<text x="${b.x}" y="${top + Math.min(b.h - 6, 30)}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${b.h > 40 ? 26 : 21}" fill="${mc}" stroke="${mr}" stroke-width="1.1" paint-order="stroke">${k + 1}</text>`;
+    });
+    // the two other medallists, already on their steps
+    const rest = oth.slice();
+    let labels = "";
+    for (let k = 0; k < 3; k++) {
+      const b = TFPOD_B[k], me = k === place - 1, a = me ? you : rest.shift();
+      const nm = me ? "YOU" : esc(String((a && a.name) || "").split(" ").slice(-1)[0]).slice(0, 11) || "-";
+      const w = nm.length * 5 + 14;
+      labels += `<g${me ? ` id="${id}-yl" opacity="0"` : ""}><rect x="${b.x - w / 2}" y="${me ? 232 : 233}" width="${w}" height="${me ? 13 : 12}" rx="6.5" fill="${me ? "#ffd447" : "#0a1028"}" fill-opacity="${me ? 1 : 0.72}"/>` +
+        `<text x="${b.x}" y="241.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="7.6" font-weight="800" letter-spacing=".4" fill="${me ? "#3b2600" : "#fff"}">${nm}</text></g>`;
+      if (me || !a) continue;
+      const hh = hash(a.name);
+      s += tfpodFig({ gid: id, cls: "tfpod-o", x: b.x, y: BASE - b.h - 3, skin: SK[hh % 5], hair: HR[(hh >> 3) % 5], style: (hh >> 6) % 4, shirt: SH[(hh >> 9) % 5], shorts: "#2b2f45", cc: cc(a), medal: k });
+    }
+    s += labels +
+      tfpodFig({ gid: id, id: `${id}-h`, x: PX + 36, y: Y, skin: "#edc6a3", hair: "#a7adb8", style: 0, shirt: "#26324f", pants: "#1f2740", shoe: "#0f1320", long: true, suit: true, medal: -1 }) +
+      tfpodFig({ gid: id, id: `${id}-p`, x: -26, y: Y, skin: "#eab48c", hair: "#3a2416", style: 0, shirt: "#e23a3a", shorts: "#1d2240", cc: cc(you), medal: place - 1, hideMedal: true }) +
+      `<g id="${id}-fly" style="display:none">${tfpodMedal(place - 1, true)}</g><circle id="${id}-fx" r="0" fill="url(#${id}-fl)"/>` +
+      `<g id="${id}-spk" style="display:none">`;
+    [[-27, -20], [25, -30], [-18, -50], [29, -6], [2, -62], [-33, 4]].forEach(([dx, dy], i) => {
+      s += `<g transform="translate(${P.x + dx} ${BASE - P.h - 40 + dy}) scale(${(0.7 + (i % 3) * 0.25).toFixed(2)})"><path class="tfpod-sp" style="animation-delay:-${(i * 0.37).toFixed(2)}s" d="M0,-5L1.2,-1.2 5,0 1.2,1.2 0,5-1.2,1.2-5,0-1.2,-1.2Z" fill="#fff3a8"/></g>`;
+    });
+    s += `</g><g id="${id}-cf" style="display:none">`;
+    const CF = ["#ff4d6d", "#ffd447", "#4dd4ff", "#7cf29a", "#b48cff", "#ff9f43", "#ffffff"];
+    for (let i = 0; i < 46; i++) s += `<rect class="tfpod-cf" x="-1.6" y="-2.6" width="3.2" height="5.2" rx=".6" fill="${CF[i % CF.length]}"/>`;
+    return s + `</g></svg><div class="tfpod-skip" role="button">Skip &rsaquo;</div><div class="tfpod-ban s${place}">${TFPOD_MC[place - 1][2]} MEDAL</div></div>`;
+  }
+  // drives the ceremony on requestAnimationFrame; returns stop(). Stops by itself when the card is gone.
+  function tfpodPlay(root, place) {
+    const id = root.id, $ = (q) => root.querySelector(q), D = Math.PI / 180;
+    const P = TFPOD_B[place - 1], Y = TFPOD_Y, PX = P.x - 4, HX = PX + 36, TOPF = TFPOD_BASE - P.h - 3, END = 7.4, LAND = 5.18;
+    const cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v), lin = (a, b, t) => cl((t - a) / (b - a)), L = (a, b, u) => a + (b - a) * u;
+    const sm = (a, b, t) => { const u = lin(a, b, t); return u * u * (3 - 2 * u); };
+    const parts = (g) => ({ g, x: +g.dataset.x, y: +g.dataset.y, shd: g.querySelector(".tfpod-shd"), sq: g.querySelector(".tfpod-sq"), up: g.querySelector(".tfpod-up"),
+      al: g.querySelector(".tfpod-al"), ar: g.querySelector(".tfpod-ar"), ll: g.querySelector(".tfpod-ll"), lr: g.querySelector(".tfpod-lr"),
+      fc: g.querySelector(".tfpod-fc"), m1: g.querySelector(".tfpod-m1"), m2: g.querySelector(".tfpod-m2"), md: g.querySelector(".tfpod-md") });
+    const ME = parts($(`#${id}-p`)), HO = parts($(`#${id}-h`)), OT = [...root.querySelectorAll(".tfpod-o")].map(parts);
+    const fly = $(`#${id}-fly`), fx = $(`#${id}-fx`), spk = $(`#${id}-spk`), cfG = $(`#${id}-cf`), yl = $(`#${id}-yl`);
+    const skip = $(".tfpod-skip"), ban = $(".tfpod-ban");
+    let sd = 99991;
+    const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const cf = [...root.querySelectorAll(".tfpod-cf")].map((el) => ({ el, x: rnd() * 320, y: -12 - rnd() * 250, vy: 48 + rnd() * 46, a: 4 + rnd() * 9, f: 1.5 + rnd() * 3, w: 180 + rnd() * 380, p: rnd() * 6 }));
+    const rot = (el, a, px, py) => el.setAttribute("transform", `rotate(${a.toFixed(1)} ${px} ${py})`);
+    const pose = (F, x, y, p) => {
+      F.g.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      const sy = p.sy || 1;
+      F.sq.setAttribute("transform", `scale(${(1 + (1 - sy) * 0.6).toFixed(3)} ${sy.toFixed(3)})`);
+      F.up.setAttribute("transform", `translate(0 ${(p.bob || 0).toFixed(2)})`);
+      rot(F.al, p.al, -9.8, -42); rot(F.ar, p.ar, 9.8, -42); rot(F.ll, p.ll || 0, -3.4, -22); rot(F.lr, p.lr || 0, 3.4, -22);
+      F.fc.setAttribute("transform", `translate(${(p.fdx || 0).toFixed(2)} 0)`);
+      F.m1.setAttribute("opacity", p.open ? 0 : 1); F.m2.setAttribute("opacity", p.open ? 1 : 0);
+      F.shd.setAttribute("fill-opacity", (0.32 * (p.shd == null ? 1 : p.shd)).toFixed(2));
+    };
+    const render = (t) => {
+      // you: walk in, wait for the medal, turn, crouch, jump onto your step, celebrate
+      let x = PX, y = Y, p = { al: 7, ar: -7, fdx: 2.4 };
+      if (t < 2.55) {
+        const u = lin(0.3, 2.55, t), ph = (t - 0.3) * 10, amp = (t < 0.3 ? 0 : 1) * (1 - sm(2.25, 2.55, t)), w = Math.sin(ph);
+        x = L(-26, PX, 1 - Math.pow(1 - u, 1.5));
+        Object.assign(p, { ll: w * 30 * amp, lr: -w * 30 * amp, al: 7 - w * 28 * amp, ar: -7 + w * 28 * amp, bob: -Math.abs(Math.cos(ph)) * 1.8 * amp });
+      } else if (t >= LAND) {
+        const k = t - LAND;
+        y = TOPF - Math.abs(Math.sin(k * 6.5)) * 3 * Math.max(0.35, 1 - k / 2.5);
+        p = { al: 152 + Math.sin(k * 9) * 14, ar: -152 + Math.sin(k * 9 + 0.7) * 14, open: true };
+      } else if (t >= 5.0) {
+        const u = sm(5.0, LAND, t);
+        y = TOPF;
+        p = { sy: 0.86 + 0.14 * u, ll: 22 * (1 - u), lr: -22 * (1 - u), al: L(140, 152, u), ar: L(-140, -152, u), open: true };
+      } else if (t >= 4.5) {
+        const u = lin(4.5, 5.0, t);
+        y = L(Y, TOPF, 1 - (1 - u) * (1 - u)) - Math.sin(Math.PI * u) * 20;
+        p = { sy: 1.06, ll: 24, lr: -24, al: 140, ar: -140, open: true, shd: 0.35 };
+      } else if (t >= 4.3) {
+        const c = sm(4.3, 4.5, t);
+        p = { sy: 1 - 0.14 * c, al: 7 - 32 * c, ar: -7 + 32 * c, ll: 10 * c, lr: -10 * c, open: true };
+      } else if (t >= 3.9) {
+        const u = lin(3.9, 4.3, t), hop = Math.sin(Math.PI * u);
+        y = Y - hop * 5;
+        p = { al: 7 + hop * 45, ar: -7 - hop * 45, fdx: L(2.4, 0, sm(3.9, 4.15, t)), open: true };
+      }
+      pose(ME, x, y, p);
+      ME.md.setAttribute("opacity", t >= 3.9 ? 1 : 0);
+      // presenter: holds the medal up, places it over your head, claps and steps back
+      let hx = HX + 14 * sm(4.4, 5.0, t), hal = -16, har = 16, hll = 0;
+      if (t >= 2.5 && t < 4.2) hal = t < 2.95 ? L(-16, 115, sm(2.5, 2.9, t)) : t < 3.45 ? L(115, 150, sm(2.95, 3.45, t)) : t < 3.9 ? L(150, 118, sm(3.45, 3.9, t)) : L(118, -16, sm(3.9, 4.2, t));
+      else if (t >= 4.2 && t < 6.2) { hal = -14 - 22 * Math.abs(Math.sin((t - 4.2) * 11)); har = -hal; }
+      if (t > 4.4 && t < 5.0) hll = Math.sin((t - 4.4) * 16) * 20 * (1 - sm(4.85, 5.0, t));
+      pose(HO, hx, Y, { al: hal, ar: har, ll: hll, lr: -hll, fdx: -2, bob: Math.sin(t * 2) * 0.4, open: t >= 4.2 && t < 6.2 });
+      if (t >= 2.5 && t < 3.9) {
+        let fX = hx - 9.8 - 16.4 * Math.sin(hal * D), fY = Y - 42 + 16.4 * Math.cos(hal * D) + 24;
+        if (t >= 3.45) { fX = PX; fY = L(Y - 52, Y - 32.6, sm(3.45, 3.9, t)); }
+        else if (t >= 2.95) { const a = sm(2.95, 3.45, t); fX = L(fX, PX, a); fY = L(fY, Y - 52, a) - Math.sin(Math.PI * a) * 8; }
+        fly.style.display = "";
+        fly.setAttribute("transform", `translate(${fX.toFixed(2)} ${fY.toFixed(2)}) rotate(${(Math.sin(t * 7) * 6).toFixed(1)})`);
+      } else fly.style.display = "none";
+      // flash when the medal lands on your neck and when you land on the step
+      const f1 = lin(3.9, 4.4, t), f2 = lin(5.0, 5.5, t), fa = t >= 3.9 && t < 4.4 ? f1 : t >= 5.0 && t < 5.5 ? f2 : -1;
+      if (fa >= 0) {
+        fx.setAttribute("cx", PX); fx.setAttribute("cy", t < 5 ? Y - 33 : TOPF - 34);
+        fx.setAttribute("r", (4 + 30 * fa).toFixed(1)); fx.setAttribute("opacity", (1 - fa).toFixed(2));
+      } else fx.setAttribute("r", 0);
+      // the other two: idle wave, look at you, cheer when you land
+      OT.forEach((F, i) => {
+        const k = t + i * 1.7, cheer = t >= LAND && t < 6.9;
+        let al = 10, ar = -10;
+        if (i === 0) ar = -128 + Math.sin(k * 5.5) * 22; else al = 128 + Math.sin(k * 5.5) * 22;
+        if (cheer) { al = 150 + Math.sin(k * 8) * 12; ar = -150 + Math.sin(k * 8 + 0.8) * 12; }
+        pose(F, F.x, F.y, { al, ar, open: cheer, fdx: t < LAND ? Math.max(-2.2, Math.min(2.2, (x - F.x) / 30)) : 0,
+          bob: Math.sin(k * 2.4) * 0.7 - (cheer ? Math.abs(Math.sin(k * 6)) * 1.6 : 0) });
+      });
+      const on = t >= LAND;
+      spk.style.display = on ? "" : "none";
+      yl.setAttribute("opacity", on ? 1 : 0);
+      skip.classList.toggle("off", on);
+      ban.classList.toggle("on", t >= 5.3);
+      if (t >= 5.1) {
+        cfG.style.display = "";
+        const k = t - 5.1;
+        cf.forEach((c) => {
+          let cy = c.y + c.vy * k;
+          if (cy > 262) cy = ((cy + 30) % 292) - 30;
+          c.el.setAttribute("transform", `translate(${(c.x + Math.sin(k * c.f + c.p) * c.a).toFixed(1)} ${cy.toFixed(1)}) rotate(${((k * c.w) % 360).toFixed(0)}) scale(1 ${Math.cos(k * c.f * 2 + c.p).toFixed(2)})`);
+        });
+      } else cfG.style.display = "none";
+    };
+    let raf = 0, dead = false, t0 = performance.now();
+    const stop = () => { dead = true; cancelAnimationFrame(raf); };
+    skip.onclick = (ev) => {
+      ev.stopPropagation();
+      if ((performance.now() - t0) / 1000 < LAND + 0.02) t0 = performance.now() - (LAND + 0.02) * 1000;
+    };
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { render(END); return stop; }
+    const frame = (now) => {
+      if (dead) return;
+      if (!root.isConnected) return stop();
+      render((now - t0) / 1000);
+      raf = requestAnimationFrame(frame);
+    };
+    render(0);
+    raf = requestAnimationFrame(frame);
+    return stop;
+  }
+  // tfpod:end
   function podiumStep(n, e, r, label, next) {
     if (!r || r.dns || !r.podium || !r.all || r.all.length < 3) return next();
-    const word = r.place === 1 ? "gold" : r.place === 2 ? "silver" : "bronze";
-    card({ iconSrc: ICON, title: "Medal ceremony", lead: podiumSvg(r.all) + `<div style="margin-top:4px">${label}: you step up for ${word}.</div>`, ok: next });
+    const place = Math.min(3, Math.max(1, r.place | 0 || 1));
+    const word = place === 1 ? "gold" : place === 2 ? "silver" : "bronze";
+    const id = "tfpod" + Date.now().toString(36);
+    let stop = null;
+    tfpodCss();
+    card({ iconSrc: ICON, title: "Medal ceremony", lead: tfpodHtml(r.all, place, id) + `<div style="margin-top:4px">${label}: you step up for ${word}.</div>`, ok: () => { if (stop) stop(); next(); } });
+    setTimeout(() => { const el = document.getElementById(id); if (el) stop = tfpodPlay(el, place); }, 0);
   }
 
   // runs every event you have in one meet, the main one interactive when asked
