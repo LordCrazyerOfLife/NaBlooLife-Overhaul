@@ -53,10 +53,10 @@ if (!dry) {
   for (const name of readdirSync(root)) {
     cpSync(join(root, name), join(out, name), { recursive: true, filter });
   }
-  // the launcher only existed for the web service worker: the app opens the game directly
+  // the launcher only existed for the web service worker: the app opens the main menu (menu.html), whose Start opens the game
   writeFileSync(
     join(out, "index.html"),
-    '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="refresh" content="0;url=game.html"><style>html,body{margin:0;height:100%;background:#1d3a6b}</style></head><body><script>location.replace("game.html")</script></body></html>',
+    '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="refresh" content="0;url=menu.html"><style>html,body{margin:0;height:100%;background:#1d3a6b}</style></head><body><script>location.replace("menu.html")</script></body></html>',
   );
 } else {
   const walk = (d) => {
@@ -143,5 +143,9 @@ if (!dry && (doWebp || doOgg)) {
 console.log(`${dry ? "[dry] " : ""}${files} files, ${(bytes / 1e6).toFixed(1)} MB${dry ? "" : " -> mobile/www"}`);
 if (!dry && !existsSync(join(out, "game.html"))) {
   console.error("game.html missing in www");
+  process.exit(1);
+}
+if (!dry && !existsSync(join(out, "menu.html"))) {
+  console.error("menu.html (the main menu) missing in www");
   process.exit(1);
 }

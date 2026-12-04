@@ -10,29 +10,8 @@
 
   if (window.MOD_LOADER) return;
 
-  const MODS = [
-    {
-      id: "mod-menu",
-      name: "Mod Menu",
-      icon: "emoji/1f9e9.png",
-      src: "../mod/verified-mods/mod-menu.js?v=1",
-      desc: "Edit career and job stats, change success and acceptance odds, skip hiring checks, and search or edit anything in your saved life.",
-    },
-    {
-      id: "cheat",
-      name: "Cheat Menu",
-      icon: "emoji/1f4b0.png",
-      src: "../mod/verified-mods/cheat.js?v=1",
-      desc: "Adds a small draggable button floating on screen. Tap it to open a panel of cheats: add money, set cash to $0, max or min all four stats, full heal, and age up on demand.",
-    },
-    {
-      id: "displayfix",
-      name: "Display Fix (Scale + Safe Area)",
-      icon: "emoji/1f4cf.png",
-      src: "../mod/verified-mods/displayfix.js?v=1",
-      desc: "Shrinks the whole phone screen down (default 85%, edit --ui-scale in game.html's style block to adjust). Turning this off takes effect the next time NaBlooLife loads. The notch / status-bar safe-area bar is always on now, built into the page itself.",
-    },
-  ];
+  // the list of mods lives in mod-registry.js (shared with the main menu, menu.html)
+  const MODS = window.NBL_MODS.verified;
 
   // ---------------------------------------------------------------- on/off por mod
   const STORE_KEY = "modloader-enabled";
