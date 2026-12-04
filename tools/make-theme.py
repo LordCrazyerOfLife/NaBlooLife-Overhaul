@@ -209,6 +209,15 @@ HAND = """
   background: #160f20;
   box-shadow: 0 0 calc(10px * var(--ui-size)) var(--nb-glow);
 }
+/* a thin line between the top bar and the news */
+.phone.dark.dark .topbar {
+  border-bottom: 1px solid #4a2a72;
+}
+/* the achievement (ribbon) icon a little smaller: 18x21 instead of 22x26 */
+.phone.dark.dark .pill.stars svg {
+  width: calc(18px * var(--ui-size));
+  height: calc(21px * var(--ui-size));
+}
 .phone.dark.dark .logo-text {
   color: #fff;
 }
@@ -279,6 +288,14 @@ HAND = """
 /* tab icons: solid purple circles with the white icon (the game colours them with --cyan, which is pale lavender
    here because it's also used for text). The orange Occupation circle and picture icons keep their own look. */
 .phone.dark.dark .ic:not(.orange):not(.img) {
+  background: #9b2fe0;
+}
+/* the Occupation icon (Infant, School, Job, Prison, Juvie) is a picture of an orange circle (#f87000): this hue shift
+   turns it into the same purple (#9e46ff) and keeps the white inside pure white. Not the Death icon. */
+.phone.dark.dark .tab[data-tab="Occupation"]:not([data-mode="dead"]) .ic.img img {
+  filter: hue-rotate(222deg) saturate(4);
+}
+.phone.dark.dark .ic.orange {
   background: #9b2fe0;
 }
 .phone.dark.dark .tab span {
