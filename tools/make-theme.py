@@ -106,12 +106,16 @@ def stronger(selector):
     return re.sub(r"\.dark\b", ".dark.dark", selector, count=1)
 
 
+# things the theme leaves exactly as the game draws them
+KEEP_AS_IS = re.compile(r"\.community\b|#heirBtn\b|#discordLink\b")
+
+
 def dark_only(selector):
     """A normal rule, limited to the dark theme WITHOUT making it stronger: `.x .y` -> `:where(.phone.dark) .x .y`.
     :where() adds no strength, so this copy beats the original only by coming later, and every dark-theme rule
     (.phone.dark ...) still wins over it, as it did over the original. None if it can't be done safely
     (rules for the page itself, for other themes, or for things outside the game screen)."""
-    if re.match(r"\s*(html|body|:root|\*|@)", selector) or re.search(r"\.(gold|light|halloween|christmas|famous)\b", selector):
+    if re.match(r"\s*(html|body|:root|\*|@)", selector) or KEEP_AS_IS.search(selector) or re.search(r"\.(gold|light|halloween|christmas|famous)\b", selector):
         return None
     if selector.startswith(".phone"):
         return re.sub(r"^\.phone\b", ".phone:where(.dark)", selector, count=1)
@@ -126,7 +130,7 @@ for m in re.finditer(r"(?<=[}\n])\s*([^{}@]+?)\{([^{}]*)\}", css):
     if new == m.group(2):
         continue
     selectors = [s.strip() for s in m.group(1).split(",") if s.strip()]
-    dark = [stronger(s) for s in selectors if re.search(r"\.dark\b", s)]
+    dark = [stronger(s) for s in selectors if re.search(r"\.dark\b", s) and not KEEP_AS_IS.search(s)]
     if dark:
         out.append(",\n".join(dark) + " {" + new.rstrip() + "\n}")
         dark_rules += 1
@@ -261,23 +265,7 @@ HAND = """
   color: #ece8f2;
 }
 
-/* ---- Heirloom: a filled purple pill; Discord: an outlined purple pill */
-.phone.dark.dark .community {
-  border-radius: 999px;
-  margin-left: calc(8px * var(--ui-size));
-  color: #fff;
-  border: 1.5px solid var(--nb-purple);
-}
-.phone.dark.dark #heirBtn {
-  background: linear-gradient(90deg, #9b2fe0, #7d24d6);
-  border-bottom: 1.5px solid var(--nb-purple);
-}
-.phone.dark.dark #discordLink {
-  background: #120d19;
-  border-bottom: 1.5px solid var(--nb-purple);
-}
-
-/* ---- bottom bar: a rounded dark panel with a purple border; Occupation is the glowing purple tile */
+/* ---- bottom bar: a rounded dark panel with a purple border */
 .phone.dark.dark .nav {
   background: var(--nb-card);
   border: 1px solid #4a2a72;
@@ -288,24 +276,35 @@ HAND = """
 .phone.dark.dark .tab {
   border-color: var(--nb-line);
 }
-.phone.dark.dark .tab .ic {
-  background: transparent;
-  box-shadow: none;
+/* tab icons: solid purple circles with the white icon (the game colours them with --cyan, which is pale lavender
+   here because it's also used for text). The orange Occupation circle and picture icons keep their own look. */
+.phone.dark.dark .ic:not(.orange):not(.img) {
+  background: #9b2fe0;
 }
 .phone.dark.dark .tab span {
   color: #fff;
 }
-.phone.dark.dark .tab[data-tab="Occupation"] {
-  background: linear-gradient(#a63bff, #6a1fc0);
-  border-radius: calc(12px * var(--ui-size));
-  box-shadow: 0 0 calc(14px * var(--ui-size)) var(--nb-glow);
-}
-
 /* ---- the Age button: purple gradient with a glowing magenta ring; week and age-down: dark purple, purple ring */
 .phone.dark.dark .age-btn {
-  background: radial-gradient(circle at 50% 35%, #b45cff 0%, #8a2ee6 55%, #5f14b0 100%);
+  --green: #8f2ee8; /* the button's fill (its notch rims and cut-outs stay as the game draws them) */
+  --rim: #e25bff;
   border-color: #e25bff;
-  box-shadow: 0 0 calc(22px * var(--ui-size)) rgba(210, 75, 255, 0.6);
+  box-shadow: inset 0 0 calc(20px * var(--ui-size)) rgba(255, 140, 255, 0.55);
+}
+/* the game masks the button to cut the two notches for "1 Week" and "Age -". That mask is a square, so any glow
+   showed up as a faded square. A third, round layer keeps everything inside the circle. (Not for the died, gold,
+   rainbow and 2018 looks, which switch the mask off.) */
+.phone.dark.dark:not(.died):not(.gold):not(.rainbow):not(.y2018) .age-btn {
+  -webkit-mask:
+    radial-gradient(circle at var(--nx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,
+    radial-gradient(circle at var(--wx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,
+    radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) border-box;
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at var(--nx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,
+    radial-gradient(circle at var(--wx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000 calc(24px * var(--ui-size))) border-box,
+    radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) border-box;
+  mask-composite: intersect;
 }
 .phone.dark.dark .week-btn,
 .phone.dark.dark .minus {
