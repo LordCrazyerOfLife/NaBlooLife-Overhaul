@@ -10616,7 +10616,8 @@
          - the whole Mods section (header, Mod Workshop, Redeem Code and any redeemed mods)
          - the whole Packs section (header, UI Pack, Sound Pack, Icon Pack)
          - main menu rows that only say "Coming soon" / "not available": Redeem Code, Achievements, Favorite
-           Activities, Help, Job Packs, Expansion Packs */
+           Activities, Help, Job Packs, Expansion Packs
+         - Themes: everything but Dark Mode and Light Mode (the locked themes and the Style section) */
       #sList .set-row[data-st="snow"],
       #sList .set-row[data-st="accessibility"],
       #sList .set-row[data-st="challenges"],
@@ -10635,6 +10636,9 @@
       #sList .row.mm[data-mm="fav"],
       #sList .row.mm[data-mm="help"],
       #sList .row.mm[data-mm="jobpacks"],
-      #sList .row.mm[data-mm="expansion"] {
+      #sList .row.mm[data-mm="expansion"],
+      #sList .row[data-th]:not([data-th="dark"]):not([data-th="light"]),
+      #sList .sec:has(+ .row[data-style]),
+      #sList .row[data-style] {
         display: none !important;
       }

@@ -465,7 +465,7 @@ function styleRows(style, mark) {
     themeRow(
       "freelife",
       "freelife/penguin1.png",
-      "Classic Red Mode",
+      "NaBlooLife Mode",
       "Snowy blue look and the penguin loading screen",
       !bitlifeMode && !dark,
     ) +
