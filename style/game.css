@@ -10614,7 +10614,8 @@
          to bring a row back):
          - Snow & Ice, Accessibility, Announce Challenges, the classic loading theme and the classic red mode
          - the whole Mods section (header, Mod Workshop, Redeem Code and any redeemed mods)
-         - the whole Packs section (header, UI Pack, Sound Pack, Icon Pack) */
+         - the whole Packs section (header, UI Pack, Sound Pack, Icon Pack)
+         - Redeem Code in the main menu */
       #sList .set-row[data-st="snow"],
       #sList .set-row[data-st="accessibility"],
       #sList .set-row[data-st="challenges"],
@@ -10627,6 +10628,7 @@
       #sList .sec:has(+ #pkUi),
       #pkUi,
       #pkSnd,
-      #pkIco {
+      #pkIco,
+      #sList .row.mm[data-mm="redeem"] {
         display: none !important;
       }
