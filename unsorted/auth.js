@@ -654,10 +654,9 @@
     (i = e), (s = !1), a.classList.remove("bl-locked"), t.classList.add("out"), h();
   }
   const I = (e) => {
-      e.classList.add("spun"),
-        setTimeout(() => {
-          e.classList.add("gone"), setTimeout(() => e.remove(), 750);
-        }, 400);
+      // [boot] one short fade, together with the loading screen (was a 0.4 s spinner shrink + 0.75 s fade, so the
+      // stars showed on their own between the loading screen and the game)
+      (e.style.transition = "opacity .35s"), e.classList.add("gone"), setTimeout(() => e.remove(), 400);
     },
     $ = (e) => new Promise((t) => setTimeout(t, e)),
     P = () => {

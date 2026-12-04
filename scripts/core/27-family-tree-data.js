@@ -102,12 +102,13 @@ function lifeLoading(done) {
       sessionStorage.setItem("bitlifepp-fl-fadein", "1");
     } catch {}
   }
+  if (fluid) loader.style.transition = "opacity .2s"; // [boot] quick fade-in: the reload does the real waiting
   phone.append(loader);
   if (fluid) {
     loader.offsetWidth;
     loader.classList.add("on");
   }
-  setTimeout(done, fluid ? 700 : rint(900, 1300)); // [boot] long enough to fade in; the reload does the real waiting
+  setTimeout(done, fluid ? 250 : rint(900, 1300));
 }
 function switchLife(lifeId) {
   const afterSave = () => {

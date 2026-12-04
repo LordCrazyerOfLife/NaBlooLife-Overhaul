@@ -563,7 +563,7 @@
         : loaded || elapsed > TARGET_MS
           ? Math.max(progress, timeCurve)
           : Math.min(0.9, 0.95 * timeCurve);
-      displayed = Math.max(0, Math.min(1, displayed + (progress - displayed) * Math.min(1, 6 * dt)));
+      displayed = Math.max(0, Math.min(1, displayed + (progress - displayed) * Math.min(1, (progress >= 1 ? 14 : 6) * dt)));
       fill.style.width = `${(100 * displayed).toFixed(2)}%`;
       if (!done) dots.textContent = ".".repeat(1 + (Math.floor(elapsed / 380) % 3));
 
@@ -599,7 +599,7 @@
         loadingTxt.firstChild.textContent = "Ready";
         dots.textContent = "!";
         stepLabel.textContent = "The royal baby has arrived";
-        setTimeout(finish, 450);
+        setTimeout(finish, 150); // [boot] a short "Ready!" moment, then straight into the game
       }
     }
 
@@ -608,15 +608,16 @@
       if (finished) return;
       finished = true;
       container.classList.add("dark");
+      container.style.transition = "opacity .4s ease-in-out"; // [boot] was a 0.3 s pause + 0.9 s fade
       setTimeout(() => {
         onDone && onDone();
         container.classList.add("out");
-      }, 300);
+      }, 120);
       setTimeout(() => {
         cancelAnimationFrame(raf);
         removeEventListener("resize", resizeSparkle);
         container.remove();
-      }, 1300);
+      }, 600);
     }
     // [boot] a tap skips the rest of the animation only once the game is ready (not while mods still load)
     container.addEventListener("click", () => {

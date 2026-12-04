@@ -255,11 +255,9 @@ window.FL_LOADER_HTML = `<div class="ll-spin">${Array.from({ length: 12 }, (unus
     overlay.innerHTML = FL_LOADER_HTML;
     document.querySelector(".phone").append(overlay);
     const fadeOut = () => {
-      overlay.classList.add("spun");
-      setTimeout(() => {
-        overlay.classList.add("gone");
-        setTimeout(() => overlay.remove(), 750);
-      }, 400);
+      overlay.style.transition = "opacity .35s"; // [boot] one short fade once the game is ready
+      overlay.classList.add("gone");
+      setTimeout(() => overlay.remove(), 400);
     };
     if (window.NBL_BOOT) {
       NBL_BOOT.ready.then(fadeOut); // when the game and its mods have really loaded
