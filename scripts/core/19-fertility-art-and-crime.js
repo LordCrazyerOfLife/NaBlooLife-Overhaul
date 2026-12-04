@@ -1214,6 +1214,23 @@
       }) {
         if (state.dead) return;
         if (runPopupQueue.auto && isModernText([e, s, r, ...d.map((e) => e[0])].join(" "))) return;
+        {
+          // another event card is already on screen: wait for it to close instead of overwriting it
+          const _w = document.getElementById("evWrap"),
+            _ev = window.event,
+            _chain = _ev && _ev.target && _w && _w.contains(_ev.target);
+          if (_w && _w.classList.contains("open") && !_chain) {
+            const _a = arguments[0],
+              _t0 = Date.now(),
+              _try = () =>
+                state.dead
+                  ? 0
+                  : _w.classList.contains("open") && Date.now() - _t0 < 60000
+                    ? setTimeout(_try, 350)
+                    : jCard(_a);
+            return void setTimeout(_try, 350);
+          }
+        }
         const m = o
           ? `<div class="ev-tag${t ? " brick" : ""}" style="margin-top:12px"><img class="ev-av" src="emoji/1f464.png"><span class="who">${o.name}</span><span class="kind">${e}</span></div>`
           : `<div class="jm-tag${t ? " brick" : ""}" style="margin-top:12px">${e}</div>`;
