@@ -514,7 +514,7 @@
 
     let last = performance.now();
     function drawSparkles(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       sctx.clearRect(0, 0, sw, sh);
       for (const p of sparkles) {
@@ -548,8 +548,12 @@
     let raf = requestAnimationFrame(tick);
 
     function tick(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      const elapsed = now - START;
+      // always ask for the next frame first: an error below must never stop the loading screen
+      raf = requestAnimationFrame(tick);
+      // [boot] the first frame's time can be slightly earlier than `last` (read while the page was loading):
+      // a negative step pushed the bar below 0, no step label matched, and the loop crashed on frame one
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+      const elapsed = Math.max(0, now - START); // (same early-frame case: a negative time broke the "..." dots)
       const timeCurve = Math.min(1, elapsed / TARGET_MS);
       // [boot] real progress from boot-progress.js (scripts run, page loaded, mod files loaded); the old 16-second
       // timer is only a fallback if that file is missing
@@ -559,7 +563,7 @@
         : loaded || elapsed > TARGET_MS
           ? Math.max(progress, timeCurve)
           : Math.min(0.9, 0.95 * timeCurve);
-      displayed += (progress - displayed) * Math.min(1, 6 * dt);
+      displayed = Math.max(0, Math.min(1, displayed + (progress - displayed) * Math.min(1, 6 * dt)));
       fill.style.width = `${(100 * displayed).toFixed(2)}%`;
       if (!done) dots.textContent = ".".repeat(1 + (Math.floor(elapsed / 380) % 3));
 
@@ -579,12 +583,12 @@
         const f = boot.files();
         shown = Math.max(shown, Math.min(f.done, f.total));
         stepCount.textContent = `${shown.toLocaleString()} / ${f.total.toLocaleString()}`;
-        stepLabel.textContent = STEPS.filter((s) => displayed >= s[0]).pop()[1];
+        stepLabel.textContent = (STEPS.filter((s) => displayed >= s[0]).pop() || STEPS[0])[1];
       } else if (resources.length && !done) {
         const want = Math.round(displayed * resources.length);
         shown = Math.min(want, shown + Math.max(1, Math.ceil(0.25 * (want - shown))));
         stepCount.textContent = `${shown.toLocaleString()} / ${resources.length.toLocaleString()}`;
-        stepLabel.textContent = STEPS.filter((s) => displayed >= s[0]).pop()[1];
+        stepLabel.textContent = (STEPS.filter((s) => displayed >= s[0]).pop() || STEPS[0])[1];
       }
 
       drawSparkles(now);
@@ -597,7 +601,6 @@
         stepLabel.textContent = "The royal baby has arrived";
         setTimeout(finish, 450);
       }
-      raf = requestAnimationFrame(tick);
     }
 
     let finished = false;
