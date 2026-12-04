@@ -157,7 +157,22 @@
     return cl(s / t + bodyEdge(n, e) - learn(n, e), 5, 100) / 100;
   }
   // the level you actually ran at this season (best mark); before your first race of the year, what your stats say
-  const perfS = (n, e) => (n.sb && n.sb[e.id] != null ? cl(sFromMark(e, gOf(n), n.sb[e.id]), 0, 1.1) : evScore(n, e));
+  // your standing, which is what the world ranking is made of. Three things count, not your overall alone:
+  //  1) what you actually ran this season (best mark), 2) your raw stats for this event, 3) how you finish: this season's places and your career wins.
+  const resultBonus = (n) => {
+    const res = n.res || [];
+    let b = 0;
+    res.forEach((p) => { b += p === 1 ? 0.012 : p <= 3 ? 0.006 : p <= 6 ? 0.001 : -0.004; });
+    b = cl(b, -0.04, 0.05);
+    const m = n.medals || {}, tot = (k) => (m[k] ? m[k].g * 3 + m[k].s * 2 + m[k].b : 0);
+    b += Math.min(0.04, (tot("oly") * 1.4 + tot("wc") + tot("nat") * 0.4 + tot("ncaa") * 0.3 + (m.dl ? m.dl.g * 0.5 : 0)) * 0.0012 + (n.wrCount || 0) * 0.01);
+    return b;
+  };
+  const perfS = (n, e) => {
+    const stat = evScore(n, e);
+    const ran = n.sb && n.sb[e.id] != null ? cl(sFromMark(e, gOf(n), n.sb[e.id]), 0, 1.1) : stat;
+    return cl(ran * 0.5 + stat * 0.5 + resultBonus(n), 0, 1.1);
+  };
   const mainEv = (n) => EVT(n.main) || DATA().events[0];
   const ovr = (n) => Math.round(evScore(n, mainEv(n)) * 100);
   const nrOf = (n, e) => {
@@ -469,7 +484,7 @@
     n.last = state.age;
     if (state.age <= 17 && n.stage !== "hs") { n.stage = "hs"; n.contract = null; n.sponsors = []; clearJob(); }
     n.trainLeft = 4; n.intLeft = 2;
-    n.sb = {};
+    n.sb = {}; n.res = [];
     const steps = [];
     if (n.stage === "hs" && state.age >= 18) { n.collegeYr = 1; steps.push((next) => collegeOffers(next)); chain(steps); return; }
     growth(n);
@@ -812,6 +827,7 @@
           if (r.place > 5) rows.push([`${r.place}. YOU`, fmtMark(e, r.mark)]);
         } else rows.push([`${evName(e, g)}: ${ord(r.place)}`, fmtMark(e, r.mark) + (isPb ? " PB" : "")]);
       });
+      { const mr = results[n.main]; if (mr && !mr.dns) (n.res = n.res || []).push(mr.place); }
       if (o.after) o.after(results);
       const sub = [];
       evs.forEach((e) => { const r = results[e.id]; if (r && !r.dns) checkRecords(n, e, r.mark, label, sub); });
@@ -1133,7 +1149,7 @@
     const tenure = Math.max((n.seasons || []).length, n.proYears || 0);
     const tenureBonus = Math.min(0.3, tenure * 0.03);
     const chance = Math.min(0.95, (n.sponsorBump ? 0.9 : 0.55) + tenureBonus + titleBonus);
-    if (n.sponsors.length >= 3 || rk > 3500 || n.fame < 10 || !ch(chance)) { n.sponsorBump = false; return next(); }
+    if (n.sponsors.length >= 3 || rk > 3500 || n.fame < 5 || !ch(chance)) { n.sponsorBump = false; return next(); }
     n.sponsorBump = false;
     const used = n.sponsors.map((s) => s.brand);
     const brand = pick(DATA().brands.filter((b) => !used.includes(b)));

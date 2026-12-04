@@ -208,7 +208,7 @@ ok(wins / 300 < 0.01, "a weak teenager does not win Worlds: " + wins / 300);
   wk.sb["100"] = 10.0; // weak stats, but he ran 10.00 this season
   const rkRan = A.rankOf(A.perfS(wk, e100), "pro");
   ok(noRace > 3000, "before racing, a 45 overall is ranked far down: #" + noRace);
-  ok(rkRan >= 250 && rkRan <= 350, "after running 10.00 the rank follows the mark, not the stats: #" + rkRan);
+  ok(rkRan < noRace && rkRan > 350, "running 10.00 lifts a weak-stats athlete, but stats count too (rank blends mark and stats): #" + rkRan + " vs #" + noRace);
   ok(Math.abs(A.sFromMark(e100, "m", 10.0) - 0.787) < 0.01, "10.00 corresponds to level 0.79: " + A.sFromMark(e100, "m", 10.0).toFixed(3));
 }
 // --- relays
