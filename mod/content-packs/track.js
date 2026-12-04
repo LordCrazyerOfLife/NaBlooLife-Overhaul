@@ -1116,8 +1116,8 @@
     const titleBonus = Math.min(0.45, yrAw.reduce((s, a) => s + (BIG[a.k] || 0), 0));
     const tenure = Math.max((n.seasons || []).length, n.proYears || 0);
     const tenureBonus = Math.min(0.3, tenure * 0.03);
-    const chance = Math.min(0.95, (n.sponsorBump ? 0.9 : 0.4) + tenureBonus + titleBonus);
-    if (n.sponsors.length >= 3 || rk > 1400 || n.fame < 18 || !ch(chance)) { n.sponsorBump = false; return next(); }
+    const chance = Math.min(0.95, (n.sponsorBump ? 0.9 : 0.55) + tenureBonus + titleBonus);
+    if (n.sponsors.length >= 3 || rk > 3500 || n.fame < 10 || !ch(chance)) { n.sponsorBump = false; return next(); }
     n.sponsorBump = false;
     const used = n.sponsors.map((s) => s.brand);
     const brand = pick(DATA().brands.filter((b) => !used.includes(b)));
