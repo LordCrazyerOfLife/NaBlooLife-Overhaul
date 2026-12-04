@@ -559,14 +559,6 @@ window.JOB_DATA = {
       edu: "University",
       s: "magnifier",
     },
-    {
-      t: "Jr. Psychiatrist",
-      e: "1f6cb-fe0f",
-      c: "Mental Health Center",
-      pay: 137191,
-      edu: "University",
-      s: "brain",
-    },
     { t: "Jr. Translator", e: "1f310", c: "Corporate", pay: 28165, edu: "University", s: "earth" },
     {
       t: "Jr. Veterinarian",
@@ -669,14 +661,6 @@ window.JOB_DATA = {
     { t: "Mall Cop", e: "1f46e", c: "Police Department", pay: 69935, edu: "High School", s: "police-car" },
     { t: "Managing Director", e: "1f454", c: "Corporate", pay: 99819, edu: "University", s: "man-suit" },
     { t: "Marine Biologist", e: "1f991", c: "Small Business", pay: 70631, edu: "University", s: "squid" },
-    {
-      t: "Marriage Counselor",
-      e: "1f6cb-fe0f",
-      c: "Mental Health Center",
-      pay: 51527,
-      edu: "University",
-      s: "wedding",
-    },
     { t: "Massage Therapist", e: "1f486", c: "Salon", pay: 35192, edu: "University", s: "hands-open" },
     { t: "Master Sommelier", e: "1f377", c: "Restaurant", pay: 85580, edu: "High School", s: "wine" },
     { t: "Mechanical Engineer", e: "1f527", c: "Auto Shop", pay: 62441, edu: "High School", s: "mechanic" },
@@ -784,7 +768,6 @@ window.JOB_DATA = {
       edu: "Graduate School",
       s: "grad-cap",
     },
-    { t: "Psychiatrist", e: "1f6cb-fe0f", c: "Clinic", pay: 80032, edu: "University", s: "brain" },
     { t: "Psychic", e: "1f52e", c: "Small Business", pay: 37918, edu: "None", s: "crystal-ball" },
     {
       t: "Public Relations Manager",
@@ -828,14 +811,6 @@ window.JOB_DATA = {
       s: "apple",
     },
     { t: "School President", e: "1f9d1-200d-1f3eb", c: "School", pay: 47659, edu: "University", s: "apple" },
-    {
-      t: "School Psychologist",
-      e: "1f6cb-fe0f",
-      c: "School District",
-      pay: 36482,
-      edu: "University",
-      s: "brain",
-    },
     {
       t: "School Teacher",
       e: "1f9d1-200d-1f3eb",
@@ -918,7 +893,6 @@ window.JOB_DATA = {
     { t: "Sr. Librarian", e: "1f4da", c: "Library", pay: 99098, edu: "University", s: "books" },
     { t: "Sr. Mail Carrier", e: "1f4ec", c: "Postal Service", pay: 119384, edu: "High School", s: "mailbox" },
     { t: "Sr. Pharmacist", e: "1f48a", c: "Pharmacy", pay: 51680, edu: "Pharmacy School", s: "pill" },
-    { t: "Sr. Psychiatrist", e: "1f6cb-fe0f", c: "Clinic", pay: 265936, edu: "University", s: "brain" },
     { t: "Sr. Translator", e: "1f310", c: "Corporate", pay: 43523, edu: "University", s: "earth" },
     {
       t: "Sr. Veterinarian",

@@ -1,5 +1,8 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
+  // Psych ward permanently disabled (Mental Health removed)
+  window.WARD = { open() {}, admit() {}, event() {}, evaluate() {} };
+  return;
   const e = (e) => `emoji/${e}.png`,
     t = () => state.ward,
     o = () => state.birthYear + state.age,

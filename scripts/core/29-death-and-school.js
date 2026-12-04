@@ -1665,7 +1665,7 @@
                 chance(0.45)
                   ? (skR(e.par, 4),
                     skFx({ Happiness: 5 }),
-                    `I admitted I didn't want to go to school and my ${e.mom} gave me a mental health day.`)
+                    `I admitted I didn't want to go to school and my ${e.mom} let me stay home for the day.`)
                   : (skAttend(),
                     skR(e.par, 1),
                     `I told my ${e.mom} I didn't want to go to school. ${skPr(e.par).He} made me go anyway.`),

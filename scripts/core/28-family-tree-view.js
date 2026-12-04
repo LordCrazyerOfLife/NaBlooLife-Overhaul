@@ -43,7 +43,7 @@
           ),
           r = e === state ? "m" === PG() : "m" === (e.g || e.gender);
         for (const i of [...FT_CONDS].sort(() => Math.random() - 0.5)) {
-          if (!ftAllowed(e, i)) continue;
+          if ("mind" === i.grp || !ftAllowed(e, i)) continue;
           const l = t.filter((e) => e.conds.some((e) => e.id === i.id));
           let c = l.length ? 1 - (1 - i.pass) ** l.length : t.length ? 0.6 * i.base : i.base;
           if ("gene" === i.grp) {

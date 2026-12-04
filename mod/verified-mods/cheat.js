@@ -437,12 +437,6 @@
 
     // ------------------------------------------------------------------ Misc tab
     const miscSec = section("Misc");
-    if (typeof mindOf === "function")
-      btn(miscSec, "Max Mental Health", () => {
-        const m = mindOf();
-        (m.mh = 100), (m.ins = 0);
-        renderStats();
-      }, true);
     btn(miscSec, "Get out of prison", () => {
       if (!state.prison) return;
       (state.prison = null), renderStats(), say("Somehow, I'm out of prison.");

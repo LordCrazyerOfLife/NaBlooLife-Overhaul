@@ -480,6 +480,40 @@
     steps.push((next) => { fireHook("onSeasonEnd", n); next(); });
     chain(steps);
   }
+  // podium ceremony: 1st, 2nd and 3rd get their medals hung round the neck
+  function podiumSvg(all) {
+    const MED = ["#f5c518", "#c9ced6", "#cd7f32"], SK = ["#f1c9a0", "#d9a577", "#b07d54"];
+    const slots = [{ i: 1, x: 55, h: 56 }, { i: 0, x: 150, h: 78 }, { i: 2, x: 245, h: 40 }];
+    const base = 150, esc = (t) => String(t).replace(/[<>&"]/g, "");
+    let out = '<svg viewBox="0 0 300 190" width="100%" style="display:block;margin:6px 0 2px" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="300" height="190" rx="10" fill="#1f2a44"/>' +
+      '<g opacity=".35" fill="#ffd966"><circle cx="30" cy="22" r="2"/><circle cx="90" cy="14" r="1.6"/><circle cx="210" cy="18" r="2"/><circle cx="270" cy="30" r="1.6"/><circle cx="150" cy="10" r="1.4"/></g>';
+    slots.forEach((sl, k) => {
+      const a = all[sl.i]; if (!a) return;
+      const top = base - sl.h, cx = sl.x, d = (0.25 + k * 0.35).toFixed(2);
+      const nm = a.you ? "YOU" : esc(String(a.name || "").split(" ").slice(-1)[0]).slice(0, 11);
+      const shirt = a.you ? "#e8453c" : ["#3b82c4", "#4aa86b", "#8a63c7"][sl.i];
+      out += '<rect x="' + (cx - 38) + '" y="' + top + '" width="76" height="' + sl.h + '" fill="' + (a.you ? "#ffffff" : "#d8dde6") + '" opacity="' + (a.you ? 1 : 0.92) + '"/>' +
+        '<text x="' + cx + '" y="' + (top + 28) + '" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="26" fill="#1f2a44">' + (sl.i + 1) + '</text>' +
+        '<g><animateTransform attributeName="transform" type="translate" from="0 70" to="0 0" begin="' + d + 's" dur=".5s" fill="freeze"/>' +
+        '<rect x="' + (cx - 11) + '" y="' + (top - 38) + '" width="22" height="30" rx="7" fill="' + shirt + '"/>' +
+        '<rect x="' + (cx - 11) + '" y="' + (top - 10) + '" width="22" height="10" fill="#33384a"/>' +
+        '<path d="M' + (cx - 11) + ' ' + (top - 32) + ' L' + (cx - 20) + ' ' + (top - 52) + ' M' + (cx + 11) + ' ' + (top - 32) + ' L' + (cx + 20) + ' ' + (top - 52) + '" stroke="' + shirt + '" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="' + cx + '" cy="' + (top - 50) + '" r="11" fill="' + SK[sl.i] + '"/>' +
+        '<circle cx="' + (cx - 4) + '" cy="' + (top - 51) + '" r="1.3" fill="#222"/><circle cx="' + (cx + 4) + '" cy="' + (top - 51) + '" r="1.3" fill="#222"/>' +
+        '<path d="M' + (cx - 4) + ' ' + (top - 46) + ' Q' + cx + ' ' + (top - 43) + ' ' + (cx + 4) + ' ' + (top - 46) + '" stroke="#222" stroke-width="1.3" fill="none"/>' +
+        '<path d="M' + (cx - 7) + ' ' + (top - 40) + ' L' + cx + ' ' + (top - 26) + ' L' + (cx + 7) + ' ' + (top - 40) + '" stroke="' + MED[sl.i] + '" stroke-width="2.4" fill="none"/>' +
+        '<g transform="translate(' + cx + ' ' + (top - 24) + ')"><circle r="0" fill="' + MED[sl.i] + '" stroke="#7a5b12" stroke-width="1.2"><animate attributeName="r" from="0" to="7" begin="' + (+d + 0.5).toFixed(2) + 's" dur=".3s" fill="freeze"/></circle></g></g>' +
+        '<text x="' + cx + '" y="' + (base + 18) + '" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="' + (a.you ? "#ffd966" : "#c9d3e6") + '">' + nm + '</text>';
+    });
+    return out + '<rect x="12" y="' + base + '" width="276" height="4" fill="#0e1424"/></svg>';
+  }
+  function podiumStep(n, e, r, label, next) {
+    if (!r || r.dns || !r.podium || !r.all || r.all.length < 3) return next();
+    const word = r.place === 1 ? "gold" : r.place === 2 ? "silver" : "bronze";
+    card({ iconSrc: ICON, title: "Medal ceremony", lead: podiumSvg(r.all) + `<div style="margin-top:4px">${label}: you step up for ${word}.</div>`, ok: next });
+  }
+
   // runs every event you have in one meet, the main one interactive when asked
   function runMeet(n, meetKey, label, steps, o) {
     o = o || {};
@@ -521,7 +555,8 @@
       if (o.after) o.after(results);
       const sub = [];
       evs.forEach((e) => { const r = results[e.id]; if (r && !r.dns) checkRecords(n, e, r.mark, label, sub); });
-      chain([(nx) => card({ iconSrc: o.icon || ICON, title: label, lead: o.frac >= 0.85 ? "You cannot compete this season because of injury." : lead, rows, ok: nx }), ...sub, () => next()]);
+      const mainR = results[n.main], mainE = EVT(n.main);
+      chain([(nx) => card({ iconSrc: o.icon || ICON, title: label, lead: o.frac >= 0.85 ? "You cannot compete this season because of injury." : lead, rows, ok: nx }), (nx) => podiumStep(n, mainE, mainR, label, nx), ...sub, () => next()]);
     }));
     return results;
   }
@@ -817,12 +852,19 @@
   function sponsorStep(n, next) {
     const e = mainEv(n);
     const rk = rankOf(perfS(n, e), "pro");
-    if (n.sponsors.length >= 3 || rk > 1400 || n.fame < 18 || !ch(n.sponsorBump ? 0.9 : 0.4)) { n.sponsorBump = false; return next(); }
+    // more years in track and big titles (conference, NCAA, Diamond League Final, nationals, worlds, Olympics) = more offers
+    const BIG = { conf: 0.12, ncaa: 0.2, dlchamp: 0.25, natchamp: 0.15, wc1: 0.3, wc2: 0.15, wc3: 0.1, oly1: 0.35, oly2: 0.25, oly3: 0.2, state: 0.05 };
+    const yrAw = (n.awards || []).filter((a) => a.y === yr());
+    const titleBonus = Math.min(0.45, yrAw.reduce((s, a) => s + (BIG[a.k] || 0), 0));
+    const tenure = Math.max((n.seasons || []).length, n.proYears || 0);
+    const tenureBonus = Math.min(0.3, tenure * 0.03);
+    const chance = Math.min(0.95, (n.sponsorBump ? 0.9 : 0.4) + tenureBonus + titleBonus);
+    if (n.sponsors.length >= 3 || rk > 1400 || n.fame < 18 || !ch(chance)) { n.sponsorBump = false; return next(); }
     n.sponsorBump = false;
     const used = n.sponsors.map((s) => s.brand);
     const brand = pick(DATA().brands.filter((b) => !used.includes(b)));
     if (!brand) return next();
-    const pay = Math.round((20000 + n.fame * 2500 + Math.max(0, 680 - rk) * 540) * (rk <= 6 ? 3 : rk <= 35 ? 1.8 : 1));
+    const pay = Math.round((20000 + n.fame * 2500 + Math.max(0, 680 - rk) * 540) * (rk <= 6 ? 3 : rk <= 35 ? 1.8 : 1) * (1 + Math.min(0.3, tenure * 0.02) + titleBonus * 0.5));
     const yrs = ri(2, 4);
     card({
       iconSrc: ICON, title: "Sponsorship offer",

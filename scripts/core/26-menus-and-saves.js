@@ -710,13 +710,6 @@
             "Infamous Killers",
             "Going to prison for murder makes you famous. More kills means more fame: a huge count stays at 100% for years, then slowly fades but never fully goes away",
           ) +
-          '<div class="sec">Mental Health</div>' +
-          e(
-            "noMentalHealth",
-            "emoji/1f9e0.png",
-            "Disable Mental Health & Insanity",
-            "Turns off the Mental Health and Insanity bars, therapy, conditions, trauma, the psych ward and every Mental Health expansion",
-          ) +
           '<div class="sec">Difficulty</div>' +
           e(
             "hardMoney",

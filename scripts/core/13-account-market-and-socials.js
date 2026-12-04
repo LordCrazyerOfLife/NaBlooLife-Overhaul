@@ -1863,11 +1863,7 @@
       ];
       let mindLive = !1;
       function noMH() {
-        try {
-          return !!mods.noMentalHealth;
-        } catch {
-          return !1;
-        }
+        return !0; // Mental Health is permanently disabled
       }
       window.FL_noMH = noMH;
       function mindYear() {

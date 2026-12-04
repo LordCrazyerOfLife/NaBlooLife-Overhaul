@@ -2817,8 +2817,8 @@
           ),
         ],
         FT_COND = Object.fromEntries(FT_CONDS.map((e) => [e.id, e])),
-        ftConds = (e) => (e.conds || []).filter((e) => btShow || "gene" !== FT_COND[e.id].grp),
-        ftList = () => FT_CONDS.filter((e) => btShow || "gene" !== e.grp),
+        ftConds = (e) => (e.conds || []).filter((e) => "mind" !== FT_COND[e.id].grp && (btShow || "gene" !== FT_COND[e.id].grp)),
+        ftList = () => FT_CONDS.filter((e) => "mind" !== e.grp && (btShow || "gene" !== e.grp)),
         FT_SHEETS = { n: ["cave/icons-sheet.webp", 1536, 1024], o: ["cave/traits-sheet.webp", 1125, 750] },
         FT_SPR = (() => {
           const e = {};
