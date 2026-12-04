@@ -74,7 +74,8 @@ def translate_lines(lines, lang):
             return [restore(" ".join(out), prepared[0][1])]
         mid = len(lines) // 2
         return translate_lines(lines[:mid], lang) + translate_lines(lines[mid:], lang)
-    return [restore(o, p[1]) for o, p in zip(out, prepared)]
+    fix = lambda en, tr: tr[:1].upper() + tr[1:] if en[:1].isupper() and tr[:1].islower() else tr  # keep the capital
+    return [fix(l, restore(o, p[1])) for l, o, p in zip(lines, out, prepared)]
 
 
 def problems(en, tr):
@@ -119,7 +120,7 @@ def chunks(items, limit=4500):
 
 def run(lang):
     os.makedirs(FIX, exist_ok=True)
-    for kind in ["ui", "glossary", "events"]:
+    for kind in os.environ.get("GT_KINDS", "ui,glossary,events").split(","):
         items = todo(lang, kind)
         if not items:
             print(f"{lang} {kind}: nothing to do", flush=True)

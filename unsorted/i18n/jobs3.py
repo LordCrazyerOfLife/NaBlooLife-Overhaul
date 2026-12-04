@@ -90,17 +90,23 @@ def merge():
         batch, lang = name.split(".")[0], name.split(".")[1]
         inp = os.path.join(W3, batch + ".in.tsv")
         kind = batch.split("-")[0]
+        kind = "ui" if kind == "uinew" else kind  # extra menu batches go into the menu file
         problems = check(inp, out, kind)
-        if problems:
+        src = [l.rstrip("\n").split("\t") for l in open(inp, encoding="utf-8") if l.strip()]
+        rows = [l.rstrip("\n").split("\t") for l in open(out, encoding="utf-8") if l.strip()]
+        if len(rows) != len(src) or any(len(r) != 2 or r[0].strip() != s[0] for s, r in zip(src, rows)):
             bad += 1
             print(f"BAD {name}: {len(problems)} problems, e.g. {problems[:2]}")
             continue
-        src = [l.rstrip("\n").split("\t") for l in open(inp, encoding="utf-8") if l.strip()]
-        got = [l.rstrip("\n").split("\t")[1].strip() for l in open(out, encoding="utf-8") if l.strip()]
+        # only line-level problems: keep every good line, leave the bad ones untranslated
+        bad_ids = {p.split(":")[0].replace("id ", "") for p in problems}
+        if problems:
+            print(f"{name}: {len(problems)} line(s) left out, e.g. {problems[:1]}")
+        got = [r[1].strip() if s[0] not in bad_ids else "" for s, r in zip(src, rows)]
         already = have(lang, kind)
         with open(os.path.join(HERE, "langs", f"{lang}.{kind}.tsv"), "a", encoding="utf-8") as f:
             for s, tr in zip(src, got):
-                if s[1] not in already:
+                if tr and s[1] not in already:
                     f.write(f"{s[1]}\t{tr}\n")
         shutil.move(out, os.path.join(W3, "done", name))
         good += 1
