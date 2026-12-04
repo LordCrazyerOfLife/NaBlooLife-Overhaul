@@ -2272,6 +2272,9 @@ function playNav(snap, delta) {
     duration: 300,
     easing: "cubic-bezier(.22,.8,.3,1)",
   };
+  // the ghost (the old screen) keeps its end position: without this it snaps back over the new screen when its
+  // slide ends, and stays there until done() runs, which shows as a flash of the old screen when going back
+  const ghostTiming = { ...timing, fill: "forwards" };
   const frames = [];
   if (delta > 0) {
     frames.push(
@@ -2284,7 +2287,7 @@ function playNav(snap, delta) {
             transform: "translateX(-30%)",
           },
         ],
-        timing,
+        ghostTiming,
       ),
     );
     frames.push(
@@ -2313,7 +2316,7 @@ function playNav(snap, delta) {
             transform: "translateX(100%)",
           },
         ],
-        timing,
+        ghostTiming,
       ),
     );
     frames.push(
@@ -2345,9 +2348,12 @@ function playNav(snap, delta) {
       },
     ),
   );
+  let cleaned = false;
   const done = () => {
+    if (cleaned) return; // runs once: finishing the animations below fires onfinish again
+    cleaned = true;
     clearTimeout(timer);
-    playNav.end = null;
+    if (playNav.end === done) playNav.end = null;
     frames.forEach((anim) => {
       try {
         anim.finish();
@@ -2356,6 +2362,8 @@ function playNav(snap, delta) {
     ghost.remove();
     sList.style.background = "";
   };
-  const timer = setTimeout(done, 330);
+  // clean up the moment the slide ends; the timer is only a fallback if the finish event never comes
+  frames[0].onfinish = done;
+  const timer = setTimeout(done, 400);
   playNav.end = done;
 }
