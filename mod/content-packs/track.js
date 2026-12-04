@@ -929,22 +929,34 @@
       let pts = 0, prize = 0;
       const recSteps = [];
       const nm = dlIn ? (cal.dl ? "Diamond League" : "Grand Prix") : "Continental Tour";
-      if (ij.frac < 0.85) {
-        for (let i = 0; i < 3; i++) {
+      const tally = (i, r) => {
+        recordPb(n, e, r.mark, nm);
+        pts += r.place <= 8 ? 9 - r.place : 0;
+        prize += prizeFor("dl", r.place);
+        if (r.win && dlIn) { n.medals.dl.g++; }
+        lines.push([`Meet ${i + 1}`, `${ord(r.place)} · ${fmtMark(e, r.mark)}`]);
+      };
+      const finish = () => {
+        const fee = dlIn ? Math.round(Math.max(0, n.fame - 30) * 600 * ifx() * 3) : 0;
+        n.dlPoints = pts;
+        if (prize + fee > 0) addMoney(prize + fee);
+          card({ iconSrc: ICON, title: `${yr()} · ${nm}`, lead: ij.frac >= 0.85 ? `Injured: you cannot race the ${nm} this year.` : dlIn ? `Three meets on the circuit. You score ${pts} points.` : `You are not on the main circuit yet. Three Continental Tour meets for ${pts} points.`, rows: [...lines, ["Prize money", money(prize)], ["Appearance fees", money(fee)]], ok: () => chain([...recSteps, () => next()]) });
+      };
+      if (ij.frac >= 0.85) return finish();
+      // meet 1 of the circuit you PLAY (same year as nationals and the big one); the other two are auto-simmed
+      const sub = [];
+      runMeet(n, dlIn ? "dl" : "ct", `${yr()} · ${nm} · Meet 1`, sub, { frac: ij.frac, interactive: true, hard: dlIn, icon: ICON, after: (r) => {
+        const rm = r[n.main];
+        if (rm && !rm.dns) tally(0, rm);
+      } });
+      chain([...sub, () => {
+        for (let i = lines.length; i < 3; i++) {
           const r = resolve(n, e, meet, null, ij.frac);
-          recordPb(n, e, r.mark, nm);
-          const p = r.place <= 8 ? 9 - r.place : 0;
-          pts += p;
-          prize += prizeFor("dl", r.place);
-          if (r.win && dlIn) { n.medals.dl.g++; }
-          lines.push([`Meet ${i + 1}`, `${ord(r.place)} · ${fmtMark(e, r.mark)}`]);
+          tally(i, r);
           checkRecords(n, e, r.mark, nm, recSteps);
         }
-      }
-      const fee = dlIn ? Math.round(Math.max(0, n.fame - 30) * 600 * ifx() * 3) : 0;
-      n.dlPoints = pts;
-      if (prize + fee > 0) addMoney(prize + fee);
-      card({ iconSrc: ICON, title: `${yr()} · ${nm}`, lead: ij.frac >= 0.85 ? `Injured: you cannot race the ${nm} this year.` : dlIn ? `Three meets on the circuit. You score ${pts} points.` : `You are not on the main circuit yet. Three Continental Tour meets for ${pts} points.`, rows: [...lines, ["Prize money", money(prize)], ["Appearance fees", money(fee)]], ok: () => chain([...recSteps, () => next()]) });
+        finish();
+      }]);
     });
     // National Championships / Olympic Trials
     const natLabel = cal.oly ? `${yr()} · Olympic Trials` : `${yr()} · National Championships`;
@@ -966,7 +978,9 @@
       const big = cal.oly ? "oly" : cal.wc ? "wc" : null;
       if (!big) return next();
       const rm = natRes[n.main];
-      const sel = ij.frac < 0.6 && rm && rm.place <= 3 && (evScore(n, e) >= 0.72 || rankOf(perfS(n, e), "pro") <= 250);
+      const rkSel = rankOf(perfS(n, e), "pro");
+      // top three at nationals with the standard, or a top world ranking / wildcard even if nationals went badly
+      const sel = ij.frac < 0.6 && ((rm && rm.place <= 3 && (evScore(n, e) >= 0.72 || rkSel <= 250)) || rkSel <= 120 || (rm && rm.place <= 6 && rkSel <= 200));
       const label = big === "oly" ? `${yr()} Olympic Games` : `${yr()} World Championships`;
       if (!sel) {
         const pool = relayFor(n) && ij.frac < 0.6 && rankOf(perfS(n, e), "pro") <= 430 && ch(0.6);
