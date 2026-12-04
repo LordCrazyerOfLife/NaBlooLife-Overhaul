@@ -63,8 +63,10 @@
       console.warn("[content-packs] failed to load", src, e);
     }
   }
+  // [disabled] packs that never load, even if they're put back in mod-registry.js or a saved setting says on
+  const FORCED_OFF = new Set(["trophies-410"]);
   function loadOne(m) {
-    if (!m || !m.src || !isOn(m)) return false;
+    if (!m || !m.src || FORCED_OFF.has(m.id) || !isOn(m)) return false;
     [...(m.deps || []), m.src].forEach((s) => inject(s, m.id));
     return true;
   }

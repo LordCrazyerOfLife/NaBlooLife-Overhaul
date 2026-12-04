@@ -43,7 +43,7 @@
           location.href +
           '" target="_blank" rel="noopener">Open the game in a new tab</a>';
       };
-      const go = () => location.replace("menu.html"); // the main menu comes first; its Start opens game.html
+      const go = () => location.replace("game.html"); // [menu off] the main menu (menu.html) is switched off for now; to bring it back use "menu.html" here, in manifest.webmanifest and in mobile/prepare-www.mjs
       // [fix] the service worker only speeds things up: never leave the player waiting on it
       const framed = (() => {
         try {
