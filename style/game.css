@@ -10615,7 +10615,8 @@
          - Snow & Ice, Accessibility, Announce Challenges, the classic loading theme and the classic red mode
          - the whole Mods section (header, Mod Workshop, Redeem Code and any redeemed mods)
          - the whole Packs section (header, UI Pack, Sound Pack, Icon Pack)
-         - Redeem Code in the main menu */
+         - main menu rows that only say "Coming soon" / "not available": Redeem Code, Achievements, Favorite
+           Activities, Help, Job Packs, Expansion Packs */
       #sList .set-row[data-st="snow"],
       #sList .set-row[data-st="accessibility"],
       #sList .set-row[data-st="challenges"],
@@ -10629,6 +10630,11 @@
       #pkUi,
       #pkSnd,
       #pkIco,
-      #sList .row.mm[data-mm="redeem"] {
+      #sList .row.mm[data-mm="redeem"],
+      #sList .row.mm[data-mm="ach"],
+      #sList .row.mm[data-mm="fav"],
+      #sList .row.mm[data-mm="help"],
+      #sList .row.mm[data-mm="jobpacks"],
+      #sList .row.mm[data-mm="expansion"] {
         display: none !important;
       }
