@@ -294,6 +294,13 @@
       desc: "A top-down pixel-art shooting game with waves of enemies, allies, bosses and three maps (street, warehouse, park), drawn entirely by code. Your gun's power comes from the Gun Dealers. Gang Wars uses it for gang fights; without it those fights are skipped.",
     },
     {
+      id: "money-guard",
+      name: "Money Guard",
+      icon: "emoji/1f4b0.png",
+      src: "../mod/content-packs/money-guard.js?v=1",
+      desc: "Safety net for your cash. If a bad calculation tries to set your money to something that is not a number (the cause of 'my money suddenly went to 0'), the change is blocked and your money is kept. It also records which code caused any big drop, for the devs.",
+    },
+    {
       id: "military-expanded",
       name: "Military Expanded",
       icon: "mil/x-combat-helmet.png",

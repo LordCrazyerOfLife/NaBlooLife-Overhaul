@@ -20,6 +20,7 @@
         "NEW: Veterans and consequences: unit reunions, nightmares, private contracts, books and NDAs, boards of inquiry, blackmail.",
         "NEW: Military Expanded is a normal switch in Content Packs. The code 06061944 is not needed any more.",
         "NEW: Peacetime Draft, WW2 Roles and Road to Power (off by default) are now Content Packs.",
+        "FIX: Money suddenly dropping to 0 when buying something or getting married. A bad calculation could leave your cash as 'not a number' and the game reset it to 0. New Money Guard pack blocks it and keeps your money, and rent can no longer produce a bad value.",
         "FIX: Deployments now send you to a real war when one is going on, instead of a random minefield.",
         "NEW: Horse Farm pack: buy a farm, breed and train horses, hire a trainer and a jockey, race up to the Triple Crown, or become a Horse Trainer for clients.",
         "NEW: Dexter pack (Serial Killer career only): The Code, hunt other killers, a cover job in forensics or the police, a boat you name, a kill room, and a chance of a sympathetic cop or a not-guilty verdict.",

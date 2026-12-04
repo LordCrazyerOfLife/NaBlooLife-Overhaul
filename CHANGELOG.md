@@ -33,6 +33,7 @@ Elite units, real wars, long campaigns, and a squad that remembers who you lost.
 + NEW: Peacetime Draft, WW2 Roles and Road to Power are Content Packs now (Road to Power is off by default)
 + NEW: Military Expanded is a normal switch in Content Packs. The code 06061944 is not needed any more
 + NEW: Francais and Bahasa Indonesia are in the language list. Translation is still in progress: some text will show in English for now
++ FIX: Money suddenly dropping to 0 when buying something or getting married - a bad calculation could leave your cash as "not a number" and the game reset it to 0. The new Money Guard pack blocks it and keeps your money, and rent can no longer produce a bad value
 + FIX: Deployments send you to a real war when one is going on, instead of a random minefield
 + FIX: Missions no longer run out after a few years of service
 + CHANGE: The special unit logos replace the branch logo on your job while you serve in them

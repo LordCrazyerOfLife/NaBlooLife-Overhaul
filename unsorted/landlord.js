@@ -86,7 +86,7 @@
     L.ins ??= false;
     return L;
   };
-  const value = (p) => Math.round(p.price * (0.8 + p.cond / 250));
+  const value = (p) => Math.round((p.price || 0) * (0.8 + (p.cond ?? 70) / 250));
   const market = (p) => r10(value(p) * 0.0055 * (0.8 + p.cond / 500));
   const rentOf = (p) => LL(p).rent || market(p);
   const scale = (p) => Math.pow(cl(value(p) / 200000, 0.35, 8), 0.78);
@@ -97,8 +97,8 @@
     } catch {}
   };
   const spend = (n) => {
-    n = Math.round(n);
-    if (n <= 0) return true;
+    n = Math.round(Number(n));
+    if (!Number.isFinite(n) || n <= 0) return true;
     if (bank() < n) return false;
     let left = n;
     const cash = Math.min(Number(state.money) || 0, left);
@@ -114,7 +114,9 @@
     return true;
   };
   const earn = (n) => {
-    state.money = (Number(state.money) || 0) + Math.round(n);
+    n = Math.round(Number(n));
+    if (!Number.isFinite(n)) return; // a NaN rent must never reach state.money
+    state.money = (Number(state.money) || 0) + n;
     refresh();
   };
   const note = (t, m, cb) => notice(t, m, cb || null, true);
