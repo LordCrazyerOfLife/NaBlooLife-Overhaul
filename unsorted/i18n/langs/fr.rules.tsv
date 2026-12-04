@@ -358,3 +358,5 @@
 ^left · (.+)$	Gauche · $1
 ^right · (.+)$	Droite · $1
 ^(.+) · beat ([0-9.,]+)$	$1 · battre $2
+^(.+) will be off the next time YourLife loads\.$	$1 sera désactivé la prochaine fois que tu lanceras YourLife.
+^(.+) will be skipped the next time YourLife loads\.$	$1 sera ignoré la prochaine fois que tu lanceras YourLife.

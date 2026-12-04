@@ -65,12 +65,13 @@
       })();
     </script>
     <!-- [mod] languages -->
-    <script src="i18n.js"></script>
-    <script src="i18n/es.js"></script>
-    <script src="i18n/pt.js"></script>
+    <script src="i18n.js?v=2"></script>
     <script>
-      // bulk event text: only load the file for the active language
-      FL_I18N.lang !== "en" && document.write('<script src="i18n/' + FL_I18N.lang + '.events.js"><\/script>');
+      // only the active language's files: its menus/rules (<lang>.js) and its bulk event text (<lang>.events.js)
+      if (FL_I18N.lang !== "en")
+        document.write(
+          '<script src="i18n/' + FL_I18N.lang + '.js"><\/script><script src="i18n/' + FL_I18N.lang + '.events.js"><\/script>',
+        );
     </script>
     <script>
       /* [mod] no more key/menu lockdown on desktop: F12, Ctrl+Shift+I/J/C/K/S, Ctrl+U, Ctrl+S and the right-click menu

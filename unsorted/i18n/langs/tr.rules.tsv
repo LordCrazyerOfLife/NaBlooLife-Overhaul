@@ -1,0 +1,263 @@
+^Age: (\d+) years? \((\d+)\)$	Yaş: $1 yıl ($2)
+^Age: (\d+) years?$	Yaş: $1 yıl
+^Age (\d+)$	Yaş $1
+^\(Age (\d+)\)$	(Yaş $1)
+^(\d+) Weeks?$	$1 hafta
+^Died at (\d+)$	$1 yaşında öldü
+^\(Died at (\d+)\)$	($1 yaşında öldü)
+^Died (\d+) years? ago$	$1 yıl önce öldü
+^Died about ([\d,]+) years ago$	Yaklaşık $1 yıl önce öldü
+^born (\d+)–(\d+)$	$1–$2 arasında doğdu
+^≈ ([\d,]+) generations later$	≈ $1 nesil sonra
+^c\. ([\d,]+) BC$	M.Ö. yaklaşık $1
+^c\. ([\d,]+) BC · Mammoth Clan$	M.Ö. yaklaşık $1 · Mamut Klanı
+^c\. ([\d,–]+) BC$	M.Ö. yaklaşık $1
+^family members ·$	aile üyeleri ·
+^living · the$	yaşayan ·
+^bloodline$	(soy hattı)
+^(\d+)(?:st|nd|rd|th) Great-Grandparents$	$1. büyük büyükanne ve büyükbaba
+^(\d+)(?:st|nd|rd|th) Great-Grandfather$	$1. büyük büyükbaba
+^(\d+)(?:st|nd|rd|th) Great-Grandmother$	$1. büyük büyükanne
+^(\d+)(?:st|nd|rd|th) Great-$	$1. büyük-
+^Great-$	Büyük-
+^Inherited from (.+)$	$1'den miras
+^Veteran of (.+)$	$1 gazisi
+^Hooked on (.+)$	$1 bağımlısı
+^\((.+)\)$	($1)
+^(.+) \((\d+)\)$	$1 ($2)
+^Work on your chess \((\d) left this year\)$	Satranç çalış ($1 kaldı bu yıl)
+^Puzzle rating (\d+) · (\d+) solved$	Bulmaca derecesi $1 · $2 çözüldü
+^peak (\d+)$	zirve $1
+^(\d+)/5 games for a rating$	Derece için $1/5 maç
+^Norms IM (\d)/3 GM (\d)/3$	UU normları $1/3 BU $2/3
+^Age (\d+)\+$	Yaş $1+
+^Under (\d+) only$	Sadece $1 yaş altı
+^Invitation only \((\d+)\+\)$	Sadece davetle ($1+)
+^(\d+) rounds · invited$	$1 tur · davetli
+^(\d+) rounds · parents pay the fee$	$1 tur · harcı ailen öder
+^(\d+) rounds · fee (\S+) \+ travel$	$1 tur · ücret $2 + yol
+^(\d+) rounds · fee (\S+)$	$1 tur · ücret $2
+^Earn (\S+)/hour$	Saatte $1 kazan
+^Rapid 5\+3 vs a real opponent · (\d+\??)$	Gerçek bir rakibe karşı hızlı 5+3 · $1
+^([\d,]+) followers$	$1 takipçi
+^(.+): you have ([\d.]+)/(\d+) going into the last round\.$	$1: son tura girerken $2/$3 puanın var.
+^Your opponent is (.+) \((\d+)\)\.$	Rakibin $1 ($2).
+^(.+) · Round (\d+)$	$1 · Tur $2
+^You won the (.+)!$	$1 kazandın!
+^A solid tournament at the (.+)\.$	$1'de sağlam bir turnuva.
+^A rough tournament at the (.+)\.$	$1'de zorlu bir turnuva.
+^First rating: (\d+)$	İlk derece: $1
+^(\d+)(?:st|nd|rd|th)$	$1.
+^(IM|GM) norm \((\d)/3\)$	$1 normu ($2/3)
+^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\. I won (.+)\.$	$1 oynadım, $2/$3 puan aldım ve $4. oldum. $5 kazandım.
+^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\.$	$1 oynadım, $2/$3 puan aldım ve $4. oldum.
+^I earned an? (IM|GM) norm!$	$1 normu kazandım!
+^I earned the title of (.+)!$	$1 unvanını kazandım!
+^FIDE has awarded you the title of (.+) \((\w+)\)\.$	FIDE sana $1 ($2) unvanını verdi.
+^I became the World Chess Champion after tiebreaks! I earned (.+)\.$	Tiebreak'te Dünya Satranç Şampiyonu oldum! $1 kazandım.
+^I became the World Chess Champion! I earned (.+)\.$	Dünya Satranç Şampiyonu oldum! $1 kazandım.
+^I lost the World Championship match after tiebreaks\. I still earned (.+)\.$	Dünya Şampiyonluğu maçını tiebreak'te kaybettim. Yine de $1 kazandım.
+^I lost the World Championship match\. I still earned (.+)\.$	Dünya Şampiyonluğu maçını kaybettim. Yine de $1 kazandım.
+^([\d.]+) – ([\d.]+) after tiebreaks$	Tiebreak sonrası $1 – $2
+^Current: (.+)$	Güncel: $1
+^(.+) \((\S+)/yr\) \(current\)$	$1 ($2/yıl) (güncel)
+^(.+) \((\S+)/yr\)$	$1 ($2/yıl)
+^(.+) \(current\)$	$1 (güncel)
+^I hired a new chess coach \((.+)\)\.$	Yeni bir satranç koçu tuttum ($1).
+^I gave (\d+) hours of chess lessons and earned (.+)\.$	$1 saat satranç dersi verdim ve $2 kazandım.
+^You taught (\d+) hours of lessons this year and earned (.+)\.$	Bu yıl $1 saat ders verdin ve $2 kazandın.
+^You need (.+) to enter \(fee \+ travel\)\.$	Katılmak için $1 lazım (ücret + yol).
+^You need (.+) to enter \(fee\)\.$	Katılmak için $1 lazım.
+^You've already played (\d+) tournaments this year\. Rest up!$	Bu yıl zaten $1 turnuva oynadın. Dinlen!
+^I played (\d+) (bullet|blitz|rapid) games on Pawnder \((\d+)W (\d+)D (\d+)L\)\.$	Pawnder'da $1 $2 maç oynadım ($3G $4B $5M).
+^(Bullet|Blitz|Rapid) session$	$1 oturumu
+^You played (\d+) (bullet|blitz|rapid) games\.$	$1 $2 maç oynadın.
+^(\d+)W (\d+)D (\d+)L$	$1G $2B $3M
+^I played Pawnder Titled Tuesday and scored ([\d.]+)/11, winning (.+)\.$	Pawnder Titled Tuesday'e katıldım, $1/11 puan aldım ve $2 kazandım.
+^I played Pawnder Titled Tuesday and scored ([\d.]+)/11\.$	Pawnder Titled Tuesday'e katıldım ve $1/11 puan aldım.
+^I streamed chess on Pawnder and gained ([\d,]+) followers\.$	Pawnder'da satranç yayını yaptım ve $1 takipçi kazandım.
+^You gained ([\d,]+) followers\. You have ([\d,]+) now\.$	$1 takipçi kazandın. Şimdi $2 takipçin var.
+^Puzzle · rated (\d+)$	Bulmaca · derece $1
+^Your puzzle rating: (\d+)$	Bulmaca derecen: $1
+^Puzzle rating: (\d+) → (\d+)$	Bulmaca derecesi: $1 → $2
+^Rapid rating: (\d+) → (\d+)$	Hızlı derece: $1 → $2
+^Wrong move\. The answer was (\S+)\.$	Yanlış hamle. Cevap $1 idi.
+^Not quite\. The answer was (\S+)\.$	Tam değil. Cevap $1 idi.
+^Banned until age (\d+)$	$1 yaşına kadar yasaklı
+^FIDE suspended you until age (\d+)\.$	FIDE seni $1 yaşına kadar cezalandırdı.
+^(\d+) years$	$1 yıl
+^(.+) per year$	yılda $1
+^Game (\d+)$	Oyun $1
+^Tiebreak game (\d+)$	Tiebreak oyunu $1
+^World Championship · (.+)$	Dünya Şampiyonası · $1
+^Match score: ([\d.]+) – ([\d.]+)$	Maç skoru: $1 – $2
+^World Championship match vs (.+) \((\d+)\)\.$	$1 ($2) karşı Dünya Şampiyonluğu maçı.
+^(.+) with a firearm$	$1, ateşli silahla
+^(.+) and illegal firearm possession$	$1 ve yasa dışı ateşli silah bulundurma
+^(.+) and possession of an automatic weapon$	$1 ve otomatik silah bulundurma
+^attempted purchase of an illegal firearm$	yasa dışı ateşli silah satın almaya teşebbüs
+^You have to be at least (\d+) years old to buy that\.$	Bunu almak için en az $1 yaşında olmalısın.
+^Power (\d+%)$	Güç $1
+^Police heat \+(\d+)$	Polis ilgisi +$1
+^Magazines (\d+)$	Şarjör $1
+^Parts (\d+)$	Parça $1
+^Price: (.+)$	Fiyat: $1
+^(.+) ×(\d+)$	$1 ×$2
+^Switch \((.+)\)$	Switch ($1)
+^Rep (\d+)$	İtibar $1
+^Heat (\d+)$	Sıcaklık $1
+^Requires rank: (.+)$	Gereken rütbe: $1
+^(.+) · (Prospect|Soldier|Enforcer|Lieutenant|Shot Caller|Boss)$	$1 · $2
+^Bond (\d+)$	Bağ $1
+^(\d+) members$	$1 üye
+^Buy · (.+)$	Satın al · $1
+^Term (\d+)–(\d+) · Election in (\d+) years?$	Dönem $1–$2 · $3 yıl sonra seçim
+^(\d{4})–(\d{4}) · Election in 1 year$	$1–$2 · 1 yıl sonra seçim
+^(\d{4})–(\d{4}) · Election in (\d+) years?$	$1–$2 · $3 yıl sonra seçim
+^(\d{4})–(\d{4}) · Election this year$	$1–$2 · bu yıl seçim
+^(\d{4}) · (\d+) years?$	$1 · $2 yıl
+^Term (\d+)–(\d+) · Election this year$	Dönem $1–$2 · bu yıl seçim
+^Campaign Actions \((\d+) left\)$	Kampanya eylemleri ($1 kaldı)
+^Actions \((\d+) left\)$	Eylemler ($1 kaldı)
+^Election in 1 year$	1 yıl sonra seçim
+^Election in (\d+) years?$	$1 yıl sonra seçim
+^(.+) · Approval (\d+)%$	$1 · Onay %$2
+^Candidate for (.+)$	$1 adayı
+^Running for (.+)$	$1 için aday
+^Run for (.+)$	$1 için aday ol
+^Term (\d+) years$	$1 yıllık dönem
+^(.+)/year$	$1/yıl
+^Your share (\d+)%$	Senin payın %$1
+^Opponent share (\d+)%$	Rakibin payı %$1
+^Personal money: (.+)$	Kişisel para: $1
+^The ball drops to you in the box in the 89th minute\. (.+) needs a win\. The defender is closing, the keeper is off his line\.$	Top 89. dakikada kutuya sana düşüyor. $1 galibiyete ihtiyacı var. Savunmacı yaklaşıyor, kaleci çizgisinin dışında.
+^(.+) is one point above the drop\. The opponents are fighting for the same thing\. The pitch is a swamp\.$	$1 küme düşmeden bir puan üstte. Rakipler aynı şey için savaşıyor. Saha bir bataklık.
+^The anthem plays, the lights go down, and the away side is a European giant\. (.+) has never gone further than this\.$	İstiklal Marşı çalıyor, ışıklar sönüyor ve deplasman takımı bir Avrupa devi. $1 hiç bu kadar ileri gitmedi.
+^I took (.+) to recover\.$	Toparlanmam için $1 aldı.
+^I got hurt during (.+) training\.$	$1 antrenmanında sakatlandım.
+^I trained (.+) in (.+)\.$	$1'i $2'de çalıştırdım.
+^I signed for the (.+) academy\.$	$1 altyapısıyla anlaştım.
+^You are now a (.+) academy player\. The first team is a long way up, but the door is open\.$	Artık $1 altyapı oyuncususun. İlk takım çok uzakta, ama kapı açık.
+^(.+) will not offer you a professional contract\. Your agent finds a trial at (.+)\.$	$1 sana profesyonel sözleşme teklif etmeyecek. Menajerin $2'de bir deneme buluyor.
+^I signed a one-year deal with (.+) after being released\.$	Serbest bırakıldıktan sonra $1 ile bir yıllık sözleşme imzaladım.
+^It is not the fairytale, but it is a contract\. (.+) believes in you enough to give you a year\.$	Masal değil ama bir sözleşme. $1 sana bir yıl verecek kadar inanıyor.
+^I moved abroad to start my career at (.+)\.$	Kariyerime $1'de başlamak için yurt dışına taşındım.
+^You pack one suitcase and sign for (.+)\. Nobody here knows your name yet\.$	Bir bavul topluyorsun ve $1 ile imzalıyorsun. Burada henüz kimse adını bilmiyor.
+^(.+) wants to promote you to the first team\. Your agent has the paperwork\. Your body has opinions\.$	$1 seni ilk takıma yükseltmek istiyor. Menajerinin evrakları hazır. Vücudun ise başka fikirde.
+^I signed my first professional contract with (.+)\.$	$1 ile ilk profesyonel sözleşmemi imzaladım.
+^You are a first-team footballer\. The academy kids are already asking for your shirt\.$	İlk takım futbolcususun. Altyapı çocukları şimdiden formanı istiyor.
+^I signed pro terms and went on loan to (.+)\.$	Profesyonel şartları imzaladım ve $1'e kiralık gittim.
+^You sign for (.+) and immediately join (.+) on loan\. Regular minutes are the plan\.$	$1 ile imzalıyorsun ve hemen $2'e kiralık katılıyorsun. Plan düzenli dakika almak.
+^I won the (.+) with my country\.$	Ülkemle $1'i kazandım.
+^We won the (.+)!$	$1'i kazandık!
+^I moved to (.+) to keep playing\.$	Oynamaya devam etmek için $1'e taşındım.
+^You join (.+)\. Less pressure, more minutes, and a chance to finish properly\.$	$1 takımına katılıyorsun. Daha az baskı, daha fazla dakika ve işi düzgün bitirme şansı.
+^I signed a new contract with (.+)\.$	$1 ile yeni bir sözleşme imzaladım.
+^You stay at (.+)\. The wage goes up (\d+)% and the release clause goes with it\.$	$1'de kalıyorsun. Maaş %$2 artıyor ve serbest kalma maddesi onunla birlikte yükseliyor.
+^I transferred from (.+) to (.+)\.$	$1'den $2'ye transfer oldum.
+^You are a (.+) player\. New city, new dressing room, same hunger\.$	$1 oyuncususun. Yeni şehir, yeni soyunma odası, aynı açlık.
+^I helped beat (.+) (\d+)-(\d+) in a derby\.$	Bir derbide $1'i $2-$3 yenmeye yardım ettim.
+^We drew (\d+)-(\d+) with (.+)\.$	$1 ile $2-$3 berabere kaldık.
+^We lost (\d+)-(\d+) to (.+)\.$	$1'e $2-$3 kaybettik.
+^Finish in the top (\d+)$	İlk $1 içinde bitir
+^Average rating ([\d.]+) or better$	Ortalama puan $1 veya üstü
+^I started my football career as a (.+)\.$	Futbol kariyerime $1 olarak başladım.
+^(.+) · Reputation (\d+)$	$1 · İtibar $2
+^Won the (.+)$	$1 kazandı
+^Out in the (.+)$	$1'de elendi
+^Qualified for the (.+) · play it week by week$	$1'e katıldı · haftalık oyna
+^(.+) Golden Boot$	$1 Altın Ayakkabısı
+^(.+) Golden Ball$	$1 Altın Topu
+^You must be at least (\d+) years old\.$	En az $1 yaşında olmalısın.
+^You need the (.+) first\.$	Önce $1 gerekiyor.
+^You are now licensed: (.+)\. (.+)$	Artık ruhsatlısın: $1. $2
+^The exam costs (.+) and you can't afford it\.$	Sınav $1 tutuyor ve bunu karşılayamazsın.
+^(\d+)/(\d+) correct\. Now the practical test\.$	$1/$2 doğru. Şimdi uygulama sınavı.
+^You got (\d+)/(\d+)\. You needed (\d+)\. Retaking costs (.+)\.$	$1/$2 aldın. $3 gerekiyordu. Tekrar $4 tutar.
+^The practical retake costs (.+)\.$	Uygulama tekrarı $1 tutar.
+^(\d+)/(\d+) good attempts, (\d+) needed\. Your written exam is still valid\. A retake costs (.+)\.$	$1/$2 iyi deneme, $3 gerekiyordu. Yazılı sınavın hâlâ geçerli. Tekrar $4 tutar.
+^Take the written exam \((.+)\)$	Yazılı sınavı yap ($1)
+^(\d+)/(\d+) correct$	$1/$2 doğru
+^(\d+)/(\d+) licenses: driving, boats, planes, guns$	$1/$2 ruhsat: ehliyet, tekne, uçak, silah
+^I got my (.+)!$	$1 aldım!
+^I failed the written exam for my (.+)\.$	$1 için yazılı sınavda kaldım.
+^I failed the practical test for my (.+)\.$	$1 için uygulama sınavında kaldım.
+^You won (.+) at (.+)!$	$1'de $2 kazandın!
+^You lost (.+) at (.+)\.$	$1'de $2 kaybettin.
+^You broke even at (.+)\.$	$1'de başabaş çıktın.
+^You have (.+) riding on this bet\.$	Bu bahiste $1 riskte.
+^Higher \(x([\d.]+)\)$	Yüksek (x$1)
+^Lower \(x([\d.]+)\)$	Düşük (x$1)
+^Cash out (.+)$	$1 nakde çevir
+^Bet (.+)$	$1 bahis yap
+^Call (.+)$	$1 eşitle
+^Draw! \((.+)\)$	Beraberlik! ($1)
+^Picked (\d+)/10 · top prize x([\d.]+)$	$1/10 seçtin · büyük ödül x$2
+^Ball (\d+)/20 · hits: (\d+)$	Top $1/20 · isabet: $2
+^(\d+) hits! x([\d.]+)$	$1 isabet! x$2
+^(\d+) hit\. No prize$	$1 isabet. Ödül yok
+^(\d+) hits\. No prize$	$1 isabet. Ödül yok
+^The point is (\d+)\. Roll it again before a 7\.$	Puan $1. Bir 7 gelmeden tekrar at.
+^Rolled (\d+)\. Point is (\d+)\.$	$1 attın. Puan $2.
+^(\d+)! The point is made\.$	$1! Puan tutturuldu.
+^Full time: (.+)$	Maç sonu: $1
+^GOAL! (.+) \((\d+)'\)$	GOL! $1 ($2')
+^The dealer bets (.+)\.$	Krupiye $1 bahis yapıyor.
+^Which local casino will you visit to play (.+)\?$	$1 oynamak için hangi yerel kumarhaneye gideceksin?
+^Again \((.+)\)$	Yine ($1)
+^(\d{4}) catalogue$	$1 kataloğu
+^Bid (.+)$	$1 teklif et
+^Jump bid (.+)$	Büyük teklif $1
+^Statement bid (.+)$	Güçlü teklif $1
+^Pay for authentication \((.+)\)$	Doğrulama için öde ($1)
+^The experts say the (.+) is a fake\. The house withdraws the lot\. Your (.+) fee bought you a good escape\.$	Uzmanlar $1 sahte diyor. Ev partiyi geri çekiyor. $2 ücretin sana güzel bir çıkış sağladı.
+^The (.+) didn't reach its reserve and was withdrawn\.$	$1 rezerv fiyatına ulaşamadı ve geri çekildi.
+^(.+) bids (.+)\.$	$1, $2 teklif ediyor.
+^You bid (.+)\.$	$1 teklif ettin.
+^I won the (.+) at auction for (.+)\.$	Açık artırmada $1'i $2'ye kazandım.
+^I lost the (.+) at auction\.$	Açık artırmada $1'i kaybettim.
+^I sold my (.+) at auction for (.+)\.$	Açık artırmada $1'i $2'ye sattım.
+^(\d+) lots this year · bid, sell, invest$	Bu yıl $1 parti · teklif et, sat, yatırım yap
+^(\d+)-year old (.+)$	$1 yaşında · $2
+^Oil on canvas by (.+)$	$1 tarafından tuval üzerine yağlı boya
+^(.+) watch$	$1 saat
+^(.+) chain$	$1 zincir
+^Donate (.+)$	$1 bağışla
+^Ape in with (.+)$	$1 ile gir
+^You invested (.+) in \$SILLY\. The developer stopped updating it on (.+)\. Your investment is now worth \$0\.00\.$	$1'i $SILLY'e yatırdın. Geliştirici $2 tarihinde güncellemeyi bıraktı. Yatırımın şimdi $0.00 değerinde.
+^I invested (.+) in \$SILLY\.$	$1'i $SILLY'e yatırdım.
+^I paid (.+) at a charity gala auction\.$	Bir hayır galası açık artırmasında $1 ödedim.
+^"Owned by (.+)" - fame multiplies the price \(x([\d.]+)\)\.$	"$1'in malıydı": şöhret fiyatı katlıyor (x$2).
+^Notorious provenance: macabre-memorabilia collectors are circling \(x([\d.]+)\)\.$	Kötü şöhretli kaynak: makabre hatıra toplayıcıları etrafta dolaşıyor (x$1).
+^My family put (\d+) of my things up for auction and raised (.+)\.(.*)$	Ailem eşyalarımdan $1 tanesini açık artırmaya koydu ve $2 topladı.$3
+^ My name made everything sell for more\.$	Benim adım her şeyin daha pahalıya satılmasını sağladı.
+^(.+) · est\. (.+) · (.+)$	$1 · tahmini $2 · $3
+^with provenance ~(.+)$	~$1 kökenli
+^Wear (.+) on your (.+)$	$1'i $2 üzerine tak
+^(.+) is loaded now\.$	$1 şimdi yüklü.
+^(.+) will be off the next time NaBlooLife loads\.$	NaBlooLife bir sonraki açılışta $1 kapalı olacak.
+^(.+) will be skipped the next time NaBlooLife loads\.$	NaBlooLife bir sonraki açılışta $1 atlanacak.
+^BIDDING WAR! (.+) bids (.+)\.$	TEKLİF SAVAŞI! $1, $2 teklif ediyor.
+^Keeping up my lifestyle cost me (.+) this year \(staff, security, memberships\)\.$	Bu yıl yaşam tarzımı sürdürmek bana $1 mal oldu (personel, güvenlik, üyelikler).
+^Happiness \+(\d+)\.$	Mutluluk +$1.
+^The shell company washed the money: police heat -(\d+)\.$	Paravan şirket parayı aklattı: polis ilgisi -$1.
+^The house appraised it at (.+)\.$	Ev bunu $1 olarak değerlendirdi.
+^You have lifetime casino earnings of (.+)\.$	Ömür boyu kumarhane kazancın $1.
+^You have lifetime casino losses of (.+)\.$	Ömür boyu kumarhane kaybın $1.
+^You have (.+) on the line\.$	Hattında $1 var.
+^Cost: (.+)$	Maliyet: $1
+^This costs (.+) and you don't have it\.$	Bu $1 tutar ve sende yok.
+^It cost me (.+)\.$	Bana $1 mal oldu.
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) buys a (.+) worth (.+)$	$1 $2, $4 değerindeki $3'ü satın alıyor
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) falls for a fake investment scam$	$1 $2 sahte bir yatırım dolandırıcılığına kanıyor
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) is audited by the tax office$	$1 $2 vergi dairesi tarafından denetleniyor
+^Attitude: (.+)$	Tavır: $1
+^(\d+) items? in your collection · (.+)$	Koleksiyonunda $1 eşya · $2
+^(\d+) items? · (.+) appraised$	$1 eşya · $2 değerlendirildi
+^(\d+) items?$	$1 eşya
+^(.+) · haggled$	$1 · pazarlık yapıldı
+^Fake · worth (.+)$	Sahte · değeri $1
+^Authentic · worth (.+)$	Gerçek · değeri $1
+^Paid (.+) · not appraised$	$1 ödedin · değerlendirilmedi
+^I bought a (.+) on the black market\.$	Karaborsadan $1 aldım.
+^I sold a (.+) to a fence\.$	Bir paspasa $1 sattım.

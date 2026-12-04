@@ -12,7 +12,22 @@
  * - in re rules, each captured group is translated too when it is an exact key.
  */
 (() => {
-  const LANGS = { en: "English", es: "Español", pt: "Português (Brasil)" };
+  const LANGS = {
+    en: "English",
+    es: "Español",
+    pt: "Português (Brasil)",
+    fr: "Français",
+    de: "Deutsch",
+    it: "Italiano",
+    // still being translated (switched on when their menus are done):
+    // tr: "Türkçe",
+    // pl: "Polski",
+    // id: "Bahasa Indonesia",
+    // ru: "Русский",
+    // ja: "日本語",
+    // ko: "한국어",
+    // zh: "简体中文",
+  };
   let lang = "en";
   try {
     lang = JSON.parse(localStorage.getItem("bitlifepp-settings") || "{}").lang || "en";

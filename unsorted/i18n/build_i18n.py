@@ -1,12 +1,15 @@
 """Builds the dictionaries the game loads:
   ui.tsv + rules.tsv -> es.js / pt.js            (hand-made UI strings and regex rules)
   events.tsv          -> es.events.js / pt.events.js  (bulk event/log text, templates with {tokens})
+  langs/<code>.ui.tsv + .rules.tsv / .events.tsv + .glossary.tsv -> <code>.js / <code>.events.js (other languages)
 Run from anywhere: python build_i18n.py
 """
 import collections, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LANGS = {"es": 1, "pt": 2}
+LANGS = {"es": 1, "pt": 2}  # columns in ui.tsv / events.tsv / rules.tsv / glossary.tsv
+# more languages: langs/<code>.ui.tsv, .events.tsv, .rules.tsv, .glossary.tsv with two columns (english<TAB>translation)
+EXTRA = sorted({f.split(".")[0] for f in os.listdir(os.path.join(HERE, "langs"))} if os.path.isdir(os.path.join(HERE, "langs")) else [])
 TOK = re.compile(r"\{[^{}\s]+\}")
 
 
@@ -19,8 +22,9 @@ def rows(name):
         if not line.strip() or line.startswith("#"):
             continue
         cols = line.split("\t")
-        if len(cols) != 3:
-            raise SystemExit(f"{name}:{n}: expected 3 tab-separated columns, got {len(cols)}: {line!r}")
+        want = 2 if name.startswith("langs/") else 3
+        if len(cols) != want:
+            raise SystemExit(f"{name}:{n}: expected {want} tab-separated columns, got {len(cols)}: {line!r}")
         yield n, cols
 
 
@@ -44,46 +48,59 @@ def safe_words(en):
     return out
 
 
+def source(code, kind):
+    """(line number, [english, translation]) pairs of one language for ui / events / rules / glossary."""
+    if code in LANGS:
+        for n, c in rows(f"{kind}.tsv") or []:
+            yield n, [c[0], c[LANGS[code]]]
+    else:
+        yield from rows(f"langs/{code}.{kind}.tsv") or []
+
+
+ALL = list(LANGS) + EXTRA
+
 # ---- UI ----
-for code, col in LANGS.items():
+for code in ALL:
     exact, seen = {}, {}
-    for n, c in rows("ui.tsv"):
-        key, val = c[0].strip(), c[col].strip()
+    for n, c in source(code, "ui"):
+        key, val = c[0].strip(), c[1].strip()
         k = key.lower()
+        if not val:
+            continue
         if k in seen and seen[k][1].lower() != val.lower():
-            print(f"warning [{code}]: ui.tsv:{n} {key!r} conflicts with line {seen[k][0]}; first one wins")
+            print(f"warning [{code}]: ui line {n} {key!r} conflicts with line {seen[k][0]}; first one wins")
             continue
         seen[k] = (n, val)
         exact[key] = val
-    rules = [[c[0], c[col]] for _, c in rows("rules.tsv")]
+    rules = [[c[0], c[1]] for _, c in source(code, "rules") if c[1].strip()]
     write(f"{code}.js", code, {"exact": exact, "re": rules})
     print(f"{code}.js: {len(exact)} strings, {len(rules)} rules")
 
 # ---- events ----
 ev = list(rows("events.tsv") or [])
-if ev:
-    freq = collections.Counter(w for _, c in ev for w in set(safe_words(c[0])))
-    for code, col in LANGS.items():
-        exact, tpl, skipped = {}, [], 0
-        for n, c in ev:
-            en, tr = c[0].strip(), c[col].strip()
-            if not tr:
-                continue
-            if not TOK.search(en):
-                exact[en] = tr
-                continue
-            # starts with a literal word that isn't glued to the first {token} -> index by that first word
-            lead = TOK.split(en)[0]
-            first = re.match(r"[^A-Za-z]*([A-Za-z']+)", lead)
-            if first and first.end() < len(lead):
-                tpl.append([en, tr, first.group(1).lower(), 1])
-                continue
-            words = safe_words(en)
-            if not words:
-                skipped += 1  # pure "{1} {2}" style templates can't be matched safely
-                continue
-            tpl.append([en, tr, min(words, key=lambda w: (freq[w], -len(w))), 0])
-        for _, c in rows("glossary.tsv") or []:  # valores sueltos que mete el juego (man, boy, cop...)
-            exact.setdefault(c[0].strip(), c[col].strip())
-        write(f"{code}.events.js", code, {"exact": exact, "tpl": tpl, "weak": 1})
-        print(f"{code}.events.js: {len(exact)} strings, {len(tpl)} templates, {skipped} skipped")
+freq = collections.Counter(w for _, c in ev for w in set(safe_words(c[0])))
+for code in ALL:
+    exact, tpl, skipped = {}, [], 0
+    for n, c in source(code, "events"):
+        en, tr = c[0].strip(), c[1].strip()
+        if not tr:
+            continue
+        if not TOK.search(en):
+            exact[en] = tr
+            continue
+        # starts with a literal word that isn't glued to the first {token} -> index by that first word
+        lead = TOK.split(en)[0]
+        first = re.match(r"[^A-Za-z]*([A-Za-z']+)", lead)
+        if first and first.end() < len(lead):
+            tpl.append([en, tr, first.group(1).lower(), 1])
+            continue
+        words = safe_words(en)
+        if not words:
+            skipped += 1  # pure "{1} {2}" style templates can't be matched safely
+            continue
+        tpl.append([en, tr, min(words, key=lambda w: (freq[w], -len(w))), 0])
+    for _, c in source(code, "glossary"):  # valores sueltos que mete el juego (man, boy, cop...)
+        if c[1].strip():
+            exact.setdefault(c[0].strip(), c[1].strip())
+    write(f"{code}.events.js", code, {"exact": exact, "tpl": tpl, "weak": 1})
+    print(f"{code}.events.js: {len(exact)} strings, {len(tpl)} templates, {skipped} skipped")

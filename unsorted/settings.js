@@ -81,7 +81,7 @@
   function openLanguages() {
     const L = window.FL_I18N ? FL_I18N.LANGS : { en: "English" },
       cur = t.lang || "en",
-      FLAG = { en: "flags/us.png", es: "flags/es.png", pt: "flags/br.png" };
+      FLAG = { en: "flags/us.png", es: "flags/es.png", pt: "flags/br.png", fr: "flags/fr.png", de: "flags/de.png", it: "flags/it.png", tr: "flags/tr.png", pl: "flags/pl.png", id: "flags/id.png", ru: "flags/ru.png", ja: "flags/jp.png", ko: "flags/kr.png", zh: "flags/cn.png" };
     (sTitle.textContent = "LANGUAGES"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = () => y());
     sList.innerHTML = Object.entries(L)
       .map(

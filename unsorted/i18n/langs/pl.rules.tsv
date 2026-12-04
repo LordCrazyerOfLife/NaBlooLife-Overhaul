@@ -1,0 +1,263 @@
+^Age: (\d+) years? \((\d+)\)$	Wiek: $1 lat ($2)
+^Age: (\d+) years?$	Wiek: $1 lat
+^Age (\d+)$	Wiek $1
+^\(Age (\d+)\)$	(Wiek $1)
+^(\d+) Weeks?$	$1 tyg.
+^Died at (\d+)$	Zmarł w wieku $1
+^\(Died at (\d+)\)$	(Zmarł w wieku $1)
+^Died (\d+) years? ago$	Zmarł $1 lat temu
+^Died about ([\d,]+) years ago$	Zmarł około $1 lat temu
+^born (\d+)–(\d+)$	urodzeni w latach $1–$2
+^≈ ([\d,]+) generations later$	≈ $1 pokoleń później
+^c\. ([\d,]+) BC$	ok. $1 p.n.e.
+^c\. ([\d,]+) BC · Mammoth Clan$	ok. $1 p.n.e. · Klan Mamuta
+^c\. ([\d,–]+) BC$	ok. $1 p.n.e.
+^family members ·$	członkowie rodziny ·
+^living · the$	żyjący ·
+^bloodline$	(linia krwi)
+^(\d+)(?:st|nd|rd|th) Great-Grandparents$	$1. pradziadkowie
+^(\d+)(?:st|nd|rd|th) Great-Grandfather$	$1. pradziadek
+^(\d+)(?:st|nd|rd|th) Great-Grandmother$	$1. prababka
+^(\d+)(?:st|nd|rd|th) Great-$	$1. pra-
+^Great-$	Pra-
+^Inherited from (.+)$	Odziedziczone po $1
+^Veteran of (.+)$	Weteran $1
+^Hooked on (.+)$	Uzależniony od $1
+^\((.+)\)$	($1)
+^(.+) \((\d+)\)$	$1 ($2)
+^Work on your chess \((\d) left this year\)$	Ćwicz szachy (zostało $1 w tym roku)
+^Puzzle rating (\d+) · (\d+) solved$	Ranking zagadek $1 · rozwiązane $2
+^peak (\d+)$	szczyt $1
+^(\d+)/5 games for a rating$	$1/5 partii do rankingu
+^Norms IM (\d)/3 GM (\d)/3$	Normy MI $1/3 GM $2/3
+^Age (\d+)\+$	Wiek $1+
+^Under (\d+) only$	Tylko poniżej $1
+^Invitation only \((\d+)\+\)$	Tylko na zaproszenie ($1+)
+^(\d+) rounds · invited$	$1 rund · na zaproszenie
+^(\d+) rounds · parents pay the fee$	$1 rund · wpisowe płacą rodzice
+^(\d+) rounds · fee (\S+) \+ travel$	$1 rund · wpisowe $2 + dojazd
+^(\d+) rounds · fee (\S+)$	$1 rund · wpisowe $2
+^Earn (\S+)/hour$	Zarabia $1/godz.
+^Rapid 5\+3 vs a real opponent · (\d+\??)$	Szybkie 5+3 z prawdziwym rywalem · $1
+^([\d,]+) followers$	$1 obserwujących
+^(.+): you have ([\d.]+)/(\d+) going into the last round\.$	$1: przed ostatnią rundą masz $2/$3.
+^Your opponent is (.+) \((\d+)\)\.$	Twój rywal to $1 ($2).
+^(.+) · Round (\d+)$	$1 · runda $2
+^You won the (.+)!$	Wygrałeś $1!
+^A solid tournament at the (.+)\.$	Solidny turniej w $1.
+^A rough tournament at the (.+)\.$	Ciężki turniej w $1.
+^First rating: (\d+)$	Pierwszy ranking: $1
+^(\d+)(?:st|nd|rd|th)$	$1.
+^(IM|GM) norm \((\d)/3\)$	Norma $1 ($2/3)
+^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\. I won (.+)\.$	Zagrałem $1, zdobyłem $2/$3 i zająłem $4. miejsce. Wygrałem $5.
+^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\.$	Zagrałem $1, zdobyłem $2/$3 i zająłem $4. miejsce.
+^I earned an? (IM|GM) norm!$	Zdobyłem normę $1!
+^I earned the title of (.+)!$	Otrzymałem tytuł $1!
+^FIDE has awarded you the title of (.+) \((\w+)\)\.$	FIDE przyznało ci tytuł $1 ($2).
+^I became the World Chess Champion after tiebreaks! I earned (.+)\.$	Zostałem mistrzem świata w szachach po dogrywce! Zarobiłem $1.
+^I became the World Chess Champion! I earned (.+)\.$	Zostałem mistrzem świata w szachach! Zarobiłem $1.
+^I lost the World Championship match after tiebreaks\. I still earned (.+)\.$	Przegrałem mecz o mistrzostwo świata po dogrywce. Mimo to zarobiłem $1.
+^I lost the World Championship match\. I still earned (.+)\.$	Przegrałem mecz o mistrzostwo świata. Mimo to zarobiłem $1.
+^([\d.]+) – ([\d.]+) after tiebreaks$	$1 – $2 po dogrywce
+^Current: (.+)$	Aktualnie: $1
+^(.+) \((\S+)/yr\) \(current\)$	$1 ($2/rok) (aktualne)
+^(.+) \((\S+)/yr\)$	$1 ($2/rok)
+^(.+) \(current\)$	$1 (aktualne)
+^I hired a new chess coach \((.+)\)\.$	Zatrudniłem nowego trenera szachowego ($1).
+^I gave (\d+) hours of chess lessons and earned (.+)\.$	Udzieliłem $1 godz. lekcji szachów i zarobiłem $2.
+^You taught (\d+) hours of lessons this year and earned (.+)\.$	W tym roku udzieliłeś $1 godz. lekcji i zarobiłeś $2.
+^You need (.+) to enter \(fee \+ travel\)\.$	Potrzebujesz $1, żeby się zapisać (wpisowe + dojazd).
+^You need (.+) to enter \(fee\)\.$	Potrzebujesz $1, żeby się zapisać.
+^You've already played (\d+) tournaments this year\. Rest up!$	W tym roku zagrałeś już $1 turniejów. Odpocznij!
+^I played (\d+) (bullet|blitz|rapid) games on Pawnder \((\d+)W (\d+)D (\d+)L\)\.$	Zagrałem $1 partii $2 na Pawnder ($3Z $4R $5P).
+^(Bullet|Blitz|Rapid) session$	Sesja $1
+^You played (\d+) (bullet|blitz|rapid) games\.$	Zagrałeś $1 partii $2.
+^(\d+)W (\d+)D (\d+)L$	$1Z $2R $3P
+^I played Pawnder Titled Tuesday and scored ([\d.]+)/11, winning (.+)\.$	Zagrałem w Titled Tuesday na Pawnder, zdobyłem $1/11 i wygrałem $2.
+^I played Pawnder Titled Tuesday and scored ([\d.]+)/11\.$	Zagrałem w Titled Tuesday na Pawnder i zdobyłem $1/11.
+^I streamed chess on Pawnder and gained ([\d,]+) followers\.$	Streamowałem szachy na Pawnder i zyskałem $1 obserwujących.
+^You gained ([\d,]+) followers\. You have ([\d,]+) now\.$	Zyskałeś $1 obserwujących. Masz teraz $2.
+^Puzzle · rated (\d+)$	Zagadka · ocena $1
+^Your puzzle rating: (\d+)$	Twój ranking zagadek: $1
+^Puzzle rating: (\d+) → (\d+)$	Ranking zagadek: $1 → $2
+^Rapid rating: (\d+) → (\d+)$	Ranking szybkich: $1 → $2
+^Wrong move\. The answer was (\S+)\.$	Zły ruch. Odpowiedź to $1.
+^Not quite\. The answer was (\S+)\.$	Prawie. Odpowiedź to $1.
+^Banned until age (\d+)$	Zakaz do $1. roku życia
+^FIDE suspended you until age (\d+)\.$	FIDE zawiesiło cię do $1. roku życia.
+^(\d+) years$	$1 lat
+^(.+) per year$	$1 rocznie
+^Game (\d+)$	Partia $1
+^Tiebreak game (\d+)$	Partia dogrywki $1
+^World Championship · (.+)$	Mistrzostwa świata · $1
+^Match score: ([\d.]+) – ([\d.]+)$	Wynik meczu: $1 – $2
+^World Championship match vs (.+) \((\d+)\)\.$	Mecz o mistrzostwo świata z $1 ($2).
+^(.+) with a firearm$	$1 z bronią palną
+^(.+) and illegal firearm possession$	$1 i nielegalne posiadanie broni palnej
+^(.+) and possession of an automatic weapon$	$1 i posiadanie broni automatycznej
+^attempted purchase of an illegal firearm$	próba kupna nielegalnej broni palnej
+^You have to be at least (\d+) years old to buy that\.$	Musisz mieć co najmniej $1 lat, żeby to kupić.
+^Power (\d+%)$	Moc $1
+^Police heat \+(\d+)$	Zainteresowanie policji +$1
+^Magazines (\d+)$	Magazynki $1
+^Parts (\d+)$	Części $1
+^Price: (.+)$	Cena: $1
+^(.+) ×(\d+)$	$1 ×$2
+^Switch \((.+)\)$	Switch ($1)
+^Rep (\d+)$	Reputacja $1
+^Heat (\d+)$	Gorąco $1
+^Requires rank: (.+)$	Wymagana ranga: $1
+^(.+) · (Prospect|Soldier|Enforcer|Lieutenant|Shot Caller|Boss)$	$1 · $2
+^Bond (\d+)$	Więź $1
+^(\d+) members$	$1 członków
+^Buy · (.+)$	Kup · $1
+^Term (\d+)–(\d+) · Election in (\d+) years?$	Kadencja $1–$2 · Wybory za $3 lat
+^(\d{4})–(\d{4}) · Election in 1 year$	$1–$2 · Wybory za 1 rok
+^(\d{4})–(\d{4}) · Election in (\d+) years?$	$1–$2 · Wybory za $3 lat
+^(\d{4})–(\d{4}) · Election this year$	$1–$2 · Wybory w tym roku
+^(\d{4}) · (\d+) years?$	$1 · $2 lat
+^Term (\d+)–(\d+) · Election this year$	Kadencja $1–$2 · Wybory w tym roku
+^Campaign Actions \((\d+) left\)$	Działania kampanii (zostało $1)
+^Actions \((\d+) left\)$	Działania (zostało $1)
+^Election in 1 year$	Wybory za 1 rok
+^Election in (\d+) years?$	Wybory za $1 lat
+^(.+) · Approval (\d+)%$	$1 · Poparcie $2%
+^Candidate for (.+)$	Kandydat na $1
+^Running for (.+)$	Kandydujesz na $1
+^Run for (.+)$	Kandyduj na $1
+^Term (\d+) years$	Kadencja $1 lat
+^(.+)/year$	$1/rok
+^Your share (\d+)%$	Twój udział $1%
+^Opponent share (\d+)%$	Udział rywala $1%
+^Personal money: (.+)$	Pieniądze osobiste: $1
+^The ball drops to you in the box in the 89th minute\. (.+) needs a win\. The defender is closing, the keeper is off his line\.$	Piłka wpada do ciebie w polu karnym w 89. minucie. $1 musi wygrać. Obrońca się zbliża, bramkarz wyszedł daleko z bramki.
+^(.+) is one point above the drop\. The opponents are fighting for the same thing\. The pitch is a swamp\.$	$1 jest punkt nad strefą spadkową. Rywale walczą o to samo. Boisko to bagno.
+^The anthem plays, the lights go down, and the away side is a European giant\. (.+) has never gone further than this\.$	Gra hymn, gasną światła, a drużyna gości to europejski gigant. $1 nigdy nie zaszła tak daleko.
+^I took (.+) to recover\.$	Musiałem $1, żeby dojść do siebie.
+^I got hurt during (.+) training\.$	Kontuzjowałem się na treningu $1.
+^I trained (.+) in (.+)\.$	Trenowałem $1 w $2.
+^I signed for the (.+) academy\.$	Podpisałem umowę z akademią $1.
+^You are now a (.+) academy player\. The first team is a long way up, but the door is open\.$	Jesteś teraz zawodnikiem akademii $1. Pierwsza drużyna jest daleko, ale drzwi są otwarte.
+^(.+) will not offer you a professional contract\. Your agent finds a trial at (.+)\.$	$1 nie zaproponuje ci profesjonalnego kontraktu. Twój agent załatwia testy w $2.
+^I signed a one-year deal with (.+) after being released\.$	Po zwolnieniu podpisałem roczny kontrakt z $1.
+^It is not the fairytale, but it is a contract\. (.+) believes in you enough to give you a year\.$	To nie bajka, ale to kontrakt. $1 wierzy w ciebie na tyle, żeby dać ci rok.
+^I moved abroad to start my career at (.+)\.$	Wyjechałem za granicę, żeby zacząć karierę w $1.
+^You pack one suitcase and sign for (.+)\. Nobody here knows your name yet\.$	Pakujesz jedną walizkę i podpisujesz z $1. Nikt tu jeszcze nie zna twojego imienia.
+^(.+) wants to promote you to the first team\. Your agent has the paperwork\. Your body has opinions\.$	$1 chce awansować cię do pierwszej drużyny. Twój agent ma papiery. Twoje ciało ma swoje zdanie.
+^I signed my first professional contract with (.+)\.$	Podpisałem pierwszy profesjonalny kontrakt z $1.
+^You are a first-team footballer\. The academy kids are already asking for your shirt\.$	Jesteś zawodnikiem pierwszej drużyny. Chłopaki z akademii już proszą o twoją koszulkę.
+^I signed pro terms and went on loan to (.+)\.$	Podpisałem profesjonalne warunki i zostałem wypożyczony do $1.
+^You sign for (.+) and immediately join (.+) on loan\. Regular minutes are the plan\.$	Podpisujesz z $1 i od razu dołączasz na wypożyczeniu do $2. Plan to regularne minuty.
+^I won the (.+) with my country\.$	Wygrałem $1 z reprezentacją.
+^We won the (.+)!$	Wygraliśmy $1!
+^I moved to (.+) to keep playing\.$	Przeniosłem się do $1, żeby dalej grać.
+^You join (.+)\. Less pressure, more minutes, and a chance to finish properly\.$	Dołączasz do $1. Mniej presji, więcej minut i szansa na dobre zakończenie.
+^I signed a new contract with (.+)\.$	Podpisałem nowy kontrakt z $1.
+^You stay at (.+)\. The wage goes up (\d+)% and the release clause goes with it\.$	Zostajesz w $1. Pensja rośnie o $2%, a wraz z nią klauzula odstępnego.
+^I transferred from (.+) to (.+)\.$	Zostałem przeniesiony z $1 do $2.
+^You are a (.+) player\. New city, new dressing room, same hunger\.$	Jesteś zawodnikiem $1. Nowe miasto, nowa szatnia, ten sam głód.
+^I helped beat (.+) (\d+)-(\d+) in a derby\.$	Pomogłem pokonać $1 $2-$3 w derbach.
+^We drew (\d+)-(\d+) with (.+)\.$	Zremisowaliśmy $1-$2 z $3.
+^We lost (\d+)-(\d+) to (.+)\.$	Przegraliśmy $1-$2 z $3.
+^Finish in the top (\d+)$	Zajmij miejsce w czołowej $1
+^Average rating ([\d.]+) or better$	Średnia ocena $1 lub wyższa
+^I started my football career as a (.+)\.$	Zaczynałem karierę piłkarską jako $1.
+^(.+) · Reputation (\d+)$	$1 · Reputacja $2
+^Won the (.+)$	Zdobył $1
+^Out in the (.+)$	Odpadł w $1
+^Qualified for the (.+) · play it week by week$	Zakwalifikowany do $1 · graj tydzień po tygodniu
+^(.+) Golden Boot$	Złoty But $1
+^(.+) Golden Ball$	Złota Piłka $1
+^You must be at least (\d+) years old\.$	Musisz mieć co najmniej $1 lat.
+^You need the (.+) first\.$	Najpierw potrzebujesz: $1.
+^You are now licensed: (.+)\. (.+)$	Masz teraz licencję: $1. $2
+^The exam costs (.+) and you can't afford it\.$	Egzamin kosztuje $1, a ciebie na to nie stać.
+^(\d+)/(\d+) correct\. Now the practical test\.$	$1/$2 poprawnych. Teraz część praktyczna.
+^You got (\d+)/(\d+)\. You needed (\d+)\. Retaking costs (.+)\.$	Masz $1/$2. Potrzebowałeś $3. Poprawka kosztuje $4.
+^The practical retake costs (.+)\.$	Poprawka części praktycznej kosztuje $1.
+^(\d+)/(\d+) good attempts, (\d+) needed\. Your written exam is still valid\. A retake costs (.+)\.$	$1/$2 dobrych podejść, potrzeba $3. Egzamin pisemny nadal jest ważny. Poprawka kosztuje $4.
+^Take the written exam \((.+)\)$	Zdaj egzamin pisemny ($1)
+^(\d+)/(\d+) correct$	$1/$2 poprawnych
+^(\d+)/(\d+) licenses: driving, boats, planes, guns$	$1/$2 uprawnień: prawo jazdy, łodzie, samoloty, broń
+^I got my (.+)!$	Zdobyłem $1!
+^I failed the written exam for my (.+)\.$	Oblałem egzamin pisemny na $1.
+^I failed the practical test for my (.+)\.$	Oblałem część praktyczną na $1.
+^You won (.+) at (.+)!$	Wygrałeś $1 w $2!
+^You lost (.+) at (.+)\.$	Przegrałeś $1 w $2.
+^You broke even at (.+)\.$	Wyszedłeś na zero w $1.
+^You have (.+) riding on this bet\.$	Masz $1 na stole w tym zakładzie.
+^Higher \(x([\d.]+)\)$	Wyżej (x$1)
+^Lower \(x([\d.]+)\)$	Niżej (x$1)
+^Cash out (.+)$	Wypłać $1
+^Bet (.+)$	Postaw $1
+^Call (.+)$	Sprawdź $1
+^Draw! \((.+)\)$	Remis! ($1)
+^Picked (\d+)/10 · top prize x([\d.]+)$	Wybrałeś $1/10 · główna nagroda x$2
+^Ball (\d+)/20 · hits: (\d+)$	Kula $1/20 · trafienia: $2
+^(\d+) hits! x([\d.]+)$	$1 trafień! x$2
+^(\d+) hit\. No prize$	$1 trafienie. Bez nagrody
+^(\d+) hits\. No prize$	$1 trafienia. Bez nagrody
+^The point is (\d+)\. Roll it again before a 7\.$	Punkt to $1. Rzuć jeszcze raz przed siódemką.
+^Rolled (\d+)\. Point is (\d+)\.$	Wypadło $1. Punkt to $2.
+^(\d+)! The point is made\.$	$1! Punkt zrobiony.
+^Full time: (.+)$	Koniec meczu: $1
+^GOAL! (.+) \((\d+)'\)$	GOL! $1 ($2')
+^The dealer bets (.+)\.$	Krupier stawia $1.
+^Which local casino will you visit to play (.+)\?$	W którym lokalnym kasynie zagrasz w $1?
+^Again \((.+)\)$	Jeszcze raz ($1)
+^(\d{4}) catalogue$	Katalog $1
+^Bid (.+)$	Licytuj $1
+^Jump bid (.+)$	Wysoka licytacja $1
+^Statement bid (.+)$	Mocna licytacja $1
+^Pay for authentication \((.+)\)$	Zapłać za autentykację ($1)
+^The experts say the (.+) is a fake\. The house withdraws the lot\. Your (.+) fee bought you a good escape\.$	Eksperci twierdzą, że $1 to podróbka. Dom aukcyjny wycofuje przedmiot. Twoja opłata za $2 kupiła ci dobre wyjście.
+^The (.+) didn't reach its reserve and was withdrawn\.$	$1 nie osiągnęło ceny minimalnej i zostało wycofane.
+^(.+) bids (.+)\.$	$1 licytuje $2.
+^You bid (.+)\.$	Zalicytowałeś $1.
+^I won the (.+) at auction for (.+)\.$	Wygrałem $1 na aukcji za $2.
+^I lost the (.+) at auction\.$	Przegrałem $1 na aukcji.
+^I sold my (.+) at auction for (.+)\.$	Sprzedałem $1 na aukcji za $2.
+^(\d+) lots this year · bid, sell, invest$	$1 partii w tym roku · licytuj, sprzedawaj, inwestuj
+^(\d+)-year old (.+)$	$1 lat · $2
+^Oil on canvas by (.+)$	Olej na płótnie: $1
+^(.+) watch$	zegarek $1
+^(.+) chain$	łańcuch $1
+^Donate (.+)$	Przekaż $1
+^Ape in with (.+)$	Wejdź z $1
+^You invested (.+) in \$SILLY\. The developer stopped updating it on (.+)\. Your investment is now worth \$0\.00\.$	Zainwestowałeś $1 w $SILLY. Deweloper przestał go aktualizować $2. Twoja inwestycja jest teraz warta $0.00.
+^I invested (.+) in \$SILLY\.$	Zainwestowałem $1 w $SILLY.
+^I paid (.+) at a charity gala auction\.$	Zapłaciłem $1 na aukcji charytatywnej gali.
+^"Owned by (.+)" - fame multiplies the price \(x([\d.]+)\)\.$	"Należał do $1": sława mnoży cenę (x$2).
+^Notorious provenance: macabre-memorabilia collectors are circling \(x([\d.]+)\)\.$	Ponura proweniencja: kolekcjonerzy makabrycznych pamiątek krążą (x$1).
+^My family put (\d+) of my things up for auction and raised (.+)\.(.*)$	Moja rodzina wystawiła na aukcję $1 moich rzeczy i zebrała $2.$3
+^ My name made everything sell for more\.$	Moje nazwisko sprawiło, że wszystko sprzedało się drożej.
+^(.+) · est\. (.+) · (.+)$	$1 · szac. $2 · $3
+^with provenance ~(.+)$	z pochodzeniem ~$1
+^Wear (.+) on your (.+)$	Załóż $1 na $2
+^(.+) is loaded now\.$	$1 jest już załadowany.
+^(.+) will be off the next time NaBlooLife loads\.$	$1 będzie wyłączone przy następnym uruchomieniu NaBlooLife.
+^(.+) will be skipped the next time NaBlooLife loads\.$	$1 zostanie pominięte przy następnym uruchomieniu NaBlooLife.
+^BIDDING WAR! (.+) bids (.+)\.$	WOJNA LICYTACJI! $1 licytuje $2.
+^Keeping up my lifestyle cost me (.+) this year \(staff, security, memberships\)\.$	Utrzymanie stylu życia kosztowało mnie w tym roku $1 (personel, ochrona, członkostwa).
+^Happiness \+(\d+)\.$	Szczęście +$1.
+^The shell company washed the money: police heat -(\d+)\.$	Firma-słup wyprała pieniądze: zainteresowanie policji -$1.
+^The house appraised it at (.+)\.$	Dom wycenił to na $1.
+^You have lifetime casino earnings of (.+)\.$	Masz dożywotnie zyski z kasyna w wysokości $1.
+^You have lifetime casino losses of (.+)\.$	Masz dożywotnie straty w kasynie w wysokości $1.
+^You have (.+) on the line\.$	Masz $1 na szali.
+^Cost: (.+)$	Koszt: $1
+^This costs (.+) and you don't have it\.$	To kosztuje $1, a ty ich nie masz.
+^It cost me (.+)\.$	Kosztowało mnie $1.
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) buys a (.+) worth (.+)$	$1 $2 kupuje $3 za $4
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) falls for a fake investment scam$	$1 $2 wpada w oszustwo z fałszywą inwestycją
+^(Footballer|NBA player|Celebrity|Tycoon|Local millionaire) (.+) is audited by the tax office$	$1 $2 jest kontrolowany przez urząd skarbowy
+^Attitude: (.+)$	Nastawienie: $1
+^(\d+) items? in your collection · (.+)$	$1 przedmiotów w kolekcji · $2
+^(\d+) items? · (.+) appraised$	$1 przedmiotów · $2 wycenionych
+^(\d+) items?$	$1 przedmiotów
+^(.+) · haggled$	$1 · utargowane
+^Fake · worth (.+)$	Podróbka · warta $1
+^Authentic · worth (.+)$	Autentyk · warty $1
+^Paid (.+) · not appraised$	Zapłaciłeś $1 · bez wyceny
+^I bought a (.+) on the black market\.$	Kupiłem $1 na czarnym rynku.
+^I sold a (.+) to a fence\.$	Sprzedałem $1 paserowi.
