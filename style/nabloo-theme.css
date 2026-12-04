@@ -3,6 +3,54 @@
  * becomes purple of the same brightness; greys are kept. Edit the generator and rebuild instead of editing by hand.
  * Loaded after game.css by game.html. Only affects the dark theme (the default); remove the <link> to switch it off.
  */
+.phone:where(.dark) {
+        box-shadow: 0 0 calc(24px * var(--ui-size)) rgba(0,0,0,0.15);
+}
+
+:where(.phone.dark) #tut .tut-hole {
+        box-shadow: 0 0 0 calc(3000px * var(--ui-size)) rgba(22,14,27,0.8);
+}
+
+:where(.phone.dark) #nlm {
+        background: rgba(30,19,37,0.965);
+}
+
+:where(.phone.dark) #nlm.nl-edit {
+        background: rgba(30,19,37,0.82);
+}
+
+:where(.phone.dark) #nlm.nl-edit .nl-panel {
+        background: rgba(42,27,53,0.72);
+}
+
+:where(.phone.dark) #nlm .nl-look {
+        background: #342242;
+}
+
+:where(.phone.dark) #nlm .nl-dock {
+        background: #22162b;
+}
+
+:where(.phone.dark) #nlm .nl-swatch {
+        background: #472e58;
+}
+
+:where(.phone.dark) #nlm .nl-swatch canvas {
+        background: #342242;
+}
+
+:where(.phone.dark) #nlm .nl-panel {
+        background: #2a1b35;
+}
+
+:where(.phone.dark) #nlm .nl-btn {
+        box-shadow: 0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45);
+}
+
+:where(.phone.dark) #nlm .nl-btn:active {
+        box-shadow: 0 2px 0 rgba(0,0,0,0.45);
+}
+
 :where(.phone.dark) #nlm .c-blue {
         background: #e74aff;
 }
@@ -11,7 +59,7 @@
         border-color: #fdedff;
         text-shadow: 0 1px 2px rgba(67,22,74,0.35);
         box-shadow:
-          0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+          0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
           0 0 0 1px #f5b5ff,
           0 0 calc(10px * var(--ui-size)) 1px rgba(246,187,255,0.65),
           inset 0 2px 0 rgba(255, 255, 255, 0.35),
@@ -23,7 +71,7 @@
 }
 
 .phone:where(.dark).flui #nlm .c-purple {
-        background: var(--frost), linear-gradient(180deg, #9b22ad, #3b353c);
+        background: var(--frost), linear-gradient(180deg, #9b22ad, #3d284d);
 }
 
 .phone:where(.dark).flui #nlm .c-blue {
@@ -50,6 +98,10 @@
         background: var(--frost), linear-gradient(180deg, #d613f4, #b103cb);
 }
 
+.phone:where(.dark).flui #nlm .nl-btn.nl-two[data-go]:not(.nl-million) {
+        box-shadow: 0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45);
+}
+
 .phone:where(.dark).flui #nlm .nl-btn.nl-two.c-purple[data-go="royal"]:not(.nl-million) {
         border-color: #fdedff;
         text-shadow:
@@ -61,7 +113,20 @@
 :where(.phone.dark) 0%,
 :where(.phone.dark) 100% {
           box-shadow:
-            0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
+            0 0 calc(12px * var(--ui-size)) calc(3px * var(--ui-size)) rgba(255, 200, 40, 0.65);
+}
+
+:where(.phone.dark) 50% {
+          box-shadow:
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
+            0 0 calc(24px * var(--ui-size)) calc(8px * var(--ui-size)) rgba(255, 200, 40, 0.95);
+}
+
+:where(.phone.dark) 0%,
+:where(.phone.dark) 100% {
+          box-shadow:
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
             0 0 0 1px #f7c2ff,
             0 0 calc(14px * var(--ui-size)) calc(3px * var(--ui-size)) rgba(244,175,255,0.7),
             inset 0 2px 0 rgba(255, 255, 255, 0.4),
@@ -70,7 +135,7 @@
 
 :where(.phone.dark) 50% {
           box-shadow:
-            0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
             0 0 0 1px #fbddff,
             0 0 calc(28px * var(--ui-size)) calc(8px * var(--ui-size)) rgba(244,175,255,1),
             inset 0 2px 0 rgba(255, 255, 255, 0.55),
@@ -79,7 +144,7 @@
 
 .phone:where(.dark).flui #nlm .nl-btn.nl-two.c-purple[data-go="royal"]:not(.nl-million) {
           box-shadow:
-            0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
             0 0 0 1px #fbddff,
             0 0 calc(20px * var(--ui-size)) calc(6px * var(--ui-size)) rgba(244,175,255,0.9);
 }
@@ -94,9 +159,28 @@
 
 .phone:where(.dark).flui #nlm .nl-btn.nl-save {
           box-shadow:
-            0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
             0 0 0 1px #fbddff,
             0 0 calc(16px * var(--ui-size)) calc(4px * var(--ui-size)) rgba(244,175,255,0.8);
+}
+
+:where(.phone.dark) 0%,
+:where(.phone.dark) 100% {
+          box-shadow:
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
+            0 0 calc(12px * var(--ui-size)) calc(3px * var(--ui-size)) rgba(255, 200, 30, 0.7);
+}
+
+:where(.phone.dark) 50% {
+          box-shadow:
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
+            0 0 calc(24px * var(--ui-size)) calc(8px * var(--ui-size)) rgba(255, 200, 30, 1);
+}
+
+:where(.phone.dark) #nlm .nl-million.nl-famous {
+          box-shadow:
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
+            0 0 calc(18px * var(--ui-size)) calc(6px * var(--ui-size)) rgba(255, 200, 30, 0.9);
 }
 
 .phone:where(.dark).flui #nlm .c-yellow:is([data-go="look"],
@@ -110,7 +194,7 @@
 :where(.phone.dark) 0%,
 :where(.phone.dark) 100% {
           box-shadow:
-            0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
             0 0 0 1px #f7c2ff,
             0 0 calc(10px * var(--ui-size)) 2px rgba(244,175,255,0.55),
             inset 0 2px 0 rgba(255, 255, 255, 0.4),
@@ -119,7 +203,7 @@
 
 :where(.phone.dark) 50% {
           box-shadow:
-            0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
             0 0 0 1px #fbddff,
             0 0 calc(22px * var(--ui-size)) calc(6px * var(--ui-size)) rgba(244,175,255,0.95),
             inset 0 2px 0 rgba(255, 255, 255, 0.55),
@@ -129,12 +213,17 @@
 .phone:where(.dark).flui #nlm .c-yellow:is([data-go="look"],
 :where(.phone.dark) [data-go="attrs"]) {
           box-shadow:
-            0 calc(4px * var(--ui-size)) 0 rgba(0, 0, 0, 0.45),
+            0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45),
             0 0 0 1px #fbddff,
             0 0 calc(16px * var(--ui-size)) calc(4px * var(--ui-size)) rgba(244,175,255,0.8);
 }
 
+:where(.phone.dark) #nlm .nl-form {
+        background: #2a1b35;
+}
+
 :where(.phone.dark) #nlm .nl-form input:not([type="range"]) {
+        border: 2px solid #120c17;
         color: #44164c;
 }
 
@@ -158,17 +247,40 @@
         background: linear-gradient(90deg, rgba(255, 255, 255, 0) 22%, #e3cae6 45%, #c49bca 75%, #b282b9);
 }
 
+:where(.phone.dark) #picker {
+        background: rgba(22,14,27,0.8);
+}
+
+:where(.phone.dark) #picker .pk-btn {
+        box-shadow: 0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.4);
+}
+
+:where(.phone.dark) #picker .pk-btn:active {
+        box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+}
+
 :where(.phone.dark) #picker .pk-m {
         background: #ec6fff;
 }
 
 .phone:where(.dark).flui:not(.y2018) #picker {
-        background: radial-gradient(120% 80% at 50% 40%, rgba(188,84,204,0.55), rgba(45,40,45,0.78));
+        background: radial-gradient(120% 80% at 50% 40%, rgba(188,84,204,0.55), rgba(46,30,58,0.78));
+}
+
+.phone:where(.dark).flui:not(.y2018) #picker .pk-btn {
+        box-shadow:
+          0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.28),
+          0 0 calc(18px * var(--ui-size)) calc(3px * var(--ui-size)) var(--pk-glow),
+          inset 0 calc(-6px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(0,0,0,0.08);
 }
 
 .phone:where(.dark).flui:not(.y2018) #picker .pk-m {
         background: linear-gradient(180deg, #f5b3ff, #ee7dff);
         --pk-glow: rgba(242,157,255,0.75);
+}
+
+:where(.phone.dark) .ll-fl {
+        background: #000000;
 }
 
 :where(.phone.dark) .ll-fl .ll-spin i {
@@ -222,6 +334,22 @@
         color: #e7c0ed;
 }
 
+:where(.phone.dark) #penguin {
+        background: #110b15;
+}
+
+:where(.phone.dark) #introVideo {
+        background: #000000;
+}
+
+:where(.phone.dark) #introVideo video {
+        background: #000000;
+}
+
+:where(.phone.dark) #introVideo .iv-skip {
+        background: rgba(0,0,0,0.55);
+}
+
 :where(.phone.dark) #penguin .pg-art {
         background: linear-gradient(
             90deg,
@@ -246,6 +374,19 @@
         text-shadow: 0 0 calc(6px * var(--ui-size)) rgba(241,219,245,0.9);
 }
 
+:where(.phone.dark) .e19box i {
+        background: radial-gradient(
+          circle,
+          rgba(70,45,88,0.9) 0,
+          rgba(95,61,119,0.6) 40%,
+          rgba(125,81,156,0) 70%
+        );
+}
+
+:where(.phone.dark) .profile {
+        border-bottom: 1px solid #55376a;
+}
+
 :where(.phone.dark) .year h3 {
         color: #872b95;
 }
@@ -254,9 +395,26 @@
         color: #c972d6;
 }
 
+:where(.phone.dark) .community {
+        box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+}
+
 :where(.phone.dark) #discordLink {
         background: #c512e1;
         border-bottom-color: #7a3085;
+}
+
+.phone.dark.dark {
+        background: #22162b;
+}
+
+.phone.dark.dark .topbar {
+        background: #000000;
+}
+
+.phone.dark.dark .profile {
+        background: #332140;
+        border-bottom-color: #452d57;
 }
 
 .phone.dark.dark .name,
@@ -270,17 +428,51 @@
 }
 
 .phone.dark.dark .nav {
-        background: #221f23;
-        border-top-color: #161316;
+        background: #23172c;
+        border-top-color: #160e1b;
 }
 
 .phone.dark.dark .tab {
-        border-color: #3d373e;
+        border-color: #3f294f;
+}
+
+.phone.dark.dark .stats {
+        background: #22162b;
 }
 
 .phone.dark.dark .stat-l {
         color: #d99ce2;
-        border-right-color: #454a52;
+        border-right-color: #533568;
+}
+
+.phone.dark.dark .bar {
+        background: #452d57;
+}
+
+.phone.dark.dark .home {
+        background: #22162b;
+}
+
+.phone.dark.dark .screen {
+        background: #170f1d;
+}
+
+.phone.dark.dark .s-head {
+        background: #000000;
+}
+
+.phone.dark.dark .sec,
+.phone.dark.dark .s-sub {
+        background: #5a3a71;
+}
+
+.phone.dark.dark .row {
+        background: #291a33;
+        border-bottom-color: #462d58;
+}
+
+.phone.dark.dark .row:active {
+        background: #342241;
 }
 
 .phone.dark.dark .row .t b {
@@ -295,8 +487,48 @@
         background: #e097ec;
 }
 
+.phone.dark.dark .row.special {
+        background: linear-gradient(90deg, #3a3122, #2f1f3b);
+}
+
+.phone.dark.dark .jm {
+        background: #31203d;
+}
+
+.phone.dark.dark .jm-x {
+        background: #31203d;
+}
+
+.phone.dark.dark .jm-tag,
+.phone.dark.dark .ev-tag {
+        background: linear-gradient(90deg, rgba(49,32,61,0) 22%, #7a3426 45%, #ea5a33 75%, #e2401f);
+}
+
 .phone.dark.dark .jm h4 {
         color: #e0b0e8;
+}
+
+.phone.dark.dark .jm tr:nth-child(odd) {
+        background: #402950;
+}
+
+.phone.dark.dark .ev-bars b {
+        color: #e4e6e9;
+        border-right-color: #734a90;
+}
+
+.phone.dark.dark .ev-bars i,
+.phone.dark.dark .rel i {
+        background: #513465;
+}
+
+.phone.dark.dark .acc-prev {
+        background: #442c55;
+}
+
+.phone.dark.dark .hc-nat {
+        background: #442c55;
+        color: #f1f2f4;
 }
 
 .phone.dark.dark .ev-surprise {
@@ -307,29 +539,69 @@
         color: #e0b0e8;
 }
 
+.phone.dark.dark .hr-sel {
+        background: #402950;
+}
+
+.phone.dark.dark .hr-sel select option {
+        background: #31203d;
+}
+
+.phone.dark.dark .toast {
+        background: #31203d;
+}
+
 .phone.dark.dark .toast h4 {
         color: #e0b0e8;
+}
+
+.phone.dark.dark .notice {
+        background: #31203d;
 }
 
 .phone.dark.dark .hl-res .txt p {
         color: #e0b0e8;
 }
 
+.phone.dark.dark .row .ck {
+        outline-color: #6b4586;
+}
+
+:where(.phone.dark) .tgl::after {
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
+.hl-scene .dark.dark {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.9);
+        display: none;
+}
+
+:where(.phone.dark) .pray {
+        box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+}
+
 :where(.phone.dark) 0%,
 :where(.phone.dark) 100% {
           box-shadow:
-            0 2px 0 rgba(0, 0, 0, 0.25),
+            0 2px 0 rgba(0,0,0,0.25),
             0 0 calc(10px * var(--ui-size)) 2px rgba(239,136,255,0.75);
 }
 
 :where(.phone.dark) 50% {
           box-shadow:
-            0 2px 0 rgba(0, 0, 0, 0.25),
+            0 2px 0 rgba(0,0,0,0.25),
             0 0 calc(18px * var(--ui-size)) calc(5px * var(--ui-size)) rgba(243,164,255,1);
+}
+
+:where(.phone.dark) .notice-wrap {
+        background: rgba(15,9,18,0.78);
 }
 
 :where(.phone.dark) .notice {
         border: calc(4px * var(--ui-size)) solid #bc1ad5;
+        box-shadow: 0 calc(6px * var(--ui-size)) calc(24px * var(--ui-size)) rgba(0,0,0,0.4);
 }
 
 :where(.phone.dark) .notice h4 {
@@ -356,12 +628,58 @@
 
 :where(.phone.dark) .age-btn {
         box-shadow:
-          0 0 0 1px rgba(43,38,43,0.35),
-          0 0 calc(7px * var(--ui-size)) 1px rgba(0, 0, 0, 0.35);
+          0 0 0 1px rgba(44,29,55,0.35),
+          0 0 calc(7px * var(--ui-size)) 1px rgba(0,0,0,0.35);
+}
+
+:where(.phone.dark) .minus {
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
+:where(.phone.dark) .age-btn {
+        -webkit-mask:
+          radial-gradient(circle at var(--nx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000000 calc(24px * var(--ui-size))) border-box,
+          radial-gradient(circle at var(--wx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000000 calc(24px * var(--ui-size))) border-box;
+        mask:
+          radial-gradient(circle at var(--nx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000000 calc(24px * var(--ui-size))) border-box,
+          radial-gradient(circle at var(--wx) var(--ny), transparent calc(23.5px * var(--ui-size)), #000000 calc(24px * var(--ui-size))) border-box;
 }
 
 :where(.phone.dark) .week-btn {
         background: #d14ee5;
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
+.phone.dark.dark .row.press:not(.dis) {
+        background: #22162b !important;
+}
+
+:where(.phone.dark) .tm-wrap {
+        background: rgba(0,0,0,0.9);
+}
+
+:where(.phone.dark) .tm-x {
+        background: #000000;
+}
+
+:where(.phone.dark) .tm-panel {
+        background: rgba(46,30,57,0.88);
+}
+
+:where(.phone.dark) .tm-box {
+        background: #000000;
+}
+
+:where(.phone.dark) .tm-strike {
+        background: rgba(0,0,0,0.78);
+}
+
+:where(.phone.dark) from {
+          background: rgba(0,0,0,0);
+}
+
+.phone:where(.dark).died .nav {
+        background: #7d519d !important;
 }
 
 .phone.famous.dark.dark .profile,
@@ -370,21 +688,25 @@
 .phone.famous-theme.dark.dark .profile,
 .phone.famous-theme.dark.dark .stats,
 .phone.famous-theme.dark.dark .home {
-        background: #191619 url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
+        background: #19101f url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
 }
 
 .phone.famous.dark.dark .profile,
 .phone.famous-theme.dark.dark .profile {
-        border-bottom-color: #3d373e;
+        border-bottom-color: #3f294f;
 }
 
 .phone.famous.dark.dark .stat-l,
 .phone.famous-theme.dark.dark .stat-l {
-        border-right-color: #3d373e;
+        border-right-color: #3f294f;
 }
 
 .phone.dark.dark .bar .pct {
         color: #d99ce2;
+}
+
+:where(.phone.dark) .home i {
+        background: #120c17;
 }
 
 :where(.phone.dark) .jcw .jm-apply.ev-btn.pray-dev {
@@ -427,9 +749,30 @@
           0 0 0 calc(2.5px * var(--ui-size)) #db9be4;
 }
 
+:where(.phone.dark) .jm-wrap {
+        background: rgba(0,0,0,0.72);
+}
+
+:where(.phone.dark) .jm {
+        box-shadow: 0 calc(6px * var(--ui-size)) calc(24px * var(--ui-size)) rgba(0,0,0,0.4);
+}
+
+:where(.phone.dark) .jm-x {
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
 :where(.phone.dark) .jm-apply {
         background: #cc28e5;
         border-bottom: calc(3px * var(--ui-size)) solid #a916c0;
+}
+
+:where(.phone.dark) .ev-wrap {
+        background: rgba(0,0,0,0.72);
+}
+
+:where(.phone.dark) .hc-sw {
+        border: 2px solid rgba(0,0,0,0.18);
+        box-shadow: inset 0 calc(-3px * var(--ui-size)) 0 rgba(0,0,0,0.18);
 }
 
 :where(.phone.dark) .hc-sw.on {
@@ -442,6 +785,10 @@
 
 :where(.phone.dark) .notice .nt {
         color: #5f1e69;
+}
+
+.phone.dark.dark .notice .nt tr:nth-child(odd) {
+        background: #402950;
 }
 
 .phone:where(.dark).flui:not(.y2018) .shopbtn {
@@ -497,11 +844,27 @@
         background: conic-gradient(#ff0040, #ff8a00, #ffe600, #2ee05a, #f198ff, #be00dc, #c040ff, #ff0040);
 }
 
+.phone:where(.dark).rainbow .age-btn span,
+.phone:where(.dark).rainbow .age-btn svg {
+        filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+}
+
+.phone.jailed.dark.dark .profile,
+.phone.jailed.dark.dark .stats,
+.phone.jailed.dark.dark .home,
+.phone.jailed.dark.dark .screen .profile {
+        background: #32203f url(../unsorted/prison/hero-dm.png) 0 0/calc(128px * var(--ui-size)) calc(128px * var(--ui-size)) repeat !important;
+}
+
 .phone.jailed.famous.dark.dark .profile,
 .phone.jailed.famous.dark.dark .stats,
 .phone.jailed.famous.dark.dark .home,
 .phone.jailed.famous.dark.dark .screen .profile {
-        background: #191619 url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat !important;
+        background: #19101f url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat !important;
+}
+
+:where(.phone.dark) .ev-tag.mourn {
+        background: linear-gradient(90deg, rgba(0,0,0,0) 0%, #1e1325 34%, #000000) !important;
 }
 
 :where(.phone.dark) .brk div {
@@ -512,6 +875,10 @@
         color: #f1daf4;
 }
 
+.phone.dark.dark .brk div:nth-child(odd) {
+        background: #432b54;
+}
+
 :where(.phone.dark) .jcw .ev-bars-h {
         color: #b139c3;
 }
@@ -520,9 +887,29 @@
         background: #ca00e9;
 }
 
+:where(.phone.dark) .jcw .ev-bars i::before {
+        box-shadow: 1px 0 2px rgba(0,0,0,0.18);
+}
+
+.phone.dark.dark .jcw .ev-bars i::before {
+        background: #734a90;
+}
+
 :where(.phone.dark) .jcw .jm-apply.gd {
         background: #9d0ab3;
-        border-bottom-color: #443d45;
+        border-bottom-color: #472e59;
+}
+
+:where(.phone.dark) .inmate {
+        border: 2px solid #603e78;
+}
+
+.phone.halloween.dark.dark .topbar {
+        background: #000000;
+}
+
+.phone.christmas.dark.dark .topbar {
+        background: #000000 url(../unsorted/christmas/snow.png) 0 0/calc(110px * var(--ui-size)) calc(110px * var(--ui-size)) repeat;
 }
 
 .phone:where(.dark).y2018 .year h3 {
@@ -552,7 +939,7 @@
 }
 
 .phone:where(.dark).y2018 .row {
-        border-bottom-color: #352f35;
+        border-bottom-color: #372345;
 }
 
 .phone:where(.dark).y2018 .row .dots i {
@@ -571,16 +958,30 @@
         color: #7c2889;
 }
 
+:where(.phone.dark) .gm-range::-webkit-slider-runnable-track {
+        background: #7b509a;
+}
+
+:where(.phone.dark) .gm-range::-moz-range-track {
+        background: #7b509a;
+}
+
 :where(.phone.dark) .gm-range::-webkit-slider-thumb {
         background: #c91ee4;
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.45);
 }
 
 :where(.phone.dark) .gm-range::-moz-range-thumb {
         background: #c91ee4;
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.45);
 }
 
 :where(.phone.dark) .pet-name-in {
         border: 1.5px solid #bc1ad5;
+}
+
+:where(.phone.dark) .ios-wrap {
+        background: rgba(15,9,18,0.55);
 }
 
 :where(.phone.dark) .ios-box h4 {
@@ -595,11 +996,15 @@
         background: #f4adff;
 }
 
+:where(.phone.dark) .row.lb-row > img:first-child {
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+}
+
 .phone:where(.dark).flui:not(.y2018) .lb-sort {
         background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.12) 45%, transparent 60%),
           linear-gradient(#9f30b0, #771d85);
         box-shadow:
-          0 2px calc(8px * var(--ui-size)) rgba(24,22,24,0.45),
+          0 2px calc(8px * var(--ui-size)) rgba(24,16,31,0.45),
           inset 0 -2px 0 rgba(245,181,255,0.55);
 }
 
@@ -614,12 +1019,24 @@
         box-shadow: 0 0 calc(10px * var(--ui-size)) rgba(247,199,255,0.75);
 }
 
+:where(.phone.dark) #lbLoad div {
+        background: rgba(124,80,156,0.85);
+}
+
 :where(.phone.dark) .simon-msg.go {
         color: #b139c3;
 }
 
 :where(.phone.dark) .notice .ev-bars.nb b {
         color: #5f1e69;
+}
+
+:where(.phone.dark) .ach {
+        box-shadow: 0 2px calc(6px * var(--ui-size)) rgba(0,0,0,0.25);
+}
+
+:where(.phone.dark) .ach img {
+        filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25));
 }
 
 :where(.phone.dark) .ach b {
@@ -630,13 +1047,13 @@
         border: 2px solid #f9d6ff;
         background:
           linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.14) 45%, transparent 60%),
-          linear-gradient(180deg, rgba(180,53,199,0.93), rgba(74,67,75,0.95)),
+          linear-gradient(180deg, rgba(180,53,199,0.93), rgba(77,50,97,0.95)),
           url("../unsorted/ui/achievementsBannerBackground.png") center/100% 100% no-repeat;
         box-shadow:
           0 0 0 1px rgba(242,155,255,0.6),
           0 0 calc(14px * var(--ui-size)) calc(3px * var(--ui-size)) rgba(244,176,255,0.75),
           inset 0 0 calc(12px * var(--ui-size)) rgba(247,193,255,0.35),
-          0 calc(4px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(24,22,24,0.45);
+          0 calc(4px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(24,16,31,0.45);
 }
 
 :where(.phone.dark) to {
@@ -644,7 +1061,7 @@
             0 0 0 1px rgba(247,197,255,0.9),
             0 0 calc(24px * var(--ui-size)) calc(6px * var(--ui-size)) rgba(246,189,255,0.95),
             inset 0 0 calc(16px * var(--ui-size)) rgba(249,209,255,0.45),
-            0 calc(4px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(24,22,24,0.45);
+            0 calc(4px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(24,16,31,0.45);
 }
 
 .phone:where(.dark).flui:not(.y2018) .ach b {
@@ -657,17 +1074,38 @@
         color: #f7eaf9;
 }
 
+.phone:where(.dark).flui:not(.y2018) .ach img {
+        filter: drop-shadow(0 0 calc(6px * var(--ui-size)) rgba(255, 220, 120, 0.6)) drop-shadow(0 1px 1px rgba(0,0,0,0.3));
+}
+
+:where(.phone.dark) .death-wrap {
+        background: rgba(12,8,16,0.72);
+}
+
+:where(.phone.dark) .ribbon {
+        background: #1e1325;
+        border-top: 2px solid #392548;
+        border-bottom: 2px solid #000000;
+        box-shadow: 0 2px calc(4px * var(--ui-size)) rgba(0,0,0,0.4);
+}
+
+:where(.phone.dark) .continue {
+        box-shadow:
+          0 0 0 calc(3px * var(--ui-size)) #1f7d32,
+          0 calc(4px * var(--ui-size)) calc(8px * var(--ui-size)) rgba(0,0,0,0.4);
+}
+
 :where(.phone.dark) .rt-step {
         color: #922fa1;
 }
 
 :where(.phone.dark) .rt-next {
         background: #a30cbb;
-        box-shadow: 0 calc(3px * var(--ui-size)) 0 #463f47;
+        box-shadow: 0 calc(3px * var(--ui-size)) 0 #492f5c;
 }
 
 :where(.phone.dark) .rt-next:active {
-        box-shadow: 0 1px 0 #463f47;
+        box-shadow: 0 1px 0 #492f5c;
 }
 
 :where(.phone.dark) .rt-photos i {
@@ -689,7 +1127,12 @@
         border-color: #a30cbb;
 }
 
+:where(.phone.dark) .rt-sw::after {
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
 :where(.phone.dark) .rt-price {
+        box-shadow: 0 1px calc(4px * var(--ui-size)) rgba(0,0,0,0.15);
         color: #7b2888;
 }
 
@@ -731,8 +1174,8 @@
 .phone.dark.dark .row.rt-fame,
 .phone.dark.dark .rt-step.rt-fame,
 .phone.dark.dark .rt-fame-banner {
-        background: #191619 url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
-        border-color: #3d373e;
+        background: #19101f url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
+        border-color: #3f294f;
 }
 
 :where(.phone.dark) .rv-top {
@@ -747,6 +1190,12 @@
         color: #ca74d7;
 }
 
+:where(.phone.dark) .at-frame {
+        box-shadow:
+          inset 0 0 0 2px #8a6312,
+          0 2px calc(6px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
 :where(.phone.dark) .at-frame.gem {
         background: linear-gradient(135deg, #f8ceff, #a933bb 55%, #fbdfff);
         box-shadow:
@@ -755,7 +1204,7 @@
 }
 
 :where(.phone.dark) .at-frame.gem img {
-        background: radial-gradient(circle, #423b43, #171518);
+        background: radial-gradient(circle, #452d56, #180f1e);
 }
 
 :where(.phone.dark) .at-r {
@@ -766,6 +1215,26 @@
         background: #ca2be3;
 }
 
+:where(.phone.dark) .at-wanted {
+        border: calc(3px * var(--ui-size)) solid #281a33;
+        box-shadow:
+          0 0 0 calc(3px * var(--ui-size)) #f6efdc,
+          0 0 0 calc(5px * var(--ui-size)) #281a33,
+          0 calc(4px * var(--ui-size)) calc(12px * var(--ui-size)) rgba(0,0,0,0.35);
+}
+
+:where(.phone.dark) .at-wanted img {
+        border: 2px solid #281a33;
+}
+
+:where(.phone.dark) .at-wanted .aw-rw {
+        border-top: 2px solid #281a33;
+}
+
+.phone.dark.dark .at-card {
+        background: #342241;
+}
+
 :where(.phone.dark) .idt-who span {
         color: #62206d;
 }
@@ -774,16 +1243,42 @@
         color: #6e237a;
 }
 
+:where(.phone.dark) .heir-btn {
+        box-shadow: 0 calc(4px * var(--ui-size)) 0 rgba(0,0,0,0.45);
+}
+
+:where(.phone.dark) .heir-btn:active {
+        box-shadow: 0 2px 0 rgba(0,0,0,0.45);
+}
+
 :where(.phone.dark) .heir-btn.b {
         background: #e74aff;
 }
 
+:where(.phone.dark) .mine-scene {
+        filter: drop-shadow(0 calc(3px * var(--ui-size)) calc(4px * var(--ui-size)) rgba(0,0,0,0.45));
+}
+
+:where(.phone.dark) .death {
+        border: calc(3.5px * var(--ui-size)) solid #120c17;
+        box-shadow: 0 calc(8px * var(--ui-size)) calc(30px * var(--ui-size)) rgba(0,0,0,0.6);
+}
+
+:where(.phone.dark) .death button {
+        background: #1d1224;
+}
+
+:where(.phone.dark) .toast {
+        box-shadow: 0 calc(10px * var(--ui-size)) calc(40px * var(--ui-size)) rgba(0,0,0,0.35);
+}
+
 :where(.phone.dark) .ft {
-        background: #1c1a1d;
+        background: #1d1324;
 }
 
 :where(.phone.dark) .ft-head {
         background: linear-gradient(#a70bc0, var(--blue));
+        box-shadow: 0 calc(3px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(0,0,0,0.4);
 }
 
 :where(.phone.dark) .ft-head h2 {
@@ -795,11 +1290,12 @@
 }
 
 :where(.phone.dark) .gl-wrap {
-        background: radial-gradient(ellipse at 50% 38%, #332e34 0%, #171417 55%, #080809 100%);
+        background: radial-gradient(ellipse at 50% 38%, #362343 0%, #170f1d 55%, #08050a 100%);
 }
 
 :where(.phone.dark) .gl-head {
         background: linear-gradient(#a70bc0, var(--blue));
+        box-shadow: 0 calc(3px * var(--ui-size)) calc(10px * var(--ui-size)) rgba(0,0,0,0.4);
 }
 
 :where(.phone.dark) .gl-head h3 {
@@ -858,6 +1354,7 @@
 
 :where(.phone.dark) .cdrop {
         border: 1px solid #b079b8;
+        box-shadow: 0 calc(6px * var(--ui-size)) calc(16px * var(--ui-size)) rgba(0,0,0,0.28);
 }
 
 :where(.phone.dark) .cdrop-list div.on {
@@ -869,26 +1366,27 @@
 }
 
 .phone.dark.dark .cdrop {
-        background: #322d33;
+        background: #352242;
         border-color: #7c5582;
 }
 
 .phone.dark.dark .cdrop-list div:nth-child(odd) {
-        background: #3b353c;
+        background: #3e284d;
 }
 
 .phone.dark.dark .cdrop-list div:nth-child(even) {
-        background: #433d44;
+        background: #472e58;
 }
 
 :where(.phone.dark) .gl-info canvas.gl-fc {
         background: #f3e2f6;
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.25);
 }
 
 .phone.dark.dark .gl-info {
-        background: #221f23;
+        background: #23172c;
         color: #cfd3d8;
-        box-shadow: 0 0 0 1px #413b42;
+        box-shadow: 0 0 0 1px #442c55;
 }
 
 .phone.dark.dark .gl-info h4 {
@@ -901,12 +1399,12 @@
 }
 
 .phone.dark.dark .gl-grp {
-        background: #221f23;
-        box-shadow: 0 0 0 1px #413b42;
+        background: #23172c;
+        box-shadow: 0 0 0 1px #442c55;
 }
 
 .phone.dark.dark .gl-grp .gl-row {
-        border-top-color: #413b42;
+        border-top-color: #442c55;
 }
 
 .phone.dark.dark .gl-info .gl-row .t b {
@@ -914,17 +1412,17 @@
 }
 
 .phone.dark.dark .gl-grp .gl-row.on {
-        background: #353036;
+        background: #382446;
 }
 
 .phone.dark.dark .gl-info .gl-all {
-        background: #2e292f;
+        background: #301f3c;
         color: #e6beec;
 }
 
 .phone.dark.dark .gl-info canvas.gl-fc {
-        background: #2e292f;
-        border-color: #413b42;
+        background: #301f3c;
+        border-color: #442c55;
 }
 
 .phone:where(.dark).flui:not(.y2018) .gl-grp:not(.cave) .gl-gh {
@@ -933,13 +1431,13 @@
 }
 
 :where(.phone.dark) .ft-sub {
-        background: #2f2a2f;
+        background: #311f3d;
         color: #f0d7f4;
         border-bottom: 1px solid #731d80;
 }
 
 :where(.phone.dark) .ft-scroll {
-        background: radial-gradient(ellipse at 50% 0%, #7e1d8e 0%, #302c31 38%, #1c1a1d 75%);
+        background: radial-gradient(ellipse at 50% 0%, #7e1d8e 0%, #32213f 38%, #1d1324 75%);
 }
 
 :where(.phone.dark) .ft-scroll::before {
@@ -953,15 +1451,29 @@
           radial-gradient(1px 1px at 6% 93%, #fff, transparent);
 }
 
+:where(.phone.dark) .ft-band::before {
+        background: linear-gradient(
+          rgba(0,0,0,0.3),
+          rgba(0,0,0,0) calc(70px * var(--ui-size)),
+          rgba(0,0,0,0) calc(100% - calc(26px * var(--ui-size))),
+          var(--ec) 100%
+        );
+}
+
+:where(.phone.dark) .ft-drip {
+        filter: drop-shadow(0 calc(3px * var(--ui-size)) 2px rgba(0,0,0,0.35));
+}
+
 :where(.phone.dark) .ft-card {
         box-shadow:
           0 calc(4px * var(--ui-size)) 0 #d6bdda,
-          0 calc(6px * var(--ui-size)) calc(14px * var(--ui-size)) rgba(0, 0, 0, 0.35);
+          0 calc(6px * var(--ui-size)) calc(14px * var(--ui-size)) rgba(0,0,0,0.35);
         border-top: calc(4px * var(--ui-size)) solid #d651ea;
 }
 
 :where(.phone.dark) .ft-card .fc {
         background: radial-gradient(circle at 50% 35%, #fce8ff, #e9bff0);
+        box-shadow: 0 2px calc(5px * var(--ui-size)) rgba(0,0,0,0.2);
 }
 
 :where(.phone.dark) .ft-card .rl {
@@ -972,35 +1484,82 @@
         color: #742581;
 }
 
+:where(.phone.dark) .ft-pill {
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,0.18);
+}
+
+:where(.phone.dark) .ft-card.dead {
+        box-shadow:
+          0 calc(4px * var(--ui-size)) 0 #9a9ea6,
+          0 calc(6px * var(--ui-size)) calc(14px * var(--ui-size)) rgba(0,0,0,0.35);
+}
+
+:where(.phone.dark) .ft-card.dead .ft-pill {
+        background: linear-gradient(#7e519e, #5b3b72);
+}
+
+:where(.phone.dark) .ft-heart {
+        box-shadow: 0 1px calc(4px * var(--ui-size)) rgba(0,0,0,0.35);
+}
+
+:where(.phone.dark) .ft-card {
+        border: calc(3px * var(--ui-size)) solid rgba(80,52,100,0.5);
+        box-shadow: 0 calc(4px * var(--ui-size)) calc(12px * var(--ui-size)) rgba(0,0,0,0.28);
+}
+
 :where(.phone.dark) .ft-card .fc {
         border: calc(3px * var(--ui-size)) solid #d651ea;
 }
 
+:where(.phone.dark) .ft-card.dead {
+        border-color: rgba(80,52,100,0.5);
+        box-shadow: 0 calc(4px * var(--ui-size)) calc(12px * var(--ui-size)) rgba(0,0,0,0.28);
+}
+
+:where(.phone.dark) .ft-card.you {
+        box-shadow:
+          0 0 0 2px #ffd76a,
+          0 calc(4px * var(--ui-size)) calc(14px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
 .phone.dark.dark .row.ft-royal {
-        background: #1b181b url(../unsorted/royal/heroBarRoyal-dm.png) 0 0/calc(80px * var(--ui-size)) calc(80px * var(--ui-size)) repeat;
+        background: #1b1222 url(../unsorted/royal/heroBarRoyal-dm.png) 0 0/calc(80px * var(--ui-size)) calc(80px * var(--ui-size)) repeat;
         border-bottom-color: #3a2a55;
 }
 
+:where(.phone.dark) .ft-tag {
+        box-shadow: 0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
 :where(.phone.dark) .ft-legend {
-        background: #2f2a2f;
+        background: #311f3d;
         border-top: 1px solid #731d80;
         color: #f0d7f4;
 }
 
 :where(.phone.dark) .ft-pop {
-        background: rgba(11,10,11,0.6);
+        background: rgba(11,7,13,0.6);
+}
+
+:where(.phone.dark) .ft-dlg {
+        box-shadow: 0 calc(14px * var(--ui-size)) calc(50px * var(--ui-size)) rgba(0,0,0,0.55);
 }
 
 :where(.phone.dark) .ft-top {
-        background: linear-gradient(160deg, #c120d9, #453e46);
+        background: linear-gradient(160deg, #c120d9, #482f5b);
+}
+
+:where(.phone.dark) .ft-top.dead {
+        background: linear-gradient(160deg, #7e8590, #4c315f);
 }
 
 :where(.phone.dark) .ft-top canvas {
         background: radial-gradient(circle at 50% 35%, #ffffff, #f2d5f6);
+        box-shadow: 0 calc(4px * var(--ui-size)) calc(12px * var(--ui-size)) rgba(0,0,0,0.35);
 }
 
 :where(.phone.dark) .ft-traits {
-        background: #262227;
+        background: #281a32;
         border-bottom: 1px solid #731d80;
 }
 
@@ -1009,7 +1568,7 @@
 }
 
 :where(.phone.dark) .ft-key {
-        background: #201d20;
+        background: #211529;
         border-bottom: 1px solid #731d80;
         color: #f4e2f7;
 }
@@ -1041,6 +1600,28 @@
         box-shadow: 0 0 calc(10px * var(--ui-size)) var(--cc, #d651ea);
 }
 
+:where(.phone.dark) .ft-traits button.on b {
+        background: rgba(0,0,0,0.25);
+}
+
+:where(.phone.dark) .ft-ico {
+        box-shadow:
+          0 0 0 1.5px #fff,
+          0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.4);
+}
+
+:where(.phone.dark) .ft-ico.carrier {
+        box-shadow:
+          0 0 0 1.5px var(--cc),
+          0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.3);
+}
+
+:where(.phone.dark) .ft-ico.sp {
+        box-shadow:
+          0 0 0 2px var(--cc),
+          0 1px calc(3px * var(--ui-size)) rgba(0,0,0,0.35);
+}
+
 :where(.phone.dark) .ft-cbadges .ft-more {
         --cc: #7f5f83;
 }
@@ -1050,7 +1631,7 @@
 }
 
 :where(.phone.dark) .ft-card.c-depression::after {
-        background: linear-gradient(rgba(59,53,59,0.22), transparent 55%);
+        background: linear-gradient(rgba(61,39,77,0.22), transparent 55%);
 }
 
 :where(.phone.dark) .ft-card.c-depression b {
@@ -1072,10 +1653,19 @@
 
 :where(.phone.dark) .fx-bipolar {
         background: linear-gradient(90deg, #ffc94d, #ffc94d 45%, #ab2bbe 55%, #ab2bbe) border-box;
+        -webkit-mask:
+          linear-gradient(#000000 0 0) padding-box,
+          linear-gradient(#000000 0 0);
 }
 
 :where(.phone.dark) 50% {
           filter: drop-shadow(0 0 calc(6px * var(--ui-size)) #ab2bbe);
+}
+
+:where(.phone.dark) .fx-adhd {
+        -webkit-mask:
+          linear-gradient(#000000 0 0) padding-box,
+          linear-gradient(#000000 0 0);
 }
 
 :where(.phone.dark) .fx-ocd {
@@ -1085,44 +1675,94 @@
           0 0 calc(10px * var(--ui-size)) calc(4px * var(--ui-size)) rgba(228,142,242,0.35);
 }
 
+:where(.phone.dark) .ft-tip {
+        box-shadow: 0 calc(6px * var(--ui-size)) calc(24px * var(--ui-size)) rgba(0,0,0,0.45);
+}
+
 :where(.phone.dark) .ft-tip .tt-head canvas,
 :where(.phone.dark) .ft-tip .tt-head .fc {
         background: radial-gradient(circle at 50% 35%, #fce8ff, #e9bff0);
+}
+
+:where(.phone.dark) .ft-inh {
+        box-shadow:
+          0 2px calc(6px * var(--ui-size)) rgba(0,0,0,0.3),
+          0 0 calc(8px * var(--ui-size)) color-mix(in srgb, var(--cc) 60%, transparent);
+}
+
+:where(.phone.dark) .ft-sunball::before {
+        -webkit-mask-image: radial-gradient(closest-side, #000000 30%, transparent);
+        mask-image: radial-gradient(closest-side, #000000 30%, transparent);
+}
+
+:where(.phone.dark) .ft-boom .sm {
+        background: radial-gradient(
+          closest-side,
+          rgba(105,68,132,0.6),
+          rgba(120, 118, 115, 0.32) 55%,
+          rgba(140, 138, 135, 0)
+        );
+}
+
+:where(.phone.dark) .ft-boom .sc {
+        background: radial-gradient(closest-side, rgba(13,8,16,0.65), rgba(13,8,16,0));
+}
+
+:where(.phone.dark) .ft-boom .db {
+        background: #291b34;
+}
+
+:where(.phone.dark) .bl-sb i {
+        box-shadow:
+          0 0 0 1.5px var(--blue),
+          0 1px calc(4px * var(--ui-size)) rgba(0,0,0,0.45);
 }
 
 :where(.phone.dark) .bl-sb.drag i {
         background: #fce9ff;
 }
 
+:where(.phone.dark) .ft-cond .h .ft-spr {
+        filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25));
+}
+
 .phone.dark.dark #screen .row.ft-famous,
 .phone.dark.dark .row.ft-famous {
-        background: #191619 url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat !important;
-        border-bottom-color: #3d373e;
+        background: #19101f url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat !important;
+        border-bottom-color: #3f294f;
 }
 
 .phone.dark.dark .row.ft-famous {
-        background: #191619 url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
-        border-bottom-color: #3d373e;
+        background: #19101f url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
+        border-bottom-color: #3f294f;
 }
 
 .phone.dark.dark .jm.ev:has(> .ft-fame-mk) {
-        background: #191619 url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
+        background: #19101f url(../unsorted/fame/stars-dm.png) 0 0/calc(104px * var(--ui-size)) calc(104px * var(--ui-size)) repeat;
 }
 
 .phone.dark.dark .jm.ev:has(> .ft-fame-mk) tr {
-        background: rgba(25,22,25,0.85);
+        background: rgba(25,16,31,0.85);
 }
 
 .phone.dark.dark .jm.ev:has(> .ft-fame-mk) tr:nth-child(odd) {
-        background: rgba(61,55,62,0.92);
+        background: rgba(63,41,79,0.92);
 }
 
 .phone.dark.dark .jm.ev:has(> .ft-fame-mk) .ev-bars {
-        background: rgba(25,22,25,0.85);
+        background: rgba(25,16,31,0.85);
 }
 
 :where(.phone.dark) .ft-tv-head b {
         color: #43154a;
+}
+
+:where(.phone.dark) .ft-top .fc.cave {
+        box-shadow: 0 calc(4px * var(--ui-size)) calc(12px * var(--ui-size)) rgba(0,0,0,0.35);
+}
+
+:where(.phone.dark) .ft-top .yrs {
+        background: rgba(0,0,0,0.22);
 }
 
 :where(.phone.dark) .ft-chips span {
@@ -1134,16 +1774,25 @@
         color: #7e288b;
 }
 
-/* from scripts/core/08-money-and-banking.js */
-\n        .phone.dark.dark #ev .txw {background:#282429;color:#e8eef6;box-shadow:0 0 0 1px #3f3940
+:where(.phone.dark) /* top safe-area bar: a fixed black bar matching the device's notch / status-bar height so it
+         never rides along with sliding screens (menus,
+:where(.phone.dark) the family tree) and isn't affected by any
+         zoom/scale mods applied to .phone. Hidden on desktop (html.pc),
+:where(.phone.dark) where there's no notch. */
+      #topSafeBar {
+        background: #000000;
 }
 
 /* from scripts/core/08-money-and-banking.js */
-.phone.dark.dark #ev table.tx th {background:#282429;color:#eac8ef;border-bottom-color:#474048
+\n        .phone.dark.dark #ev .txw {background:#2a1b34;color:#e8eef6;box-shadow:0 0 0 1px #422a52
 }
 
 /* from scripts/core/08-money-and-banking.js */
-\n        .phone.dark.dark #ev table.tx td {color:#e8eef6;border-bottom-color:#3c363d
+.phone.dark.dark #ev table.tx th {background:#2a1b34;color:#eac8ef;border-bottom-color:#4b305e
+}
+
+/* from scripts/core/08-money-and-banking.js */
+\n        .phone.dark.dark #ev table.tx td {color:#e8eef6;border-bottom-color:#3e284e
 }
 
 /* from scripts/core/08-money-and-banking.js */
@@ -1151,11 +1800,28 @@
 }
 
 /* from scripts/core/09-banking-and-email.js */
-\n        .phone.dark.dark #screen .bkc {background:#2e292f;color:#e8eef6;box-shadow:0 0 0 1px #3f3940
+\n        .phone.dark.dark #screen .bkc {background:#301f3c;color:#e8eef6;box-shadow:0 0 0 1px #422a52
 }
 
 /* from scripts/core/09-banking-and-email.js */
 .phone.dark.dark #screen .bkc span {color:#d591df
+}
+
+/* from scripts/core/custom-content.js */
+.phone.dark.dark .cu-f input,
+.phone.dark.dark .cu-f select {color:#eceef1;background:#1e1325
+}
+
+/* from unsorted/casino-games.js */
+.phone.dark.dark .cg-sel {background:#2a1b35;color:#f1f2f4;border-color:#462d58
+}
+
+/* from unsorted/casino-games.js */
+.phone.dark.dark .kn-n {background:#2a1b35;color:#f1f2f4;border-color:#462d58
+}
+
+/* from unsorted/casino-games.js */
+.phone.dark.dark .sp-match {border-color:#462d58;color:#f1f2f4
 }
 
 /* from unsorted/invest.js */
@@ -1175,7 +1841,7 @@
 }
 
 /* from unsorted/invest.js */
-\n    .phone.dark.dark .inv-cost {background:#2e292f;color:#4ade80;box-shadow:0 0 0 1px #3f3940
+\n    .phone.dark.dark .inv-cost {background:#301f3c;color:#4ade80;box-shadow:0 0 0 1px #422a52
 }
 
 /* from unsorted/invest.js */
@@ -1195,7 +1861,15 @@
 }
 
 /* from unsorted/invest.js */
-\n    .phone.dark.dark .row.inv.fl-hot {background:#191619 url(fame/stars-dm.png) 0 0/104px 104px repeat!important
+\n    .phone.dark.dark .row.inv.fl-hot {background:#19101f url(fame/stars-dm.png) 0 0/104px 104px repeat!important
+}
+
+/* from unsorted/mods.js */
+\n    .phone.dark.dark .mod-code {background:#402950;color:#f1f2f4
+}
+
+/* from unsorted/settings.js */
+\n    html.pc .phone.dark.dark {--pc-mid:#22162b
 }
 
 /* from unsorted/ui-bars.js */
@@ -1207,21 +1881,196 @@
 .phone.dark.dark .fl-sub {color:#d591df
 }
 
-/* ---- hand-written touches: dark grey and white, with the logo's purple only as an accent --------- */
-/* the game's colour names: buttons purple, link-coloured text a soft lavender */
+/* ==== hand-written layer: the NaBloo mockup look (purple-black, glowing purple accents, rounded cards) ==== */
 .phone.dark.dark {
-  --blue: #9b1fb0;
-  --blue-dark: #6a1479;
-  --blue-line: #85199a;
+  --blue: #9b2fe0;
+  --blue-dark: #6a1fb0;
+  --blue-line: #8a2fd0;
   --link: #e3b0f7;
   --cyan: #e3b0f7;
+  --nb-ink: #0b0810; /* page */
+  --nb-card: #141019; /* cards and panels */
+  --nb-line: #2a2236; /* card borders */
+  --nb-purple: #a63bff; /* accent */
+  --nb-glow: rgba(166, 59, 255, 0.45);
+  background: radial-gradient(70% 40% at 90% 0%, #3a1663 0%, transparent 70%), var(--nb-ink);
 }
-/* section labels: a quiet grey band with lavender text */
-.phone.dark.dark .sec {
-  background: #2c2d33;
-  color: #e3b0f7;
+.phone.dark.dark .stats,
+.phone.dark.dark .log,
+.phone.dark.dark .dock {
+  background: transparent;
 }
-/* the Age button: the one big splash of the logo's purple, with its white ring like the crown */
+
+/* ---- top bar: dark with a purple glow, outlined pills with purple rings */
+.phone.dark.dark .topbar {
+  background: radial-gradient(60% 140% at 85% 0%, #4a1c7a 0%, transparent 65%), #0d0a13;
+}
+.phone.dark.dark .topbar .pill,
+.phone.dark.dark .topbar .menu-btn {
+  border-color: var(--nb-purple);
+  background: #160f20;
+  box-shadow: 0 0 calc(10px * var(--ui-size)) var(--nb-glow);
+}
+.phone.dark.dark .logo-text {
+  color: #fff;
+}
+
+/* ---- news ticker: a purple NEWS pill */
+.phone.dark.dark #flTicker {
+  background: #0f0b16;
+  border-bottom: 1px solid var(--nb-line);
+}
+.phone.dark.dark #flTicker .tk-tag {
+  background: linear-gradient(#b04dff, #7d24d6);
+  color: #fff;
+  border-radius: 999px;
+}
+
+/* ---- profile: white name, magenta job, green money, purple glow line underneath */
+.phone.dark.dark .profile {
+  background: #100c17;
+  border-bottom: 1px solid #5d2a96;
+  box-shadow: 0 1px calc(8px * var(--ui-size)) var(--nb-glow);
+}
+.phone.dark.dark .profile #pname {
+  color: #fff;
+  text-decoration: none;
+}
+.phone.dark.dark .profile #pjob {
+  color: #d24bff;
+}
+.phone.dark.dark .profile .amt {
+  color: #5ee38a;
+}
+.phone.dark.dark .profile .lbl {
+  color: #fff;
+}
+.phone.dark.dark .profile .mcol + .mcol {
+  border-left: 1px solid var(--nb-line);
+  padding-left: calc(10px * var(--ui-size));
+}
+
+/* ---- life log: each year is a rounded card */
+.phone.dark.dark .year {
+  background: var(--nb-card);
+  border: 1px solid var(--nb-line);
+  border-radius: calc(14px * var(--ui-size));
+  padding: calc(8px * var(--ui-size)) calc(12px * var(--ui-size)) calc(10px * var(--ui-size));
+  margin-bottom: calc(8px * var(--ui-size));
+}
+.phone.dark.dark .year h3 {
+  color: #c84bff;
+  font-size: calc(15px * var(--ui-size));
+  line-height: calc(20px * var(--ui-size));
+}
+.phone.dark.dark .year p {
+  color: #ece8f2;
+}
+
+/* ---- Heirloom: a filled purple pill; Discord: an outlined purple pill */
+.phone.dark.dark .community {
+  border-radius: 999px;
+  margin-left: calc(8px * var(--ui-size));
+  color: #fff;
+  border: 1.5px solid var(--nb-purple);
+}
+.phone.dark.dark #heirBtn {
+  background: linear-gradient(90deg, #9b2fe0, #7d24d6);
+  border-bottom: 1.5px solid var(--nb-purple);
+}
+.phone.dark.dark #discordLink {
+  background: #120d19;
+  border-bottom: 1.5px solid var(--nb-purple);
+}
+
+/* ---- bottom bar: a rounded dark panel with a purple border; Occupation is the glowing purple tile */
+.phone.dark.dark .nav {
+  background: var(--nb-card);
+  border: 1px solid #4a2a72;
+  border-radius: calc(14px * var(--ui-size));
+  margin: 0 calc(6px * var(--ui-size));
+  overflow: visible;
+}
+.phone.dark.dark .tab {
+  border-color: var(--nb-line);
+}
+.phone.dark.dark .tab .ic {
+  background: transparent;
+  box-shadow: none;
+}
+.phone.dark.dark .tab span {
+  color: #fff;
+}
+.phone.dark.dark .tab[data-tab="Occupation"] {
+  background: linear-gradient(#a63bff, #6a1fc0);
+  border-radius: calc(12px * var(--ui-size));
+  box-shadow: 0 0 calc(14px * var(--ui-size)) var(--nb-glow);
+}
+
+/* ---- the Age button: purple gradient with a glowing magenta ring; week and age-down: dark purple, purple ring */
 .phone.dark.dark .age-btn {
-  background: #b40cc0;
+  background: radial-gradient(circle at 50% 35%, #b45cff 0%, #8a2ee6 55%, #5f14b0 100%);
+  border-color: #e25bff;
+  box-shadow: 0 0 calc(22px * var(--ui-size)) rgba(210, 75, 255, 0.6);
+}
+.phone.dark.dark .week-btn,
+.phone.dark.dark .minus {
+  background: #2a1340;
+  border-color: #b34dff;
+  box-shadow: 0 0 calc(10px * var(--ui-size)) var(--nb-glow);
+}
+
+/* ---- stats: a rounded card; rounded bars, each stat in its own colour (low and critical keep orange and red) */
+.phone.dark.dark .stats {
+  background: var(--nb-card);
+  border: 1px solid var(--nb-line);
+  border-radius: calc(14px * var(--ui-size));
+  margin: calc(8px * var(--ui-size)) calc(8px * var(--ui-size)) 0;
+}
+.phone.dark.dark .stat-l {
+  color: #fff;
+  border-right-color: transparent;
+}
+.phone.dark.dark .stats .bar {
+  background: transparent;
+}
+.phone.dark.dark .stats .bar .bi {
+  background: #241c2e;
+  border-radius: 999px;
+  overflow: hidden;
+  top: 18%;
+  bottom: 18%;
+}
+.phone.dark.dark .stats .fill {
+  border-radius: 999px;
+}
+.phone.dark.dark .stats .bar .pct {
+  color: #fff;
+}
+/* the Body line under the bars: "Body" in purple, like the mockup */
+.phone.dark.dark .stat-l.bg-chip {
+  color: #c84bff;
+}
+/* bars in order: Happiness, Health, Mental Health, Insanity, Smarts, Looks */
+.phone.dark.dark .stats > .bar:nth-child(2) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #d22fe8, #f040ff); }
+.phone.dark.dark .stats > .bar:nth-child(4) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #3fcf6a, #5ee38a); }
+.phone.dark.dark .stats > .bar:nth-child(6) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #7a2fe0, #a24bff); }
+.phone.dark.dark .stats .fill.insane { background: linear-gradient(90deg, #d0306a, #f04a8a); }
+.phone.dark.dark .stats > .bar:nth-child(10) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #2f86e8, #4aa8ff); }
+.phone.dark.dark .stats > .bar:nth-child(12) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #7a2fe0, #9b4bff); }
+
+/* ---- menu screens: purple-black, rows as a dark panel, section bands quiet with lavender text */
+.phone.dark.dark .screen {
+  background: var(--nb-ink);
+}
+.phone.dark.dark .s-head {
+  background: radial-gradient(60% 140% at 85% 0%, #4a1c7a 0%, transparent 65%), #0d0a13;
+}
+.phone.dark.dark .row {
+  background: var(--nb-card);
+  border-bottom-color: var(--nb-line);
+}
+.phone.dark.dark .sec {
+  background: #1c1428;
+  color: #e3b0f7;
 }

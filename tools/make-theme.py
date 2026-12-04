@@ -29,6 +29,8 @@ def luminance(r, g, b):
 
 BG_DARK = luminance(0x1E, 0x1F, 0x22)  # the dark theme's page background
 TEXT_TINT = 0.55  # text: a soft lavender, not a loud purple
+INK_HUE = 275 / 360  # purple-black surfaces, like the mockup
+INK_TINT = 0.32
 SURFACE_TINT = 0.06  # dark backgrounds: neutral grey with the faintest hint of purple
 
 
@@ -52,6 +54,9 @@ def purple(r, g, b, role="fill", lift=False):
     role "fill" (backgrounds, borders, shadows): dark ones become neutral dark grey (no muddy purple bands),
     brighter ones (buttons, badges) become the logo's purple."""
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if max(r, g, b) - min(r, g, b) < 18 and role == "fill" and l < 0.45:
+        # a dark grey background or border: purple-black, a little darker than before (the mockup's #0b0810..#1a1424)
+        return with_luminance(INK_HUE, INK_TINT, luminance(r, g, b) * 0.8)
     if s < 0.12 or max(r, g, b) - min(r, g, b) < 18 or not (BLUE_HUES[0] <= h <= BLUE_HUES[1]):
         return None
     target = luminance(r, g, b)
@@ -60,7 +65,7 @@ def purple(r, g, b, role="fill", lift=False):
             target = max(target, 7 * (BG_DARK + 0.05) - 0.05)
         return with_luminance(PURPLE_HUE, TEXT_TINT, target)
     if target < 0.06:
-        return with_luminance(PURPLE_HUE, SURFACE_TINT, target)
+        return with_luminance(INK_HUE, INK_TINT, target * 0.8)
     return with_luminance(PURPLE_HUE, s, target)
 
 
@@ -170,23 +175,198 @@ for f in sorted(files):
             js_count += 1
 
 HAND = """
-/* ---- hand-written touches: dark grey and white, with the logo's purple only as an accent --------- */
-/* the game's colour names: buttons purple, link-coloured text a soft lavender */
+/* ==== hand-written layer: the NaBloo mockup look (purple-black, glowing purple accents, rounded cards) ==== */
 .phone.dark.dark {
-  --blue: #9b1fb0;
-  --blue-dark: #6a1479;
-  --blue-line: #85199a;
+  --blue: #9b2fe0;
+  --blue-dark: #6a1fb0;
+  --blue-line: #8a2fd0;
   --link: #e3b0f7;
   --cyan: #e3b0f7;
+  --nb-ink: #0b0810; /* page */
+  --nb-card: #141019; /* cards and panels */
+  --nb-line: #2a2236; /* card borders */
+  --nb-purple: #a63bff; /* accent */
+  --nb-glow: rgba(166, 59, 255, 0.45);
+  background: radial-gradient(70% 40% at 90% 0%, #3a1663 0%, transparent 70%), var(--nb-ink);
 }
-/* section labels: a quiet grey band with lavender text */
-.phone.dark.dark .sec {
-  background: #2c2d33;
-  color: #e3b0f7;
+.phone.dark.dark .stats,
+.phone.dark.dark .log,
+.phone.dark.dark .dock {
+  background: transparent;
 }
-/* the Age button: the one big splash of the logo's purple, with its white ring like the crown */
+
+/* ---- top bar: dark with a purple glow, outlined pills with purple rings */
+.phone.dark.dark .topbar {
+  background: radial-gradient(60% 140% at 85% 0%, #4a1c7a 0%, transparent 65%), #0d0a13;
+}
+.phone.dark.dark .topbar .pill,
+.phone.dark.dark .topbar .menu-btn {
+  border-color: var(--nb-purple);
+  background: #160f20;
+  box-shadow: 0 0 calc(10px * var(--ui-size)) var(--nb-glow);
+}
+.phone.dark.dark .logo-text {
+  color: #fff;
+}
+
+/* ---- news ticker: a purple NEWS pill */
+.phone.dark.dark #flTicker {
+  background: #0f0b16;
+  border-bottom: 1px solid var(--nb-line);
+}
+.phone.dark.dark #flTicker .tk-tag {
+  background: linear-gradient(#b04dff, #7d24d6);
+  color: #fff;
+  border-radius: 999px;
+}
+
+/* ---- profile: white name, magenta job, green money, purple glow line underneath */
+.phone.dark.dark .profile {
+  background: #100c17;
+  border-bottom: 1px solid #5d2a96;
+  box-shadow: 0 1px calc(8px * var(--ui-size)) var(--nb-glow);
+}
+.phone.dark.dark .profile #pname {
+  color: #fff;
+  text-decoration: none;
+}
+.phone.dark.dark .profile #pjob {
+  color: #d24bff;
+}
+.phone.dark.dark .profile .amt {
+  color: #5ee38a;
+}
+.phone.dark.dark .profile .lbl {
+  color: #fff;
+}
+.phone.dark.dark .profile .mcol + .mcol {
+  border-left: 1px solid var(--nb-line);
+  padding-left: calc(10px * var(--ui-size));
+}
+
+/* ---- life log: each year is a rounded card */
+.phone.dark.dark .year {
+  background: var(--nb-card);
+  border: 1px solid var(--nb-line);
+  border-radius: calc(14px * var(--ui-size));
+  padding: calc(8px * var(--ui-size)) calc(12px * var(--ui-size)) calc(10px * var(--ui-size));
+  margin-bottom: calc(8px * var(--ui-size));
+}
+.phone.dark.dark .year h3 {
+  color: #c84bff;
+  font-size: calc(15px * var(--ui-size));
+  line-height: calc(20px * var(--ui-size));
+}
+.phone.dark.dark .year p {
+  color: #ece8f2;
+}
+
+/* ---- Heirloom: a filled purple pill; Discord: an outlined purple pill */
+.phone.dark.dark .community {
+  border-radius: 999px;
+  margin-left: calc(8px * var(--ui-size));
+  color: #fff;
+  border: 1.5px solid var(--nb-purple);
+}
+.phone.dark.dark #heirBtn {
+  background: linear-gradient(90deg, #9b2fe0, #7d24d6);
+  border-bottom: 1.5px solid var(--nb-purple);
+}
+.phone.dark.dark #discordLink {
+  background: #120d19;
+  border-bottom: 1.5px solid var(--nb-purple);
+}
+
+/* ---- bottom bar: a rounded dark panel with a purple border; Occupation is the glowing purple tile */
+.phone.dark.dark .nav {
+  background: var(--nb-card);
+  border: 1px solid #4a2a72;
+  border-radius: calc(14px * var(--ui-size));
+  margin: 0 calc(6px * var(--ui-size));
+  overflow: visible;
+}
+.phone.dark.dark .tab {
+  border-color: var(--nb-line);
+}
+.phone.dark.dark .tab .ic {
+  background: transparent;
+  box-shadow: none;
+}
+.phone.dark.dark .tab span {
+  color: #fff;
+}
+.phone.dark.dark .tab[data-tab="Occupation"] {
+  background: linear-gradient(#a63bff, #6a1fc0);
+  border-radius: calc(12px * var(--ui-size));
+  box-shadow: 0 0 calc(14px * var(--ui-size)) var(--nb-glow);
+}
+
+/* ---- the Age button: purple gradient with a glowing magenta ring; week and age-down: dark purple, purple ring */
 .phone.dark.dark .age-btn {
-  background: #b40cc0;
+  background: radial-gradient(circle at 50% 35%, #b45cff 0%, #8a2ee6 55%, #5f14b0 100%);
+  border-color: #e25bff;
+  box-shadow: 0 0 calc(22px * var(--ui-size)) rgba(210, 75, 255, 0.6);
+}
+.phone.dark.dark .week-btn,
+.phone.dark.dark .minus {
+  background: #2a1340;
+  border-color: #b34dff;
+  box-shadow: 0 0 calc(10px * var(--ui-size)) var(--nb-glow);
+}
+
+/* ---- stats: a rounded card; rounded bars, each stat in its own colour (low and critical keep orange and red) */
+.phone.dark.dark .stats {
+  background: var(--nb-card);
+  border: 1px solid var(--nb-line);
+  border-radius: calc(14px * var(--ui-size));
+  margin: calc(8px * var(--ui-size)) calc(8px * var(--ui-size)) 0;
+}
+.phone.dark.dark .stat-l {
+  color: #fff;
+  border-right-color: transparent;
+}
+.phone.dark.dark .stats .bar {
+  background: transparent;
+}
+.phone.dark.dark .stats .bar .bi {
+  background: #241c2e;
+  border-radius: 999px;
+  overflow: hidden;
+  top: 18%;
+  bottom: 18%;
+}
+.phone.dark.dark .stats .fill {
+  border-radius: 999px;
+}
+.phone.dark.dark .stats .bar .pct {
+  color: #fff;
+}
+/* the Body line under the bars: "Body" in purple, like the mockup */
+.phone.dark.dark .stat-l.bg-chip {
+  color: #c84bff;
+}
+/* bars in order: Happiness, Health, Mental Health, Insanity, Smarts, Looks */
+.phone.dark.dark .stats > .bar:nth-child(2) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #d22fe8, #f040ff); }
+.phone.dark.dark .stats > .bar:nth-child(4) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #3fcf6a, #5ee38a); }
+.phone.dark.dark .stats > .bar:nth-child(6) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #7a2fe0, #a24bff); }
+.phone.dark.dark .stats .fill.insane { background: linear-gradient(90deg, #d0306a, #f04a8a); }
+.phone.dark.dark .stats > .bar:nth-child(10) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #2f86e8, #4aa8ff); }
+.phone.dark.dark .stats > .bar:nth-child(12) .fill:not(.low):not(.crit) { background: linear-gradient(90deg, #7a2fe0, #9b4bff); }
+
+/* ---- menu screens: purple-black, rows as a dark panel, section bands quiet with lavender text */
+.phone.dark.dark .screen {
+  background: var(--nb-ink);
+}
+.phone.dark.dark .s-head {
+  background: radial-gradient(60% 140% at 85% 0%, #4a1c7a 0%, transparent 65%), #0d0a13;
+}
+.phone.dark.dark .row {
+  background: var(--nb-card);
+  border-bottom-color: var(--nb-line);
+}
+.phone.dark.dark .sec {
+  background: #1c1428;
+  color: #e3b0f7;
 }
 """
 
