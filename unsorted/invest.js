@@ -1306,7 +1306,7 @@
                     se(a) && window.SIMSWAP && SIMSWAP.cashed(a.id, a.units, o);
                 }),
                   (e.hold = []),
-                  (state.money += t),
+                  (window.FL_LAUNDER&&FL_LAUNDER.guard.disarm()),(state.money += t),
                   (e.flow -= t),
                   (e.realized += n),
                   renderStats(),
@@ -1342,7 +1342,7 @@
           se(a) && window.SIMSWAP && SIMSWAP.cashed(a.id, a.units, o);
       }),
       (e.hold = []),
-      (state.money += t),
+      (window.FL_LAUNDER&&FL_LAUNDER.guard.disarm()),(state.money += t),
       (e.flow -= t),
       (e.realized += n),
       renderStats(),
@@ -1991,7 +1991,7 @@
     {
       const { got: i, gain: r } = He(e, n ? 1 : t / e.units),
         c = Math.round(r);
-      (state.money += i),
+      (window.FL_LAUNDER&&FL_LAUNDER.guard.disarm()),(state.money += i),
         (o.flow -= i),
         (o.realized += c),
         renderStats(),

@@ -1499,7 +1499,7 @@
             }
             (e = cents(e)),
               (t = cents(t)),
-              (state.money = cents(state.money + e)),
+              (window.FL_LAUNDER&&FL_LAUNDER.guard.disarm()),(state.money = cents(state.money + e)),
               (o.flow = cents(o.flow - e)),
               (o.realized = cents(o.realized + t)),
               renderStats(),
