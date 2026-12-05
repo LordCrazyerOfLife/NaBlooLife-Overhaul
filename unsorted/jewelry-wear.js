@@ -31,7 +31,7 @@
     if (/earring/.test(noun) || /earring/.test(img)) return "ears";
     if (/watch/.test(noun) || /^watch/.test(img) || /bracelet|bangle|cuff/.test(noun) || /^bracelet/.test(img)) return "wrist";
     if (/necklace|chain|pendant|choker/.test(noun) || /^(pendant|choker|chains|cuban|encrusted)/.test(img)) return "neck";
-    if (/^ring$/.test(noun) || /^(ring-|cocktail-ring)/.test(img)) return "hand";
+    if (/^ring$/.test(noun) || /^(ring-|cocktail-ring)/.test(img) || /^anc-d+-.*ring/.test(img)) return "hand";
     return null;
   };
   const eq = () => (state.jewelEq && typeof state.jewelEq === "object" ? state.jewelEq : (state.jewelEq = {}));
