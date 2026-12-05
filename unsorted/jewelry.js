@@ -529,8 +529,10 @@
       (sBack.onclick = openAssets),
       (sList.innerHTML =
         G()
+          .map((e, a) => [e, a])
+          .sort((x, y) => (y[0].claim || y[0].value || y[0].paid || 0) - (x[0].claim || x[0].value || x[0].paid || 0))
           .map(
-            (e, a) =>
+            ([e, a]) =>
               `<div class="row" data-my="${a}"><img src="${y(e)}" style="object-fit:contain"><div class="t"><b>${$(e)}${S(e)}</b>${sBar("Condition", e.cond)}</div>${CHEV}</div>`,
           )
           .join("") +
