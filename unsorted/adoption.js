@@ -177,7 +177,7 @@
     h += list
       .map((k) => `<div class="row" data-k="${k.id}"><span class="adf" data-k="${k.id}" style="width:56px;height:56px;flex:none;margin-right:10px;border-radius:50%;overflow:hidden;display:inline-block"></span><div class="t"><b>${esc(k.first)} ${esc(k.last)}</b><span>${kidLine(k)}<br>${k.code ? `<img src="flags/${esc(k.code)}.png" alt="" style="width:16px;height:12px;vertical-align:-1px;margin-right:4px">` : ""}${esc(k.cn)} · ${money(costOf(k))}</span></div>${chev()}</div>`)
       .join("");
-    h += `<div class="row" id="adNew"><img src="emoji/1f504.png" alt="" style="object-fit:contain"><div class="t"><b>Ask for a new batch</b><span>See different children</span></div>${chev()}</div>`;
+    h += `<div class="row" id="adNew"><img src="emoji/1f501.png" alt="" style="object-fit:contain"><div class="t"><b>Ask for a new batch</b><span>See different children</span></div>${chev()}</div>`;
     sList.innerHTML = h;
     sList.querySelectorAll(".adf").forEach((el) => {
       const k = p.kids.find((x) => String(x.id) === el.dataset.k);

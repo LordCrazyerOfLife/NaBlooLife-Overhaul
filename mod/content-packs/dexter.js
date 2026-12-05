@@ -31,7 +31,7 @@
   const TAG = "The Code";
   const ICON = "serial/skull"; // reuse base icon path style; resolved by game
   const BOAT_ICON = "emoji/26f5"; // sailboat emoji asset path fallback
-  const LAB_ICON = "emoji/1fa78"; // drop of blood
+  const LAB_ICON = "emoji/1f52c"; // drop of blood
   const ROOM_ICON = "emoji/1f6aa"; // door
   const COP_ICON = "emoji/1f46e";
   const JUDGE_ICON = "prison/gavel.png";
@@ -211,8 +211,11 @@
   }
 
   // ---------- UI helpers ----------
+  // icons were written without an extension ("serial/magnifier"), which gave broken images
+  const imgSrc = (p) => (p && !/\.[a-z0-9]{2,4}$/i.test(p) ? p + ".png" : p);
   function card(opts) {
     const o = Object.assign({ tag: TAG, iconSrc: ICON, surprise: false, close: true }, opts || {});
+    o.iconSrc = imgSrc(o.iconSrc);
     try { if (typeof jCard === "function") return jCard(o); } catch {}
     // fallback minimal
     const lead = o.lead || "";
@@ -241,8 +244,8 @@
 
   function row(data, icon, title, sub, right) {
     const chev = typeof CHEV !== "undefined" ? CHEV : "";
-    const img = icon ? `<img src="${esc(icon)}" alt="" style="object-fit:contain">` : "";
-    return `<div class="row" ${data}><div class="t">${img ? img + " " : ""}<b>${esc(title)}</b><span>${sub || ""}</span></div>${right || chev}</div>`;
+    const img = icon ? `<img src="${esc(imgSrc(icon))}" alt="" style="object-fit:contain">` : "";
+    return `<div class="row" ${data}>${img}<div class="t"><b>${esc(title)}</b><span>${sub || ""}</span></div>${right || chev}</div>`;
   }
 
   // ---------- The Code ----------
@@ -296,7 +299,7 @@
       const jd = jobDef(d.job.id) || { title: d.job.title, desc: "Department work." };
       html += `<div class="row dis"><div class="t"><b>${esc(d.job.title)}</b><span>${esc(jd.desc)}<br>Years: ${d.job.years || 0} · Heat: ${d.job.heat || 0}</span></div></div>`;
       html += row(`data-dx="job:work"`, LAB_ICON, "Work Shift", "Use your access to influence investigations.");
-      html += row(`data-dx="job:quit"`, "emoji/274c", "Quit Job", "Leave this cover position.");
+      html += row(`data-dx="job:quit"`, "emoji/1f6ab", "Quit Job", "Leave this cover position.");
     } else {
       html += `<div class="row dis"><div class="t"><b>No cover job</b><span>A legitimate job in law enforcement or forensics can give you access.</span></div></div>`;
       for (const j of JOBS) {
@@ -319,7 +322,7 @@
           card({ iconSrc: LAB_ICON, title: "Hired", lead: `You were hired as a ${j.title}.`, choices: [["OK", () => openJobMenu(b)]] });
         } else if (v === "job:quit") {
           d.job = null;
-          card({ iconSrc: "emoji/274c", title: "Resigned", lead: "You left your cover job.", choices: [["OK", () => openJobMenu(b)]] });
+          card({ iconSrc: "emoji/1f6ab", title: "Resigned", lead: "You left your cover job.", choices: [["OK", () => openJobMenu(b)]] });
         } else if (v === "job:work") {
           openWorkActions(b);
         }
@@ -332,8 +335,8 @@
     const b = back || openDexterMenu;
     const html = `<div class="sec">Department Access</div>
       ${row(`data-dx="work:clean"`, "emoji/1f9f9", "Manipulate Your Case Evidence", "Reduce evidence against you. Risk of discovery.")}
-      ${row(`data-dx="work:frame"`, "emoji/1f50d", "Redirect Another Case", "Shift suspicion to help hunt a real killer. Risky.")}
-      ${row(`data-dx="work:files"`, "emoji/1f4c1", "Review Case Files", "Look for serial killer patterns and new suspects.")}
+      ${row(`data-dx="work:frame"`, "serial/magnifier", "Redirect Another Case", "Shift suspicion to help hunt a real killer. Risky.")}
+      ${row(`data-dx="work:files"`, "emoji/1f4cb", "Review Case Files", "Look for serial killer patterns and new suspects.")}
       <div class="mm-foot" style="padding:10px 14px;text-align:left">Manipulating evidence can protect you, but getting caught has serious consequences.</div>`;
     openScreen("WORK SHIFT", () => openJobMenu(b), html);
     sList.querySelectorAll("[data-dx]").forEach(el => {
@@ -409,7 +412,7 @@
       s.evidence = clamp(s.evidence + rint(5, 12), 0, 100);
       addNotice(-2);
       followCode("be_prepared", 5, "You redirected evidence toward a real killer.");
-      card({ iconSrc: "emoji/1f50d", title: "Case Redirected", lead: `You subtly steered the investigation toward ${s.name}. The case against them got stronger.`, choices: [["OK", () => openWorkActions(back)]] });
+      card({ iconSrc: "serial/magnifier", title: "Case Redirected", lead: `You subtly steered the investigation toward ${s.name}. The case against them got stronger.`, choices: [["OK", () => openWorkActions(back)]] });
     } else {
       s.knownEvidence = clamp(s.knownEvidence + rint(8, 15), 0, 100);
       breakCode("no_innocent", 18, "You pushed evidence toward someone who was not proven guilty.");
@@ -422,7 +425,7 @@
     ensureSuspects();
     const hidden = d.suspects.filter(s => !s.caught && !s.dead && s.knownEvidence < 70);
     if (!hidden.length) {
-      card({ iconSrc: "emoji/1f4c1", title: "Case Files", lead: "You reviewed files, but found nothing new.", choices: [["OK", () => openWorkActions(back)]] });
+      card({ iconSrc: "emoji/1f4cb", title: "Case Files", lead: "You reviewed files, but found nothing new.", choices: [["OK", () => openWorkActions(back)]] });
       return;
     }
     const s = pick(hidden);
@@ -430,7 +433,7 @@
     s.stage = s.knownEvidence >= 40 ? "watched" : s.stage;
     followCode("be_prepared", 2, "You studied case files and found a useful pattern.");
     card({
-      iconSrc: "emoji/1f4c1",
+      iconSrc: "emoji/1f4cb",
       title: "Case File Review",
       lead: `You found a pattern in ${s.name}'s file: ${esc(s.mo)}.<br><br>Known evidence: ${s.knownEvidence}/100`,
       choices: [["OK", () => openWorkActions(back)]]
@@ -452,7 +455,7 @@
       html += `<div class="row dis"><div class="t"><b>${esc(d.boat.name)}</b><span>Type: ${esc(d.boat.typeName || "Boat")} · Condition: ${d.boat.condition || 100}%</span></div></div>`;
       html += row(`data-dx="boat:rename"`, BOAT_ICON, "Rename Boat", "Give your boat a name (max 24 chars).");
       html += row(`data-dx="boat:dump"`, "emoji/1f30a", "Dispose of Evidence at Sea", "Lower evidence, but the ocean is not without risk.");
-      html += row(`data-dx="boat:maintain"`, "emoji/1f6e0-fe0f", "Maintain Boat", "Pay upkeep to keep it reliable.");
+      html += row(`data-dx="boat:maintain"`, "emoji/1f527", "Maintain Boat", "Pay upkeep to keep it reliable.");
       html += row(`data-dx="boat:sell"`, "emoji/1f4b8", "Sell Boat", "Get rid of the boat.");
     } else {
       html += `<div class="row dis"><div class="t"><b>No boat</b><span>A boat can help you dispose of evidence far from shore.</span></div></div>`;
@@ -518,7 +521,7 @@
     state.money -= cost;
     d.boat.condition = clamp((d.boat.condition || 100) + rint(15, 30), 0, 100);
     render();
-    card({ iconSrc: "emoji/1f6e0-fe0f", title: "Boat Maintained", lead: `You paid ${money(cost)} for upkeep. Condition is now ${d.boat.condition}%.`, choices: [["OK", () => openBoatMenu(back)]] });
+    card({ iconSrc: "emoji/1f527", title: "Boat Maintained", lead: `You paid ${money(cost)} for upkeep. Condition is now ${d.boat.condition}%.`, choices: [["OK", () => openBoatMenu(back)]] });
   }
 
   function doBoatDump(back) {
@@ -642,7 +645,7 @@
     const targets = huntTargets();
     let html = `<div class="sec">Hunt Serial Killers</div>`;
     html += `<div class="row dis"><div class="t"><b>The Code</b><span>Discipline ${d.code.discipline}/100 · Urge ${d.urge}/100 · Hunted ${d.hunted}</span></div></div>`;
-    html += row(`data-dx="hunt:scan"`, "emoji/1f50e", "Look for a New Suspect", "Find someone who may fit a killer pattern.");
+    html += row(`data-dx="hunt:scan"`, "serial/magnifier", "Look for a New Suspect", "Find someone who may fit a killer pattern.");
     if (!targets.length) {
       html += `<div class="row dis"><div class="t"><b>No suspects</b><span>Scan for suspects to begin.</span></div></div>`;
     } else {
@@ -670,7 +673,7 @@
   function doScanSuspect(back) {
     const d = dx(); if (!d) return;
     if (state.age === d.lastHuntAge && d.suspects.filter(s=>!s.caught&&!s.dead).length >= 5) {
-      return card({ iconSrc: "emoji/1f50e", title: "Lay Low", lead: "You already have enough leads right now. Pushing further could expose you.", choices: [["OK", () => openHuntMenu(back)]] });
+      return card({ iconSrc: "serial/magnifier", title: "Lay Low", lead: "You already have enough leads right now. Pushing further could expose you.", choices: [["OK", () => openHuntMenu(back)]] });
     }
     d.lastHuntAge = state.age;
     const s = newSuspect();
@@ -678,7 +681,7 @@
     d.suspects.push(s);
     addNotice(rint(1, 3));
     urgeDelta(rint(1, 4));
-    card({ iconSrc: "emoji/1f50e", title: "New Suspect", lead: `You found a possible lead: ${esc(suspectLabel(s))}.<br><br>Pattern: ${esc(s.mo)}.`, choices: [["OK", () => openHuntMenu(back)]] });
+    card({ iconSrc: "serial/magnifier", title: "New Suspect", lead: `You found a possible lead: ${esc(suspectLabel(s))}.<br><br>Pattern: ${esc(s.mo)}.`, choices: [["OK", () => openHuntMenu(back)]] });
   }
 
   function openSuspectView(s, back) {
@@ -690,8 +693,8 @@
     if (!s.caught && !s.dead) {
       html += row(`data-dx="s:investigate"`, "emoji/1f575-fe0f", "Investigate", "Gather clues and evidence. Raises exposure slightly.");
       html += row(`data-dx="s:confirm"`, "emoji/2705", "Confirm Guilt", "Only act when you are sure. A mistake breaks the Code.");
-      html += row(`data-dx="s:capture"`, "emoji/1f5e1-fe0f", "Capture / Kill", "Satisfy your urge. Requires preparation and carries risk.");
-      html += row(`data-dx="s:drop"`, "emoji/274c", "Drop Lead", "Stop watching this person.");
+      html += row(`data-dx="s:capture"`, "serial/dagger", "Capture / Kill", "Satisfy your urge. Requires preparation and carries risk.");
+      html += row(`data-dx="s:drop"`, "emoji/1f6ab", "Drop Lead", "Stop watching this person.");
     }
     openScreen("SUSPECT", () => openHuntMenu(b), html);
     if (typeof sList === "undefined") return;
@@ -703,7 +706,7 @@
         else if (v === "s:capture") doCaptureSuspect(s, b);
         else if (v === "s:drop") {
           d.suspects = d.suspects.filter(x => x.uid !== s.uid);
-          card({ iconSrc: "emoji/274c", title: "Lead Dropped", lead: `You stopped watching ${esc(s.name)}.`, choices: [["OK", () => openHuntMenu(b)]] });
+          card({ iconSrc: "emoji/1f6ab", title: "Lead Dropped", lead: `You stopped watching ${esc(s.name)}.`, choices: [["OK", () => openHuntMenu(b)]] });
         }
       };
     });
@@ -748,7 +751,7 @@
       card({ iconSrc: "emoji/26a0-fe0f", title: "Wrong Conclusion", lead: `Your evidence was misleading. ${esc(s.name)} was not a proven killer. You broke the Code.`, choices: [["OK", () => openSuspectView(s, back)]] });
     } else {
       addNotice(2);
-      card({ iconSrc: "emoji/1f50d", title: "Still Unclear", lead: "The signs are there, but the proof is not solid enough yet.", choices: [["OK", () => openSuspectView(s, back)]] });
+      card({ iconSrc: "serial/magnifier", title: "Still Unclear", lead: "The signs are there, but the proof is not solid enough yet.", choices: [["OK", () => openSuspectView(s, back)]] });
     }
   }
 
@@ -782,6 +785,7 @@
     let risk = 22 + Math.round(s.danger / 3) - Math.floor(d.code.discipline / 5);
     if (room) risk -= room.riskCut;
     if (boat && (boat.condition || 100) > 50) risk -= 5;
+    try { const H = window.FL_DEXTER_HOOKS; if (H && typeof H.riskMod === "function") risk += +H.riskMod(s) || 0; } catch {}
     risk = clamp(risk, 5, 80);
 
     if (chance(risk / 100)) {
@@ -810,12 +814,14 @@
     addFame(rint(1, 4));
     say2(`I dealt with ${s.name}. They fit the Code.`);
 
-    card({
-      iconSrc: "emoji/1f5e1-fe0f",
+    const fin = () => card({
+      iconSrc: "serial/dagger",
       title: "Target Removed",
       lead: `You successfully hunted ${esc(s.name)}.<br><br>They were a confirmed killer. Your urge dropped, and your record of hunting killers grew.<br><br>Serial killers hunted: ${d.hunted}`,
       choices: [["OK", () => openHuntMenu(back)]]
     });
+    try { const H = window.FL_DEXTER_HOOKS; if (H && typeof H.onCapture === "function") return H.onCapture(s, fin); } catch {}
+    fin();
   }
 
   // ---------- Trial / Arrest hooks ----------
@@ -1044,7 +1050,7 @@
     let html = `<div class="sec">Dexter</div>`;
     html += `<div class="row dis"><div class="t"><b>The Code</b><span>Discipline ${d.code.discipline}/100 · Urge ${d.urge}/100 · Hunted ${d.hunted}</span></div></div>`;
     html += row(`data-dx="menu:code"`, "emoji/1f4dc", "The Code", "Rules, discipline, and your inner control.");
-    html += row(`data-dx="menu:hunt"`, "emoji/1f50e", "Hunt Serial Killers", "Investigate, confirm, and hunt other killers.");
+    html += row(`data-dx="menu:hunt"`, "serial/magnifier", "Hunt Serial Killers", "Investigate, confirm, and hunt other killers.");
     html += row(`data-dx="menu:job"`, LAB_ICON, "Cover Job", job);
     html += row(`data-dx="menu:boat"`, BOAT_ICON, "Boat", boat);
     html += row(`data-dx="menu:room"`, ROOM_ICON, "Kill Room", room);

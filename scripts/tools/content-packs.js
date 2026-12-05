@@ -156,7 +156,7 @@
       id: "zookeeper",
       name: "Zookeeper",
       icon: "emoji/1f981.png",
-      src: "../mod/content-packs/zoo.js?v=4",
+      src: "../mod/content-packs/zoo.js?v=5",
       desc: "A zoo career from volunteer to director: care for named animals, run shows, breed viral babies, and handle escapes, bites, a child in the gorilla enclosure, activists and inspections. Dark side: animal trafficking, a private big-cat collection and budget cuts. Also exotic pets at home, plus your own zoo: Assets, Zoo. Buy every species (with its art), build enclosures, set staff and tickets, breed viral babies. The career is in Occupation, Special Careers.",
     },
     {
@@ -177,7 +177,7 @@
       id: "body-genes",
       name: "Body Genes",
       icon: "emoji/1f9ec.png",
-      src: "../mod/content-packs/body-genes.js?v=2",
+      src: "../mod/content-packs/body-genes.js?v=3",
       desc: "Height, weight and wingspan are inherited from the family. Every person gets a stable genetic potential, grows into it year by year, and the adult body helps or hurts you in sports. Adds yearly everyday moments about your body and passes your traits on to your children.",
     },
     {
@@ -220,7 +220,7 @@
       id: "money-laundering",
       name: "Money Laundering",
       icon: "emoji/1f9fc.png",
-      src: "../mod/content-packs/laundering.js?v=2",
+      src: "../mod/content-packs/laundering.js?v=4",
       desc: "Dirty money is not spendable money. Proceeds from stolen art, fences and cartel business go to a dirty pool, and you launder them in Crime, Money Laundering through fronts: car wash, laundromat, bar, construction firm, casino, offshore shell company and a crypto mixer, each with its own cut, yearly capacity and audit risk. A legit special career can also front for you. Every dirty payment leaves a paper trail, and investigators may reopen old cases years later. If you switch it off, money already in the dirty pool stays there.",
     },
     {
@@ -243,6 +243,22 @@
       icon: "emoji/1f381.png",
       src: "../mod/content-packs/perks.js?v=2",
       desc: "Gives the premium marketplace items real effects: a resume or diploma means you are never rejected for a job, the Golden Pacifier lets you pick your baby's sex, the potion blocks STDs, the wrench makes car upkeep free, the blade makes murder always succeed, plus yearly bonuses like interest on your cash, extra Looks and family goodwill. Each perk can be paused from Settings, Perks.",
+    },
+    {
+      id: "living-world",
+      name: "Living World",
+      icon: "emoji/1f310.png",
+      src: "../mod/content-packs/living-world/lw-social.js?v=1",
+      deps: ["../mod/content-packs/living-world/lw-core.js?v=1", "../mod/content-packs/living-world/lw-lives.js?v=1", "../mod/content-packs/living-world/lw-contact.js?v=1"],
+      desc: "Your family, partner and friends live on their own: every birthday you hear about their jobs, businesses, moves abroad, weddings, babies, school and crushes, trips, fame, money trouble, feuds and reconciliations. They also reach out to you (calls, visits, dinners, favors, dates, arguments, apologies, weddings, reunions, trips, help from a famous relative's name) depending on personality, mood and the memories you share. Spend Time All now plans a real outing (dinner, movie night, picnic, road trip, camping...) with a story that depends on who comes. Main Menu > Life Journal keeps everything that happened, plus a list of famous relatives.",
+    },
+    {
+      id: "supernatural-life",
+      name: "Supernatural Life",
+      icon: "emoji/1f319.png",
+      src: "../mod/content-packs/living-world/lw-super.js?v=1",
+      deps: ["../mod/content-packs/living-world/lw-core.js?v=1", "../mod/content-packs/living-world/lw-lives.js?v=1"],
+      desc: "Supernatural blood that matters: witches and werewolves awaken in your teens (far more often if it runs in the family), vampires and animal-hybrid species get abilities and weaknesses, children inherit bloodlines (hybrids and Tribrids), ancient families turn up, and you can join or found a pack, coven or clan with ranks, rivals, missions and leadership duels. Your relatives live supernatural lives too. Main Menu > Supernatural.",
     },
     {
       id: "demographics",
@@ -294,13 +310,6 @@
       desc: "A top-down pixel-art shooting game with waves of enemies, allies, bosses and three maps (street, warehouse, park), drawn entirely by code. Your gun's power comes from the Gun Dealers. Gang Wars uses it for gang fights; without it those fights are skipped.",
     },
     {
-      id: "money-guard",
-      name: "Money Guard",
-      icon: "emoji/1f4b0.png",
-      src: "../mod/content-packs/money-guard.js?v=1",
-      desc: "Safety net for your cash. If a bad calculation tries to set your money to something that is not a number (the cause of 'my money suddenly went to 0'), the change is blocked and your money is kept. It also records which code caused any big drop, for the devs.",
-    },
-    {
       id: "military-expanded",
       name: "Military Expanded",
       icon: "mil/x-combat-helmet.png",
@@ -346,9 +355,17 @@
     {
       id: "dexter",
       name: "Dexter (Serial Killer expansion)",
-      icon: "emoji/1f50e.png",
-      src: "../mod/content-packs/dexter.js?v=1",
+      icon: "serial/magnifier.png",
+      src: "../mod/content-packs/dexter.js?v=3",
       desc: "Only when you are on the Serial Killer career. The Code (rules and discipline), hunt other killers instead of the innocent, a cover job as a blood spatter analyst or in the police to steer investigations, a boat you name to get rid of evidence at sea, a kill room, a sympathetic cop who may let you go, and juries that may find you not guilty. Fictional and serious in tone, nothing explicit.",
+    },
+    {
+      id: "dexter-plus",
+      name: "Dexter+ (Dark Passenger)",
+      icon: "emoji/1f5a4.png",
+      src: "../mod/content-packs/dexter-plus.js?v=1",
+      deps: ["../mod/content-packs/dexter.js?v=3"],
+      desc: "More Dexter for the Serial Killer career: a Dark Passenger menu with taunts to the police and to victims' families, leaking that the police hide evidence, planting evidence and anonymous tips, getting close to killers for keepsakes, and a final talk with the photos of their victims. Vengeful families, police protection, task forces whose detective gets thrown off the case, killers in the headlines who watch you back, an old disabled killer, the Killers' Circle (invitation only, with a host and a vault), protégés and a small cult, dating another killer, teaching your adult child the Code, and origin stories: a teen who learns the Code and a veteran whose urges will not stop. Everything violent is for adults.",
     },
     {
       id: "horse-farm",
@@ -361,7 +378,7 @@
       id: "dragon-ball-z",
       name: "Dragon Ball Z",
       icon: "dbz/items/item-03.png",
-      src: "../mod/content-packs/dbz/dbz.js?v=1",
+      src: "../mod/content-packs/dbz/dbz.js?v=2",
       deps: [
         "../mod/content-packs/newlife-extras.js?v=1",
         "../mod/content-packs/dbz/dbz-world.js?v=1",

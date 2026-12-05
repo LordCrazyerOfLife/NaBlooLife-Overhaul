@@ -48,10 +48,14 @@
   };
   const rankIndex = (pl) => RANKS.indexOf(rankOf(pl));
 
+  // The master portraits (unsorted/dbz/masters/master-0N-*.png) are not in the repo, so the cards showed broken images.
+  // Until the real art exists, an emoji stands in. To use the art: drop the PNGs in unsorted/dbz/masters/ and point these at them.
+  const MASTER_IMG = { roshi: "emoji/1f9d3.png", korin: "emoji/1f431.png", kami: "emoji/1f9d4.png", popo: "emoji/1f9d3.png", whis: "emoji/1f451.png" };
+
   const MASTERS = [
-    { id: "roshi", name: "Muten Roshi", art: "dbz/masters/master-01-roshi.png", req: 10, cap: 180, sessions: 4, skill: "Kamehameha", sk: "kamehameha" },
-    { id: "korin", name: "Korin", art: "dbz/masters/master-02-korin.png", req: 180, cap: 260, sessions: 4, skill: "Sacred Water", sk: "sacred_water" },
-    { id: "kami", name: "Kami", art: "dbz/masters/master-03-kami.png", req: 260, cap: 416, sessions: 5, skill: "Ki Sense", sk: "ki_sense" },
+    { id: "roshi", name: "Muten Roshi", art: MASTER_IMG.roshi, req: 10, cap: 180, sessions: 4, skill: "Kamehameha", sk: "kamehameha" },
+    { id: "korin", name: "Korin", art: MASTER_IMG.korin, req: 180, cap: 260, sessions: 4, skill: "Sacred Water", sk: "sacred_water" },
+    { id: "kami", name: "Kami", art: MASTER_IMG.kami, req: 260, cap: 416, sessions: 5, skill: "Ki Sense", sk: "ki_sense" },
   ];
 
   const FOES = [
@@ -204,14 +208,14 @@
   ];
 
   const EVENT_ICON = {
-    Skill: "dbz/masters/master-02-korin.png",
-    Training: "dbz/masters/master-01-roshi.png",
-    Master: "dbz/masters/master-03-kami.png",
+    Skill: MASTER_IMG.korin,
+    Training: MASTER_IMG.roshi,
+    Master: MASTER_IMG.kami,
     "Transformation": "dbz/bosses/boss-05-ozaru.png",
     Combat: "dbz/bosses/boss-10.png",
     "Dragon balls": "dbz/bosses/boss-01-frieza.png",
-    World: "dbz/masters/master-06-whis.png",
-    Life: "dbz/masters/master-02-korin.png",
+    World: MASTER_IMG.whis,
+    Life: MASTER_IMG.korin,
   };
 
   // Capas de pelo nuevas: hair/dbzNN-hair-base.png (ya vienen coloreadas, sin tinte) + dbzbald (vacia).
@@ -1038,7 +1042,7 @@
     try {
       jCard({
         tag: "Skills",
-        iconSrc: "dbz/masters/master-01-roshi.png",
+        iconSrc: MASTER_IMG.roshi,
         title: "Skills",
         lead: "Learn them from masters, manuals, gear, events and fights. Using them in combat levels them up.",
         rows,
@@ -1064,7 +1068,7 @@
     try {
       jCard({
         tag: "Skills",
-        iconSrc: "dbz/masters/master-01-roshi.png",
+        iconSrc: MASTER_IMG.roshi,
         title: "Which skill?",
         rows: [["Ki", `${Math.round(f.ki)}/${Math.round(d.kiMax)}`]],
         choices,
@@ -1088,7 +1092,7 @@
     try {
       jCard({
         tag: "Training",
-        iconSrc: "dbz/masters/master-01-roshi.png",
+        iconSrc: MASTER_IMG.roshi,
         title: "Who do you train with?",
         rows: [["Power level", fmt(power(d))]],
         choices,
@@ -1152,7 +1156,7 @@
     try {
       jCard({
         tag: "Training",
-        iconSrc: "dbz/masters/master-04-popo.png",
+        iconSrc: MASTER_IMG.popo,
         title: "Training",
         lead: esc(text),
         rows: [["Power level", fmt(power(d))], ["Ki", `${Math.round(d.ki)}/${Math.round(d.kiMax)}`]],
@@ -1173,7 +1177,7 @@
     try {
       jCard({
         tag: "Ki",
-        iconSrc: "dbz/masters/master-03-kami.png",
+        iconSrc: MASTER_IMG.kami,
         title: "Meditation",
         lead: esc(text),
         rows: [["Ki", `${Math.round(d.ki)}/${Math.round(d.kiMax)}`]],
@@ -1745,7 +1749,7 @@
     try {
       jCard({
         tag: cfg.name,
-        iconSrc: "dbz/masters/master-06-whis.png",
+        iconSrc: MASTER_IMG.whis,
         title: "Champion!",
         lead: `The crowd chants my name. Prize: ${esc(priceStr(prize))}. +${esc(fmt(gain))} power.`,
         rows: [["Titles", String(d.titles)], ["Power level", fmt(power(d))]],
@@ -1782,7 +1786,7 @@
     try {
       jCard({
         tag: cfg.name,
-        iconSrc: "dbz/masters/master-06-whis.png",
+        iconSrc: MASTER_IMG.whis,
         title: `${cfg.name} is open`,
         lead: kind === "junior" ? "The junior bracket has room for one more kid. Three rounds, no mercy." : "The big tournament is back. Four rounds against the strongest fighters around.",
         rows: [["Rounds", String(cfg.rounds)], ["Your power", fmt(power(d))]],

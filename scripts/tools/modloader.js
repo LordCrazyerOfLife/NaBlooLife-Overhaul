@@ -15,8 +15,9 @@
       id: "mod-menu",
       name: "Mod Menu",
       icon: "emoji/1f9e9.png",
-      src: "../mod/verified-mods/mod-menu.js?v=1",
-      desc: "Edit career and job stats, change success and acceptance odds, skip hiring checks, and search or edit anything in your saved life.",
+      src: "../mod/verified-mods/mod-menu.js?v=2",
+      deps: ["../mod/verified-mods/mod-menu-plus.js?v=2"],
+      desc: "Edit career and job stats, change success and acceptance odds, skip hiring checks, and search or edit anything in your saved life. Extra tabs: cheat switches (can't die, no arrests, locked stats), money, life and age, job, a search-and-trigger list of every event, people, crime and Dexter tools, and game switches with save download.",
     },
     {
       id: "cheat",

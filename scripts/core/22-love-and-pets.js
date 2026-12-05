@@ -606,7 +606,7 @@
                       `A ${"f" === e.g ? (loverAge(e) < 18 ? "girl" : "woman") : loverAge(e) < 18 ? "boy" : "man"} you met ${pickR(LOVE_PLACES)} has asked you on a date.`,
                     )
                   : (screen.classList.remove("open"),
-                    say("I went looking for a date, but nobody was interested."),
+                    say(any(["I went looking for a date, but nobody was interested.", "I tried to find a date, but everybody passed.", "I put myself out there, but nobody wanted a date.", "I went out looking for love and came home alone."])),
                     notice("No luck", "You went looking for a date, but nobody was interested.", null, !0));
               }
               if ("app" === a)
@@ -621,7 +621,7 @@
                     if (!chance(romanceOdds(o, { base: 0.85 })))
                       return (
                         screen.classList.remove("open"),
-                        say("I paid for the dating app, but nobody swiped right on me."),
+                        say(any(["I paid for the dating app, but nobody swiped right on me.", "I paid for the dating app and got zero matches.", "I upgraded my dating app and still nobody swiped right."])),
                         notice("No matches", "Nobody on the dating app swiped right on you.", null, !0)
                       );
                     loveInterest(
@@ -648,7 +648,7 @@
                     if (!chance(romanceOdds(n, { base: 0.85 })))
                       return (
                         screen.classList.remove("open"),
-                        say("I paid for the gay dating app, but I got no matches."),
+                        say(any(["I paid for the gay dating app, but I got no matches.", "I paid for the gay dating app and nobody matched with me.", "I upgraded the gay dating app and still got no matches."])),
                         notice("No matches", "Nobody on the gay dating app matched with you.", null, !0)
                       );
                     loveInterest(n, `The gay dating app matched you with ${n.first} ${n.last}.`);
@@ -1301,7 +1301,7 @@
             [
               `Walk away from ${t}`,
               () => {
-                say("I walked away from an argument at the club.");
+                say(any(["I walked away from an argument at the club.", "I let an argument at the club go and walked away.", "I turned around and left when someone picked a fight at the club."]));
               },
             ],
             [
@@ -1316,7 +1316,7 @@
                         o = document.getElementById("cfTarget").value,
                         n = rint(20, 100);
                       evWrap.classList.remove("open"),
-                        say("I attacked someone who argued with me at the club."),
+                        say(any(["I attacked someone who argued with me at the club.", "I lost it and attacked someone who argued with me at the club.", "I swung at someone who argued with me at the club."])),
                         notice(
                           "Take that",
                           `You delivered a${/^[aeiou]/.test(t) ? "n" : ""} ${t} to ${"f" === e ? "her" : "his"} ${o}!`,
@@ -1351,7 +1351,7 @@
                       !0,
                     )
                   );
-                say("I argued with someone at the club."),
+                say(any(["I argued with someone at the club.", "I got into a loud argument at the club.", "I shouted back at someone at the club."])),
                   notice(
                     "Heated",
                     "You and the stranger shouted at each other until the bouncer split you up.",

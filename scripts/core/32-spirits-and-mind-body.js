@@ -1866,6 +1866,7 @@
         // [mod] come back to where you were: when an activity opened from Mind & Body ends (and has no follow-up of its
         // own), keep the Mind & Body list open and reopen the same activity card on OK (Activities > Mind & Body > Martial Arts).
         const mbKey = window.__mbKey,
+          carded = window.__mbCard === mbKey,
           stay =
             !s &&
             mbKey &&
@@ -1878,7 +1879,7 @@
           t,
           stay
             ? () => {
-                state.dead || ("MIND & BODY" === sTitle.textContent && screen.classList.contains("open") && MB_DO[mbKey]());
+                state.dead || ("MIND & BODY" === sTitle.textContent && screen.classList.contains("open") && (carded ? MB_DO[mbKey]() : openMindBodyAct()));
               }
             : s,
           !0,
@@ -1888,6 +1889,7 @@
         );
       }
       function mbCard({ icon: e, title: t, lead: a, rows: o = [], sels: n = [], btn: s, onGo: r }) {
+        window.__mbCard = window.__mbKey;
         ev.classList.remove("death18"),
           (ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Mind &amp; Body</div>\n      <h4><img src="${e}" alt=""><span>${t}</span></h4><div class="lead">${a}</div>\n      ${o.length ? `<table><tbody>${o.map(([e, t]) => `<tr><td style="text-align:center;padding-left:0"><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${n.map(([e, t, a = 0], o) => `<label class="hr-lab">${e}</label><div class="hr-sel"><select id="mbS${o}">${t.map((e, t) => `<option value="${t}"${t === a ? " selected" : ""}>${e}</option>`).join("")}</select></div>`).join("")}\n      <button class="jm-apply ev-btn" id="mbGo">${s}</button>`),
           (ev.style.overflow = "visible");
@@ -1933,7 +1935,7 @@
           sList.querySelectorAll("[data-mb]").forEach(
             (e) =>
               (e.onclick = () => {
-                e.classList.contains("dis") || ((window.__mbKey = e.dataset.mb), MB_DO[e.dataset.mb]());
+                e.classList.contains("dis") || ((window.__mbKey = e.dataset.mb), (window.__mbCard = null), MB_DO[e.dataset.mb]());
               }),
           );
       }
@@ -2582,3 +2584,4 @@
         (log.scrollTop = log.scrollHeight),
         updateDockTab(),
         snapLife();
+      window.__flBooted = true; // boot-guard.js: the start-up finished

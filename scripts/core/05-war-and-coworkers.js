@@ -907,7 +907,7 @@
         t &&
           (log.lastElementChild.insertAdjacentHTML(
             "beforeend",
-            `<p>I was fired from my job as ${t.t} at ${t.emp}.</p>`,
+            `<p>${any([`I was fired from my job as ${t.t} at ${t.emp}.`, `${t.emp} let me go from my job as ${t.t}.`, `I lost my job as ${t.t} at ${t.emp}.`, `My boss at ${t.emp} fired me from my job as ${t.t}.`])}</p>`,
           ),
           t.emp &&
             addSuit({

@@ -603,7 +603,7 @@
               (state.look.tats = { ...t(), [n]: s }),
                 renderAvatar(),
                 play("tattoo"),
-                say("I got a tattoo on my face."),
+                say(any(["I got a tattoo on my face.", "I got inked on my face.", "I got a face tattoo."])),
                 e && e(),
                 notice(
                   "Fresh ink",
@@ -721,7 +721,7 @@
                         if (((state.look.tats = { ...e(), [a]: o[t] }), renderAvatar(), o[t] !== n)) {
                           if (!o[t])
                             return (
-                              say("I had one of my face tattoos removed."),
+                              say(any(["I had one of my face tattoos removed.", "I paid to remove one of my face tattoos."])),
                               notice(
                                 "Tattoo removed",
                                 "You had one of your face tattoos lasered off.",
@@ -730,7 +730,7 @@
                               )
                             );
                           play("tattoo"),
-                            say("I got a gang tattoo on my face."),
+                            say(any(["I got a gang tattoo on my face.", "I got my gang colors tattooed on my face."])),
                             notice(
                               "Fresh ink",
                               `You got a new tattoo on your face. Everyone knows where you stand now.${faceTatFame()}`,
@@ -776,7 +776,7 @@
                 if ((o ? (state.look.faceTat = o) : delete state.look.faceTat, renderAvatar(), o !== a)) {
                   if (!o)
                     return (
-                      say("I had my face tattoo removed."),
+                      say(any(["I had my face tattoo removed.", "I paid to get rid of my face tattoo."])),
                       notice("Tattoo removed", "You had your face tattoo lasered off.", null, !0)
                     );
                   play("tattoo"),
@@ -937,7 +937,7 @@
                   if (1 === t && chance(0.08))
                     return (
                       fx({ Health: -8, Looks: -2 }, ""),
-                      say("I got badly burned in a tanning bed."),
+                      say(any(["I got badly burned in a tanning bed.", "I fell asleep in a tanning bed and got burned.", "I stayed too long in a tanning bed and got badly burned."])),
                       notice("Ouch", "You fell asleep in the tanning bed and got badly burned.", null, !0)
                     );
                   fx({ Looks: +rint(2, 4), Happiness: 2 }, "");
@@ -1496,7 +1496,8 @@
             kids: t,
           });
         if (o.skipped) return;
-        const n = state.job ? state.job.emp || state.job.c || state.job.t : "EMPLOYER";
+        const startMoney = state.money,
+          n = state.job ? state.job.emp || state.job.c || state.job.t : "EMPLOYER";
         void 0 !== txNote &&
           (txNote = {
             memo: "payroll",
@@ -1518,6 +1519,8 @@
             [state.job, state.partJob].forEach((j) => {
               j && j.pay > 0 && (j.pay = Math.round(j.pay * 1.03 * 100) / 100);
             });
+        const gain = state.money - startMoney;
+        gain > 0 && state.job && "1800s" !== state.era && say(any([`I took home ${usd(gain)} after taxes at ${n} this year.`, `I made ${usd(gain)} after taxes working at ${n}.`, `My paychecks from ${n} added up to ${usd(gain)} after taxes.`, `${n} paid me ${usd(gain)} this year after taxes.`]));
       }
       document.getElementById("ageBtn").addEventListener("click", () => {
         state.dead || payAnnualIncome(), renderStats(), renderAvatar();

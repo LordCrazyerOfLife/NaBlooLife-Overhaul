@@ -88,9 +88,9 @@
       #modMenu .mm-title { flex:1; font-weight:800; font-size:16px; }
       #modMenu .mm-small { border:0; border-radius:8px; background:#2d323d; color:#fff; font-size:12px; font-weight:700; padding:7px 10px; }
       #modMenu .mm-small:disabled { opacity:.4; }
-      #modMenu .mm-tabs { display:flex; gap:4px; padding:8px; border-bottom:1px solid #2d323d; }
-      #modMenu .mm-tab { flex:1; border:0; border-radius:9px; background:transparent; color:#9aa0ab; font-size:12px; font-weight:800;
-        padding:7px 2px; text-transform:uppercase; }
+      #modMenu .mm-tabs { display:flex; gap:4px; padding:8px; border-bottom:1px solid #2d323d; overflow-x:auto; scrollbar-width:thin; }
+      #modMenu .mm-tab { flex:1 0 auto; white-space:nowrap; border:0; border-radius:9px; background:transparent; color:#9aa0ab; font-size:12px; font-weight:800;
+        padding:7px 9px; text-transform:uppercase; }
       #modMenu .mm-tab.on { background:#4a2f8f; color:#fff; }
       #modMenu .mm-body { flex:1; overflow-y:auto; padding:10px 12px 16px; overscroll-behavior:contain; }
       #modMenu .mm-btn { display:block; width:100%; margin:0 0 7px; padding:11px 10px; border:0; border-radius:9px; background:#2a2f3b;
@@ -513,9 +513,22 @@
       t.addEventListener("click", () => show(name));
       tabs.appendChild(t);
     }
-    // a ring on the button is a reminder that odds or hiring changes are on
+    // a ring on the button is a reminder that odds, hiring or cheat switches are on
+    const rings = new Set();
     function paintFab() {
-      fab.style.outline = odds.mode !== "normal" || hire.checks || hire.rules ? "3px solid #ffd21f" : "";
+      fab.style.outline = odds.mode !== "normal" || hire.checks || hire.rules || rings.size ? "3px solid #ffd21f" : "";
+    }
+    const ring = (key, on) => (on ? rings.add(key) : rings.delete(key), paintFab());
+    // other mods add their own tabs: MOD_MENU.addTab("Name", (ctx) => { ...fill ctx.body... })
+    const ctx = { el, note, button, group, valueRow, apply, show, refresh, undo, body, ring, isObj, titleOf, close: () => close() };
+    function addTab(name, fn) {
+      if (!name || typeof fn !== "function" || TABS[name]) return false;
+      TABS[name] = () => fn(ctx);
+      const t = el("button", "mm-tab", name);
+      t.type = "button";
+      t.addEventListener("click", () => show(name));
+      tabs.appendChild(t);
+      return true;
     }
     function open() {
       (back.style.display = "block"), (panel.style.display = "flex");
@@ -554,7 +567,7 @@
     });
 
     document.body.append(back, panel, fab);
-    window.MOD_MENU = { open, close };
+    window.MOD_MENU = { open, close, addTab, ctx };
     console.log("[mod-menu] loaded");
   }
 

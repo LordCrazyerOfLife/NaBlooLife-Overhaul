@@ -203,7 +203,7 @@
     if (document.getElementById(rowId)) return;
     let box = document.getElementById("modScreens");
     if (!box) {
-      sList.insertAdjacentHTML("afterbegin", '<div id="modScreens"><div class="sec">Mods</div></div>');
+      sList.insertAdjacentHTML("afterbegin", '<div id="modScreens"><div class="sec">Custom Mods</div></div>');
       box = document.getElementById("modScreens");
     }
     const holder = document.createElement("div");

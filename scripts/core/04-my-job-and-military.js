@@ -435,7 +435,7 @@
                       ));
                 }
                 evWrap.classList.remove("open"),
-                  log.lastElementChild.insertAdjacentHTML("beforeend", `<p>I quit my job as a ${e.t}.</p>`),
+                  log.lastElementChild.insertAdjacentHTML("beforeend", `<p>${any([`I quit my job as a ${e.t}.`, `I handed in my resignation as ${e.t}.`, `I walked away from my job as ${e.t}.`, `I told my boss I was done and left my job as ${e.t}.`])}</p>`),
                   (state.job = null),
                   renderAvatar(),
                   openOccupation();
@@ -456,7 +456,7 @@
           perf: Math.max(40, e.perf - 15),
           icon: jobIcon(t),
         }),
-          log.lastElementChild.insertAdjacentHTML("beforeend", `<p>I was promoted to ${e.t}!</p>`),
+          log.lastElementChild.insertAdjacentHTML("beforeend", `<p>${any([`I was promoted to ${e.t}!`, `I got promoted and now work as ${e.t}.`, `My boss gave me a promotion to ${e.t}.`, `I moved up the ladder to ${e.t}.`, `I earned a promotion to ${e.t}!`])}</p>`),
           renderAvatar(),
           renderStats();
         const o = () =>

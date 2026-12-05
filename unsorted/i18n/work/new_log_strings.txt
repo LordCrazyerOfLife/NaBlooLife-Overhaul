@@ -1,0 +1,51 @@
+I was promoted to ${e.t}!
+I got promoted and now work as ${e.t}.
+My boss gave me a promotion to ${e.t}.
+I moved up the ladder to ${e.t}.
+I earned a promotion to ${e.t}!
+I quit my job as a ${e.t}.
+I handed in my resignation as ${e.t}.
+I walked away from my job as ${e.t}.
+I told my boss I was done and left my job as ${e.t}.
+I was fired from my job as ${t.t} at ${t.emp}.
+${t.emp} let me go from my job as ${t.t}.
+I lost my job as ${t.t} at ${t.emp}.
+My boss at ${t.emp} fired me from my job as ${t.t}.
+I quit my job as ${state.job.t}.
+I left my job as ${state.job.t} to start something new.
+I gave up my job as ${state.job.t}.
+I went looking for a date, but nobody was interested.
+I tried to find a date, but everybody passed.
+I put myself out there, but nobody wanted a date.
+I went out looking for love and came home alone.
+I paid for the dating app, but nobody swiped right on me.
+I paid for the dating app and got zero matches.
+I upgraded my dating app and still nobody swiped right.
+I paid for the gay dating app, but I got no matches.
+I paid for the gay dating app and nobody matched with me.
+I upgraded the gay dating app and still got no matches.
+I walked away from an argument at the club.
+I let an argument at the club go and walked away.
+I turned around and left when someone picked a fight at the club.
+I attacked someone who argued with me at the club.
+I lost it and attacked someone who argued with me at the club.
+I swung at someone who argued with me at the club.
+I argued with someone at the club.
+I got into a loud argument at the club.
+I shouted back at someone at the club.
+I got a tattoo on my face.
+I got inked on my face.
+I got a face tattoo.
+I got a gang tattoo on my face.
+I got my gang colors tattooed on my face.
+I had one of my face tattoos removed.
+I paid to remove one of my face tattoos.
+I had my face tattoo removed.
+I paid to get rid of my face tattoo.
+I got badly burned in a tanning bed.
+I fell asleep in a tanning bed and got burned.
+I stayed too long in a tanning bed and got badly burned.
+I took home ${usd(gain)} after taxes at ${n} this year.
+I made ${usd(gain)} after taxes working at ${n}.
+My paychecks from ${n} added up to ${usd(gain)} after taxes.
+${n} paid me ${usd(gain)} this year after taxes.

@@ -1002,6 +1002,7 @@
         expel: [20, 35],
       };
       function parentArgument(e) {
+        if (state.age > 18) return; // adults (college, grad school) don't get yelled at by their parents over school trouble
         const t = aliveParents();
         if (!t.length) return;
         const a = any(t),

@@ -168,3 +168,24 @@ Estado: **fr y id están traducidos al ~99.6%** (lo que queda son casos duros qu
 - **`rules.tsv` reparado** con `work/scripts/fix_rules_groups.py --apply`: 40 filas del bloque DBZ habían perdido `$1/$2/$3` (el runtime imprimía "Lugar de nacimiento: " sin nombre). Por eso las reglas fr/id se generan ahora desde el **inglés reconstruido de la propia regex** (`regex_to_english`), no desde la columna española: el pivot es→en degenera ("mainstream mainstream...").
 - Generados y verificados con `python -I build_i18n.py --langs es,pt,fr,id` + `node --check` de los 8 js: `fr.js` 5818 strings/426 reglas, `fr.events.js` 60566 strings/15067 plantillas, `id.js` 5818/413, `id.events.js` 60562/14809.
 - **No visto en navegador.** Calidad MT (Argos) inferior a una traducción humana/LLM: sirve para que el juego no salga en inglés, pero conviene revisión de estilo.
+
+## 2026-12-05: bugfixes de reportes
+Ver ultima seccion de CONTEXT.md. Pendiente: encontrar la fuente del NaN en state.money, vacuna a los 18, underage drinking a los 21+, ver todo en navegador, commit cuando lo pidas.
+
+## 2026-12-05: Workshop
+Cliente listo (ver WORKSHOP.md). Falta del dueno: plantilla Magic Link con {{ .Token }}, hacerse admin, rotar secret key. Falta mia: i18n por freebuff, verlo en navegador, APK/Capacitor, SMTP.
+
+## 2026-12-05: Dexter+
+Pack dexter-plus listo (ver CONTEXT.md). Pendiente: verlo en navegador, i18n (freebuff), balance de probabilidades, y decidir si se quiere algo de la parte de ninez (ver decisiones en CONTEXT.md).
+
+## 2026-12-05: Eventos de trabajo adultos
+111 eventos nuevos, 406/406 carreras cubiertas (ver CONTEXT.md). Logs por freebuff: pendiente de lanzar (ver CONTEXT.md). Pendiente: i18n, navegador, balance.
+
+## 2026-12-05: Mod Menu Plus, logs y boot-guard
+Ver ultima seccion de CONTEXT.md. Pendiente: verlo todo en navegador, i18n (new_log_strings.txt, textos de workshop/dexter+/job events/mod menu), commit cuando lo pidas, y pedirle al jugador trabado el error de consola o si se arregla con "Clear cache and reload".
+
+## 2026-12-05: NaN guard, ratings, carreras, QA estatico
+Ver ultima seccion de CONTEXT.md. Pendiente del dueno: correr WORKSHOP-reviews.sql; arte de DBZ masters; sounds/augh.mp3. Pendiente mio: QA en navegador (requiere permiso), i18n, el resto de ~370 carreras solo tienen eventos de familia.
+
+## 2026-12-05: Living World + Supernatural Life, Offline Mode, wallpapers, Make a mod v3
+Ver las ultimas secciones de CONTEXT.md. Pendiente: i18n por freebuff (todos los textos de `mod/content-packs/living-world/*.js`, workshop v13, wallpapers, offline), QA en navegador (nada visto: Living World, Supernatural, Offline Mode, wallpapers, Make a mod, Workshop), correr `node scripts/tools/gen-offline-manifest.js` antes de cada deploy web, commit cuando lo pidas. Pendiente del usuario: key de UnoRouter (rotar o proxy), pasos de Supabase del Workshop.

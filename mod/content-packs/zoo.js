@@ -631,7 +631,7 @@
       w: () => (Z().fame >= 30 ? 3 : 0),
       run: () => {
         card({
-          iconSrc: "emoji/1f4f9.png",
+          iconSrc: "emoji/1f3a5.png",
           title: "Interview request",
           lead: "A morning show wants you on air to talk about the zoo's viral star and your work.",
           choices: [
@@ -787,7 +787,7 @@
   function crew() {
     const z = Z();
     card({
-      iconSrc: "emoji/1f4f9.png",
+      iconSrc: "emoji/1f3a5.png",
       title: "A documentary crew",
       lead: "A production company wants to film a docuseries about you and Wild Acres. They promise fame and a lot of money. They also promise full access.",
       choices: [

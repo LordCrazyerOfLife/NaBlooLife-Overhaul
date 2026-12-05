@@ -1787,6 +1787,7 @@
                     function s(t) {
                       (a.plan = t), ie(e, a);
                     }
+                    evWrap.classList.remove("open"),
                     jCard({
                       tag: "Corner",
                       iconSrc: t.box,

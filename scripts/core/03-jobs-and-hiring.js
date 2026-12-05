@@ -1771,7 +1771,7 @@
             "Confirm",
             `Joining the ${e.name} means leaving your job as ${state.job.t}. Continue?`,
             () => {
-              say(`I quit my job as ${state.job.t}.`), (state.job = null), i();
+              say(any([`I quit my job as ${state.job.t}.`, `I left my job as ${state.job.t} to start something new.`, `I gave up my job as ${state.job.t}.`])), (state.job = null), i();
             },
           );
         state.job && n && (say(`I had to leave my job as ${state.job.t}.`), (state.job = null)), i();

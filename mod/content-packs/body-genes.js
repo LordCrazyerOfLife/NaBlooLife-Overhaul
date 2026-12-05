@@ -285,7 +285,7 @@
 
     if (kind === "short")
       return card({
-        iconSrc: "emoji/1f610.png",
+        iconSrc: "emoji/1f60a.png",
         title: "Head pat",
         lead: `Someone pats your head and calls you "cute" in front of everyone. You're ${cur.h} cm tall.`,
         choices: [
@@ -315,7 +315,7 @@
 
     if (kind === "light")
       return card({
-        iconSrc: "emoji/1f35e.png",
+        iconSrc: "emoji/1f956.png",
         title: "Light-headed",
         lead: `You get dizzy standing up too fast. At ${cur.w} kg for ${cur.h} cm, you are not eating enough.`,
         choices: [

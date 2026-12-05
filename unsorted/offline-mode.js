@@ -18,8 +18,8 @@ que el usuario diga "es mio" no cuenta.
  * all 30 pack files with every image and sound (sw.js does the storing; this
  * file asks for it in batches and shows the progress).
  *
- *  - It starts by itself a few seconds after the game loads, whenever there is
- *    a connection and the copy is not complete yet. A launch with no connection
+ *  - It starts when the player taps Download now (Main Menu > Offline Mode); after that it carries on by itself
+ *    whenever there is a connection and the copy is not complete yet. A launch with no connection
  *    still opens the last complete copy.
  *  - Each run downloads a few packs, so a slow phone or a lost connection never
  *    leaves half a file behind: on the next launch it carries on where it stopped.
@@ -174,7 +174,7 @@ que el usuario diga "es mio" no cuenta.
   function auto() {
     clearTimeout(autoTimer);
     // paused = the player cleared the copy or stopped it: only Download now starts it again
-    if (complete() || !online() || saveData() || st.paused) return;
+    if (complete() || !online() || saveData() || st.paused || !st.started) return; // ~400 MB: only after the player pressed Download now once
     autoTimer = setTimeout(() => {
       if (!document.querySelector(".phone")) return;
       if (!st.started) {
@@ -314,6 +314,14 @@ que el usuario diga "es mio" no cuenta.
       });
     };
     when();
+    const origMenu = openMainMenu;
+    openMainMenu = function () {
+      const res = origMenu.apply(this, arguments);
+      try {
+        window.MOD_SWITCH && MOD_SWITCH.menuRow("offRow", 5, "Offline Mode", statusText(), open);
+      } catch (e) {}
+      return res;
+    };
   }
 
   window.FL_OFFLINE = {

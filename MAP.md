@@ -13,7 +13,7 @@ style/game.css        todo el CSS
 sw.js                 service worker (network-first)
 scripts/core/NN-*.js  el antiguo script principal, partido en 32 trozos + career-dock, custom-content, occupation-merge
 scripts/tools/        mod-switch, modloader, content-packs, modsources, fullscreen, install-app
-mod/content-packs/    mods opcionales (nba, bball-*, chess, gang, director, body-genes...). Se registran en scripts/tools/content-packs.js
+mod/content-packs/    mods opcionales (nba, bball-*, chess, gang, director, body-genes, living-world/ = Living World + Supernatural...). Se registran en scripts/tools/content-packs.js
 mod/verified-mods/    cheat.js, displayfix.js, mod-menu.js (scripts/tools/modloader.js)
 unsorted/             TODO lo demás del juego: ~159 .js de sistemas, assets, i18n/, dev/, _art-src/, mods.js
 mobile/               Capacitor. NO tocar el shell

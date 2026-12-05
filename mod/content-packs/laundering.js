@@ -671,15 +671,23 @@ que el usuario diga "es mio" no cuenta.
     if (guarded.has(state)) return true;
     const d = Object.getOwnPropertyDescriptor(state, "money");
     if (d && !d.configurable) return false;
-    let v = Number(state.money) || 0;
+    // another layer (nan-guard.js) may already own state.money: sit on top of it and delegate, never replace it
+    const prev = d && (d.get || d.set) ? d : null;
+    let v = prev && prev.get ? prev.get.call(state) : Number(state.money) || 0;
+    const cur = () => (prev && prev.get ? prev.get.call(state) : v);
     try {
       Object.defineProperty(state, "money", {
         configurable: true,
         enumerable: true,
-        get: () => v,
+        get: () => cur(),
         set(nv) {
-          const n = Number(nv) || 0;
-          const delta = n - v;
+          const n = Number(nv);
+          if (!Number.isFinite(n)) {
+            // a bad calculation (NaN/undefined cost or payout): keep the cash instead of wiping it to 0
+            warn("blocked invalid money", nv);
+            return;
+          }
+          const delta = n - cur();
           if (delta >= 1 && armedNow() && !state.dead && !state.prison) {
             const what = guard.what;
             try {
@@ -690,6 +698,7 @@ que el usuario diga "es mio" no cuenta.
             return;
           }
           v = n;
+          prev && prev.set && prev.set.call(state, n);
         },
       });
       guarded.add(state);
