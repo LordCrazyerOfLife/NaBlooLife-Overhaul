@@ -21,7 +21,9 @@
   if (window.FL_JEWEL_WEAR) return;
 
   // ------------------------------------------------------------------ slots
-  const SLOT_NAME = { neck: "neck", wrist: "wrist", hand: "hand", mouth: "mouth", ears: "ears" };
+  // rings: up to 5 (ring finger, middle, index, pinky, thumb); every ring is a slot key "hand".."hand5"
+  const FINGERS = ["hand", "hand2", "hand3", "hand4", "hand5"];
+  const SLOT_NAME = { neck: "neck", wrist: "wrist", hand: "hand", hand2: "hand", hand3: "hand", hand4: "hand", hand5: "hand", mouth: "mouth", ears: "ears" };
   const slotOf = (it) => {
     if (!it) return null;
     const noun = String(it.noun || "").toLowerCase();
@@ -63,10 +65,13 @@
     if (!it.id) it.id = Math.random().toString(36).slice(2);
     const nm = String(it.name || "jewelry").toLowerCase();
     if (worn(it)) {
-      delete eq()[slot];
+      for (const k of Object.keys(SLOT_NAME)) if (eq()[k] === it.id) delete eq()[k];
       if (typeof say === "function") say(`I took off my ${nm}.`);
     } else {
-      eq()[slot] = it.id;
+      if (slot === "hand") {
+        const cur = equipped();
+        eq()[FINGERS.find((k) => !cur[k]) || "hand5"] = it.id; // first free finger, else swap the thumb ring
+      } else eq()[slot] = it.id;
       if (typeof say === "function") say(`I put on my ${nm}.`);
     }
     refresh();
@@ -713,7 +718,7 @@
   }
 
   // ------------------------------------------------------------------ the raised hand: watch / bracelet on the wrist, ring on a finger
-  async function drawHand(c, wristIt, ringIt, skin) {
+  async function drawHand(c, wristIt, rings, skin) {
     const sk = skin || "#e0ac82";
     const dark = shade(sk, 0.72);
     const X = 213, Y = 205, ang = -0.1;
@@ -798,13 +803,20 @@
     c.strokeStyle = dark;
     c.stroke();
     c.restore();
-    // ring on the ring finger
-    if (ringIt) {
+    // rings: ring finger, middle, index, pinky, thumb
+    const FING = { hand: 2, hand2: 1, hand3: 0, hand4: 3, hand5: -1 };
+    for (const [slotK, ringIt] of Object.entries(rings || {})) {
+      if (!ringIt) continue;
       const metal = metalCol(ringIt.metal);
       const gem = gemCol(ringIt.gem) || (/cocktail/.test(ringIt.img || "") ? "#e25a8a" : null);
       c.save();
-      fingerAt(2);
-      const rx = 0, ry = -5;
+      const fi = FING[slotK];
+      if (fi >= 0) fingerAt(fi);
+      else {
+        c.translate(-hw / 2 + 2, top + hh - 3);
+        c.rotate(-0.55);
+      }
+      const rx = 0, ry = fi >= 0 ? -5 : -9;
       c.fillStyle = shade(metal, 0.7);
       rr(c, rx - fw / 2 - 0.8, ry - 1.8, fw + 1.6, 4.4, 2);
       c.fill();
@@ -870,9 +882,12 @@
   // ------------------------------------------------------------------ put it all together
   async function dress(face, info) {
     const items = equipped();
-    if (!items.neck && !items.wrist && !items.hand && !items.ears && !items.mouth) return face;
+    const rings = {};
+    for (const k of FINGERS) if (items[k]) rings[k] = items[k];
+    const anyRing = Object.keys(rings).length > 0;
+    if (!items.neck && !items.wrist && !anyRing && !items.ears && !items.mouth) return face;
     const A = anchors(info.base, info.eyeY);
-    const bust = !!(items.neck || items.wrist || items.hand);
+    const bust = !!(items.neck || items.wrist || anyRing);
     const sc = bust ? 0.76 : 1;
     const tf = { sc, ox: (250 - 250 * sc) / 2, oy: bust ? 0 : 0 };
     const P = (x, y) => [tf.ox + x * sc, tf.oy + y * sc];
@@ -887,7 +902,7 @@
     c.drawImage(face, tf.ox, tf.oy, 250 * sc, 250 * sc);
     if (items.mouth && (!info.mood || info.mood === "happy")) await drawGrillz(c, items.mouth, face, A, tf);
     if (items.ears) drawEars(c, items.ears, A, P, sc);
-    if (items.wrist || items.hand) await drawHand(c, items.wrist, items.hand, info.skin);
+    if (items.wrist || anyRing) await drawHand(c, items.wrist, rings, info.skin);
     return out;
   }
 

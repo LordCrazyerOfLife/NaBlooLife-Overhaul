@@ -144,7 +144,7 @@
     SLOTS.forEach((s) => {
       const it = eqNow[s.id];
       const n = piecesFor(s.id).length;
-      h += row(`data-js="${s.id}"`, it ? pimg(it) : s.icon, `${s.title}: ${it ? esc(it.name) : "nothing"}`, n ? `${n} piece${n === 1 ? "" : "s"} to choose from · tap to change` : "You own nothing for this yet");
+      h += row(`data-js="${s.id}"`, it ? pimg(it) : s.icon, `${s.title}: ${it ? (s.id === "hand" && Object.keys(eqNow).filter((k) => /^hand\d?$/.test(k)).length > 1 ? Object.keys(eqNow).filter((k) => /^hand\d?$/.test(k)).length + " rings" : esc(it.name)) : "nothing"}`, n ? `${n} piece${n === 1 ? "" : "s"} to choose from · tap to change` : "You own nothing for this yet");
     });
     if (nWorn) h += row(`data-js="off"`, "cars/ui-sign-litter.png", "Take off everything", "Remove all your jewelry");
     if (!all.length) h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">You do not own any jewelry yet. Buy some in Shopping and it will show up here.</div>`;
