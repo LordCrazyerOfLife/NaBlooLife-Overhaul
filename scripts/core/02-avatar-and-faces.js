@@ -797,6 +797,7 @@
           R = H ? v.findIndex((e) => e[0] === `acc/${H}`) : -1,
           B = R >= 0 && k[R] && !/^headwear100(00[123]|10[123]|301)$/.test(H);
         let O = null,
+          Hc = null,
           P = T;
         const Y = s.split ? [] : null;
         let N = null;
@@ -819,7 +820,7 @@
               const t = e.getContext("2d");
               t.drawImage(O, -14, -10, 278, 278), t.drawImage(O, 0, 0), (O = e);
             }
-            Y ? (Y.push({ type: "hair", c: O }), (N = "hair")) : T.drawImage(O, 0, 0), (O = null);
+            Y ? (Y.push({ type: "hair", c: O }), (N = "hair")) : T.drawImage(O, 0, 0), (Hc = O), (O = null);
           }
         };
         let J;
@@ -867,6 +868,7 @@
                     skin: p,
                     base: k[S(`stage${e}-base`)],
                     eyeY: (ACCESSORIES.eyeY[o] || [])[e],
+                    hair: Hc,
                   })
                 : I),
             c.twin ? twinFace(J) : J)

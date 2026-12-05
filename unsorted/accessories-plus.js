@@ -28,6 +28,7 @@
   const SLOTS = [
     { id: "neck", title: "Neck", sub: "Chains, necklaces and pendants", icon: "jewelry/chains.png" },
     { id: "wrist", title: "Wrist", sub: "Watches and bracelets", icon: "emoji/231a.png" },
+    { id: "hand", title: "Ring", sub: "One ring on your hand", icon: "jewelry/ring-yellow.png" },
     { id: "mouth", title: "Grillz", sub: "For your teeth", icon: "jewelry/diamond.png" },
     { id: "ears", title: "Ears", sub: "Earrings", icon: "jewelry/diamond.png" },
   ];
