@@ -241,3 +241,176 @@
 ^left · (.+)$	kiri · $1
 ^right · (.+)$	kanan · $1
 ^(.+) · beat ([0-9.,]+)$	$1 · kalahkan $2
+^Age: (\d+) years? \((\d+)\)$	Umur: $1 tahun? ($2)
+^Age: (\d+) years?$	Umur: $1 tahun?
+^Age (\d+)$	Umur $1
+^\(Age (\d+)\)$	(Umur $1)
+^(\d+) Weeks?$	$1 Weeks?
+^Died at (\d+)$	Meninggal di $1
+^\(Died at (\d+)\)$	(Meninggal di $1)
+^Died (\d+) years? ago$	Meninggal $1 tahun? yang lalu
+^Died about ([\d,]+) years ago$	Meninggal sekitar $1 tahun yang lalu
+^born (\d+)–(\d+)$	lahir $1- $2
+^≈ ([\d,]+) generations later$	McGREG$1 generasi kemudian
+^c\. ([\d,]+) BC$	c. $1 BC
+^c\. ([\d,]+) BC · Mammoth Clan$	c. $1 BC Klan Mammoth
+^c\. ([\d,–]+) BC$	c. $1 BC
+^family members ·$	anggota keluarga
+^living · the$	hidup
+^bloodline$	garis keturunan
+^(\d+)(?:st|nd|rd|th) Great-Grandparents$	$1$2 Great- Grandparents
+^(\d+)(?:st|nd|rd|th) Great-Grandfather$	$1$2 Great- Kakek
+^(\d+)(?:st|nd|rd|th) Great-Grandmother$	$1$2 Great- Nenek
+^(\d+)(?:st|nd|rd|th) Great-$	$1$2 Great-
+^Great-$	Bagus.
+^Inherited from (.+)$	Diwarisi dari $1
+^Veteran of (.+)$	Veteran dari $1
+^Hooked on (.+)$	Hooked on $1
+^\((.+)\)$	($1)
+^(.+) \((\d+)\)$	$1 ($2)
+^Work on your chess \((\d) left this year\)$	Bekerja pada catur Mu ($1 kiri tahun ini)
+^peak (\d+)$	puncak $1
+^(\d+)/5 games for a rating$	$1 / 5 game untuk rating
+^Norms IM (\d)/3 GM (\d)/3$	Normas IM $1 / 3 GM $2 / 3
+^Age (\d+)\+$	Umur $1 +
+^Under (\d+) only$	Di bawah $1 saja
+^Invitation only \((\d+)\+\)$	Hanya undangan ($1 +)
+^(\d+) rounds · invited$	putaran $1
+^(\d+) rounds · parents pay the fee$	$1 putaran
+^Earn (\S+)/hour$	Ern $1 / jam
+^([\d,]+) followers$	pengikut $1
+^(.+): you have ([\d.]+)/(\d+) going into the last round\.$	$1: kamu memiliki $2 / $3 masuk ke putaran terakhir.
+^Your opponent is (.+) \((\d+)\)\.$	Lawanmu adalah $1 ($2).
+^(.+) · Round (\d+)$	$1! Round $2
+^You won the (.+)!$	Kamu memenangkan $1!
+^A solid tournament at the (.+)\.$	Turnamen yang solid di $1.
+^A rough tournament at the (.+)\.$	Turnamen yang berat di $1.
+^First rating: (\d+)$	Rating pertama: $1
+^(\d+)(?:st|nd|rd|th)$	$1$2
+^(IM|GM) norm \((\d)/3\)$	norma $1 ($2 / 3)
+^I earned an? (IM|GM) norm!$	Aku pantas mendapatkannya? $1 norma!
+^I earned the title of (.+)!$	Aku mendapatkan gelar $1!
+^FIDE has awarded you the title of (.+) \((\w+)\)\.$	FIDE telah memberikan gelar $1 ($2).
+^I became the World Chess Champion after tiebreaks! I earned (.+)\.$	Aku menjadi Juara Catur Dunia setelah istirahat! Aku mendapatkan $1.
+^I became the World Chess Champion! I earned (.+)\.$	Aku menjadi Juara Catur Dunia! Aku mendapatkan $1.
+^I lost the World Championship match after tiebreaks\. I still earned (.+)\.$	Aku kalah di pertandingan Kejuaraan Dunia setelah istirahat. Aku masih mendapatkan $1.
+^I lost the World Championship match\. I still earned (.+)\.$	Aku kalah di pertandingan Kejuaraan Dunia. Aku masih mendapatkan $1.
+^([\d.]+) – ([\d.]+) after tiebreaks$	$1 - $2 setelah tiebreaks
+^Current: (.+)$	Saat ini: $1
+^(.+) \((\S+)/yr\) \(current\)$	$1 ($2 / yr) (saat ini)
+^(.+) \((\S+)/yr\)$	$1 ($2 / yr)
+^(.+) \(current\)$	$1 (saat ini)
+^I hired a new chess coach \((.+)\)\.$	Aku menyewa pelatih catur baru ($1).
+^I gave (\d+) hours of chess lessons and earned (.+)\.$	Aku memberi $1 jam pelajaran catur dan mendapatkan $2.
+^You taught (\d+) hours of lessons this year and earned (.+)\.$	Kamu mengajar $1 jam pelajaran tahun ini dan mendapatkan $2.
+^You need (.+) to enter \(fee \+ travel\)\.$	Kamu perlu $1 untuk masuk (fee + travel).
+^You need (.+) to enter \(fee\)\.$	Kamu perlu $1 untuk masuk (biaya).
+^You've already played (\d+) tournaments this year\. Rest up!$	Kau sudah memainkan turnamen $1 tahun ini. Istirahatlah!
+^I played (\d+) (bullet|blitz|rapid) games on Pawnder \((\d+)W (\d+)D (\d+)L\)\.$	Aku memainkan $1 $2 game di Pawnder ($3W $4zD $5zL).
+^(Bullet|Blitz|Rapid) session$	sesi $1
+^You played (\d+) (bullet|blitz|rapid) games\.$	Kamu memainkan $1 $2 permainan.
+^I played Pawnder Titled Tuesday and scored ([\d.]+)/11, winning (.+)\.$	Aku memainkan Pawnder Titled Tuesday dan mencetak $1 / 11, memenangkan $2.
+^I played Pawnder Titled Tuesday and scored ([\d.]+)/11\.$	Aku memainkan Pawnder Titled Tuesday dan mencetak $1 / 11.
+^I streamed chess on Pawnder and gained ([\d,]+) followers\.$	Aku bermain catur pada Pawnder dan mendapatkan $1 pengikut.
+^You gained ([\d,]+) followers\. You have ([\d,]+) now\.$	Kamu memperoleh pengikut $1. Kau punya $2 sekarang.
+^Your puzzle rating: (\d+)$	Teka-teki Mu rating: $1
+^Puzzle rating: (\d+) → (\d+)$	Peringkat puzzle: $1 Aver$2
+^Rapid rating: (\d+) → (\d+)$	Rating cepat: $1 Aver$2
+^Wrong move\. The answer was (\S+)\.$	Salah langkah. Jawabannya adalah $1.
+^Not quite\. The answer was (\S+)\.$	Tidak juga. Jawabannya adalah $1.
+^Banned until age (\d+)$	Dibandang sampai usia $1
+^FIDE suspended you until age (\d+)\.$	FIDE ditangguhkan kamu sampai usia $1.
+^(\d+) years$	$1 tahun
+^(.+) per year$	$1 per tahun
+^Game (\d+)$	Game $1
+^Tiebreak game (\d+)$	Permainan tiebreak $1
+^World Championship · (.+)$	Kejuaraan Dunia $1
+^Match score: ([\d.]+) – ([\d.]+)$	Nilai pertandingan: $1 - $2
+^World Championship match vs (.+) \((\d+)\)\.$	Pertandingan Kejuaraan Dunia vs $1 ($2).
+^(.+) with a firearm$	$1 dengan senjata api
+^(.+) and illegal firearm possession$	$1 dan kepemilikan senjata api ilegal
+^(.+) and possession of an automatic weapon$	$1 dan kepemilikan senjata otomatis
+^attempted purchase of an illegal firearm$	mencoba membeli senjata api ilegal
+^You have to be at least (\d+) years old to buy that\.$	Kamu harus setidaknya $1 tahun untuk membeli itu.
+^Power (\d+%)$	Daya $1
+^Police heat \+(\d+)$	Polisi panas + $1
+^Magazines (\d+)$	Magazines $1
+^Parts (\d+)$	Bagian $1
+^Price: (.+)$	Harga: $1
+^(.+) ×(\d+)$	$1 × $2
+^Switch \((.+)\)$	Switch ($1)
+^Rep (\d+)$	Rep $1
+^Heat (\d+)$	Panas $1
+^Requires rank: (.+)$	Memerlukan peringkat: $1
+^Bond (\d+)$	Bond $1
+^(\d+) members$	anggota $1
+^(\d{4})–(\d{4}) · Election in 1 year$	$1-$2
+^(\d{4})–(\d{4}) · Election this year$	$1-$2 tahun ini
+^Term (\d+)–(\d+) · Election this year$	Masa $1- $2 tahun ini
+^Campaign Actions \((\d+) left\)$	Aksi Kampanye ($1 kiri)
+^Negotiate for cash \((.+)\)$	Negosiasi untuk uang tunai ($1)
+^Demand a vehicle \((.+)\)$	Tuntutlah kendaraan ($1)
+^Loot the bank \((.+)\)$	Loot bank ($1)
+^Split the loot \((.+)\)$	Bagi hasil jarahan ($1)
+^Day (\d+) — Hold the Bank$	Hari $1-Hold the Bank
+^Day (\d+) — Siege at (.+)$	Day $1 - Siege at $2
+^You are carrying a (.+) and (\d+) officers? (?:are|is) moving in on you\.$	Kamu membawa $1 dan $2 petugas? $3 bergerak di atas kamu.
+^You are <b>(.+)</b>\. They know exactly who you are\.$	Kamu adalah < b > $1 < / b >. Mereka tahu persis siapa kau.
+^You put (\d+) officers on the back foot and disappeared before backup arrived\.$	Kau menempatkan $1 petugas pada kaki belakang dan menghilang sebelum bantuan tiba.
+^You are hit and disarmed\. The officers drag you to the car\.$	Kamu dipukul dan dilucuti. Para petugas menyeret kamu ke mobil.
+^A patrol car slows beside you\. The officer looks at your face, then at the screen on the dash\. He knows who you are\.$	Mobil patroli melambat di samping kamu. Petugas melihat wajahmu, kemudian di layar dasbor. Dia tahu siapa kau.
+^You keep your voice flat and your hands visible\. The officer lets you walk\.$	Kau jaga suaramu tetap datar dan tanganmu terlihat. Petugas membiarkan kamu berjalan.
+^You cut through a parking lot and lose the car\.$	Kau memotong jalan di parkiran dan kehilangan mobil.
+^I shot my way out of (\d+) police officers\. (.+)$	Aku menembak jalan keluar dari $1 polisi. $2
+^I tried to shoot my way out of (\d+) police officers and got shot instead\.$	Aku mencoba menembak jalan keluar dari $1 polisi dan tertembak sebagai gantinya.
+^I put the gun down and let them arrest me\.$	Aku meletakkan pistol ke bawah dan membiarkan mereka menangkap aku.
+^I talked my way out of a police stop\.$	Aku berbicara jalan keluar dari pemberhentian polisi.
+^I ran from a police stop and got away\.$	Aku lari dari polisi dan kabur.
+^I ran from a police stop and they caught me\.$	Aku lari dari polisi dan mereka menangkapku.
+^I changed my identity and the police lost my trail for now\.$	Aku mengubah identitasku dan polisi kehilangan jejakku untuk saat ini.
+^I changed my look and the police stopped recognizing me\.$	Aku mengubah pandanganku dan polisi berhenti mengenaliku.
+^The heat around me died down a little\.$	Panas di sekitar aku mati sedikit.
+^I became captain of (.+)\. The manager handed me the armband\.$	Aku menjadi kapten $1. Manajer menyerahkan lengannya.
+^I became captain of (.+)\. The squad voted for me\.$	Aku menjadi kapten $1. Tim memilihku.
+^The squad vote did not go my way\. I will earn the armband on the pitch\.$	Tim itu tidak mengikuti jalanku. Aku akan mendapatkan pita di lapangan.
+^I told the manager I was not ready to be captain yet\.$	Aku bilang pada manajer aku belum siap menjadi kapten.
+^Birthplace: (.+)$	Tempat kelahiran: $1
+^Pick where you are born on (.+)!$	Pilih di mana kamu lahir di $1!
+^Power ([\d.,]+[kMBM]*)$	Daya $1
+^Power (\d+)%$	Daya $1%
+^Ki (\d+)$	Ki $1
+^([^\n]+) \(active\)$	$1 (aktif)
+^(.+) \((\d+)/(\d+)\)$	$1 ($2 / $3)
+^(.+) \(([\d.,]+[kMBM]*) power\)$	$1 (daya $2)
+^awakened (.+)!$	Bangun $1!
+^felt (.+), but you need more power$	merasa $1, tetapi kamu membutuhkan kekuatan lebih
+^free session with (.+)$	sesi bebas dengan $1
+^+([\d.,]+[kMBM]*) power$	+ $1 daya
+^-([\d.,]+[kMBM]*) power$	-$1 daya
+^+(\d+) max ki$	+ $1 max ki
+^+(\d+) ki$	+ $1 ki
+^-(\d+) ki$	-$1 ki
+^+(\d+)% health$	+ $1% health
+^-(\d+)% health$	-$1% kesehatan
+^Charged ki \(\+(\d+)\)\.$	Isi ki (+ $1).
+^Ki blast: (\d+)% damage\.$	Ki ledakan: $1% kerusakan.
+^Punch: (\d+)% damage\.$	Punch: $1% kerusakan.
+^(.+) fires back: (\d+)% damage\.$	$1 kebakaran kembali: $2% kerusakan.
+^(.+)! Power ×(\d+)\.$	$1! Power × $2.
+^I can't activate (.+): I need (.+) power and full ki \((.+)\)\.$	Aku tidak dapat mengaktifkan $1: aku perlu $2 kekuatan dan penuh ki ($3).
+^I can't use (.+): not enough power or full ki\.$	Aku tidak dapat menggunakan $1: tidak cukup kekuatan atau penuh ki.
+^I finished training with (.+)\. I learned (.+) and my power reached (.+)\.$	Aku selesai berlatih dengan $1. Aku belajar $2 dan kekuatanku mencapai $3.
+^I trained with (.+) \((\d+)/(\d+)\)\. Power: (.+)\.$	Aku dilatih dengan $1 ($2 / $3). Power: $4.
+^I trained alone until I ran out of breath\. \+(.+) power\.$	Aku berlatih sendirian sampai aku kehabisan napas. + $1 daya.
+^I beat (.+)\. My power rose to (.+)\. It dropped a dragon ball\.$	Aku mengalahkan $1. Kekuatanku naik ke $2. Itu menjatuhkan bola naga.
+^I beat (.+)\. My power rose to (.+)\.$	Aku mengalahkan $1. Kekuatanku naik ke $2.
+^I lost to (.+) and woke up in the infirmary\. Zenkai boosted me to (.+)\.$	Aku kalah dari $1 dan terbangun di rumah sakit. Zenkai mendorongku ke $2.
+^I lost to (.+) and woke up in the infirmary\. I learned from the defeat and got stronger to (.+)\.$	Aku kalah dari $1 dan terbangun di rumah sakit. Aku belajar dari kekalahan dan menjadi lebih kuat untuk $2.
+^You beat (.+)$	Kamu mengalahkan $1
+^(.+) beat you$	$1 mengalahkan kamu
+^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron tidak dapat memberikan $1 belum: tidak cukup daya ($2).
+^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron tidak bisa memberikan $1: membutuhkan penuh ki ($2).
+^Shenron! I wish for the power of (.+)\.$	Shenron! Aku berharap untuk kekuatan $1.
+^(\d+) rounds · fee (\S+) \+ travel$	$1 putaran $2 + perjalanan
+^(\d+) rounds · fee (\S+)$	$1 putaran $2
+^Puzzle · rated (\d+)$	Puzzle $1

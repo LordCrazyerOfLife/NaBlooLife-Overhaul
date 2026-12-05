@@ -390,43 +390,43 @@
 ^I became captain of (.+)\. The squad voted for me\.$	Me convertí en capitán de $1. El vestuario votó por mí.	Me tornei capitão do $1. O elenco votou em mim.
 ^The squad vote did not go my way\. I will earn the armband on the pitch\.$	La votación del vestuario no salió como quería. Me ganaré el brazalete en la cancha.	A votação do elenco não saiu como eu queria. Vou conquistar a braçadeira em campo.
 ^I told the manager I was not ready to be captain yet\.$	Le dije al míster que todavía no estaba listo para ser capitán.	Disse ao técnico que ainda não estava pronto para ser capitão.
-^Birthplace: (.+)$	Lugar de nacimiento: 	Local de nascimento: 
-^Pick where you are born on (.+)!$	¡Elige dónde nacer en !	Escolha onde nascer em !
-^(.+) · ([d.,]+[kMBM]*)$	 · 	 · 
-^Power ([\d.,]+[kMBM]*)$	Poder 	Poder 
-^([^:]+): (.+) · Power (.+)$	:  · Poder 	:  · Poder 
-^Power (\d+)%$	Poder %	Poder %
-^Ki (\d+)$	Ki 	Ki 
-^([^\n]+) \(active\)$	 (activa)	 (ativa)
-^(.+) \((\d+)/(\d+)\)$	 (/)	 (/)
-^(.+) · ([\d.,]+[kMBM]*)$	 · 	 · 
-^(.+) \(([\d.,]+[kMBM]*) power\)$	 (poder )	 (poder )
-^awakened (.+)!$	¡despertaste !	despertou !
-^felt (.+), but you need more power$	sentiste , pero necesitas más poder	sentiu , mas você precisa de mais poder
-^free session with (.+)$	sesión gratis con 	sessão grátis com 
-^+([\d.,]+[kMBM]*) power$	+ de poder	+ de poder
-^-([\d.,]+[kMBM]*) power$	- de poder	- de poder
-^+(\d+) max ki$	+ de ki máximo	+ de ki máximo
-^+(\d+) ki$	+ de ki	+ de ki
-^-(\d+) ki$	- de ki	- de ki
-^+(\d+)% health$	+% de salud	+% de vida
-^-(\d+)% health$	-% de salud	-% de vida
-^Charged ki \(\+(\d+)\)\.$	Ki cargado (+).	Ki carregado (+).
-^Ki blast: (\d+)% damage\.$	Ráfaga de ki: % de daño.	Rajada de ki: % de dano.
-^Punch: (\d+)% damage\.$	Puñetazo: % de daño.	Soco: % de dano.
-^(.+) fires back: (\d+)% damage\.$	 contraataca: % de daño.	 contra-ataca: % de dano.
-^(.+)! Power ×(\d+)\.$	¡! Poder ×.	! Poder ×.
-^I can't activate (.+): I need (.+) power and full ki \((.+)\)\.$	No puedo activar : necesito  de poder y el ki lleno ().	Não consigo ativar : preciso de  de poder e ki cheio ().
-^I can't use (.+): not enough power or full ki\.$	No puedo usar : no tengo suficiente poder o el ki no está lleno.	Não consigo usar : falta poder ou o ki não está cheio.
-^I finished training with (.+)\. I learned (.+) and my power reached (.+)\.$	Terminé de entrenar con . Aprendí  y mi poder llegó a .	Terminei de treinar com . Aprendi  e meu poder chegou a .
-^I trained with (.+) \((\d+)/(\d+)\)\. Power: (.+)\.$	Entrené con  (/). Poder: .	Treinei com  (/). Poder: .
-^I trained alone until I ran out of breath\. \+(.+) power\.$	Entrené solo hasta quedarme sin aire. + de poder.	Treinei sozinho até ficar sem fôlego. + de poder.
-^I beat (.+)\. My power rose to (.+)\. It dropped a dragon ball\.$	Le gané a . Mi poder subió a . Soltó una esfera del dragón.	Venci . Meu poder subiu para . Ele deixou cair uma esfera do dragão.
-^I beat (.+)\. My power rose to (.+)\.$	Le gané a . Mi poder subió a .	Venci . Meu poder subiu para .
-^I lost to (.+) and woke up in the infirmary\. Zenkai boosted me to (.+)\.$	Perdí contra  y me desperté en la enfermería. El Zenkai me subió a .	Perdi pra  e acordei na enfermaria. O Zenkai me levou a .
-^I lost to (.+) and woke up in the infirmary\. I learned from the defeat and got stronger to (.+)\.$	Perdí contra  y me desperté en la enfermería. Aprendí de la derrota y me hice más fuerte: .	Perdi pra  e acordei na enfermaria. Aprendi com a derrota e fiquei mais forte: .
-^You beat (.+)$	Le ganaste a 	Você venceu 
-^(.+) beat you$	 te ganó	 te venceu
-^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron todavía no puede darme : no tengo suficiente poder ().	Shenlong ainda não pode me dar : falta poder ().
-^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron no puede darme : necesito el ki lleno ().	Shenlong não pode me dar : preciso do ki cheio ().
-^Shenron! I wish for the power of (.+)\.$	¡Shenron! Deseo el poder de .	Shenlong! Eu desejo o poder de .
+^Birthplace: (.+)$	Lugar de nacimiento: $1	Local de nascimento: $1
+^Pick where you are born on (.+)!$	¡Elige dónde nacer el $1!	Escolha onde nascer em $1!
+^(.+) · ([d.,]+[kMBM]*)$	$1 · $2	$1 · $2
+^Power ([\d.,]+[kMBM]*)$	Poder $1	Poder $1
+^([^:]+): (.+) · Power (.+)$	$1: $2 · Poder $3	$1: $2 · Poder $3
+^Power (\d+)%$	Poder $1%	Poder $1%
+^Ki (\d+)$	Ki $1	Ki $1
+^([^\n]+) \(active\)$	$1 (activa)	$1 (ativa)
+^(.+) \((\d+)/(\d+)\)$	$1 ($2/$3)	$1 ($2/$3)
+^(.+) · ([\d.,]+[kMBM]*)$	$1 · $2	$1 · $2
+^(.+) \(([\d.,]+[kMBM]*) power\)$	$1 (poder $2)	$1 (poder $2)
+^awakened (.+)!$	¡despertaste $1!	despertou $1!
+^felt (.+), but you need more power$	sentiste $1, pero necesitas más poder	sentiu $1, mas você precisa de mais poder
+^free session with (.+)$	sesión gratis con $1	sessão grátis com $1
+^+([\d.,]+[kMBM]*) power$	+$1 de poder	+$1 de poder
+^-([\d.,]+[kMBM]*) power$	-$1 de poder	-$1 de poder
+^+(\d+) max ki$	+$1 de ki máximo	+$1 de ki máximo
+^+(\d+) ki$	+$1 de ki	+$1 de ki
+^-(\d+) ki$	-$1 de ki	-$1 de ki
+^+(\d+)% health$	+$1% de salud	+$1% de vida
+^-(\d+)% health$	-$1% de salud	-$1% de vida
+^Charged ki \(\+(\d+)\)\.$	Ki cargado (+$1).	Ki carregado (+$1).
+^Ki blast: (\d+)% damage\.$	Ráfaga de ki: $1% de daño.	Rajada de ki: $1% de dano.
+^Punch: (\d+)% damage\.$	Puñetazo: $1% de daño.	Soco: $1% de dano.
+^(.+) fires back: (\d+)% damage\.$	$1 contraataca: $2% de daño.	$1 contra-ataca: $2% de dano.
+^(.+)! Power ×(\d+)\.$	$1! Poder ×$2.	$1! Poder ×$2.
+^I can't activate (.+): I need (.+) power and full ki \((.+)\)\.$	No puedo activar $1: necesito $2 de poder y el ki lleno ($3).	Não consigo ativar $1: preciso de $2 de poder e ki cheio ($3).
+^I can't use (.+): not enough power or full ki\.$	No puedo usar $1: no tengo suficiente poder o el ki no está lleno.	Não consigo usar $1: falta poder ou o ki não está cheio.
+^I finished training with (.+)\. I learned (.+) and my power reached (.+)\.$	Terminé de entrenar con $1. Aprendí $2 y mi poder llegó a $3.	Terminei de treinar com $1. Aprendi $2 e meu poder chegou a $3.
+^I trained with (.+) \((\d+)/(\d+)\)\. Power: (.+)\.$	Entrené con $1 ($2/$3). Poder: $4.	Treinei com $1 ($2/$3). Poder: $4.
+^I trained alone until I ran out of breath\. \+(.+) power\.$	Entrené solo hasta quedarme sin aire. +$1 de poder.	Treinei sozinho até ficar sem fôlego. +$1 de poder.
+^I beat (.+)\. My power rose to (.+)\. It dropped a dragon ball\.$	Le gané a $1. Mi poder subió a $2. Soltó una esfera del dragón.	Venci $1. Meu poder subiu para $2. Ele deixou cair uma esfera do dragão.
+^I beat (.+)\. My power rose to (.+)\.$	Le gané a $1. Mi poder subió a $2.	Venci $1. Meu poder subiu para $2.
+^I lost to (.+) and woke up in the infirmary\. Zenkai boosted me to (.+)\.$	Perdí contra $1 y me desperté en la enfermería. El Zenkai me subió a $2.	Perdi pra $1 e acordei na enfermaria. O Zenkai me levou a $2.
+^I lost to (.+) and woke up in the infirmary\. I learned from the defeat and got stronger to (.+)\.$	Perdí contra $1 y me desperté en la enfermería. Aprendí de la derrota y me hice más fuerte: $2.	Perdi pra $1 e acordei na enfermaria. Aprendi com a derrota e fiquei mais forte: $2.
+^You beat (.+)$	Le ganaste a $1	Você venceu $1
+^(.+) beat you$	$1 te ganó	$1 te venceu
+^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron todavía no puede darme $1: no tengo suficiente poder ($2).	Shenlong ainda não pode me dar $1: falta poder ($2).
+^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron no puede darme $1: necesito el ki lleno ($2).	Shenlong não pode me dar $1: preciso do ki cheio ($2).
+^Shenron! I wish for the power of (.+)\.$	¡Shenron! Deseo el poder de $1.	Shenlong! Eu desejo o poder de $1.

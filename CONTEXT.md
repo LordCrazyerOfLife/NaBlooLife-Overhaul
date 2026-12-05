@@ -2199,3 +2199,10 @@ Pack `sfw-campaigns` (+ data), `landlord.js?v=3` con modo "live", `scripts/tools
 
 ## War Front (2026-12-04, sin commit, solo Node, NO visto en navegador)
 Pack `war-front` (content-packs.js v26). Detalle en `MILITARY.md` sección 12. Datos (`war-front-data.js`) ampliados por freebuff: validar con `node dev/war_front_data_test.js`.
+
+## i18n fr/id completos con MT local (2026-12-04, sin commit, NO visto en navegador)
+`opencode` sin cuota y Google/Bing/Yandex/espejos bloqueando la IP, asi que la translation corre en local con Argos Translate + ctranslate2 (`unsorted/i18n/work/scripts/mt_local.py`, resumible, ~25-40 strings/s con 2 hilos). Cubre fr (13 strings pendientes) e id (252) de ui/events/rules/glossary/new; lo que no pasa la validacion de placeholders se queda en ingles por el fallback del juego.
+- `mt_fix_register.py`: 1249 filas fr reescritas de vous a tu (974 con vous legitimo se quedan).
+- `fix_rules_groups.py --apply`: repara 40 filas de `rules.tsv` (bloque DBZ) que habian perdido `$1/$2/$3`. Las reglas fr/id se generan desde el ingles reconstruido de la regex (`regex_to_english`), no desde el español (el pivot es->en degenera).
+- `build_i18n.py --langs es,pt,fr,id` + `node --check` de los 8 js OK: fr.events.js 60566 strings/15046 plantillas, id.events.js 60562/14765.
+- Calidad: MT (Argos) por debajo de LLM/humano; conviene revision de estilo. Detalle y comandos en HANDOFF.md.
