@@ -377,7 +377,7 @@ que el usuario diga "es mio" no cuenta.
     const g = state.gangLife && state.gangLife.member ? state.gangLife : null;
     frame(TITLE, () => (origin ? origin() : typeof openActivities === "function" ? openActivities() : screen.classList.remove("open")));
     curView = () => openArms(origin);
-    const young = state.age < 16;
+    const young = false; // street dealers do not care about age
     let html = `<div class="sec">${T("Legal", "Legal", "Legal")}</div>`;
     html += row("aD_store", DEALERS.store.icon, DEALERS.store.n, state.age < 16 ? `${T("Age", "Edad", "Idade")} 16+` : DEALERS.store.sub, state.age < 16, chev());
     html += `<div class="sec">${T("Street Dealers", "Dealers de la calle", "Dealers da rua")}</div>`;
@@ -431,7 +431,7 @@ que el usuario diga "es mio" no cuenta.
         html += `<div class="sec">${label}</div>`;
         for (const k of ks) {
           const def = GUNS[k];
-          html += item("g", k, def, def.icon, PIECE(`${T("Power", "Poder", "Poder")} ${pct(def.power)}`) + (state.age < def.age ? ` · ${PIECE(`${T("Age", "Edad", "Idade")} ${def.age}+`)}` : ""));
+          html += item("g", k, def, def.icon, PIECE(`${T("Power", "Poder", "Poder")} ${pct(def.power)}`) + (!def.illegal && state.age < def.age ? ` · ${PIECE(`${T("Age", "Edad", "Idade")} ${def.age}+`)}` : ""));
         }
       }
     } else {
@@ -477,7 +477,7 @@ que el usuario diga "es mio" no cuenta.
     const kit = kind === "k" ? KITS[key] : null;
     const def = kit ? { n: kit.n, price: kitPrice(kit), icon: pic(kitGun(kit)), age: GUNS[kit.base].age, illegal: stats(kitGun(kit)).illegal } : kind === "g" ? GUNS[key] : kind === "m" ? MAGS[key] : PARTS[key];
     const cost = Math.round(price(def.price) * premium(d));
-    if ((kind === "g" || kind === "k") && state.age < (def.age || 16)) return plain(`${T("You have to be at least", "Tienes que tener al menos", "Você precisa ter pelo menos")} ${def.age} ${T("years old to buy that.", "años para comprar eso.", "anos para comprar isso.")}`);
+    if ((kind === "g" || kind === "k") && !def.illegal && state.age < (def.age || 16)) return plain(`${T("You have to be at least", "Tienes que tener al menos", "Você precisa ter pelo menos")} ${def.age} ${T("years old to buy that.", "años para comprar eso.", "anos para comprar isso.")}`);
     if (d.legal && (kind === "g" || kind === "k") && window.FL_LICENSES && !FL_LICENSES.has("firearm")) return FL_LICENSES.need("firearm");
     if (state.money < cost) return plain(T("You don't have enough money for that.", "No te alcanza para eso.", "Você não tem dinheiro para isso."));
     const done = (extra) => {
@@ -808,11 +808,11 @@ que el usuario diga "es mio" no cuenta.
     openActivities = function () {
       const r = orig.apply(this, arguments);
       try {
-        const html = '<div class="sec">' + T("Guns", "Armas", "Armas") + "</div>" + row("actArms", DEALERS.ray.icon, TITLE, state.age < 16 ? `${T("Age", "Edad", "Idade")} 16+` : T("Legal store, street dealers and your arsenal", "Tienda legal, dealers de la calle y tu arsenal", "Loja legal, dealers da rua e seu arsenal"), state.age < 16, chev());
+        const html = '<div class="sec">' + T("Guns", "Armas", "Armas") + "</div>" + row("actArms", DEALERS.ray.icon, TITLE, T("Legal store, street dealers and your arsenal", "Tienda legal, dealers de la calle y tu arsenal", "Loja legal, dealers da rua e seu arsenal"), false, chev());
         const all = [...sList.querySelectorAll(".sec")].find((e) => "All" === e.textContent.trim());
         all ? all.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("afterbegin", html);
         const el = document.getElementById("actArms");
-        if (el && state.age >= 16) el.onclick = () => (typeof play === "function" && play("choice"), openArms(null));
+        if (el) el.onclick = () => (typeof play === "function" && play("choice"), openArms(null));
       } catch (e) {
         console.warn("[arms] menu", e);
       }

@@ -37,7 +37,7 @@
       id: "gang-bang",
       name: "Gang Bang",
       icon: "special/gangbang.png",
-      src: "../mod/content-packs/gang.js?v=12",
+      src: "../mod/content-packs/gang.js?v=13",
       desc: "Join a street gang, rise from Prospect to Boss, hustle, fight for turf and keep the police heat down. Find it in Occupation, Special Careers.",
     },
     {

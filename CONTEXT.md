@@ -2270,3 +2270,6 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - Nuevo proveedor `api.literouter.com/v1` (+ `image.literouter.com`, guardado en `AI_IMG_L`, sin usar aun). Sus modelos llevan prefijo `l:` en `AI_MODELS_L` (hay nombres repetidos con UnoRouter); `aiRoute(m)` elige url/key/id. El select usa `<optgroup>` UnoRouter / LiteRouter.
 - Las dos keys ya no estan en texto plano: arrays + permutacion LCG + XOR + offset, decodificados con `_d()`. Es ofuscacion, NO secreto (el juego corre en el cliente): limitar las keys a modelos free en el router.
 - Test: `workshop_test.js` OK en Node. Nada visto en navegador.
+
+## Armas: dealers de la calle sin limite de edad (2026-12-06, arms.js?v=17, gang.js?v=13)
+- Ray/Ortiz/Viper/Ghost y las armas `illegal` se pueden comprar a cualquier edad (como en la vida real: si hay billete no preguntan). La tienda legal sigue 16+. Entrada de Armas en Activities sin candado. Tests arms_* sin FAIL. Nada visto en navegador.

@@ -812,7 +812,7 @@ que el usuario diga "es mio" no cuenta.
       el.src = src;
       document.head.append(el);
     };
-    if (!window.FL_ARMS) load("arms.js?v=16");
+    if (!window.FL_ARMS) load("arms.js?v=17");
     // Overhaul: gangwars.js and arms-events.js are their own Content Packs ("Gang Wars", "Arms Events"),
     // so they can be switched on and off. The shooter minigame and Go Live are not part of this build.
   }
