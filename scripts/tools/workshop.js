@@ -443,7 +443,9 @@
       openHome,
       () => {
         const inp = document.getElementById("wsQ");
-        inp.onkeydown = (e) => e.key === "Enter" && openBrowse(inp.value.trim());
+        inp.onkeydown = (e) => {
+          if (e.key === "Enter") openBrowse(inp.value.trim());
+        };
         sList.querySelectorAll("[data-sort]").forEach((b) => (b.onclick = () => (sfx("choice"), openBrowse(browseQ, b.dataset.sort))));
         onAll("[data-m]", (el) => openDetail(el.dataset.m));
       },
@@ -1034,7 +1036,12 @@
         const grow = () => ((inp.style.height = "auto"), (inp.style.height = Math.max(26, Math.min(inp.scrollHeight, 110)) + "px"));
         grow();
         inp.oninput = () => ((aiDraft = inp.value), grow());
-        inp.onkeydown = (e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), sendNow());
+        inp.onkeydown = (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendNow();
+          }
+        };
         $("wsAiModel").onchange = (e) => {
           aiModel = e.target.value;
           try {
