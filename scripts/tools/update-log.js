@@ -10,6 +10,25 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-05-living-world", date: "2026-12-05", title: "Living world", icon: "emoji/1f310.png",
+      items: [
+        "NEW: Living World. Every birthday the people around you live a year on their own: promotions, layoffs, new businesses, retirement, moving abroad, weddings, babies, school crushes, new hobbies, trips, money trouble and even fame. You hear about it in your log.",
+        "NEW: They reach out first. Calls, visits, Sunday dinners, loans, birthday parties, date nights, surprise gifts, jealous fights and apologies, wedding and graduation invitations, family reunions every four years. It depends on their personality, how they feel about you and the memories you share.",
+        "NEW: Family drama without you. Relatives fall out over old inheritances, make peace at reunions and start businesses together. A famous relative's last name can open doors for you, and a scandal can close them.",
+        "NEW: Spend Time All is a real outing now. Everyone, family only, friends only, your partner or one by one. Pick dinner, movie night, a picnic, shopping, a road trip, game night, camping or the beach. The story changes with who comes.",
+        "NEW: Life Journal (Main Menu). Births, marriages, trips, career moments, family gatherings and everything that happens to the people you love, with filters and a list of famous relatives.",
+        "NEW: Supernatural Life. Witches and werewolves awaken in your teens, much more often if it runs in your family. Abilities, weaknesses and an Instinct for animal-hybrid species. Join or found a pack, coven or clan with ranks, rivals, missions and duels for the top. Kids inherit bloodlines: hybrids and a rare Tribrid.",
+        "NEW: Make a mod (Workshop). Chat with an AI that knows the game's real code, in a design that feels like Instagram DMs. Send photos, files and stickers, pick from 15 models, change the chat theme and wallpaper, install the mod with one tap and publish it to the Workshop.",
+        "NEW: Community Workshop. Browse, install and upload player-made mods, with ratings, comments and a review queue so nothing goes public unchecked.",
+        "NEW: Wallpapers. 10 backgrounds for your life log and menus (Main Menu > Themes). The overlay follows your theme, so text stays readable in light and dark.",
+        "NEW: Offline Mode. Download the whole game (about 400 MB) in small packs, with retries, progress and a Check for updates that only re-downloads what changed. It starts when you press Download now.",
+        "NEW: Dexter+ and Mod Menu+. More for the Serial Killer career and more switches in the Mod Menu. Plus five new files of adult workplace and career events.",
+        "NEW: Boot guard and NaN guard. The game tells you what broke if it hangs on loading, and stops stats and money from turning into NaN.",
+        "FIX: Jewelry. Wear up to five rings, one per finger, and ancient rings go on the ring slot.",
+        "FIX: Make a mod message box and attachments. The message bar now lives on the screen itself, so typing and attaching photos or files works.",
+      ],
+    },
+    {
       id: "2026-12-04-military", date: "2026-12-04", title: "Military overhaul", icon: "mil/sf-sas.png",
       items: [
         "NEW: Live here. Every property can be lived in, rented out or left empty. The first home you buy is where you live, so a new mansion no longer gets squatters.",

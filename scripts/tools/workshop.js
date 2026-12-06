@@ -983,6 +983,32 @@
     if (m.failed) out += `<div class="ig-fail" data-airetry="1">Not sent. ${esc(m.err || "")} Tap to retry</div>`;
     return `<div class="ig-row${me ? " me" : ""}">${me ? "" : `<img class="ig-av" src="emoji/2728.png" alt="">`}<div class="ig-col">${out}</div></div>`;
   }
+  // The composer lives on the screen itself (not inside the scrolling list), so scrolling, re-rendering or the page-slide animation can never cover it.
+  let barWatch = false;
+  function unmountBar() {
+    const h = document.getElementById("wsAiHost");
+    h && h.remove();
+  }
+  function mountBar(html) {
+    let h = document.getElementById("wsAiHost");
+    if (!h) {
+      h = document.createElement("div");
+      h.id = "wsAiHost";
+      h.style.cssText = "position:absolute;left:0;right:0;bottom:0;z-index:20;pointer-events:auto";
+      screen.appendChild(h);
+    }
+    h.innerHTML = html;
+    const sp = document.getElementById("wsAiSpacer");
+    sp && (sp.style.height = h.offsetHeight + 6 + "px");
+    if (!barWatch) {
+      barWatch = true;
+      const chk = () => {
+        if (sTitle.textContent !== "MAKE A MOD" || !screen.classList.contains("open")) unmountBar();
+      };
+      new MutationObserver(chk).observe(sTitle, { childList: true, characterData: true, subtree: true });
+      new MutationObserver(chk).observe(screen, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
   function openMakeMod() {
     igCss();
     let last = 0,
@@ -996,11 +1022,13 @@
     const opts = AI_MODELS.map((m) => `<option value="${esc(m)}"${m === aiModel ? " selected" : ""}>${esc(m.replace(":free", ""))}</option>`).join("");
     const chips = aiAtts.length ? `<div class="ig-chips">${aiAtts.map((a, i) => `<div class="ig-chip">${a.k === "img" ? `<img src="${esc(a.data)}" alt="">` : esc(a.name)}<u data-aidel="${i}">×</u></div>`).join("")}</div>` : "";
     const panel = aiPanel === "theme" ? `<div class="ig-panel">${Object.entries(IG_THEMES).map(([k, t]) => `<button type="button" class="ig-sw${k === aiTheme ? " on" : ""}" data-aithm="${k}"><i style="background:linear-gradient(135deg,${t[1]} 50%,${t[7]} 50%)"></i>${t[0]}</button>`).join("")}${[{ id: "", name: "No wallpaper" }, ...wpList()].map((w) => `<button type="button" class="ig-sw${w.id === aiWp ? " on" : ""}" data-aiwp="${esc(w.id)}"><i style="${w.id ? `background:url(${esc(w.src)}) center/cover` : "background:transparent"}"></i>${esc(w.name)}</button>`).join("")}</div>` : aiPanel === "emoji" ? `<div class="ig-panel">${AI_EMOJI.map((e) => `<button type="button" data-aiemo="${e}">${e}</button>`).join("")}</div>` : aiPanel === "sticker" ? `<div class="ig-panel">${AI_STICKERS.map((c) => `<button type="button" data-aistk="${c}"><img src="emoji/${c}.png" alt=""></button>`).join("")}</div>` : "";
+    const barHtml = `<div class="ig-bar" style="${igVars()}">${chips}${panel}<div class="ig-pill"><button type="button" id="wsAiEmo" aria-label="Emoji">${IG_ICON.smile}</button><textarea id="wsAiIn" rows="1" placeholder="Message..." autocomplete="off" autocapitalize="sentences" enterkeyhint="send" spellcheck="true">${esc(aiDraft)}</textarea><button type="button" id="wsAiFile" aria-label="Attach file">${IG_ICON.clip}</button><button type="button" id="wsAiImg" aria-label="Photo">${IG_ICON.img}</button><button type="button" id="wsAiStk" aria-label="Stickers">${IG_ICON.sticker}</button><button type="button" class="go" id="wsAiSend" aria-label="Send"${aiPending ? " disabled" : ""}>${IG_ICON.send}</button></div></div>`;
     show(
       "MAKE A MOD",
-      `<div class="ig" style="${igVars()}"><div class="ig-head"><img class="ig-av" src="emoji/2728.png" alt=""><div><b>Mod maker</b><select id="wsAiModel">${opts}</select></div>${aiChat.length ? '<button type="button" class="pal" id="wsAiNew" style="margin-left:auto;font:inherit;font-size:13px;font-weight:700;padding:4px 8px;color:var(--acc)">New chat</button>' : ""}<button type="button" class="pal" id="wsAiTheme" aria-label="Theme"${aiChat.length ? ' style="margin-left:0"' : ""}>${IG_ICON.theme}</button></div><div class="ig-msgs"${wpSrc(aiWp) ? ` style="background:linear-gradient(${igLight() ? "rgba(255,255,255,.6),rgba(255,255,255,.6)" : "rgba(0,0,0,.4),rgba(0,0,0,.4)"}),url(${wpSrc(aiWp)}) center/cover"` : ""}>${aiChat.length ? msgs : '<div class="ig-hint">Describe the mod you want and send it.<br>The AI writes it and you install it with one tap. You can attach photos, files and stickers. Free models, answers can be wrong.</div>' + msgs}</div><div class="ig-bar">${chips}${panel}<div class="ig-pill"><button type="button" id="wsAiEmo" aria-label="Emoji">${IG_ICON.smile}</button><textarea id="wsAiIn" rows="1" placeholder="Message...">${esc(aiDraft)}</textarea><button type="button" id="wsAiFile" aria-label="Attach file">${IG_ICON.clip}</button><button type="button" id="wsAiImg" aria-label="Photo">${IG_ICON.img}</button><button type="button" id="wsAiStk" aria-label="Stickers">${IG_ICON.sticker}</button><button type="button" class="go" id="wsAiSend" aria-label="Send"${aiPending ? " disabled" : ""}>${IG_ICON.send}</button></div></div></div>`,
+      `<div class="ig" style="${igVars()}"><div class="ig-head"><img class="ig-av" src="emoji/2728.png" alt=""><div><b>Mod maker</b><select id="wsAiModel">${opts}</select></div>${aiChat.length ? '<button type="button" class="pal" id="wsAiNew" style="margin-left:auto;font:inherit;font-size:13px;font-weight:700;padding:4px 8px;color:var(--acc)">New chat</button>' : ""}<button type="button" class="pal" id="wsAiTheme" aria-label="Theme"${aiChat.length ? ' style="margin-left:0"' : ""}>${IG_ICON.theme}</button></div><div class="ig-msgs"${wpSrc(aiWp) ? ` style="background:linear-gradient(${igLight() ? "rgba(255,255,255,.6),rgba(255,255,255,.6)" : "rgba(0,0,0,.4),rgba(0,0,0,.4)"}),url(${wpSrc(aiWp)}) center/cover"` : ""}>${aiChat.length ? msgs : '<div class="ig-hint">Describe the mod you want and send it.<br>The AI writes it and you install it with one tap. You can attach photos, files and stickers. Free models, answers can be wrong.</div>' + msgs}</div><div id="wsAiSpacer" style="height:150px"></div></div>`,
       () => openHome(),
       () => {
+        mountBar(barHtml);
         const $ = (id) => document.getElementById(id),
           inp = $("wsAiIn");
         const grow = () => ((inp.style.height = "auto"), (inp.style.height = Math.max(26, Math.min(inp.scrollHeight, 110)) + "px"));
@@ -1021,7 +1049,7 @@
           aiRun();
         };
         $("wsAiSend").onclick = () => (sfx("choice"), sendNow());
-        sList.querySelectorAll("[data-aiwp]").forEach((b) => (b.onclick = () => {
+        document.querySelectorAll("[data-aiwp]").forEach((b) => (b.onclick = () => {
           aiWp = b.dataset.aiwp;
           aiPanel = null;
           try {
@@ -1032,7 +1060,7 @@
         const nw = $("wsAiNew");
         nw && (nw.onclick = () => (aiPending ? 0 : ((aiChat = []), aiSave(), (aiPanel = null), openMakeMod())));
         $("wsAiTheme").onclick = () => ((aiPanel = aiPanel === "theme" ? null : "theme"), openMakeMod());
-        sList.querySelectorAll("[data-aithm]").forEach((b) => (b.onclick = () => {
+        document.querySelectorAll("[data-aithm]").forEach((b) => (b.onclick = () => {
           aiTheme = b.dataset.aithm;
           aiPanel = null;
           try {
@@ -1047,6 +1075,8 @@
           f.type = "file";
           f.accept = accept;
           f.multiple = true;
+          f.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px";
+          document.body.append(f);
           f.onchange = async () => {
             for (const file of [...f.files].slice(0, 4)) {
               try {
@@ -1055,15 +1085,16 @@
                 note("Make a mod", e.message);
               }
             }
+            f.remove();
             openMakeMod();
           };
           f.click();
         };
         $("wsAiImg").onclick = () => pick("image/*", aiReadImage);
         $("wsAiFile").onclick = () => pick(".js,.json,.txt,.md,.html,.css,.csv,.tsv,.xml,.yml,.yaml,.log,text/*", aiReadFile);
-        sList.querySelectorAll("[data-aidel]").forEach((b) => (b.onclick = () => (aiAtts.splice(+b.dataset.aidel, 1), openMakeMod())));
-        sList.querySelectorAll("[data-aiemo]").forEach((b) => (b.onclick = () => ((aiDraft = inp.value + b.dataset.aiemo), (inp.value = aiDraft), grow())));
-        sList.querySelectorAll("[data-aistk]").forEach(
+        document.querySelectorAll("[data-aidel]").forEach((b) => (b.onclick = () => (aiAtts.splice(+b.dataset.aidel, 1), openMakeMod())));
+        document.querySelectorAll("[data-aiemo]").forEach((b) => (b.onclick = () => ((aiDraft = inp.value + b.dataset.aiemo), (inp.value = aiDraft), grow())));
+        document.querySelectorAll("[data-aistk]").forEach(
           (b) =>
             (b.onclick = () => {
               if (aiPending) return;
@@ -1074,8 +1105,8 @@
               aiRun();
             }),
         );
-        sList.querySelectorAll("[data-airetry]").forEach((b) => (b.onclick = () => (sfx("choice"), aiRun())));
-        sList.querySelectorAll("[data-aipub]").forEach(
+        document.querySelectorAll("[data-airetry]").forEach((b) => (b.onclick = () => (sfx("choice"), aiRun())));
+        document.querySelectorAll("[data-aipub]").forEach(
           (b) =>
             (b.onclick = () => {
               const code = aiCode(aiChat[b.dataset.aipub].content);
@@ -1085,8 +1116,8 @@
               requireLogin(() => openUpload(null, { code, name: first.replace(/\s+/g, " ").slice(0, 40) }));
             }),
         );
-        sList.querySelectorAll("[data-aicopy]").forEach((b) => (b.onclick = () => copyBtn(b, aiCode(aiChat[b.dataset.aicopy].content))));
-        sList.querySelectorAll("[data-aiinst]").forEach(
+        document.querySelectorAll("[data-aicopy]").forEach((b) => (b.onclick = () => copyBtn(b, aiCode(aiChat[b.dataset.aicopy].content))));
+        document.querySelectorAll("[data-aiinst]").forEach(
           (b) =>
             (b.onclick = () => {
               const code = aiCode(aiChat[b.dataset.aiinst].content);
