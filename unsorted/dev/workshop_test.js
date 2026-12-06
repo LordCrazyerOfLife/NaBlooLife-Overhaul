@@ -3,7 +3,7 @@ const fs = require("fs"), vm = require("vm"), path = require("path");
 const src = fs.readFileSync(path.join(__dirname, "../../scripts/tools/workshop.js"), "utf8");
 let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log("FAIL", m); } };
 const store = {}, calls = [];
-let adminAnswer = true, anonOn = true;
+let adminAnswer = true, anonOn = true, noRatings = false;
 const fakeFetch = async (url, o = {}) => {
   calls.push({ url, method: o.method || "GET", headers: o.headers || {}, body: o.body });
   const R = (j, status = 200) => ({ ok: status < 300, status, json: async () => j, text: async () => (j == null ? "" : typeof j === "string" ? j : JSON.stringify(j)) });
@@ -15,6 +15,7 @@ const fakeFetch = async (url, o = {}) => {
   if (url.includes("/storage/v1/object/public/")) return R("console.log(1)");
   if (url.includes("/rest/v1/mod_reviews?select=id,rating,comment")) return R([{ id: "r1", rating: 4, comment: "ok", author_name: "Bo", hidden: false }]);
   if (url.includes("/rest/v1/mod_reviews?select=id,author_name")) return R([{ id: "r2", author_name: "Al", rating: 5, comment: "great", created_at: "2026-12-01", user_id: "u" }]);
+  if (noRatings && url.includes("rating_avg")) return R({ message: "column mods.rating_avg does not exist" }, 400);
   if (url.includes("/rest/v1/mods?select=id,name,summary")) return R([{ id: "x", name: "N", cur: { version: "1.0.0" } }]);
   if (url.includes("&id=in.(")) return R([{ id: "m1", name: "A", cur: { version: "1.2.0", changelog: "c" } }]);
   return R(null);
@@ -61,6 +62,7 @@ const W = ctx.FL_WORKSHOP, api = W.api;
   const MID = "22222222-2222-2222-2222-222222222222";
   await api.browse({ sort: "rating" }); ok(decodeURIComponent(calls.at(-1).url).includes("order=rating_avg.desc,rating_count.desc") && calls.at(-1).url.includes("rating_avg,rating_count"), "browse sorts by rating and selects it");
   await api.browse({}); ok(calls.at(-1).url.includes("order=downloads.desc"), "browse default order is downloads");
+  noRatings = true; { const l = await api.browse({ sort: "rating" }); ok(Array.isArray(l) && !calls.at(-1).url.includes("rating_avg"), "browse still lists mods when the ratings SQL was not run"); } noRatings = false;
   await api.browse({ sort: "x; drop table" }); ok(calls.at(-1).url.includes("order=downloads.desc"), "unknown sort falls back");
   const rv = await api.reviews(MID); ok(rv.length === 1 && calls.at(-1).url.includes("hidden=eq.false") && calls.at(-1).url.includes("mod_id=eq." + MID), "reviews list hides hidden ones");
   const mine = await api.myReview(MID); ok(mine && mine.rating === 4 && calls.at(-1).url.includes("user_id=eq.33333333"), "myReview filters by my user id");

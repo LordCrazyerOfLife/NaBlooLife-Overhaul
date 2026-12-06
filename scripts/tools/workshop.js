@@ -132,12 +132,21 @@
         return false;
       }
     },
-    browse({ q = "", tag = "", limit = 40, sort = "downloads" } = {}) {
-      let p = `/rest/v1/mods?select=id,name,summary,tags,icon_path,downloads,author_name,rating_avg,rating_count,cur:mod_versions!mods_cur_fk(id,version)` +
-        `&current_version_id=not.is.null&hidden=eq.false&order=${SORTS[sort] || SORTS.downloads}&limit=${limit}`;
-      if (q) p += `&name=ilike.${enc("*" + q.replace(/[*%,()]/g, " ") + "*")}`;
-      if (tag) p += `&tags=cs.${enc("{" + tag.replace(/[{},"]/g, "") + "}")}`;
-      return req(p);
+    async browse({ q = "", tag = "", limit = 40, sort = "downloads" } = {}) {
+      const build = (rated) => {
+        let p = `/rest/v1/mods?select=id,name,summary,tags,icon_path,downloads,author_name,${rated ? "rating_avg,rating_count," : ""}cur:mod_versions!mods_cur_fk(id,version)` +
+          `&current_version_id=not.is.null&hidden=eq.false&order=${rated ? SORTS[sort] || SORTS.downloads : sort === "newest" ? SORTS.newest : SORTS.downloads}&limit=${limit}`;
+        if (q) p += `&name=ilike.${enc("*" + q.replace(/[*%,()]/g, " ") + "*")}`;
+        if (tag) p += `&tags=cs.${enc("{" + tag.replace(/[{},"]/g, "") + "}")}`;
+        return p;
+      };
+      try {
+        return await req(build(true));
+      } catch (e) {
+        // the ratings SQL (WORKSHOP-reviews.sql) was not run yet: list the mods without stars instead of failing
+        if (/rating_(avg|count)/.test(String((e && e.message) || e))) return req(build(false));
+        throw e;
+      }
     },
     async detail(id) {
       const r = await req(
