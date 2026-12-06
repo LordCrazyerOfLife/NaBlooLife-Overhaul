@@ -2265,3 +2265,8 @@ Pedido: lista de un jugador (NPCs que inician contacto, vidas de NPCs, eventos f
 
 ## Make a mod: barra de mensajes en la pantalla + entrada en Update Log (2026-12-05)
 Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en navegador; el compositor ahora vive en `#wsAiHost` (hijo de `.screen`, position absolute abajo) en vez de dentro del `sList` con scroll, se quita solo al salir (MutationObserver sobre `sTitle` y `screen.open`), los `<input type=file>` se agregan al body mientras se abre el selector y el textarea lleva autocomplete/enterkeyhint. `workshop.js?v=14`. Entrada "Living world" al inicio de `UPDATES` en `scripts/tools/update-log.js?v=6`. `CHANGELOG.md` NO se toco (tiene aviso NABLOO-OWNER: pide la clave del dueno).
+
+## Make a mod: LiteRouter (36 modelos) + keys ofuscadas (2026-12-06, workshop.js?v=19)
+- Nuevo proveedor `api.literouter.com/v1` (+ `image.literouter.com`, guardado en `AI_IMG_L`, sin usar aun). Sus modelos llevan prefijo `l:` en `AI_MODELS_L` (hay nombres repetidos con UnoRouter); `aiRoute(m)` elige url/key/id. El select usa `<optgroup>` UnoRouter / LiteRouter.
+- Las dos keys ya no estan en texto plano: arrays + permutacion LCG + XOR + offset, decodificados con `_d()`. Es ofuscacion, NO secreto (el juego corre en el cliente): limitar las keys a modelos free en el router.
+- Test: `workshop_test.js` OK en Node. Nada visto en navegador.
