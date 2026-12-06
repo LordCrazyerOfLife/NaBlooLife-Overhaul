@@ -11,6 +11,7 @@ const fakeFetch = async (url, o = {}) => {
   if (url.includes("/auth/v1/otp")) return R({});
   if (url.includes("/auth/v1/verify")) return R({ access_token: "tok1", refresh_token: "ref1", expires_in: 3600, user: { id: "11111111-1111-1111-1111-111111111111", email: "a@b.c" } });
   if (url.includes("grant_type=refresh_token")) return R({ access_token: "tok2", refresh_token: "ref2", expires_in: 3600, user: { id: "11111111-1111-1111-1111-111111111111", email: "a@b.c" } });
+  if (url.includes("rpc/claim_admin")) return R(JSON.parse(o.body).code === "right");
   if (url.includes("rpc/is_admin")) return R(adminAnswer);
   if (url.includes("/storage/v1/object/public/")) return R("console.log(1)");
   if (url.includes("/rest/v1/mod_reviews?select=id,rating,comment")) return R([{ id: "r1", rating: 4, comment: "ok", author_name: "Bo", hidden: false }]);
@@ -79,6 +80,7 @@ const W = ctx.FL_WORKSHOP, api = W.api;
   // expired token refreshes
   const sess = JSON.parse(store["fl-ws-session"]); sess.expires_at = 1; store["fl-ws-session"] = JSON.stringify(sess);
   api.logout(); ok(!api.isIn() && !store["fl-ws-session"], "logout clears");
+  ok((await api.claimAdmin(" right ")) === true && (await api.claimAdmin("nope")) === false, "claimAdmin trims the key and the server decides");
   // an on<key> property that returns false cancels the key: "e.key === Enter && ..." arrows blocked typing in the text boxes
   const src = require("fs").readFileSync(require("path").join(__dirname, "../../scripts/tools/workshop.js"), "utf8");
   ok(!/\.onkey(down|up|press) = \(\w+\) => [^{\n]*&&/.test(src), "no key handler that returns false (it would cancel typing)");

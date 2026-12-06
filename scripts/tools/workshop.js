@@ -148,6 +148,10 @@
         throw e;
       }
     },
+    // the admin key is checked on the server (WORKSHOP-admin.sql): the game never contains it
+    async claimAdmin(code) {
+      return (await req("/rest/v1/rpc/claim_admin", { method: "POST", body: { code: String(code || "").trim() } })) === true;
+    },
     async detail(id) {
       const r = await req(
         `/rest/v1/mods?select=*,cur:mod_versions!mods_cur_fk(id,version,changelog,code_path,size_bytes)&id=eq.${enc(id)}&limit=1`,
@@ -424,7 +428,7 @@
         row('data-w="mine"', "emoji/1f4cb.png", "My mods", "Edit, update or delete yours") +
         (adm ? '<div class="sec">Admin</div>' + row('data-w="admin"', "emoji/1f6e1-fe0f.png", "Review queue", "Approve or reject uploads") + row('data-w="reports"', "emoji/26a0-fe0f.png", "Reports", "Mods players reported") : "") +
         '<div class="sec">Account</div>' +
-        row('data-w="acct"', "emoji/1f464.png", session ? (session.user.anon ? "Guest" : "Signed in") : "Account", session ? esc(session.user.email || "Uploading as a guest") : "Optional: sign in with email"),
+        row('data-w="acct"', "emoji/1f464.png", session ? (session.user.anon ? "Guest" : "Signed in") : "Account", "Guest account · admin key"),
       null,
       () =>
         onAll("[data-w]", (el) => ({ browse: () => openBrowse(), inst: openInstalled, ai: () => openMakeMod(), up: () => requireLogin(() => openUpload()), mine: () => requireLogin(openMine), admin: openAdmin, reports: openReports, acct: openAccount })[el.dataset.w]()),
@@ -572,36 +576,26 @@
     next();
   }
   function openAccount(next) {
-    if (session)
-      return show(
-        "ACCOUNT",
-        `<div class="ws-wrap"><div class="ws-card"><h5>${session.user.anon ? "Guest account" : "Signed in"}</h5>` +
-          `<div class="ws-desc">${session.user.anon ? "You are uploading as a guest. Your mods are tied to this browser: if you clear the site data you lose the power to edit them, so keep a copy of your files." : esc(session.user.email)}</div>` +
-          idBox("User ID", session.user.id, "Copy ID") + `</div>` +
-          `<button class="ws-btn sec${session.user.anon ? " dng" : ""}" id="wsOut">${session.user.anon ? "Forget this guest account" : "Sign out"}</button></div>`,
-        openHome,
-        () => (document.getElementById("wsOut").onclick = () => (api.logout(), openHome())),
-      );
+    // everything is anonymous: a guest account is created silently, there is no email or password
+    if (!session) return api.anon().then(() => openAccount(next), (e) => note("Workshop", e.message));
     show(
-      "SIGN IN",
-      `<div class="ws-wrap"><div class="ws-card"><h5>Sign in with email</h5>` +
-        fld("Email", `<input class="ws-in" id="wsEm" type="email" placeholder="you@example.com">`, "We email you a code. No password.") +
-        `<button class="ws-btn" id="wsSend" style="margin:0 0 14px">Send code</button>` +
-        `<div id="wsStep2" style="display:none">${fld("Code from the email", `<input class="ws-in" id="wsCode" inputmode="numeric" placeholder="123456">`)}<button class="ws-btn blue" id="wsGo" style="margin:0 0 14px">Sign in</button></div></div></div>`,
+      "ACCOUNT",
+      `<div class="ws-wrap"><div class="ws-card"><h5>Guest account</h5>` +
+        `<div class="ws-desc">No email, no password. Your mods are tied to this browser: if you clear the site data you lose the power to edit them, so keep a copy of your files.</div>` +
+        idBox("User ID", session.user.id, "Copy ID") + `</div>` +
+        `<div class="ws-card"><h5>Admin key</h5>` +
+        fld("Key", `<input class="ws-in" id="wsKey" type="password" autocomplete="off" placeholder="Enter the admin key">`, "If you are a moderator, this account becomes an admin.") +
+        `<button class="ws-btn blue" id="wsKeyGo" style="margin-top:0">Unlock admin</button></div>` +
+        `<button class="ws-btn sec dng" id="wsOut">Forget this guest account</button></div>`,
       openHome,
       () => {
-        document.getElementById("wsSend").onclick = (e) =>
-          busy(e.currentTarget, "Sending...", async () => {
-            const em = document.getElementById("wsEm").value.trim();
-            if (!/^\S+@\S+\.\S+$/.test(em)) throw new Error("Type a valid email.");
-            await api.sendCode(em);
-            document.getElementById("wsStep2").style.display = "block";
-            note("Check your email", "We sent you a code. It can take a minute.");
-          });
-        document.getElementById("wsGo").onclick = (e) =>
+        document.getElementById("wsOut").onclick = () => (api.logout(), openHome());
+        document.getElementById("wsKeyGo").onclick = (e) =>
           busy(e.currentTarget, "Checking...", async () => {
-            await api.verify(document.getElementById("wsEm").value.trim(), document.getElementById("wsCode").value);
-            typeof next === "function" ? next() : openHome();
+            const ok = await api.claimAdmin(document.getElementById("wsKey").value);
+            if (!ok) throw new Error("Wrong key.");
+            note("Admin unlocked", "This account is an admin now. The Review queue and Reports are in the Workshop menu.");
+            openHome();
           });
       },
     );
