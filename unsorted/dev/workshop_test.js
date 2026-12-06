@@ -79,8 +79,7 @@ const W = ctx.FL_WORKSHOP, api = W.api;
   api.logout(); ok(!api.isIn() && !store["fl-ws-session"], "logout clears");
   // an on<key> property that returns false cancels the key: "e.key === Enter && ..." arrows blocked typing in the text boxes
   const src = require("fs").readFileSync(require("path").join(__dirname, "../../scripts/tools/workshop.js"), "utf8");
-  ok(!/.onkey(down|up|press) = (w+) => [^{
-]*&&/.test(src), "no key handler that returns false (it would cancel typing)");
+  ok(!/\.onkey(down|up|press) = \(\w+\) => [^{\n]*&&/.test(src), "no key handler that returns false (it would cancel typing)");
   console.log(fails ? `FALLAS: ${fails}` : "TODO OK");
   process.exit(fails ? 1 : 0);
 })();
