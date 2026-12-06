@@ -424,6 +424,7 @@
         row('data-w="inst"', "emoji/1f4e6.png", "Installed", n ? `${n} update${n > 1 ? "s" : ""} available` : "Your Workshop mods") +
         '<div class="sec">Make your own</div>' +
         row('data-w="ai"', "emoji/2728.png", "Make a mod", "Chat with an AI and get a mod you can install") +
+        row('data-w="aimods"', "emoji/1f4e6.png", "My AI mods", `${aiMods().length} made with the AI · turn them on or off`) +
         row('data-w="up"', "emoji/1f4e6.png", "Upload a mod", "Share a mod with everyone") +
         row('data-w="mine"', "emoji/1f4cb.png", "My mods", "Edit, update or delete yours") +
         (adm ? '<div class="sec">Admin</div>' + row('data-w="admin"', "emoji/1f6e1-fe0f.png", "Review queue", "Approve or reject uploads") + row('data-w="reports"', "emoji/26a0-fe0f.png", "Reports", "Mods players reported") : "") +
@@ -431,7 +432,7 @@
         row('data-w="acct"', "emoji/1f464.png", session ? (session.user.anon ? "Guest" : "Signed in") : "Account", "Guest account · admin key"),
       null,
       () =>
-        onAll("[data-w]", (el) => ({ browse: () => openBrowse(), inst: openInstalled, ai: () => openMakeMod(), up: () => requireLogin(() => openUpload()), mine: () => requireLogin(openMine), admin: openAdmin, reports: openReports, acct: openAccount })[el.dataset.w]()),
+        onAll("[data-w]", (el) => ({ browse: () => openBrowse(), inst: openInstalled, ai: () => openMakeMod(), aimods: () => openAiMods(), up: () => requireLogin(() => openUpload()), mine: () => requireLogin(openMine), admin: openAdmin, reports: openReports, acct: openAccount })[el.dataset.w]()),
     );
   }
 
@@ -562,6 +563,51 @@
         : '<div class="mm-foot" style="padding:14px">You have not installed any Workshop mods yet.</div>',
       openHome,
       () => onAll("[data-i]", (el) => openDetail(el.dataset.i)),
+    );
+  }
+
+  // ---- mods made with "Make a mod": turn on / off / remove
+  const aiMods = () => (window.FL_MODS_USER ? FL_MODS_USER.list().filter((m) => m.ai || /^AI mod /.test(m.name || "")) : []);
+  function openAiMods() {
+    const list = aiMods();
+    show(
+      "MY AI MODS",
+      '<div class="mm-foot" style="padding:8px 14px;text-align:left">Mods you installed from Make a mod. Tap one to turn it on or off, or to remove it.</div>' +
+        (list.length
+          ? list.map((m) => row(`data-am="${esc(m.id)}"`, "emoji/2728.png", m.name, `${m.enabled === false ? '<span class="ws-pill">Off</span>' : '<span class="ws-pill ok">On</span>'} ${bytes(m.size || (m.code || "").length)}`)).join("")
+          : '<div class="mm-foot" style="padding:14px">Nothing here yet. Ask the AI for a mod in Make a mod and press Install this mod.</div>'),
+      openHome,
+      () => onAll("[data-am]", (el) => openAiMod(el.dataset.am)),
+    );
+  }
+  function openAiMod(id) {
+    const m = aiMods().find((x) => x.id === id);
+    if (!m) return openAiMods();
+    const on = m.enabled !== false;
+    show(
+      m.name.toUpperCase().slice(0, 24),
+      `<div class="ws-wrap"><div class="ws-card"><h5>${esc(m.name)}</h5><div class="ws-desc">${on ? "On: it loads every time the game starts." : "Off: it will not load."} ${bytes(m.size || (m.code || "").length)}</div>` +
+        `<button class="ws-btn${on ? " sec" : ""}" id="wsAmTog" style="margin-top:10px">${on ? "Turn off" : "Turn on"}</button>` +
+        (typeof m.code === "string" && m.code ? `<button class="ws-btn sec" id="wsAmCopy">Copy code</button>` : "") +
+        `<button class="ws-btn sec dng" id="wsAmDel">Remove</button></div></div>`,
+      openAiMods,
+      () => {
+        document.getElementById("wsAmTog").onclick = () => {
+          FL_MODS_USER.setOn(m.id, !on);
+          if (!on && typeof m.code === "string" && m.code && FL_MODS_USER.inject) FL_MODS_USER.inject({ id: m.id, name: m.name, code: m.code });
+          note(on ? "Turned off" : "Turned on", on ? "It will not load next time. Reload the game to stop it completely." : "It is running now and will load every time the game starts.");
+          openAiMod(m.id);
+        };
+        const cp = document.getElementById("wsAmCopy");
+        cp && (cp.onclick = () => copyBtn(cp, m.code));
+        const del = document.getElementById("wsAmDel");
+        del.onclick = () => {
+          if (!del.dataset.sure) return (del.dataset.sure = 1), (del.textContent = "Tap again to remove for good");
+          FL_MODS_USER.remove(m.id);
+          note("Removed", "The mod was deleted. Reload the game to stop it completely.");
+          openAiMods();
+        };
+      },
     );
   }
 
@@ -1135,7 +1181,7 @@
               if (err) return note("Make a mod", err);
               if (!window.FL_MODS_USER) return note("Make a mod", "The mod system is not loaded.");
               const name = "AI mod " + new Date().toLocaleDateString();
-              const id = FL_MODS_USER.add({ name, code, size: code.length, enabled: true });
+              const id = FL_MODS_USER.add({ name, code, size: code.length, enabled: true, ai: true });
               FL_MODS_USER.inject && FL_MODS_USER.inject({ id, name, code });
               note("Mod installed", name + " is installed. Turn it off or remove it in Mod Loader > Mods.");
             }),

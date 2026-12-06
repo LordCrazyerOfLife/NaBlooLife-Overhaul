@@ -19,6 +19,7 @@
         "NEW: Life Journal (Main Menu). Births, marriages, trips, career moments, family gatherings and everything that happens to the people you love, with filters and a list of famous relatives.",
         "NEW: Supernatural Life. Witches and werewolves awaken in your teens, much more often if it runs in your family. Abilities, weaknesses and an Instinct for animal-hybrid species. Join or found a pack, coven or clan with ranks, rivals, missions and duels for the top. Kids inherit bloodlines: hybrids and a rare Tribrid.",
         "NEW: Make a mod (Workshop). Chat with an AI that knows the game's real code, in a design that feels like Instagram DMs. Send photos, files and stickers, pick from 15 models, change the chat theme and wallpaper, install the mod with one tap and publish it to the Workshop.",
+        "NEW: My AI mods (Workshop). Turn the mods you made with the AI on or off, or remove them, without leaving the Workshop.",
         "NEW: Community Workshop. Browse, install and upload player-made mods, with ratings, comments and a review queue so nothing goes public unchecked.",
         "NEW: Wallpapers. 10 backgrounds for your life log and menus (Main Menu > Themes). The overlay follows your theme, so text stays readable in light and dark.",
         "NEW: Offline Mode. Download the whole game (about 400 MB) in small packs, with retries, progress and a Check for updates that only re-downloads what changed. It starts when you press Download now.",
