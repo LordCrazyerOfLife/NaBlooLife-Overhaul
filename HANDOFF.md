@@ -187,5 +187,27 @@ Ver ultima seccion de CONTEXT.md. Pendiente: verlo todo en navegador, i18n (new_
 ## 2026-12-05: NaN guard, ratings, carreras, QA estatico
 Ver ultima seccion de CONTEXT.md. Pendiente del dueno: correr WORKSHOP-reviews.sql; arte de DBZ masters; sounds/augh.mp3. Pendiente mio: QA en navegador (requiere permiso), i18n, el resto de ~370 carreras solo tienen eventos de familia.
 
+## 2026-12-06: Make a mod con API key propia (workshop.js?v=20)
+Pantalla **YOUR API** (icono llave en el chat): proveedor entre OpenAI, OpenRouter, Groq, DeepSeek, Mistral, Together o Custom, con tu base URL, key y modelo; se guarda solo en el dispositivo (`fl-ws-ai-own`) y `aiRoute` rutea `own:<modelo>`. Boton Forget my key. `dev/workshop_test.js` OK en Node. **Pendiente: verlo en navegador + i18n por freebuff** (ver ultima seccion de CONTEXT.md).
+
 ## 2026-12-05: Living World + Supernatural Life, Offline Mode, wallpapers, Make a mod v3
 Ver las ultimas secciones de CONTEXT.md. Pendiente: i18n por freebuff (todos los textos de `mod/content-packs/living-world/*.js`, workshop v13, wallpapers, offline), QA en navegador (nada visto: Living World, Supernatural, Offline Mode, wallpapers, Make a mod, Workshop), correr `node scripts/tools/gen-offline-manifest.js` antes de cada deploy web, commit cuando lo pidas. Pendiente del usuario: key de UnoRouter (rotar o proxy), pasos de Supabase del Workshop.
+
+## 2026-12-06: Off-Road + islas privadas, todo dentro de Luxury (content-packs.js?v=49)
+- Un solo pack **Luxury** (`mod/content-packs/luxury.js`) y una sola fila: Activities > Premium Activities > **Luxury**, que abre un menu con **Off-Road** (tienda de 37 vehiculos, ATV desde $600, salidas con escenarios) e **Island Estate** (24 islas, mudarse, 18 mejoras: cupula, faro, discoteca, parque nacional, sauna, lago artificial...). Ya no hay fila suelta de Off-Road en Activities ni de isla en Assets, ni packs `offroad`/`island-estate` separados. Arte nuevo cortado en `unsorted/offroad/` con `_art-src/split_offroad.py`.
+- Tests: `dev/offroad_test.js`, `dev/island_estate_test.js` y `dev/luxury_test.js` OK. **Pendiente: verlo en navegador** (hub, tienda, salida completa, mudanza y compra de mejoras) e i18n por freebuff (incluidos los textos de `luxury.js`).
+
+## 2026-12-06: Luxury extras: spa, charity, relojes, fiestas y customizaciones de autos (content-packs.js?v=50)
+- `mod/content-packs/luxury-extras.js?v=1`, dep del pack `luxury`: cinco filas nuevas dentro del hub (Activities > Premium Activities > Luxury). **Luxury Spa** (12 salas, arte cortado de `spa1.png` en `unsorted/spa/` con `_art-src/split_spa.py`, una reserva por sala y año), **Charity** (2 ONGs al año de 12, Karma segun reputacion, aviso "Oprah 2.0" con $50M de una vez), **Exotic watches** (6 relojes de `unsorted/jewelry/`, coleccionables y llevables; +1 Looks al año; "Time Lord"), **Exclusive parties** (8 fiestas con entrada; trabajar la sala puede darte un amigo famoso en Relationships) y **Car customization** (8 piezas sobre cualquier coche de `state.cars`, suben su valor).
+- Test nuevo: `dev/luxury_extras_test.js` OK; `luxury_test.js`, `offroad_test.js` e `island_estate_test.js` siguen OK. **Pendiente: verlo en navegador** e i18n por freebuff (`luxury-extras.js` + filas nuevas de `luxury.js`).
+
+## 2026-12-06: Luxury extras, arreglos del reporte (content-packs.js?v=51, luxury.js?v=3, luxury-extras.js?v=2)
+- **Relojes a Assets**: cada reloj comprado se guarda tambien en `state.jewelry` (`lux-watch-<id>`, `noun:"watch"`), asi que sale en Assets/Joyas; llevarlo puesto escribe `state.jewelEq.wrist` y guardarlo lo borra. Los comprados antes del cambio se dan de alta al abrir la pantalla.
+- **Customization decia "No cars"**: ahora la lista es `state.cars` + `state.offroadGarage` (los del garaje Off-Road, con su `img`) y el contador del hub suma las dos.
+- **Famosos de las fiestas**: al conocer a uno sale la tarjeta "Do you want to be friends?" (cara, edad, relacion inicial) con aceptar / pasar; el amigo lleva `role:"Celebrity"`, `look`, `ageOffset` y el oficio.
+- Test `dev/luxury_extras_test.js` actualizado y OK (exit 0); los otros tres tests de Luxury tambien. **Pendiente: verlo en navegador** e i18n por freebuff de los textos nuevos ("Do you want to be friends?", "Politely pass", etc.).
+
+## 2026-12-06: fiestas con noche completa + Mind & Body sin repeticion (content-packs.js?v=52, luxury-extras.js?v=3, core 32 v=1)
+- **Fiestas**: cada fiesta es ahora una noche de 3 movimientos con 9 opciones (sala, VIP, escenario, story, negocio, botellas, fotos, circulo interior, irse); 2-4 desenlaces por accion con dinero/fama/caos/reputacion y linea de log; 7 eventos espontaneos con dos decisiones entre movimientos; cuenta de barra y resumen al salir; tabloide con caos 3+, veto del local el resto del año con caos 5+; reputacion de escena que sube la probabilidad de conocer famosos. El popup de amistad vuelve a la noche, no a la lista. Todo en `luxury-extras.js`; versiones arriba.
+- **Mind & Body**: el aviso de resultado reabria la misma tarjeta para siempre (`__mbCard` + `MB_DO[mbKey]`); ahora limpia el flag y vuelve a la lista (`scripts/core/32-spirits-and-mind-body.js?v=1`).
+- Tests: `dev/luxury_extras_test.js` (ampliado: 9 opciones, 3 movimientos, botella a la cuenta, escenario, resumen y cobro) exit 0; `luxury_test.js`, `offroad_test.js`, `island_estate_test.js` OK. Mind & Body solo `node --check`. **Pendiente: ver en navegador** (noche completa y que Mind & Body ya no se repita) e i18n por freebuff de todos los textos nuevos de fiestas.
