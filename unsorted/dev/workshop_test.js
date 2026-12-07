@@ -23,9 +23,14 @@ const fakeFetch = async (url, o = {}) => {
 };
 const ctx = { console, setTimeout, fetch: fakeFetch, Blob, crypto: require("crypto").webcrypto,
   localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => (store[k] = String(v)), removeItem: (k) => delete store[k] } };
+store["fl-ws-ai-own"] = JSON.stringify({ prov: "custom", url: "https://api.example.com/v1/chat/completions", key: "sk-test-123456789", model: "gpt-4o-mini" });
 ctx.window = ctx; vm.createContext(ctx); vm.runInContext(src, ctx);
 const W = ctx.FL_WORKSHOP, api = W.api;
 (async () => {
+  const ownRt = W.aiRoute("own:gpt-4o-mini");
+  ok(ownRt.url === "https://api.example.com/v1/chat/completions" && ownRt.key === "sk-test-123456789" && ownRt.id === "gpt-4o-mini", "own API key and provider route");
+  ok(W.aiRoute("l:deepseek-v4-flash:free").id === "deepseek-v4-flash:free", "literouter route keeps its prefix strip");
+  ok(W.aiRoute("deepseek-v4.1-flash:free").url.startsWith("https://api.unorouter.com"), "built-in models still use unorouter");
   ok(api.cmpVer("1.10.0", "1.9.9") > 0 && api.cmpVer("1.0", "1.0.0") === 0 && api.cmpVer("1.0.1", "1.1.0") < 0, "cmpVer");
   const U = "11111111-1111-1111-1111-111111111111", M = "22222222-2222-2222-2222-222222222222";
   ok(api.safePath(`${U}/${M}/1.0.0/mod.js`) && api.safePath(`${U}/${M}/icon.png`), "safePath ok");
