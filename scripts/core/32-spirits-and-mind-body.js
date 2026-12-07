@@ -1864,9 +1864,9 @@
           `<b>${e}</b><i><u style="width:${Math.max(t, 2)}%;background:${a || barCol(t)}"></u></i>`;
       function mbRes(e, t, { rows: a = [], bars: o = [], log: n, after: s } = {}) {
         // [mod] come back to where you were: when an activity opened from Mind & Body ends (and has no follow-up of its
-        // own), keep the Mind & Body list open and reopen the same activity card on OK (Activities > Mind & Body > Martial Arts).
+        // own), keep the Mind & Body list open and go back to the list on OK (Activities > Mind & Body > Martial Arts).
+        // It used to reopen the same activity card instead, so the same event came back every time you pressed OK.
         const mbKey = window.__mbKey,
-          carded = window.__mbCard === mbKey,
           stay =
             !s &&
             mbKey &&
@@ -1879,7 +1879,10 @@
           t,
           stay
             ? () => {
-                state.dead || ("MIND & BODY" === sTitle.textContent && screen.classList.contains("open") && (carded ? MB_DO[mbKey]() : openMindBodyAct()));
+                state.dead ||
+                  ("MIND & BODY" === sTitle.textContent &&
+                    screen.classList.contains("open") &&
+                    ((window.__mbCard = null), openMindBodyAct()));
               }
             : s,
           !0,

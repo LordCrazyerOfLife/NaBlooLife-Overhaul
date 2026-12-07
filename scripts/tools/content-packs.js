@@ -275,6 +275,19 @@
       desc: "Islands with a real size: every year Archipelago Estates lists a handful of islands of 1,000 to 65,000 acres with a price that follows the size ($100M to $10B). Size also sets the number of guests and the yearly upkeep (about 1% of the price).",
     },
     {
+      id: "luxury",
+      name: "Luxury",
+      icon: "mkt/luxury.png",
+      src: "../mod/content-packs/luxury.js?v=3",
+      deps: [
+        "../mod/content-packs/offroad-data.js?v=1",
+        "../mod/content-packs/offroad.js?v=1",
+        "../mod/content-packs/island-estate.js?v=1",
+        "../mod/content-packs/luxury-extras.js?v=3",
+      ],
+      desc: "Activities, Premium Activities, Luxury: one place for what money buys, instead of a row in Activities and another in Assets. Off-Road has its own store (37 ATVs, buggies, 4x4s and pickups from $600), one trip a year per vehicle, 24 trail scenarios with decisions, damage, repairs and resale. Private Island lets you buy one of the 24 islands, move in and build it up: glass dome, lighthouse, nightclub, national park, sauna, artificial lake, marina, helipad, airstrip, golf, observatory, vineyard, casino, spa, amphitheatre, aquarium, safari reserve and resort, each with its own income and upkeep. Luxury Spa has 12 rooms with their own price and effects (one booking a year each). Charity shows two organisations a year and pays Karma by reputation. Six exotic watches can be collected and worn, and each one goes into your jewelry as a real piece. Exclusive parties (Monaco rooftop, Ibiza yacht, Art Basel, the gala afterparty, F1 paddock, fashion week, a private concert, a charity gala) are a full night: three moves from nine options (work the room, VIP lounge, the stage, a story, a deal, bottle service, photographers, the inner circle, leave early), seven spontaneous events, a bar tab you settle at the end, tabloids, a venue ban if you go too far, scene reputation, and famous people who can become friends. Car customization fits paint, forged wheels, tint, interior, body kit, lights, sound and an engine tune to any car you own, including the Off-Road garage, raising its value.",
+    },
+    {
       id: "go-live",
       name: "Go Live",
       icon: "emoji/1f4f1.png",
