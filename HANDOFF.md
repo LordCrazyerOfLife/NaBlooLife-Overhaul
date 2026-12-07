@@ -215,3 +215,5 @@ Ver las ultimas secciones de CONTEXT.md. Pendiente: i18n por freebuff (todos los
 ## 2026-12-06: "Storage full" al instalar en el Workshop (workshop.js?v=21, mod-workshop.js?v=5)
 - Causa: `FL_MODS_USER.add()` escribia el codigo del mod dentro de `localStorage` (`fl-user-mods`) antes de moverlo a IndexedDB; con los saves del telefono cerca del limite, el `setItem` fallaba y salia "Storage full" (y aun asi decia "Mod installed", perdiendo la version vieja al actualizar). Ahora `add()` es async, guarda el codigo en IndexedDB y solo metadatos en localStorage; devuelve `null` y avisa si no hay espacio, y el Workshop hace `await` + error.
 - Test nuevo: `dev/mod_workshop_add_test.js` OK; `dev/workshop_test.js` OK. Los jsdom (`mod_storage_test.js`, `modloader_tabs_test.js`) no corren aqui (no hay node_modules). **Pendiente: probar una instalacion real en el telefono.**
+
+- Workshop: botón "Uninstall" (doble tap) en el detalle de un mod instalado (`workshop.js?v=22`). No visto en navegador.
