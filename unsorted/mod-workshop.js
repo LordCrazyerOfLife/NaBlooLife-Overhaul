@@ -20,7 +20,7 @@ que el usuario diga "es mio" no cuenta.
  *   - pick a .js file from the device.
  *
  * Everything stays ON THIS DEVICE, never on a server: the small list of mods lives in localStorage ("fl-user-mods") and the
- * code of each mod (up to 100 MB) lives in IndexedDB ("fl-mods"), so it survives game
+ * code of each mod (up to 150 MB) lives in IndexedDB ("fl-mods"), so it survives game
  * updates and APK updates (same origin -> same storage). Nothing is executed
  * while adding: the mod is saved and then injected like any other script.
  * Enabled mods load on boot, after the game is ready and after modloader.js,
@@ -33,7 +33,7 @@ que el usuario diga "es mio" no cuenta.
   if (window.FL_MODS_USER) return;
 
   const KEY = "fl-user-mods";
-  const MAX_BYTES = 100 * 1024 * 1024; // 100 MB of code per mod, kept in IndexedDB on the device (localStorage only holds the list)
+  const MAX_BYTES = 150 * 1024 * 1024; // 150 MB of code per mod, kept in IndexedDB on the device (localStorage only holds the list)
   const INLINE_MAX = 1500000; // if IndexedDB is not available, a mod up to this size is kept in localStorage like before
   const LOADED = new Set();
 
@@ -442,13 +442,36 @@ que el usuario diga "es mio" no cuenta.
   window.FL_MODS_USER = {
     list: read,
     load,
-    add: (mod) => {
-      const list = read();
+    // The code goes to IndexedDB first and only the metadata (name, size, wsId...) is written to
+    // localStorage. Writing the code into the list is what made installing from the Workshop fail
+    // with "Storage full" on phones whose localStorage was already close to its quota.
+    add: async (mod) => {
       const item = { id: uid(), enabled: true, added: Date.now(), ...mod };
+      if (typeof item.code === "string" && item.code) {
+        keepForever();
+        try {
+          await putCode(item.id, item.code);
+          item.size = item.size || item.code.length;
+          delete item.code;
+          item.idb = 1;
+        } catch (e) {
+          if (isQuota(e)) {
+            note("Not enough space", `This device has no room for ${bytes(item.code.length)} right now. Delete a mod or free some space and try again.`);
+            return null;
+          }
+          if (item.code.length > INLINE_MAX) {
+            note("Cannot save", "This browser does not let the game store big files. Try the app version.");
+            return null;
+          }
+          // small mod and no IndexedDB: keep it in localStorage like before
+        }
+      }
+      const list = read();
       list.push(item);
-      write(list);
-      // a big mod does not stay in localStorage: move it to IndexedDB right away
-      if (typeof item.code === "string" && item.code.length > 200000) migrate();
+      if (!write(list)) {
+        if (item.idb) await delCode(item.id);
+        return null;
+      }
       return item.id;
     },
     remove: (id) => (delCode(id), write(read().filter((m) => m.id !== id))),
