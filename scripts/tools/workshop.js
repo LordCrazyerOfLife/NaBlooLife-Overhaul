@@ -384,8 +384,8 @@
     if (err) throw new Error(err);
     const old = installed().find((m) => m.wsId === mod.id);
     const wasOn = old ? old.enabled !== false : true;
-    if (old) FL_MODS_USER.remove(old.id);
-    const id = FL_MODS_USER.add({
+    // add() puts the code in IndexedDB and returns null if the device cannot store it
+    const id = await FL_MODS_USER.add({
       name: mod.name,
       code,
       size: code.length,
@@ -395,6 +395,8 @@
       wsAuthor: mod.author_name,
       wsIcon: safePath(mod.icon_path) ? mod.icon_path : null,
     });
+    if (!id) throw new Error("The mod could not be saved on this device. Free some space and try again.");
+    if (old) FL_MODS_USER.remove(old.id);
     api.bump(mod.id);
     delete updates[mod.id];
     note(old ? "Mod updated" : "Mod installed", `${mod.name} ${ver.version} is installed.${old ? " Reload the game so the new version replaces the old one." : wasOn ? " It loads now and starts by itself next time." : ""}`);
@@ -1273,13 +1275,14 @@
         document.querySelectorAll("[data-aicopy]").forEach((b) => (b.onclick = () => copyBtn(b, aiCode(aiChat[b.dataset.aicopy].content))));
         document.querySelectorAll("[data-aiinst]").forEach(
           (b) =>
-            (b.onclick = () => {
+            (b.onclick = async () => {
               const code = aiCode(aiChat[b.dataset.aiinst].content);
               const err = api.checkCode(code);
               if (err) return note("Make a mod", err);
               if (!window.FL_MODS_USER) return note("Make a mod", "The mod system is not loaded.");
               const name = "AI mod " + new Date().toLocaleDateString();
-              const id = FL_MODS_USER.add({ name, code, size: code.length, enabled: true, ai: true });
+              const id = await FL_MODS_USER.add({ name, code, size: code.length, enabled: true, ai: true });
+              if (!id) return;
               FL_MODS_USER.inject && FL_MODS_USER.inject({ id, name, code });
               note("Mod installed", name + " is installed. Turn it off or remove it in Mod Loader > Mods.");
             }),
