@@ -879,11 +879,36 @@
   const AI_MODELS_U = ["deepseek-v4.1-flash:free", "gemini-3.6-flash:free", "gemini-3.5-flash-lite:free", "gemini-3.1-flash-lite:free", "glm-4.5-flash:free", "gpt-6:free", "gemma-4-31b:free", "gemma-4-26b:free", "gemma-4-26b-a4b-it-chimerax:free", "gemma-4-26b-a4b-it-darksoul:free", "gemma-4-26b-a4b-it-luminous:free", "gemma-4-26b-a4b-it-meromero:free", "gemma-4-26b-a4b-it-moonlight:free", "xing4.0-29b-a4b:free", "allam-2-7b:free"];
   // "l:" = LiteRouter models (same names can exist on both routers)
   const AI_MODELS_L = ["l:deepseek-flash-cheap:free","l:deepseek-flash:free","l:deepseek-v3.1:free","l:deepseek-v3.2:free","l:deepseek-v4-flash-0731-cheap:free","l:deepseek-v4-flash-0731:free","l:deepseek-v4-flash-cheap:free","l:deepseek-v4-flash:free","l:deepseek-v4.1-flash-1017:free","l:deepseek-v4.1-flash-cheap:free","l:deepseek-v4.1-flash:free","l:glm-5.1-cheap:free","l:glm-5.2-cheap:free","l:glm-5.3-flash-cheap:free","l:glm-5.3-flash:free","l:hy4-flash:free","l:kimi-k2.6-cheap:free","l:kimi-k2.7-code-cheap:free","l:llama-3.3-70b-instruct:free","l:magistral-small:free","l:minimax-m2.5:free","l:minimax-m2.7:free","l:minimax-m2:free","l:minimax-m3.1-flash:free","l:ministral-3-14b-instruct:free","l:ministral-3-8b-instruct:free","l:ministral-3b-2512:free","l:mistral-large-3:free","l:muse-spark-1.2-contributor:free","l:mythomax-l2-13b:free","l:openai-gpt-oss-20b:free","l:openai-gpt-oss-safeguard-20b:free","l:qwen3-32b:free","l:qwen3-coder-30b-a3b-instruct:free","l:qwen3-coder-next:free","l:qwen3-next-80b-a3b-instruct:free"];
-  const AI_MODELS = [...AI_MODELS_U, ...AI_MODELS_L];
-  const aiRoute = (m) => (m.startsWith("l:") ? { url: AI_URL_L, key: AI_KEY_L, id: m.slice(2) } : { url: AI_URL, key: AI_KEY, id: m });
+  // Your own key and provider: any OpenAI-compatible endpoint. Saved on this device only (localStorage).
+  const AI_OWN_STORE = "fl-ws-ai-own";
+  const AI_PROVIDERS = [
+    { id: "openai", name: "OpenAI", url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-4o-mini" },
+    { id: "groq", name: "Groq", url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile" },
+    { id: "deepseek", name: "DeepSeek", url: "https://api.deepseek.com/chat/completions", model: "deepseek-chat" },
+    { id: "mistral", name: "Mistral", url: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest" },
+    { id: "together", name: "Together AI", url: "https://api.together.xyz/v1/chat/completions", model: "meta-llama/Llama-3.3-70B-Instruct-Turbo" },
+    { id: "custom", name: "Custom (OpenAI-compatible)", url: "", model: "" },
+  ];
+  const aiOwnLoad = () => {
+    try {
+      const o = JSON.parse(lsGet(AI_OWN_STORE) || "null");
+      return o && o.key && /^https?:\/\//.test(o.url || "") && o.model ? o : null;
+    } catch {
+      return null;
+    }
+  };
+  let aiOwn = aiOwnLoad();
+  const aiAllModels = () => [...AI_MODELS_U, ...AI_MODELS_L, ...(aiOwn ? ["own:" + aiOwn.model] : [])];
+  const aiRoute = (m) =>
+    m.startsWith("own:") && aiOwn
+      ? { url: aiOwn.url, key: aiOwn.key, id: m.slice(4) }
+      : m.startsWith("l:")
+        ? { url: AI_URL_L, key: AI_KEY_L, id: m.slice(2) }
+        : { url: AI_URL, key: AI_KEY, id: m };
   const AI_SYS = "You write mods for NaBlooLife, a browser life-simulation game (a BitLife-style clone). A mod is ONE plain JavaScript file wrapped in an IIFE: (() => { 'use strict'; ... })(). It runs after the game loaded, in the page scope, so the game's globals are plain variables.\n\nREAL GLOBALS (verified): state = the current life. state.age (number), state.birthYear, state.money (BANK balance), state.cash (cash in hand), state.dead, state.job, state.country, state.stats = {Happiness, Health, Smarts, Looks} (each 0-100, capitalised keys), state.family (array of {dead, rel 0-100}), state.cars (array of {cond 0-100}). Always clamp stats to 0-100 and use Number(x)||0 before doing math.\n\nFunctions: say(text) adds one line to the life log. renderStats() redraws the bars and money (call it after changing state). notice(title, text, onClose, true) shows a popup. jCard({tag, title, lead, rows:[[label,value]], choices:[[label, fn]], close:fn}) shows a card with buttons. play('choice') plays a click sound. MOD_SWITCH.menuRow(id, order, title, text, onClick) adds a row to the Main Menu. Wrap your calls: if (typeof say === 'function') say('...').\n\nYEARLY EFFECTS (the pattern the game's own mods use): document.getElementById('ageBtn').addEventListener('click', () => setTimeout(yearly, 120)); inside yearly() check state && !state.dead, change state, call say(...) and renderStats(). Retry with setTimeout(hook, 200) until the button exists.\n\nWRAPPING a game function: const prev = openActivities; openActivities = function () { const r = prev.apply(this, arguments); /* add your UI after */ return r; }; Only wrap functions you are sure exist: guard with typeof prev === 'function'. Useful ones: openActivities, openMainMenu, renderStats, notice, jCard.\n\nRULES: only use names listed above or ones you check with typeof first; never invent other state fields without guarding them (state.x = state.x || 0). Keep saved data in localStorage under a key starting with 'fl-mod-' inside try/catch. No eval, no new Function, no external scripts, no fetch or network calls, no document.write, no innerHTML with user text. Keep the file under 300 lines unless asked.\n\nREPLY FORMAT: two or three short sentences, then the COMPLETE mod in ONE ```js code block (never several). If the user asks for changes, send the full updated file again. If a request is impossible with these globals, say so and offer the closest thing.";
-  let aiModel = lsGet("fl-ws-ai-model") || AI_MODELS[0];
-  if (!AI_MODELS.includes(aiModel)) aiModel = AI_MODELS[0];
+  let aiModel = lsGet("fl-ws-ai-model") || aiAllModels()[0];
+  if (!aiAllModels().includes(aiModel)) aiModel = aiAllModels()[0];
   // chat is kept on the device (IndexedDB), so it survives closing the game
   const AI_DB = "fl-ws-ai";
   const idb = (mode, fn) =>
@@ -973,6 +998,7 @@
     clip: SVG('<path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.8 1.8 0 0 1-2.5-2.5l7.8-7.8"/>'),
     theme: SVG('<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.6-1-2.7 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.2" r="1" fill="currentColor"/><circle cx="14.5" cy="7.2" r="1" fill="currentColor"/>'),
     send: SVG('<path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>'),
+    key: SVG('<circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6 19 4M15.5 7.5l3 3M13.5 5.5l2 2"/>'),
   };
   const IG_THEMES = {
     dark: ["Instagram", "#0b0d10", "#f5f6f8", "#8a8f98", "#1f2329", "#2c3037", "#262a30", "#4b5cf5", "#fff", "#1b1e24", "#16181c", "#6d7cff", "#cfe3ff", "#323741", "#fff", "#3a49d0", "#5566ff"],
@@ -1069,6 +1095,64 @@
       new MutationObserver(chk).observe(screen, { attributes: true, attributeFilter: ["class"] });
     }
   }
+  // ---- your own API key and provider (saved on this device only)
+  function openAiApi() {
+    const cur = aiOwn || {};
+    const prov = cur.prov && AI_PROVIDERS.some((p) => p.id === cur.prov) ? cur.prov : "openai";
+    const provOpts = AI_PROVIDERS.map((p) => `<option value="${p.id}"${p.id === prov ? " selected" : ""}>${esc(p.name)}</option>`).join("");
+    show(
+      "YOUR API",
+      `<div class="ws-wrap"><div class="ws-card"><h5>Use your own API</h5>` +
+        `<div class="ws-desc">Pick a provider and paste your own API key. The key is saved on this device only (localStorage) and goes straight from your browser to that provider; it never reaches the Workshop or the game's own routers.</div>` +
+        fld("Provider", `<select class="ws-in" id="wsAiProv">${provOpts}</select>`) +
+        fld("Base URL", `<input class="ws-in" id="wsAiOwnUrl" value="${esc(cur.url || "")}" placeholder="https://api.openai.com/v1/chat/completions" spellcheck="false">`, "Any OpenAI-compatible /chat/completions endpoint.") +
+        fld("API key", `<input class="ws-in" id="wsAiOwnKey" type="password" autocomplete="off" spellcheck="false" placeholder="${cur.key ? "A key is saved on this device (type to replace it)" : "sk-..."}">`) +
+        fld("Model", `<input class="ws-in" id="wsAiOwnModel" value="${esc(cur.model || "")}" placeholder="gpt-4o-mini" spellcheck="false">`, "The model id exactly as the provider writes it.") +
+        (cur.key ? `<div class="ws-hint">Your own API is on: using ${esc(cur.model)}.</div>` : "") +
+        `</div><button class="ws-btn" id="wsAiOwnSave">Save and use it</button>` +
+        (cur.key ? `<button class="ws-btn sec dng" id="wsAiOwnForget">Forget my key</button>` : "") +
+        `<button class="ws-btn sec" id="wsAiOwnBack">Back to chat</button></div>`,
+      () => openMakeMod(),
+      () => {
+        document.getElementById("wsAiProv").onchange = () => {
+          const p = AI_PROVIDERS.find((x) => x.id === val("wsAiProv"));
+          const u = document.getElementById("wsAiOwnUrl"),
+            m = document.getElementById("wsAiOwnModel");
+          u.value = (p && p.url) || "";
+          u.placeholder = (p && p.url) || "https://your-provider/v1/chat/completions";
+          if (p && p.model) m.placeholder = p.model;
+        };
+        document.getElementById("wsAiOwnBack").onclick = () => openMakeMod();
+        const fg = document.getElementById("wsAiOwnForget");
+        fg &&
+          (fg.onclick = () => {
+            aiOwn = null;
+            lsSet(AI_OWN_STORE, null);
+            if (aiModel.startsWith("own:")) {
+              aiModel = AI_MODELS_U[0];
+              lsSet("fl-ws-ai-model", aiModel);
+            }
+            note("Your API", "Your key was removed from this device. The free models are back.");
+            openMakeMod();
+          });
+        document.getElementById("wsAiOwnSave").onclick = () => {
+          const p = AI_PROVIDERS.find((x) => x.id === val("wsAiProv")) || AI_PROVIDERS[0];
+          const url = val("wsAiOwnUrl").trim() || p.url;
+          const key = val("wsAiOwnKey").trim() || (aiOwn && aiOwn.key) || "";
+          const model = val("wsAiOwnModel").trim() || (aiOwn && aiOwn.model) || "";
+          if (!/^https?:\/\/\S+$/i.test(url)) return note("Your API", "The base URL must start with http:// or https:// (for example, the provider's /v1/chat/completions address).");
+          if (key.length < 8) return note("Your API", "Paste the API key from your provider.");
+          if (!model) return note("Your API", "Type the model id (for example gpt-4o-mini).");
+          aiOwn = { prov: p.id, url, key, model };
+          lsSet(AI_OWN_STORE, JSON.stringify(aiOwn));
+          aiModel = "own:" + model;
+          lsSet("fl-ws-ai-model", aiModel);
+          note("Your API", "Saved. The chat now uses " + model + " with your key.");
+          openMakeMod();
+        };
+      },
+    );
+  }
   function openMakeMod() {
     igCss();
     let last = 0,
@@ -1079,14 +1163,17 @@
       msgs += igBubble(m, i);
     });
     if (aiPending) msgs += `<div class="ig-row"><img class="ig-av" src="emoji/2728.png" alt=""><div class="ig-col"><div class="ig-b"><span class="ig-dots"><i></i><i></i><i></i></span></div></div></div>`;
-    const mkOpt = (m) => `<option value="${esc(m)}"${m === aiModel ? " selected" : ""}>${esc(m.replace(/^l:/, "").replace(":free", ""))}</option>`;
-    const opts = `<optgroup label="UnoRouter">${AI_MODELS_U.map(mkOpt).join("")}</optgroup><optgroup label="LiteRouter">${AI_MODELS_L.map(mkOpt).join("")}</optgroup>`;
+    const mkOpt = (m) => `<option value="${esc(m)}"${m === aiModel ? " selected" : ""}>${esc(m.replace(/^(l:|own:)/, "").replace(":free", ""))}</option>`;
+    const opts =
+      `<optgroup label="UnoRouter">${AI_MODELS_U.map(mkOpt).join("")}</optgroup>` +
+      `<optgroup label="LiteRouter">${AI_MODELS_L.map(mkOpt).join("")}</optgroup>` +
+      (aiOwn ? `<optgroup label="Your API">${["own:" + aiOwn.model].map(mkOpt).join("")}</optgroup>` : "");
     const chips = aiAtts.length ? `<div class="ig-chips">${aiAtts.map((a, i) => `<div class="ig-chip">${a.k === "img" ? `<img src="${esc(a.data)}" alt="">` : esc(a.name)}<u data-aidel="${i}">×</u></div>`).join("")}</div>` : "";
     const panel = aiPanel === "theme" ? `<div class="ig-panel">${Object.entries(IG_THEMES).map(([k, t]) => `<button type="button" class="ig-sw${k === aiTheme ? " on" : ""}" data-aithm="${k}"><i style="background:linear-gradient(135deg,${t[1]} 50%,${t[7]} 50%)"></i>${t[0]}</button>`).join("")}${[{ id: "", name: "No wallpaper" }, ...wpList()].map((w) => `<button type="button" class="ig-sw${w.id === aiWp ? " on" : ""}" data-aiwp="${esc(w.id)}"><i style="${w.id ? `background:url(${esc(w.src)}) center/cover` : "background:transparent"}"></i>${esc(w.name)}</button>`).join("")}</div>` : aiPanel === "emoji" ? `<div class="ig-panel">${AI_EMOJI.map((e) => `<button type="button" data-aiemo="${e}">${e}</button>`).join("")}</div>` : aiPanel === "sticker" ? `<div class="ig-panel">${AI_STICKERS.map((c) => `<button type="button" data-aistk="${c}"><img src="emoji/${c}.png" alt=""></button>`).join("")}</div>` : "";
     const barHtml = `<div class="ig-bar" style="${igVars()}">${chips}${panel}<div class="ig-pill"><button type="button" id="wsAiEmo" aria-label="Emoji">${IG_ICON.smile}</button><textarea id="wsAiIn" rows="1" placeholder="Message..." autocomplete="off" autocapitalize="sentences" enterkeyhint="send" spellcheck="true">${esc(aiDraft)}</textarea><button type="button" id="wsAiFile" aria-label="Attach file">${IG_ICON.clip}</button><button type="button" id="wsAiImg" aria-label="Photo">${IG_ICON.img}</button><button type="button" id="wsAiStk" aria-label="Stickers">${IG_ICON.sticker}</button><button type="button" class="go" id="wsAiSend" aria-label="Send"${aiPending ? " disabled" : ""}>${IG_ICON.send}</button></div></div>`;
     show(
       "MAKE A MOD",
-      `<div class="ig" style="${igVars()}"><div class="ig-head"><img class="ig-av" src="emoji/2728.png" alt=""><div><b>Mod maker</b><select id="wsAiModel">${opts}</select></div>${aiChat.length ? '<button type="button" class="pal" id="wsAiNew" style="margin-left:auto;font:inherit;font-size:13px;font-weight:700;padding:4px 8px;color:var(--acc)">New chat</button>' : ""}<button type="button" class="pal" id="wsAiTheme" aria-label="Theme"${aiChat.length ? ' style="margin-left:0"' : ""}>${IG_ICON.theme}</button></div><div class="ig-msgs"${wpSrc(aiWp) ? ` style="background:linear-gradient(${igLight() ? "rgba(255,255,255,.6),rgba(255,255,255,.6)" : "rgba(0,0,0,.4),rgba(0,0,0,.4)"}),url(${wpSrc(aiWp)}) center/cover"` : ""}>${aiChat.length ? msgs : '<div class="ig-hint">Describe the mod you want and send it.<br>The AI writes it and you install it with one tap. You can attach photos, files and stickers. Free models, answers can be wrong.</div>' + msgs}</div><div id="wsAiSpacer" style="height:150px"></div></div>`,
+      `<div class="ig" style="${igVars()}"><div class="ig-head"><img class="ig-av" src="emoji/2728.png" alt=""><div><b>Mod maker</b><select id="wsAiModel">${opts}</select></div>${aiChat.length ? '<button type="button" class="pal" id="wsAiNew" style="margin-left:auto;font:inherit;font-size:13px;font-weight:700;padding:4px 8px;color:var(--acc)">New chat</button>' : ""}<button type="button" class="pal" id="wsAiApi" aria-label="Your API key"${aiChat.length ? ' style="margin-left:0"' : ""}>${IG_ICON.key}</button><button type="button" class="pal" id="wsAiTheme" aria-label="Theme" style="margin-left:0">${IG_ICON.theme}</button></div><div class="ig-msgs"${wpSrc(aiWp) ? ` style="background:linear-gradient(${igLight() ? "rgba(255,255,255,.6),rgba(255,255,255,.6)" : "rgba(0,0,0,.4),rgba(0,0,0,.4)"}),url(${wpSrc(aiWp)}) center/cover"` : ""}>${aiChat.length ? msgs : '<div class="ig-hint">Describe the mod you want and send it.<br>The AI writes it and you install it with one tap. You can attach photos, files and stickers. Free models, answers can be wrong. Tap the key icon to use your own API key and provider.</div>' + msgs}</div><div id="wsAiSpacer" style="height:150px"></div></div>`,
       () => openHome(),
       () => {
         mountBar(barHtml);
@@ -1125,6 +1212,7 @@
         }));
         const nw = $("wsAiNew");
         nw && (nw.onclick = () => (aiPending ? 0 : ((aiChat = []), aiSave(), (aiPanel = null), openMakeMod())));
+        $("wsAiApi").onclick = () => (sfx("choice"), openAiApi());
         $("wsAiTheme").onclick = () => ((aiPanel = aiPanel === "theme" ? null : "theme"), openMakeMod());
         document.querySelectorAll("[data-aithm]").forEach((b) => (b.onclick = () => {
           aiTheme = b.dataset.aithm;
@@ -1242,7 +1330,7 @@
     setTimeout(checkUpdates, 4000); // quiet update check once per session
   }
 
-  window.FL_WORKSHOP = { open: openHome, api, checkUpdates };
+  window.FL_WORKSHOP = { open: openHome, api, checkUpdates, aiRoute };
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();
