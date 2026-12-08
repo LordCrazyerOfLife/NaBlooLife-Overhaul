@@ -1,4 +1,24 @@
       let btShow = !1;
+/* birthday: every life gets its own random day (it used to be "May 3" for everyone) */
+const BDAY_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function lifeBday() {
+  if (!state.bday || !(state.bday.m >= 0 && state.bday.m < 12) || !(state.bday.d >= 1)) {
+    const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const m = Math.floor(Math.random() * 12);
+    state.bday = { m, d: 1 + Math.floor(Math.random() * days[m]) };
+  }
+  return state.bday;
+}
+function bdayText() {
+  const b = lifeBday();
+  return BDAY_MONTHS[b.m] + " " + b.d;
+}
+function zodiacSign() {
+  const b = lifeBday(), v = (b.m + 1) * 100 + b.d;
+  const T = [[120, "Capricorn"], [219, "Aquarius"], [320, "Pisces"], [420, "Aries"], [521, "Taurus"], [621, "Gemini"], [723, "Cancer"], [823, "Leo"], [923, "Virgo"], [1023, "Libra"], [1122, "Scorpio"], [1222, "Sagittarius"]];
+  for (const [lim, n] of T) if (v < lim) return n;
+  return "Capricorn";
+}
       function revealGenes(e) {
         if (state.genesShown || !state.genes.length) return;
         state.genesShown = !0;
@@ -2000,7 +2020,7 @@
         city = state.city || capital;
       (document.querySelector(".phone > .profile .pflag").src = `flags/${state.country}.png`),
         (document.querySelector(".phone > .profile .pflag").alt = countryName),
-        (log.innerHTML = `<div class="year"><h3>Age: 0 years<span class="yr"> (${state.birthYear})</span></h3><p>I was born a ${"f" === PG() ? "female" : "male"} in ${city === countryName ? city : `${city}, ${countryName}`}.</p><p>My birthday is May 3, ${state.birthYear}.</p>${newsFor(state.birthYear)}</div>`);
+        (log.innerHTML = `<div class="year"><h3>Age: 0 years<span class="yr"> (${state.birthYear})</span></h3><p>I was born a ${"f" === PG() ? "female" : "male"} in ${city === countryName ? city : `${city}, ${countryName}`}.</p><p>My birthday is ${bdayText()}, ${state.birthYear}.</p>${newsFor(state.birthYear)}</div>`);
       const customGenes =
         PICK && Array.isArray(PICK.genes) && (PICK.genes.length || PICK.genesNone)
           ? PICK.genes
