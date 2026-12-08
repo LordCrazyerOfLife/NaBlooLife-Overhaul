@@ -1429,18 +1429,30 @@ que el usuario diga "es mio" no cuenta.
       det: ev.querySelector("#bhDet"),
     };
     ev.querySelectorAll(".esc-pad img").forEach((b) => (b.onclick = () => move(g, b.dataset.d)));
-    let sx = 0,
+    let sx = null,
       sy = 0;
+    // [fix] swipes: the browser used to claim the touch for scrolling and cancel the pointer, so half the swipes
+    // never reached pointerup. touch-action:none + detecting the swipe while the finger moves fixes it.
+    canvas.style.touchAction = "none";
     canvas.addEventListener("pointerdown", (e) => {
       sx = e.clientX;
       sy = e.clientY;
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {}
     });
-    canvas.addEventListener("pointerup", (e) => {
+    canvas.addEventListener("pointermove", (e) => {
+      if (sx == null) return;
       const dx = e.clientX - sx,
         dy = e.clientY - sy;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
       move(g, Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up");
+      sx = e.clientX;
+      sy = e.clientY;
     });
+    const endSwipe = () => (sx = null);
+    canvas.addEventListener("pointerup", endSwipe);
+    canvas.addEventListener("pointercancel", endSwipe);
     ev.querySelector("#bhAbort").onclick = () => {
       const go = () => endHeist(g, "fled");
       if (window.iosConfirm) iosConfirm("Abort", "Drop everything and run for it?", go);
@@ -1490,6 +1502,9 @@ que el usuario diga "es mio" no cuenta.
   }
 
   function move(g, dir) {
+    // [fix] if a shootout/hostage card never handed the run back (card dropped or errored), the board is
+    // on screen but status stays "surrounded" and nothing moves. Moving again resumes the run.
+    if (g && !g.done && g.status === "surrounded" && !g.standoff && !siege && ev.querySelector(".at-heist")) resumeRun(g);
     if (!g || g.status !== "play") return;
     const [dx, dy] = DIRS[dir],
       nx = g.p.x + dx,
@@ -1653,8 +1668,13 @@ que el usuario diga "es mio" no cuenta.
     const now = performance.now() / 1000;
     g.policeAt = Math.min(g.policeAt || now + 8, now + 8);
     drawActions(g);
-    if (!g.gear.gun) return hostageBackfire(g);
-    return shootout(g);
+    try {
+      if (!g.gear.gun) return hostageBackfire(g);
+      return shootout(g);
+    } catch (e) {
+      console.warn("[bank-heist] hostage card failed", e);
+      resumeRun(g, "You hold on to them. The room is tense.");
+    }
   }
 
   // Grabbing somebody without a weapon doesn't make you a robber, it makes you
@@ -2284,6 +2304,9 @@ que el usuario diga "es mio" no cuenta.
       .bh-btn{font:inherit;font-size:11.5px;font-weight:800;line-height:1.1;padding:7px 9px;border-radius:9px;border:0;background:#3b3346;color:#fff;cursor:pointer}
       .bh-btn:active{transform:translateY(1px)}
       .bh-btn.dis{opacity:.42;pointer-events:none}
+      .at-heist .esc-pad{touch-action:manipulation}
+      .at-heist #bhAbort{margin-top:26px}
+      .at-heist #bhHold{margin-top:8px}
       .bh-ico{display:inline-block;height:18px;background-repeat:no-repeat;vertical-align:-3px;margin-right:5px}
       .bh-det{height:5px;margin:0 12% 6px;background:#2a2433;border-radius:3px;overflow:hidden}
       .bh-det i{display:block;height:100%;width:0%;background:#d32f2f;transition:width .08s linear}

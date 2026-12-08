@@ -1582,10 +1582,7 @@
             : ((o.idle = 0), (o.idleMark = o.posts || 0));
           const i = nameValue(n, a),
             l = ["roblox", "twitch", "twitter", "instagram"].includes(socBase(a)),
-            c =
-              o.idle >= 3 && i >= 500
-                ? Math.min(0.45, 0.07 * (o.idle - 2)) * (i >= 2e4 ? 1.8 : i >= 3e3 ? 1.4 : 1) * (l ? 1 : 0.25)
-                : 0,
+            c = 0, // accounts are no longer suspended for inactivity
             d = e - (o.joined?.y || e - (o.years || 0)),
             u =
               d >= 2 && isEdgyName(n)

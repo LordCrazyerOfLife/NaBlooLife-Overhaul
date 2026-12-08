@@ -28,6 +28,8 @@
       const v = Math.max(0, Math.min(100, fameNow()));
       if (v <= 0) return;
       const el = document.getElementById("stats");
+      // another bar (artist, luxury, mods...) already shows Fame, or ours is already drawn: do not add a second one
+      if ([...el.querySelectorAll(".stat-l")].some((x) => /^\s*Fame/.test(x.textContent))) return;
       el.insertAdjacentHTML(
         "beforeend",
         `<div class="stat-l" id="flFameL">Fame<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${statBar(v, "fame")}`,

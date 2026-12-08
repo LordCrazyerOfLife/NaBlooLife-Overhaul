@@ -10,6 +10,23 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-07-bugfixes", date: "2026-12-07", title: "Bug fix batch", icon: "emoji/1f527.png",
+      items: [
+        "FIX: Installing mods from the Workshop no longer fails with \"Storage full\". The list of mods is now kept in the game's own database instead of the browser's small storage.",
+        "FIX: Every new email said \"already taken\". The chance now depends on the name, so random names are free again.",
+        "FIX: Accounts are no longer suspended for not posting.",
+        "FIX: You can now take off a \"new hairstyle\" and go back to normal hair, and it stays that way after aging.",
+        "FIX: Bank Heist: after grabbing a hostage you could get stuck and unable to move. Swipes and the pad now respond properly, and Abort sits further from Dig in. Same swipe fix for burglary.",
+        "FIX: Jewel Heist: in the restroom you can now see shoes under the door of an occupied stall, and the first push on one only warns you instead of calling the police.",
+        "FIX: A parent in prison can no longer come out to play golf or go to the beach with you.",
+        "FIX: Fame showed up twice on the main screen.",
+        "FIX: Boxing/MMA: a fight can no longer freeze the ring, it finishes on its own if something goes wrong.",
+        "FIX: Suspect screen (Dexter): the top text no longer overlaps the title.",
+        "FIX: Kids no longer get asked for help with a job interview.",
+        "CHANGE: Relatives who ask to borrow money ask for a normal amount, not a percentage of your fortune.",
+      ],
+    },
+    {
       id: "2026-12-05-living-world", date: "2026-12-05", title: "Living world", icon: "emoji/1f310.png",
       items: [
         "NEW: Living World. Every birthday the people around you live a year on their own: promotions, layoffs, new businesses, retirement, moving abroad, weddings, babies, school crushes, new hobbies, trips, money trouble and even fame. You hear about it in your log.",

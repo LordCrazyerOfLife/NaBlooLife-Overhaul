@@ -156,7 +156,8 @@
     if (!c) return done();
     s.asked[c.name + c.role] = state.age;
     const total = bank();
-    const amt = Math.max(1500, roundAmt(total * (ri(2, 8) / 100)));
+    // a relative asks for a normal amount, not a % of your fortune (it never scaled with your bank in real life)
+    const amt = Math.max(500, Math.min(roundAmt(ri(800, 20000)), Math.max(500, Math.floor(total * 0.5))));
     const half = roundAmt(amt / 2);
     const reason = pick(REASONS);
     card({

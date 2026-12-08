@@ -1021,17 +1021,26 @@
             state.record++,
             arrest("burglary");
         }
-        let re = 0,
+        let re = null,
           ie = 0;
-        (N.onpointerdown = (e) => {
-          (re = e.clientX), (ie = e.clientY);
-        }),
-          (N.onpointerup = (e) => {
+        // [fix] swipe while the finger moves, with touch-action:none (the browser used to steal half the swipes)
+        (N.style.touchAction = "none"),
+          (N.onpointerdown = (e) => {
+            (re = e.clientX), (ie = e.clientY);
+            try {
+              N.setPointerCapture(e.pointerId);
+            } catch {}
+          }),
+          (N.onpointermove = (e) => {
+            if (null == re) return;
             const t = e.clientX - re,
               a = e.clientY - ie;
             Math.max(Math.abs(t), Math.abs(a)) < 18 ||
-              ne(Math.abs(t) > Math.abs(a) ? (t > 0 ? "right" : "left") : a > 0 ? "down" : "up");
-          });
+              (ne(Math.abs(t) > Math.abs(a) ? (t > 0 ? "right" : "left") : a > 0 ? "down" : "up"),
+              (re = e.clientX),
+              (ie = e.clientY));
+          }),
+          (N.onpointerup = N.onpointercancel = () => (re = null));
         const le = (e) => {
             const t = {
               ArrowUp: "up",
@@ -2388,8 +2397,8 @@
               n = 0 === r || o ? null : t[r - 1],
               l = r;
             document.getElementById("accName").textContent =
-              0 === r ? "Your own hair" : o ? packHairName(o) : `Style ${r} of ${t.length}`;
-            const c = 0 === r ? packHair(state.look.xHair) : o,
+              0 === r ? "Normal hair" : o ? packHairName(o) : `Style ${r} of ${t.length}`;
+            const c = 0 === r ? null : o,
               d = "pick" + e + s + n + c + JSON.stringify(state.acc) + state.look.beard + dyeKey();
             (previewCache[d] ||= composeFace(e, s, state.look, PG(), state.acc, { hair: n, xHair: c })).then(
               (e) => {
@@ -2408,6 +2417,7 @@
             const e = r > t.length ? a[r - t.length - 1] : null;
             (state.mod.style = 0 === r || e ? null : r - 1),
               (state.mod.xHair = e),
+              0 === r && (delete state.look.xHair, state.lookLater && delete state.lookLater.xHair),
               evWrap.classList.remove("open"),
               renderAvatar(),
               openModHair();

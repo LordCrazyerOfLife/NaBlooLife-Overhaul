@@ -689,7 +689,7 @@
     const b = back || openDexterMenu;
     const status = s.caught ? "Caught" : s.dead ? "Dead" : s.confirmed ? "Confirmed killer" : s.knownEvidence >= 40 ? "Under watch" : "Suspicious";
     let html = `<div class="sec">Suspect</div>`;
-    html += `<div class="row dis"><div class="t"><b>${esc(s.name)}</b><span>${esc(s.job)}, ${s.age}<br>Pattern: ${esc(s.mo)}<br>Status: ${esc(status)}<br>Known evidence: ${s.knownEvidence}/100</span></div></div>`;
+    html += `<div class="row dis" style="height:auto;min-height:0;padding:12px 14px;align-items:flex-start"><div class="t" style="white-space:normal;line-height:1.35"><b>${esc(s.name)}</b><span style="white-space:normal">${esc(s.job)}, ${s.age}<br>Pattern: ${esc(s.mo)}<br>Status: ${esc(status)}<br>Known evidence: ${s.knownEvidence}/100</span></div></div>`;
     if (!s.caught && !s.dead) {
       html += row(`data-dx="s:investigate"`, "emoji/1f575-fe0f", "Investigate", "Gather clues and evidence. Raises exposure slightly.");
       html += row(`data-dx="s:confirm"`, "emoji/2705", "Confirm Guilt", "Only act when you are sure. A mistake breaks the Code.");
