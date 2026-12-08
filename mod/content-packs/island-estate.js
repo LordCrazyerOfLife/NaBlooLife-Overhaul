@@ -171,7 +171,8 @@ reutilizacion total o parcial sin permiso escrito del autor.
         )
         .join("") +
       `<div class="mm-foot" style="padding:10px 14px;text-align:left">Every island is one of a kind. The price follows its size, and the upkeep is about 1% a year.</div>`;
-    openScreen("PRIVATE ISLANDS", open, html);
+    // without an island, open() would send you straight back to this broker: go to Luxury instead
+    openScreen("PRIVATE ISLANDS", () => (current() ? open() : window.FL_LUXURY ? FL_LUXURY.open() : openAssets()), html);
     sList.querySelectorAll("[data-ie-buy]").forEach((el) => {
       el.onclick = () => {
         typeof play === "function" && play("choice");
