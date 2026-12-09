@@ -139,6 +139,13 @@
       desc: "A track and field life: pick up to three of 20 events (100m to the marathon, hurdles, jumps, throws, decathlon / heptathlon). High school regionals and state, college conference and NCAA, then the pro circuit: Diamond League, National Championships or Olympic Trials, national team selection, World Championships and the Olympic Games. Real marks anchored on the world records, personal bests, national and world records, world rankings, rivals, sponsors, a pro contract, 10 career ranks from High School Athlete to Track & Field Legend, event minigames, retirement and the Hall of Fame.",
     },
     {
+      id: "xc-career",
+      name: "Cross Country",
+      icon: "emoji/1f3c3.png",
+      src: "../mod/content-packs/xc.js?v=1",
+      desc: "A cross country life: JV and varsity, invitationals (Bob Firman, Woodbridge, Great American XC Festival, Brooks, RunningLane) by invitation, District, Regional, State, NXR and NXN with real team scoring, college recruiting (D-I, D-II, D-III, NAIA, NJCAA, visits, scholarships), conference and NCAA championships, All-American honors, then a pro club, sponsors and the World Cross Country Championships.",
+    },
+    {
       id: "sports-dock",
       name: "Sports in Occupation",
       icon: "emoji/1f3c3.png",
@@ -481,7 +488,7 @@
       id: "creative-core",
       name: "Creative Careers Core",
       icon: "special/musician.png",
-      src: "../mod/content-packs/creative-core.js?v=4",
+      src: "../mod/content-packs/creative-core.js?v=5",
       deps: [
         "../mod/content-packs/creative-sc-common.js?v=1",
         "../mod/content-packs/creative-sc-indie-a.js?v=1",
@@ -500,7 +507,7 @@
       name: "Indie Artist",
       icon: "special/musician.png",
       src: "../mod/content-packs/indie-music.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=4", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Be your own label. Write, record and release songs, perform, promote, tour, take label offers or start your own label. Streams pay royalties every year. Find it in Occupation, Special Careers.",
     },
     {
@@ -508,7 +515,7 @@
       name: "Music Producer",
       icon: "special/producer.png",
       src: "../mod/content-packs/music-producer.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=4", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Make beats, sell them, work with artists for a fee and points, upgrade your studio and build a label. Find it in Occupation, Special Careers.",
     },
     {
@@ -516,7 +523,7 @@
       name: "Model",
       icon: "special/model.png",
       src: "../mod/content-packs/modeling.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=4", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Castings, shoots, runway seasons, covers, brand deals and agencies. From 14 with a guardian. Find it in Occupation, Special Careers.",
     },
     {

@@ -2441,3 +2441,14 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - **Reincidencia:** `state.prisonYears` >=3 anade 1-6 anios a una sentencia nueva y baja la conducta inicial.
 - **Vida afuera:** cada anio dentro baja la relacion con pareja, esposo/a, padres y familia; nueva accion **Visitors** (1/anio, segun la relacion) y **Yearly Routine** (hace biblioteca, gym, meditar, rezar y enfermeria de una vez) y **Prison Log** (`state.prisonLog`, ultimos 30).
 - Test: `unsorted/dev/prison_plus_test.js`. i18n pendiente (freebuff): textos nuevos de prision.
+
+## Cross Country career (2026-12-09, sin commit, solo Node, NO visto en navegador)
+- Pack `mod/content-packs/xc.js` (entrada `xc-career` en `content-packs.js`, `?v=1`; `content-packs.js?v=73` en `game.html`). Fila "Cross Country" en Special Careers (id `spXc`). Estado `state.xc`. Se juega al envejecer (tick) como Track.
+- HS 14-17: JV/varsity por time trial (top 7 del equipo), preseason (bloque de entreno + camp), 4 meets, lesiones, capitan (jr/sr), invitationals por invitacion con seeds (Firman, Woodbridge, Great American, Brooks, RunningLane), District > Regional > State > NXR > NXN con puntaje real (top 5 de 7), calificacion por equipo/individual, medallas/trofeos. Recruiting: cartas (jr), ofertas D-I/D-II/D-III/NAIA/NJCAA con % beca, visitas (3), commit, transfer.
+- College 18-21: meets, Conference, Regionals, Nationals, All-American top 40. Pro 22+: club + sponsors, XC tour, USATF/Nacional, World XC (anos pares, naciones).
+- Modelo: fit (end/spd/str/rec/tac + coach - fatiga - lesion) -> tiempo (curva 5K, Riegel) x terreno x clima x ritmo. Balance probado con `dev/xc_curve.js`.
+- Tests: `node unsorted/dev/xc_test.js | grep -i "FAIL\|FALLAS"`. Pendiente: i18n (freebuff), ver en navegador, arte propio (usa emoji/1f3c3.png).
+
+## Workshop: subida comprimida (2026-12-09, sin commit, NO probado contra Supabase ni en navegador)
+- `scripts/tools/workshop.js` (`?v=23`): `MAX_CODE` 150 MB (descomprimido), `MAX_UPLOAD` 50 MB (lo que se guarda). Mods > 1 MB se suben en gzip (`CompressionStream`) con la misma ruta `mod.js` y content-type `text/javascript`; `api.code()` detecta gzip por los bytes `1f 8b` (los mods viejos en texto siguen igual). Revisión de admin e instalación usan `api.code()`, así que descomprimen solos.
+- Riesgos sin verificar: que `mod_versions.size_bytes` (guarda el tamaño descomprimido) tenga un CHECK en la DB, o que el bucket filtre por tipo/tamaño.
