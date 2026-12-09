@@ -459,7 +459,7 @@
         row('data-w="browse"', "serial/magnifier.png", "Browse mods", "Find and install mods") +
         row('data-w="inst"', "emoji/1f4e6.png", "Installed", n ? `${n} update${n > 1 ? "s" : ""} available` : "Your Workshop mods") +
         '<div class="sec">Make your own</div>' +
-        row('data-w="ai"', "emoji/2728.png", "Make a mod", "Chat with an AI and get a mod you can install") +
+        // AI chat ("Make a mod") disabled: row hidden. openMakeMod() still exists; re-add the row to turn it back on.
         row('data-w="aimods"', "emoji/1f4e6.png", "My AI mods", `${aiMods().length} made with the AI · turn them on or off`) +
         row('data-w="up"', "emoji/1f4e6.png", "Upload a mod", "Share a mod with everyone") +
         row('data-w="mine"', "emoji/1f4cb.png", "My mods", "Edit, update or delete yours") +
