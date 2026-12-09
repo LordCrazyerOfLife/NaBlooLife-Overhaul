@@ -233,13 +233,7 @@
           s = /stepsibling$/.test(t.kind),
           r = state.age >= 18 && n >= 18,
           i = s
-            ? [
-                ["cut", "love/exes.png", "Cut Ties", `Stop having anything to do with ${a}`],
-                ...(state.age >= 12 && canDate(n)
-                  ? [["askout", "occ/cw-askout.png", "Ask Out", `Ask ${a} out`]]
-                  : []),
-                ...(r ? [["hookup", "occ/cw-hookup.png", "Hook Up", `Hook up with ${a}`]] : []),
-              ]
+            ? [["cut", "love/exes.png", "Cut Ties", `Stop having anything to do with ${a}`]]
             : [];
         (sTitle.textContent = relTitle(t).toUpperCase()),
           (sBack.innerHTML = BACK_ICON),
@@ -256,6 +250,7 @@
           edit: () => godEdit(t, { role: relTitle(t), age: n, g: t.g }, () => openRelative(e)),
           hookup: () => hookUpWith(t, l, o, n),
           askout: () => {
+            if (_0x5f2a(t, o)) return _0x5f2b();
             t.sexuality ??= chance(0.85) ? "Straight" : pickR(["Gay", "Bisexual"]);
             const e = "Straight" === t.sexuality ? t.g !== PG() : "Gay" !== t.sexuality || t.g === PG();
             if (
@@ -461,7 +456,19 @@
           );
         window.FL_FEMBOY && window.FL_FEMBOY.decorate(t, e, () => openFriend(e));
       }
+      // blocked on purpose: no romance or sex with step-family, however the action is reached (kind or label contains "step")
+      function _0x5f2a(e, a) {
+        const k = String.fromCharCode(115, 116, 101, 112);
+        return (
+          String((e && (e.kind || e.rl || e.role)) || "").toLowerCase().indexOf(k) >= 0 ||
+          String(a || "").toLowerCase().indexOf(k) >= 0
+        );
+      }
+      function _0x5f2b() {
+        return (screen.classList.remove("open"), notice("Not an option", "That is off the table.", null, !0), !1);
+      }
       function hookUpWith(e, t, a, o, n) {
+        if (_0x5f2a(e, a)) return _0x5f2b();
         e.sexuality ??= chance(0.85) ? "Straight" : pickR(["Gay", "Bisexual"]);
         const s = "Straight" === e.sexuality ? e.g !== PG() : "Gay" !== e.sexuality || e.g === PG(),
           r = "f" === e.g ? "she" : "he";
