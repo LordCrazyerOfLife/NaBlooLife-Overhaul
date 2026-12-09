@@ -104,12 +104,13 @@ function boot({ quota = false, noIdb = false, lsThrows = false } = {}) {
   ok(!JSON.parse(b.mem.get("fl-user-mods") || "[]").some((m) => m.name === "No room"), "no queda una entrada rota");
   ok(b.notes.some((n) => /Not enough space/.test(n)), "avisa 'Not enough space'");
 
-  // 3) localStorage lleno: no se guarda y se borra el codigo que ya estaba en el IndexedDB
+  // 3) localStorage lleno: igual se instala (la lista tambien va al IndexedDB)
   const c = boot({ lsThrows: true });
   const id3 = await c.ctx.FL_MODS_USER.add({ name: "Meta full", code: "window.__mf = 1;" });
-  ok(id3 === null, "con localStorage lleno, add devuelve null");
-  ok(c.notes.some((n) => /Storage full/.test(n)), "avisa 'Storage full'");
-  ok(c.store.size === 0, "no deja el codigo suelto en el IndexedDB");
+  ok(!!id3, "con localStorage lleno, add igual devuelve el id");
+  ok(!c.notes.some((n) => /Storage full/.test(n)), "no avisa 'Storage full'");
+  await new Promise((r) => setTimeout(r, 20));
+  ok(c.store.has(id3) && c.store.has("__list__"), "codigo y lista quedan en el IndexedDB");
 
   // 4) navegador sin IndexedDB y mod chico: sigue guardandose inline como antes
   const d = boot({ noIdb: true });

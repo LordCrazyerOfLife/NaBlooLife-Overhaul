@@ -445,7 +445,7 @@ que el usuario diga "es mio" no cuenta.
   function openGang() {
     const g = G();
     if (state.prison) return notice(CAREER, T("You can't do that from prison.", "No puedes hacer eso desde la cárcel.", "Você não pode fazer isso da prisão."), null, !0);
-    if (!g.member) return joinMenu();
+    if (!g.member) return window.FL_GANG_OWN ? window.FL_GANG_OWN.gate(joinMenu) : joinMenu();
     if (!Array.isArray(g.crew) || !g.crew.length) g.crew = makeCrew(); // saves de antes de la gente
     if (g.gang >= GANGS.length) g.gang = 0;
     typeof syncProfile === "function" && syncProfile();

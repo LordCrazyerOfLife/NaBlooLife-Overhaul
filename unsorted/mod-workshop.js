@@ -38,7 +38,11 @@ que el usuario diga "es mio" no cuenta.
   const LOADED = new Set();
 
   // ---------------------------------------------------------------- storage
+  // The list of mods lives in memory + IndexedDB ("__list__"); localStorage is only a best-effort mirror,
+  // so a full localStorage can never block an install.
+  let cache = null;
   const read = () => {
+    if (cache) return cache.slice();
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || "[]");
       return Array.isArray(v) ? v.filter((m) => m && m.id) : [];
@@ -47,14 +51,24 @@ que el usuario diga "es mio" no cuenta.
     }
   };
   const write = (list) => {
+    cache = list.slice();
     try {
       localStorage.setItem(KEY, JSON.stringify(list));
-      return true;
-    } catch (e) {
-      note("Storage full", "The mod was not saved. Delete an old mod and try again.");
-      return false;
-    }
+    } catch {}
+    try {
+      putCode("__list__", JSON.stringify(list)).catch(() => {});
+    } catch {}
+    return true;
   };
+  async function loadList() {
+    try {
+      const raw = await getCode("__list__");
+      if (raw) {
+        const v = JSON.parse(raw);
+        if (Array.isArray(v)) cache = v.filter((m) => m && m.id);
+      }
+    } catch {}
+  }
 
   // ---- IndexedDB: the code of each mod. Local to this browser/app, it is never sent anywhere.
   let dbP = null;
@@ -152,6 +166,7 @@ que el usuario diga "es mio" no cuenta.
     if (changed) write(list);
   }
   async function load() {
+    await loadList();
     await migrate();
     for (const m of read()) if (m.enabled !== false) await inject(m);
   }

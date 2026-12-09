@@ -1096,7 +1096,7 @@
           ];
         e[0] && e[0].insertAdjacentHTML("beforeend", ` ${any(BIRTH_STORIES)}`),
           e[1] &&
-            (e[1].insertAdjacentHTML("beforeend", " I am a Taurus."),
+            (e[1].insertAdjacentHTML("beforeend", ` I am a ${zodiacSign()}.`),
             e[1].insertAdjacentHTML("afterend", `<p>${t.join("<br>")}</p>`));
       }, 0);
       const relLabel = (e) =>

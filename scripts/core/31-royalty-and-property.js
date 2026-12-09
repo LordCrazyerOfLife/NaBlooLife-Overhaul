@@ -1704,6 +1704,74 @@
       SND.ghost = new Audio("sounds/a16_sndGhost.wav");
       const isHaunted = (e) => /-haunted$/.test(e.sprite),
         propLabel = (e) => (e.title ? `${e.title} <em>(${e.name})</em>` : e.name);
+      // ---- where you live: one of your houses is home, and family/friends can move in with you
+      function houseResidents(e) {
+        return Array.isArray(e && e.residents) ? e.residents : [];
+      }
+      function isMyHome(e) {
+        return !!(e && (e.home || (state.props.length === 1 && state.props[0] === e)));
+      }
+      function liveHere(e) {
+        if (!e) return;
+        play("choice");
+        state.props.forEach((x) => (x.home = x === e));
+        state.homeless = null;
+        renderStats();
+        say(`I moved into my ${e.name.toLowerCase()} at ${e.addr}.`);
+        notice("Welcome home", `You live at ${e.addr} now.`, () => openPropertyScreen(e), !0);
+      }
+      function inviteToHome(e) {
+        if (!e) return;
+        play("choice");
+        const people = [],
+          add = (x, kind) => {
+            if (!x || x.dead || x.livesAt) return;
+            if (state.spouse === x) return;
+            people.push([x, kind]);
+          };
+        (state.parents || []).forEach((x) => add(x, "parent"));
+        (state.family || []).forEach((x) => add(x, "family"));
+        (state.friends || []).forEach((x) => add(x, "friend"));
+        if (!people.length)
+          return notice("Nobody to ask", "Every relative and friend you have already lives somewhere of their own.", null, !0);
+        if (typeof jCard !== "function")
+          return notice("Nobody to ask", "You cannot ask anyone to move in right now.", null, !0);
+        jCard({
+          tag: "Home",
+          iconSrc: `houses/${e.sprite}.png`,
+          title: "Ask someone to move in",
+          close: () => openPropertyScreen(e),
+          lead: `Who do you ask to live with you at your ${e.name.toLowerCase()}?`,
+          rows: [
+            ["House", `${e.name} · ${e.addr}`],
+            ["Living there", houseResidents(e).map((r) => r.name).join(", ") || "Just you"],
+          ],
+          choices: people.slice(0, 8).map(([x, kind]) => [
+            `${x.first} ${x.last}`,
+            () => {
+              const rel = Number(x.rel) || 0,
+                name = `${x.first} ${x.last}`;
+              if (Math.random() < 0.25 + rel / 160) {
+                x.livesAt = e.addr;
+                e.residents = [...houseResidents(e), { name, kind, since: state.age }];
+                x.rel = Math.min(100, rel + 8);
+                try {
+                  typeof fx === "function" && fx({ Happiness: 3 }, "");
+                } catch {}
+                say(`${name} moved into my ${e.name.toLowerCase()}.`);
+                notice("They said yes", `${name} is moving in with you.`, () => openPropertyScreen(e), !0);
+              } else {
+                x.rel = Math.max(0, rel - 3);
+                say(`${name} said no to moving into my ${e.name.toLowerCase()}.`);
+                notice("They said no", `${name} would rather stay where ${x.g === "f" ? "she" : "he"} is.`, () => openPropertyScreen(e), !0);
+              }
+              renderStats();
+            },
+          ]),
+        });
+      }
+      // little API so mods can ask where the player lives (and not call this house empty)
+      window.FL_HOME = { home: () => (state.props || []).find(isMyHome) || null, isHome: isMyHome, residents: houseResidents };
       function openProperties() {
         syncProfile(),
           (sTitle.textContent = "PROPERTIES"),
@@ -1716,7 +1784,7 @@
               ? state.props
                   .map(
                     (e, t) =>
-                      `<div class="row" data-own="${t}">${houseRowImg(e)}<div class="t"><b>${propLabel(e)}</b><div class="rel">Condition <i><u style="width:${Math.max(2, e.cond)}%;background:${barCol(e.cond)}"></u></i></div></div>${CHEV}</div>`,
+                      `<div class="row" data-own="${t}">${houseRowImg(e)}<div class="t"><b>${propLabel(e)}${isMyHome(e) ? " · You live here" : ""}</b><div class="rel">Condition <i><u style="width:${Math.max(2, e.cond)}%;background:${barCol(e.cond)}"></u></i></div></div>${CHEV}</div>`,
                   )
                   .join("")
               : '<div class="row dis"><div class="t"><b>No properties</b><span>You don\'t own any real estate</span></div></div>')),
@@ -1747,6 +1815,18 @@
               : "") +
             t("party", "ghost/party.png", "Party", "<span>Throw a house party</span>") +
             t("renovate", "ghost/renovate.png", "Renovate", "<span>Undertake a renovation project</span>") +
+            t(
+              "home",
+              "emoji/1f3e0.png",
+              isMyHome(e) ? "You live here" : "Live here",
+              `<span>${isMyHome(e) ? "This house is your home" : "Make this house your home"}</span>`,
+            ) +
+            t(
+              "invite",
+              "emoji/1f465.png",
+              "Ask someone to move in",
+              `<span>${houseResidents(e).length ? `Living here: ${houseResidents(e).map((r) => r.name).join(", ")}` : "Family and friends"}</span>`,
+            ) +
             (isHaunted(e)
               ? t("spirits", "ghost/ghost.png", "Spirits", sBar("Hauntedness", haunt(e)), CHEV)
               : "") +
@@ -1761,6 +1841,8 @@
           party: () => houseParty(e),
           renovate: () => renovateCard(e),
           spirits: () => openSpirits(e),
+          home: () => liveHere(e),
+          invite: () => inviteToHome(e),
           sell: () => sellHouseCard(e),
           amenities: () => {
             play("choice"), openAmenities(e);

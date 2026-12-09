@@ -2312,3 +2312,93 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - **Causa**: el Workshop instala con `FL_MODS_USER.add()` (`unsorted/mod-workshop.js`), y `add()` metia el objeto entero —**incluido el codigo del mod**— en la lista de `localStorage` (`fl-user-mods`) antes de pasarlo a IndexedDB. La ruta buena (`save()`, la de pegar/subir archivo) si guardaba el codigo en IndexedDB, pero la del Workshop no. En un telefono con los saves del juego ya cerca del limite, ese `setItem` reventaba el quota y `write()` mostraba "Storage full"; ademas `add()` ignoraba el fallo y devolvia un id, asi que la app podia decir "Mod installed" con el mod sin guardar (y la actualizacion ya habia borrado la version vieja).
 - **Arreglo**: `add()` ahora es `async`: guarda el codigo en IndexedDB, deja en `localStorage` solo metadatos (`idb:1`, `size`, `wsId`...) y devuelve `null` (avisando "Not enough space" / "Storage full") si no pudo. `workshop.js` hace `await FL_MODS_USER.add(...)` y lanza error si devuelve `null` (el `busy()` lo muestra y no canta "instalado"); la version vieja se borra **despues** de guardar la nueva. Igual en "Make a mod > Install this mod".
 - Test nuevo `unsorted/dev/mod_workshop_add_test.js` (vm, IndexedDB/localStorage falsos): codigo grande fuera de localStorage, quota del IndexedDB, localStorage lleno sin dejar basura, y mod chico inline sin IndexedDB: TODO OK. `dev/workshop_test.js` sigue OK. `mod_storage_test.js` y `modloader_tabs_test.js` son jsdom y aqui no corre jsdom (no hay node_modules): quedaron actualizados pero **no ejecutados**.
+
+## Casa: elegir donde vives e invitar a familiares y amigos (2026-12-06, core 07 y 31 v=1)
+
+- **Elegir casa**: en Assets > Properties > (una casa) hay una fila nueva **Live here / You live here**; la casa elegida queda con `home: true` (las demas se limpian), la lista de Properties muestra "You live here" y la tarjeta de la casa una fila **Residence**. La primera casa que compras queda marcada sola, y comprar una casa tambien limpia `state.homeless` (antes habia que esperar al cumpleaños para dejar de ser homeless).
+- **Invitar a vivir contigo**: fila **Ask someone to move in** en la pantalla de la casa. Lista padres, familia y amigos vivos que no vivan ya en una casa tuya (los que ya invitaste llevan `livesAt`), con la tarjeta de siempre: acepta segun la relacion (`25% + rel/160`), suma +8 de relacion y +3 Happiness y queda en `casa.residents = [{name, kind, since}]`; si dice que no, -3 de relacion. El nombre de los que viven alli sale en la propia fila, en la tarjeta y en el `jCard`.
+- **Eventos de casa vacia**: en el core no existe ningun evento que diga que tu casa esta vacia (se reviso `scripts/core` y `unsorted`: solo hay frases sueltas en Green Berets/otros eventos que no miran la vivienda). Para que cualquier mod pueda respetarlo se expone `window.FL_HOME = { home(), isHome(p), residents(p) }`.
+- `07-housing-cars-and-assets.js?v=1` y `31-royalty-and-property.js?v=1` en `game.html`. Solo `node --check`; **nada visto en navegador**.
+
+## 2026-12-07: lote de bugs de jugadores (solo Node, no visto en navegador)
+- Workshop "Storage full": la lista de mods ahora vive en memoria + IndexedDB (`__list__`), localStorage es solo espejo (`mod-workshop.js?v=7`).
+- Email "already taken" siempre: la prob. base subia 0.06 por año del proveedor; ahora depende del nombre (`09-banking-and-email.js`).
+- Sin suspension de cuentas por inactividad (`12-account-security.js`, `c = 0`).
+- Pelo: "Normal hair" quita el xHair innato y el `lookLater` (`21-hacking-and-crimes.js`, `barber-all.js`).
+- Heist: mover con la corrida "surrounded" sin standoff la reanuda; try/catch en takeHostage.
+- Padres presos no salen en Spend Time / no se puede salir con ellos (`06-relationships.js`).
+- Fame doble (`fame-bar.js`), fila de Suspect (`dexter.js`), ayuda "job interview" solo adultos (`lw-contact.js`), prestamos fijos y no % del banco (`rich-life.js`), `fighter.js`: red de seguridad si falla el resultado.
+- PENDIENTE: decimales/precios, familia al cambiar de personaje (padrastro, genes, altura), 800M subs sin celebrity, NPC con pelo hiperrealista.
+
+## 2026-12-07 (2): boxeo trabado en el round 1 + swipes de robos
+- `fighter.js`: el loop del ring (`w`) ahora va en try/catch; si truena termina la pelea con la auto-sim (nunca congela). Causa exacta NO encontrada (sin repro). `?v=11`.
+- `bank-heist.js` y burglary (`21-hacking-and-crimes.js`): swipe detectado en `pointermove` con `touch-action:none` + capture; Abort con mas separacion de "Dig in". Hacking numberlink/cv NO tocado.
+
+## 2026-12-07 (3): Jewel/Art heist, cabinas del restroom
+- `arttheft.js?v=74`: las cabinas cerradas ocupadas muestran zapatos bajo la puerta, y el primer empujon a una ocupada solo avisa ("Locked: someone is in there") en vez de gritar/policia. El segundo empujon a la misma sigue siendo castigo. Solo Node, no visto en navegador.
+
+## Gang Sets: catálogo de sets por ciudad (2026-12-08)
+- Nuevo pack `gang-sets` (`mod/content-packs/gang-sets.js` + `gang-sets-data.js`, solo datos: 1,985 sets en 109 ciudades, sacados de `gangs LA.txt` y `gangs NY.txt`). Se cuelga de `FL_GANGWARS.menu` y de `FL_GANG_API`; no toca `gang.js`/`gangwars.js` ni la matriz N x N.
+- Relación entre sets calculada por regla (tipo + ruido determinista por nombre), NO guardada. Save: solo `gangLife.set`, `gangLife.setRel` (sets con los que interactuaste) y `setAge`.
+- Añade a `window.CITIES.us` las ciudades del catálogo con 4+ sets (para nacer/emigrar ahí). No hay selector de ciudad nuevo (fase 2-4 de `cities.md` sigue pendiente).
+- Tests Node: `node dev/gang_sets_test.js`, `node dev/gang_sets_smoke.js` (desde `unsorted/`). Visual: no visto en navegador.
+- Faltan: Chicago (la fuente era un link, no un archivo), `type` por país (E1), territorio, economía. Pendiente i18n (freebuff).
+
+## Gang Sets 3.5: limpieza + selector de ciudad (2026-12-08)
+- Datos limpiados (se quitaron cárceles, parques, escuelas, direcciones y entradas truncadas): 1,658 sets en 107 ciudades. `gang-sets*.js?v=2`.
+- Elegir ciudad usa `socSelCard` (la misma tarjeta con desplegable + botón que el resto del juego), con la ciudad actual preseleccionada. Smoke de Node con `socSelCard` no simulado; visual: no visto en navegador.
+
+## Gang Sets 4: estado/país + fundar tu propia gang (2026-12-08)
+- Filtro País > Estado > Ciudad: `pickRegion` (socSelCard) y luego `pickCity` solo con las ciudades de ese estado. El catálogo hoy es solo US (CA y NY); otros países cuando haya datos.
+- Tu propia gang (`gangLife.own`, `gangLife.set.own`): fundar (nombre libre o random, $1,500), reclutar, cobrar cuotas, 4 negocios (venta, protección, contrabando, apuestas), sobornar policía, caja, disolver. Cada año (envuelve `FL_GANGWARS.yearTick`): ingresos, gastos, ataques de rivales de la ciudad, quiebra o disolución. `gang-sets.js?v=3`.
+- Tests: `dev/gang_sets_smoke.js` cubre región, ciudad, fundar, negocio y año. Visual: no visto en navegador.
+
+## Gang 5: tu propia gang desde los 10 + territorio en vivo (2026-12-08)
+- `gang-own.js`: fundar desde los 10 sin ser miembro (gate en `openGang` de `gang.js`, v14). Empiezas con 0 miembros, +4 por año (`GROW`) y recluta extra. Por edad: <13 etiquetar/reclutar/pelear; 13+ cuotas y alianzas; 16+ negocios, policía, testigo, sucursales con 30 miembros; 18+ abogado/retiro; 21+ modo infiltrado.
+- Tipo por país (`BY_COUNTRY`): street, cartel, mafia, yakuza, triad, mara, biker, prison; cada uno con sus negocios, ingreso y calor. Caja, calor por ciudad, redadas, abogado, rivales con memoria (`grudges`), alianzas con traición, sucesión, rep por ciudad, sucursales, testigo protegido, retiro, y final "Boss of Bosses" (300+ miembros y 25% en 3 ciudades).
+- `gang-turf.js`: mapa País > Estado > Ciudad > cuadras, en vivo (escaramuzas cada ~1.8 s con el mapa abierto, 8 por ciudad clave al pasar el año). Save: solo `gangLife.turf` (cuadras que cambiaron, tope 24/ciudad). Chicago entra al catálogo con las 10 gangs de `gang.js` (Folk/People).
+- `gang-sets.js` v4 ya no exige Gang Wars (solo añade filas si está). Pack `gang-sets` carga los 3 archivos; `content-packs.js?v=54`.
+- Tests Node: `dev/gang_sets_smoke.js`, `dev/gang_sets_test.js`. Visual: no visto en navegador. Faltan: legado a hijos (no hay API de hijos), i18n (freebuff), países fuera de US sin catálogo (usan 6 cuadras vacías).
+
+## Gang 6: escenas de 3 opciones, mapa real, ciudades sin catálogo (2026-12-08)
+- `gang-scenes.js`: motor chico + ~40 escenas de 3 opciones con caminos distintos (tag, recruit, fight, dues, spin, live, diss, rap, biz, cops, ally, block, street) y el trato del fiscal (`deal`, 3 caminos). Las órdenes de `gang-own.js` ahora abren estas escenas; nuevas órdenes: Spin, Go live (TikTok/Instagram), Diss, Rap career, Look after your businesses.
+- Testigo protegido: ya no hay botón; solo sale de un trato del fiscal en prisión (40%/año) o antes de un juicio (calor 70+).
+- `setsOf(city)` en `gang-sets.js`: ciudades sin catálogo (Calgary, etc.) se arman con 16 gangs del catálogo repartidas por hash.
+- Mapa de ciudad: cada cuadra con nombre y un color por gang (dorado = la tuya), leyenda con % y río decorativo.
+- Emoji: se cambiaron 16 códigos que no existen en `unsorted/emoji/` por otros que sí.
+- Test: `dev/gang_sets_smoke.js` corre las 504 opciones de las escenas (ganando y perdiendo). Visual: no visto en navegador.
+
+## Gang 7: mapa 2D real de territorios (2026-12-08)
+- `gang-turf.js` v3: `openCity` ahora carga Leaflet 1.9.4 (cdnjs) con teselas CARTO `light_all` (mapa gris tipo calles). Cada cuadra es un polígono Voronoi (recorte de semiplanos) alrededor del centro real de la ciudad, pintado por dueño, con su nombre y en vivo (escaramuza cada ~1.8 s). Clic en un polígono abre la cuadra.
+- Centro de la ciudad: tabla `COORD` o Nominatim (OSM) con caché en `localStorage["fl_gang_geo"]`. Solo se envía el nombre de la ciudad del juego.
+- Sin internet o si falla Leaflet/geocodificación: cae al mapa de bloques (`openCityGrid`).
+- Test: `dev/gang_sets_smoke.js` (Leaflet y fetch simulados). Visual: no visto en navegador.
+- Gang 7b: tiles OSM (CARTO pedía API key), hash con mezcla final (todas las cuadras salían del mismo dueño), varias cuadras a la vez (tope por miembros y por año). gang-turf v4, gang-sets v6.
+- Gang 7c: tiles Esri World_Light_Gray (OSM bloquea file://), 16-30 cuadras por ciudad repartidas entre 12-16+ sets distintos (orden por hash), área redonda, zoom explícito. gang-turf v5, content-packs v58.
+- Gang 7d: territorios llenan el visor (rejilla con jitter + Voronoi en rectángulo ancho, no un blob), etiquetas de hasta 3 líneas, leyenda legible. gang-turf v6.
+- Gang 7e: territorios = manchas orgánicas separadas (círculo con ruido armónico, con huecos entre sí), no Voronoi. gang-turf v7.
+
+## Gang 8: cada set tiene su propia vida (2026-12-08)
+- `gang-life.js`: cada set del mapa tiene tamaño, rep, cuerpos, pérdidas, aliados, opps y un log. Sus propios spins (ganan o los corren, matan, cambian cuadras), disses, lives, canciones, alianzas, treguas, reclutamiento, redadas y caídas (reparten sus bloques). Spins sobre TU set (más seguido si tienes rencor con ellos) te quitan gente y cuadras.
+- `skirmish` de `gang-turf.js` delega en `FL_GANG_LIFE.step`; el feed del mapa muestra el texto de cada evento. Al año: `year()` + 14 pasos por ciudad clave. Tocar una cuadra de un set muestra su perfil (miembros, rep, cuerpos, aliados, opps, último evento).
+- Save: `gangLife.life` (solo sets que hicieron algo, tope 300). Test: `gang_sets_smoke.js` simula 3,000 pasos. `gang-turf` v8, `gang-life` v1, `content-packs.js` v61.
+
+## Creative Careers: Indie Artist, Music Producer, Model (2026-12-08)
+- Plan en `music-modeling.md`. Se entregó todo junto, 4 packs en `mod/content-packs/` registrados en `content-packs.js` (v62): `creative-core` (motor + deps), `indie-music`, `music-producer`, `modeling`.
+- `creative-core.js`: `state.creative` (fama, seguidores por plataforma, caja, deuda, equipo, log), motor `scene(car, kind, after)` de 3 opciones, `apply(fx)`, acciones por año, hook anual, fila en Special Careers (envuelve `openSpecialCareers`), puente `bridge` con `musician.js` (solo lee `state.art`; no se edita). `creative-world.js`: 200 artistas NPC, 20 sellos, 15 agencias, 40 marcas, todo por hash (solo se guarda `creative.w.y`), charts y feed. `creative-events.js`: hasta 2 escenas por año sin repetir 3 años + cruces (video musical, gang propia).
+- Escenas (datos, hechas por freebuff): `creative-sc-*.js` (7 archivos), 235 escenas / 705 opciones, kinds `ind_*`, `pro_*`, `mod_*`, `com_*`. fx: fame, rep, fol, money, cash, stress, skill, ear, gear, camera, walk, fit, looks, hype, He, H, flag, news.
+- Indie (desde 10): catálogo con streams/año (decae 25%, viral x5-30 un año), ofertas de sellos con adelanto + recoup, sello propio con roster NPC, giras, álbumes, hitos, finales. Migra `gangLife.own.rap`. Producer (desde 12): 6 niveles de gear, beats, venta (tienda/lease/exclusivo), clientes NPC con puntos, publishing, tag, sello. Modeling (desde 14, tutor <18 se queda 15%): castings por tipo de trabajo, agencias, runway, marcas/embajadas, portada SVG, cuidado, reinvención.
+- Tests: `dev/creative_smoke.js` (emojis, 3 opciones, placeholders, fuzz de cada carrera, recorrido guiado). Visual: no visto en navegador. Falta que freebuff haga el i18n de los textos nuevos (ES/PT).
+
+## Wall Street & Conglomerate (2026-12-08)
+- Pack `wall-street` (content-packs v63): `wall-street.js` (motor), `ws-corporate.js` (conglomerado), `ws-news.js` (60 eventos macro + 120 plantillas de noticias de empresa) y `ws-assets.js` (90 empresas, 12 REITs, 12 commodities, 36 inversiones de entretenimiento, 40 startups, 20 empresas privadas; todo ficticio). No toca `invest.js` (closure cerrado): es un mercado propio, entra por Special Careers -> "Wall Street". 18+.
+- Estado `state.ws` en USD base (se convierte con `localPrice`). El mercado avanza por trimestres: botón "Next quarter" (máx 3 al año) y el año cierra al subir de edad (corre los trimestres que falten + finanzas anuales, dividendos, entretenimiento, startups, IPOs, votos de junta).
+- Mercado: perfil, estados financieros anual/trimestral, rendimiento y proyección, gerencia (CEO, decisiones), noticias. Macro: inflación, tasas (siguen a la inflación), política, desastres, auge, recuperación, crash; régimen bull/sideways/bear/crash/recovery con reversión a la media. Trading: comisión 0.5%, impuesto 15% sobre ganancias, short (50% colateral, cobertura forzada a +40%), margin (hasta 1x, llamada de margen), stop-loss, préstamo con acciones de colateral (50% LTV, sin impuesto), commodities, REITs, entretenimiento (riesgo/upside), IPO (suscribir, sale al cerrar el año), pre-IPO, startups con botón Evaluate (rating A-D).
+- Conglomerado (`FL_WS_CORP`): 3% activista, 5% accionista mayor (briefing, comisión a la mitad), 10% asiento en la junta + votos anuales, 25% minoría de bloqueo, 50% control (nombrar CEO, fusionar), oferta hostil con prima y poison pill, privatizar (70%+), holding (subsidiarias públicas/privadas/propias, fundar empresas, fusiones, eventos de 3 opciones, caja con 10% de impuesto corporativo), deuda de adquisición (tope 60% del patrimonio).
+- Test: `dev/ws_smoke.js` (emojis, fuzz, compra/short/margin, 12 trimestres, toma de control + holding + privatización, 40 años de mercado: 3.5-9% anual). Visual: no visto en navegador. Falta i18n ES/PT por freebuff.
+
+## Real collabs (indie / producer / modeling)
+- `mod/content-packs/creative-real*.js`: `creative-real-music/prod/models.js` son datos (`FL_REAL.music|prod|models`, 534 + 229 + 307 personas reales famosas, fama 40-99, una línea `Name|fame|genre` por persona). `creative-real.js` es el motor (`FL_CREATIVE_REAL.open(car, back)`), cargado como deps de las 3 carreras.
+- Una acción al año por carrera (gasta un acto). Salen 6 candidatos cerca de tu fama; la probabilidad de que acepten baja con la brecha de fama y sube con la reputación/manager. Si aceptan: tarifa (indie/modelo), fama, seguidores, caja, a veces "hit". Historial en `state.creative.real.hist`.
+- Filas nuevas: indie `iReal`, productor `pReal`, modelaje `mReal` (16+). Test: `unsorted/dev/creative_smoke.js` (sección "colabs reales"). Visual: no visto en navegador.
+- Eventos de 3 rutas (en vez de tarjetas OK): colabs reales ahora corren `real_indie|real_prod|real_model` (8 escenas c/u en `creative-sc-real.js`, placeholder `{star}`); si dicen que no, tarjeta con 3 rutas (manager, oferta mayor, dejarlo). "Post a clip" y "Buy bots" usan `com_post`/`com_bots`. Wall Street: `twist()` en `ws-corporate.js` (8 giros de 3 rutas) tras board seat, votos, activista, takeover y CEO.

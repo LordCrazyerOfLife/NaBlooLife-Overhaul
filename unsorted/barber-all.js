@@ -42,13 +42,13 @@
       start: cur,
       nameFor: (t) => {
         const e = entry(t);
-        const label = e.k === "none" ? "Your normal hair" : e.k === "base" ? `Hairstyle ${e.i + 1}` : e.name;
+        const label = e.k === "none" ? "Normal hair" : e.k === "base" ? `Hairstyle ${e.i + 1}` : e.name;
         return `${label} (${t + 1} of ${total})`;
       },
       faceFor: (t, a, o) => {
         const e = entry(t);
         const key = "allh" + a + o + (e.k === "none" ? "n" : e.k === "base" ? "b" + e.hair : "p" + e.id) + JSON.stringify(state.acc) + state.look.beard + dyeKey() + (window.FL_JEWEL_KEY ? FL_JEWEL_KEY() : "");
-        const o2 = e.k === "none" ? { hair: null, xHair: state.look.xHair || null } : e.k === "base" ? { hair: e.hair } : { hair: null, xHair: e.id };
+        const o2 = e.k === "none" ? { hair: null, xHair: null } : e.k === "base" ? { hair: e.hair } : { hair: null, xHair: e.id };
         return (previewCache[key] ||= composeFace(a, o, state.look, PG(), state.acc, o2));
       },
       onPick: (t) => {
@@ -56,6 +56,8 @@
         if (e.k === "none") {
           state.mod.style = null;
           state.mod.xHair = null;
+          delete state.look.xHair;
+          if (state.lookLater) delete state.lookLater.xHair;
         } else if (e.k === "base") {
           state.mod.style = e.i;
           state.mod.xHair = null;

@@ -125,13 +125,13 @@
       function spendTimeWithAll() {
         const e = [
           ...state.parents
-            .filter((e) => !e.dead && !livesAbroad(e))
+            .filter((e) => !e.dead && !livesAbroad(e) && !(e.jail && e.jail.until > state.age))
             .map((e) => [e, "your " + ("Mother" === e.role ? "mother" : "father")]),
           ...state.lovers
             .filter((e) => !livesAbroad(e))
             .map((e) => [e, `your ${loverTitle(e).toLowerCase()}, ${e.first}`]),
           ...state.family
-            .filter((e) => !e.dead && famOn(e) && relAge(e) >= 0 && !livesAbroad(e))
+            .filter((e) => !e.dead && famOn(e) && relAge(e) >= 0 && !livesAbroad(e) && !(e.jail && e.jail.until > state.age))
             .map((e) => [e, `your ${relTitle(e).toLowerCase()}, ${e.first}`]),
           ...state.friends.filter((e) => !livesAbroad(e)).map((e) => [e, `your friend, ${e.first}`]),
         ];
@@ -729,6 +729,18 @@
             notice(
               "Too far away",
               `Your ${o.role.toLowerCase()} lives in ${a}. You'll have to travel there to ${"movie" === t ? "go to the movies with" : "spend time with"} ${"f" === o.g ? "her" : "him"}.`,
+              null,
+              !0,
+            )
+          );
+        }
+        if (("time" === t || "movie" === t) && e.jail && e.jail.until > state.age) {
+          const j = "f" === o.g ? "her" : "him";
+          return (
+            screen.classList.remove("open"),
+            notice(
+              "In prison",
+              `Your ${o.role.toLowerCase()} is in prison for another ${Math.max(1, Math.ceil(e.jail.until - state.age))} year(s). You can't go out with ${j}.`,
               null,
               !0,
             )

@@ -1493,6 +1493,14 @@
               (y = { x: t, y: 3 }),
               void (E = "Occupied! They didn't notice you. Try another stall.")
             );
+          if (o && m.occ[a] && !m.occ[a].warned)
+            return (
+              (m.occ[a].warned = !0),
+              (m.opened[a] = !1),
+              (y = { x: t, y: 3 }),
+              dt("stall-door.mp3", 0.3),
+              void (E = "Locked: someone is in there! Look for stalls with no shoes under the door.")
+            );
           if (o && m.occ[a])
             return (
               (i = m.occ[a]),
@@ -2290,7 +2298,14 @@
                 (Ne.fillStyle = "#6f879e"),
                 Ne.fillRect(n + 2, l + 2 * G - 10, G - 4, 10),
                 (Ne.fillStyle = "#c9d2db"),
-                void Ne.fillRect(n + G - 16, l + G + 18, 6, 10)
+                Ne.fillRect(n + G - 16, l + G + 18, 6, 10),
+                // shoes under the door = somebody is inside (the only clue about which stall is free)
+                void (
+                  m.occ[o] &&
+                  ((Ne.fillStyle = "#1c1c22"),
+                  Ne.fillRect(n + 10, l + 2 * G - 8, 12, 8),
+                  Ne.fillRect(n + G - 22, l + 2 * G - 8, 12, 8))
+                )
               );
             const r = m.occ[o];
             r &&

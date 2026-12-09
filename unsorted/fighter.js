@@ -1717,6 +1717,20 @@
           f = !1;
         const y = { x: 0.5, y: 0.5 },
           w = (o) => {
+            try {
+              return w0(o);
+            } catch (err) {
+              // never leave the ring frozen: finish the fight with the auto-sim
+              console.error("[fighter] round loop failed", err);
+              f = !0;
+              try {
+                a.end || a.auto();
+              } catch {}
+              a.end || (a.end = { w: -1, how: "Draw", r: a.r, cards: [] });
+              se(e, a);
+            }
+          },
+          w0 = (o) => {
             if (f) return;
             const b = Math.min(50, o - n) / 1e3;
             if (((n = o), (u += b), g)) {
@@ -1853,7 +1867,22 @@
         requestAnimationFrame(w);
       });
   }
+  // the fight result screen: if anything in it throws, the overlay must not stay frozen on the ring
   function se(e, a) {
+    try {
+      return se_(e, a);
+    } catch (err) {
+      console.error("[fighter] fight result failed", err);
+      try {
+        evWrap.classList.remove("open");
+        ev.style.overflow = "";
+        ev.style.overflowX = "";
+        renderStats();
+        say("The fight ended.");
+      } catch {}
+    }
+  }
+  function se_(e, a) {
     const o = g(),
       n = e.opp,
       r = a.end,

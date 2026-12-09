@@ -235,6 +235,24 @@
 
   // ------------------------------------------------------------------ UI (reuses the game's #screen / sList)
   const note = (t, m) => (typeof notice === "function" ? notice(t, m, null, true) : console.warn("[workshop]", t, m));
+  // error visible en pantalla (toast rojo arriba), además del aviso normal
+  const showErr = (m) => {
+    try {
+      const msg = String(m || "Something went wrong. Try again.");
+      let t = document.getElementById("wsToast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "wsToast";
+        t.setAttribute("role", "alert");
+        t.style.cssText = "position:fixed;left:12px;right:12px;top:64px;z-index:2147483000;padding:12px 14px;border-radius:10px;background:#c0392b;border-bottom:3px solid #8e2a20;color:#fff;font-weight:800;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.45);overflow-wrap:anywhere";
+        t.onclick = () => t.remove();
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      clearTimeout(showErr.t);
+      showErr.t = setTimeout(() => t.remove(), 9000);
+    } catch {}
+  };
   const sfx = (n) => {
     try {
       typeof play === "function" && play(n);
@@ -274,7 +292,7 @@
       ".ws-btn:hover{filter:brightness(1.08)}.ws-btn:active{filter:brightness(.62);transform:translateY(1px)}.ws-btn:focus-visible,.ws-copy:focus-visible,.ws-sort button:focus-visible,.ws-stars button:focus-visible,.ws-link:focus-visible{outline:3px solid var(--ws-focus);outline-offset:2px}",
       ".ws-btn.sec{background:var(--ws-sec);border:1px solid var(--ws-sec-line);border-bottom-width:3px;color:var(--ws-sec-t)}.ws-btn.sec.dng{color:var(--ws-red-t)}",
       ".ws-btn.red{background:var(--ws-red);border-bottom-color:var(--ws-red-d)}.ws-btn.blue{background:var(--ws-pri);border-bottom-color:var(--ws-pri-d)}",
-      ".ws-btn:disabled,.ws-btn:disabled:hover{opacity:.5;filter:none;transform:none;cursor:not-allowed}",
+      ".ws-btn:disabled,.ws-btn:disabled:hover{opacity:1;filter:brightness(.85);transform:none;cursor:progress}",
       ".ws-hero{display:flex;gap:14px;align-items:center;min-width:0}.ws-hero>div{min-width:0}",
       ".ws-hero img,.ws-hero i{width:88px;height:88px;border-radius:20px;object-fit:cover;flex:none;background:var(--ws-chip);border:1px solid var(--ws-line)}",
       ".ws-hero h2{margin:0;font-weight:900;font-size:22px;line-height:1.15;color:var(--ws-head);overflow-wrap:anywhere}.ws-by{margin-top:5px;color:var(--ws-muted);font-size:13.5px;font-weight:600}",
@@ -356,7 +374,9 @@
     try {
       return await fn();
     } catch (e) {
-      note("Workshop", e && e.message ? e.message : "Something went wrong. Try again.");
+      const m = e && e.message ? e.message : "Something went wrong. Try again.";
+      showErr(m);
+      note("Workshop", m);
     } finally {
       btn.disabled = false;
       btn.textContent = old;
@@ -378,8 +398,8 @@
     return updates;
   }
   async function install(mod, ver, btn) {
-    if (!window.FL_MODS_USER) return note("Workshop", "The mod system is not loaded.");
-    const code = await api.code(ver.code_path);
+    if (!window.FL_MODS_USER) throw new Error("The mod system is not loaded. Reload the game and try again.");
+    const code = await Promise.race([api.code(ver.code_path), new Promise((_, no) => setTimeout(() => no(new Error("Could not download the mod (timed out). Check your connection.")), 25000))]);
     const err = api.checkCode(code);
     if (err) throw new Error(err);
     const old = installed().find((m) => m.wsId === mod.id);
@@ -474,6 +494,7 @@
     try {
       m = await api.detail(id);
     } catch (e) {
+      showErr(e.message);
       return note("Workshop", e.message);
     }
     if (!m || !m.cur) return show("MOD", '<div class="mm-foot" style="padding:14px">This mod is not available.</div>', () => openBrowse());
