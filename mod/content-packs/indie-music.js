@@ -30,6 +30,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       { id: "res", t: "Residency", min: 18, fame: 55, pay: 150000, ic: E("1f3e2") },
     ];
     const O = () => C().indie;
+    const SONGS_YR = 14, DRAFTS_MAX = 14; // songs you can record per year (they do not use up your actions) and the drafts folder size
+    const songsLeft = () => { acts(ID); return SONGS_YR - ((O().yr && O().yr.songs) || 0); };
     const lvl = () => LV[X.levelOf(C().fame).i];
     const best = (o) => (o.catalog || []).reduce((m, s) => Math.max(m, s.streams || 0), 0);
 
@@ -91,7 +93,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         `<div class="sec">${esc(o.name)}</div>` +
         row("iStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Skill ${o.skill}`), piece(`${fmt(X.totalFol(c))} followers`), piece(`Box ${money(c.cash)}`)].join(" · "), false, " ") +
         `<div class="sec">${esc("This year")} · ${a.left}/${a.max}</div>` +
-        row("iWrite", E("1f4dd"), "Write & Record", dis() ? doneTxt : o.drafts.length >= 6 ? "Your drafts folder is full. Release something." : "Make a new song. The studio you pick changes the quality.", dis(o.drafts.length >= 6)) +
+        row("iWrite", E("1f4dd"), "Write & Record", songsLeft() <= 0 ? "You have recorded " + SONGS_YR + " songs this year. Rest your voice." : o.drafts.length >= DRAFTS_MAX ? "Your drafts folder is full. Release something." : `Make a new song (${songsLeft()}/${SONGS_YR} left this year). The studio you pick changes the quality.`, songsLeft() <= 0 || o.drafts.length >= DRAFTS_MAX) +
         row("iRel", E("1f3b6"), "Release", dis() ? doneTxt : `${o.drafts.length} song${o.drafts.length === 1 ? "" : "s"} ready to drop`, dis(!o.drafts.length)) +
         row("iPerf", E("1f3a4"), "Perform", dis() ? doneTxt : "Open mics, bars, festivals. Pays by your fame.", dis()) +
         row("iPromo", E("1f4e3"), "Promote", dis() ? doneTxt : "Challenges, lives, podcasts, ads. Beef if you dare.", dis()) +
@@ -120,8 +122,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
     // ---------------------------------------------------------------- write & record
     function writeFlow() {
-      const a = acts(ID);
-      if (a.left <= 0) return main();
+      if (songsLeft() <= 0 || O().drafts.length >= DRAFTS_MAX) return main();
       jCard({
         tag: NAME, iconSrc: E("1f4dd"), title: "Where Do You Record?", lead: "The room matters more than you'd think.", rows: [],
         choices: [
@@ -135,7 +136,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     }
     function cut(tier, cost) {
       const c = C(), o = O();
-      acts(ID).use();
+      o.yr.songs = (o.yr.songs || 0) + 1; // recording counts toward the yearly song limit, not your actions
       scene(ID, "ind_write", () =>
         scene(ID, "ind_record", () => {
           const q = clampN(Math.round(o.skill * 0.55 + tier * 12 + (c.team.engineer ? 8 : 0) + ri(0, 28) + (o.hype || 0) * 0.05), 5, 98);
@@ -439,7 +440,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     }
 
     X.reg(ID, {
-      name: NAME, icon: ICON, min: 10, acts: 4, open, yearly,
+      name: NAME, icon: ICON, min: 10, acts: 8, open, yearly,
       pitch: "Be your own label. Write, record, release, tour. Everything you earn is yours.",
       status: (o) => `${o.name} · ${LV[X.levelOf(C().fame).i]} · fame ${C().fame}`,
       events: (o, c) => [["ind_viral", o.catalog.some((s) => s.out) ? 1 : 0], ["ind_hater", c.fame >= 8 ? 1.2 : 0], ["ind_award", c.fame >= 15 ? 1 : 0], ["ind_burnout", 0.7], ["ind_tour", c.fame >= 12 ? 0.8 : 0], ["ind_label", c.fame >= 10 && !o.deal ? 1 : 0]],
