@@ -92,7 +92,7 @@ for (const f of ["creative-sc-real", "creative-sc-common", "creative-sc-indie-a"
   const drain = (n = 40) => { while (cards.length && n--) { const c = cards.pop(); cards = []; const ch = c.choices || []; if (ch.length) ch[0][1](); } };
   const clickId = (id) => { const el = global.document.getElementById(id); if (!el || !el.onclick) return false; el.onclick(); return true; };
   const yearPass = async () => { state.age++; ageHandlers.forEach((h) => h()); await new Promise((r) => setImmediate(r)); cards = []; };
-  const pass = (ids, open) => { open(); for (const id of ids) { if (clickId(id)) { drain(); for (let k = 0; k < 3 && /id="cPk0"/.test(HTML); k++) { clickId("cPk0"); drain(); } } } };
+  const pass = (ids, open) => { open(); for (const id of ids) { if (clickId(id)) { drain(); if (/id="crGo"/.test(HTML)) { clickId("crGo"); drain(); } for (let k = 0; k < 3 && /id="cPk0"/.test(HTML); k++) { clickId("cPk0"); drain(); } } } };
   Math.random = lcg(4242);
   state.age = 16; state.creative = null; HTML = ""; cards = []; state.money = 5e6;
   X.openCareer("indie"); clickId("crGo"); drain();

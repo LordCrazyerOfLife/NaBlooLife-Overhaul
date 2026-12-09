@@ -139,10 +139,14 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       scene(ID, "ind_write", () =>
         scene(ID, "ind_record", () => {
           const q = clampN(Math.round(o.skill * 0.55 + tier * 12 + (c.team.engineer ? 8 : 0) + ri(0, 28) + (o.hype || 0) * 0.05), 5, 98);
-          const title = X.pick(X.NAMES.song) + (rnd() < 0.3 ? " " + ri(2, 9) : "");
-          if (o.drafts.length + o.catalog.length < MAXSONGS) o.drafts.push({ id: Date.now() + ri(0, 999), title, q, genre: o.genre, y: state.age, out: false });
-          apply(ID, { skill: tier > 0 ? 1 : 0 });
-          card(NAME, ICON, `"${title}" is done`, q >= 75 ? "You knew it the second the take ended. This one's special." : q >= 50 ? "It's solid. It could grow on people." : "It's rough. Maybe the next one.", [["Quality", String(q)]], main);
+          const fallback = X.pick(X.NAMES.song) + (rnd() < 0.3 ? " " + ri(2, 9) : "");
+          const saved = (title) => {
+            if (o.drafts.length + o.catalog.length < MAXSONGS) o.drafts.push({ id: Date.now() + ri(0, 999), title, q, genre: o.genre, y: state.age, out: false });
+            apply(ID, { skill: tier > 0 ? 1 : 0 });
+            card(NAME, ICON, `"${title}" is done`, q >= 75 ? "You knew it the second the take ended. This one's special." : q >= 50 ? "It's solid. It could grow on people." : "It's rough. Maybe the next one.", [["Quality", String(q)]], main);
+          };
+          // you name your own songs (the dice and Cancel still give a random title)
+          X.askName({ tag: NAME, title: "Name the Song", lead: `The take is down (quality ${q}). What do you call it?`, def: fallback, dice: X.NAMES.song, btn: "Save song", onGo: saved, onNo: () => saved(fallback) });
         }),
       );
     }
@@ -317,17 +321,23 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     // ---------------------------------------------------------------- catálogo y charts
     function catalog() {
       const o = O();
-      const items = o.catalog.slice().reverse().map((s) => ({ id: s.id, icon: E("1f3b5"), t: `${s.title}${s.viral ? " 🔥" : ""}`, s: `Q${s.q} · ${fmt(s.streams || 0)} streams · age ${s.y}` }));
+      const items = o.catalog.slice().reverse().map((s) => ({ id: s.id, icon: E("1f3b5"), t: `${s.title}${s.viral ? " 🔥" : ""}`, s: `Q${s.q} · ${fmt(s.streams || 0)} streams · age ${s.y}${s.album ? ` · on "${s.album}"` : ""}` }));
       const albumReady = o.catalog.filter((s) => s.out && !s.inAlbum).length;
       const head = `<div class="sec">${o.catalog.length} songs · ${o.albums} albums</div>` + (albumReady >= 8 ? row("iAlb", E("1f3b6"), "Release an album", `Bundle ${Math.min(albumReady, 14)} songs. Big fame and sales boost.`, false) : row("iAlb0", E("1f3b6"), "Album", `Needs 8 released songs not yet in an album (${albumReady})`, true));
       X.pickList("Catalog", items, () => catalog(), main, head);
       click("iAlb", () => {
         const pool = o.catalog.filter((s) => s.out && !s.inAlbum).slice(0, 14);
         const avg = pool.reduce((n, s) => n + s.q, 0) / pool.length;
-        pool.forEach((s) => (s.inAlbum = true));
-        o.albums++;
-        const sales = Math.round(avg * pool.length * 18);
-        card(NAME, E("1f3b6"), "Album out", `${pool.length} songs, one story. Critics noticed.`, apply(ID, { fame: avg >= 60 ? 5 : 3, cash: sales, fol: Math.round(avg * 40), hype: 10, news: `${o.name} releases an album` }), () => (checkMilestones(), main()));
+        const fallback = `${X.pick(X.NAMES.song)}${rnd() < 0.5 ? " (The Album)" : ""}`;
+        const out = (title) => {
+          pool.forEach((s) => ((s.inAlbum = true), (s.album = title)));
+          o.albums++;
+          (o.albumList = o.albumList || []).push({ title, y: state.age, songs: pool.length, q: Math.round(avg) });
+          const sales = Math.round(avg * pool.length * 18);
+          card(NAME, E("1f3b6"), `"${title}" is out`, `${pool.length} songs, one story. Critics noticed.`, apply(ID, { fame: avg >= 60 ? 5 : 3, cash: sales, fol: Math.round(avg * 40), hype: 10, news: `${o.name} releases the album "${title}"` }), () => (checkMilestones(), main()));
+        };
+        // you name your own albums
+        X.askName({ tag: NAME, title: "Name the Album", lead: `${pool.length} songs, one record. What is it called?`, def: fallback, dice: X.NAMES.song, btn: "Release album", onGo: out, onNo: () => catalog() });
       });
     }
     function chartScreen() {

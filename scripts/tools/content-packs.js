@@ -506,7 +506,7 @@
       id: "indie-music",
       name: "Indie Artist",
       icon: "special/musician.png",
-      src: "../mod/content-packs/indie-music.js?v=2",
+      src: "../mod/content-packs/indie-music.js?v=3",
       deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Be your own label. Write, record and release songs, perform, promote, tour, take label offers or start your own label. Streams pay royalties every year. Find it in Occupation, Special Careers.",
     },
