@@ -1,6 +1,12 @@
 # HANDOFF: dónde quedamos (2026-11-30, cierre de sesión DBZ)
 
+> **Rama de trabajo: `main`** (ya no `test`). La mayoría de lo marcado "sin commit" / "solo en la rama `test`" más abajo YA fue commiteado, así que esas notas son viejas y no hace falta tenerlas en cuenta.
+>
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
+
+## NUEVO (2026-12-08): Creative Careers (Indie Artist / Music Producer / Model)
+- Hecho todo (ver sección en CONTEXT.md). Sin commit, solo Node (`node unsorted/dev/creative_smoke.js | grep -i "FAIL|OK"`), nada visto en navegador.
+- Pendiente: i18n ES/PT de los textos nuevos (freebuff), probar visual en el juego. Mercado de valores avanzado + conglomerado también hecho (pack `wall-street`, ver CONTEXT.md). Tests: `node unsorted/dev/ws_smoke.js | grep -i "FAIL|OK"`.
 
 ## Hecho en esta sesión (todo sin commit, todo probado solo en Node, NADA visto en navegador)
 - Botón **"Start Dragon Ball Z"** en New Life -> selector de raza (Saiyan, Earthling, Namekian, Frost Demon) con banner (`dbz/banner.png`).
@@ -217,3 +223,14 @@ Ver las ultimas secciones de CONTEXT.md. Pendiente: i18n por freebuff (todos los
 - Test nuevo: `dev/mod_workshop_add_test.js` OK; `dev/workshop_test.js` OK. Los jsdom (`mod_storage_test.js`, `modloader_tabs_test.js`) no corren aqui (no hay node_modules). **Pendiente: probar una instalacion real en el telefono.**
 
 - Workshop: botón "Uninstall" (doble tap) en el detalle de un mod instalado (`workshop.js?v=22`). No visto en navegador.
+## 2026-12-06: elegir casa donde vivir + invitar familiares/amigos (core 07 y 31 v=1)
+- Properties > casa: fila **Live here** (marca `home: true`, limpia las otras, limpia `state.homeless`), la lista y la tarjeta muestran "You live here". La primera casa comprada queda como hogar automaticamente. Fila **Ask someone to move in**: padres/familia/amigos aceptan segun relacion y quedan en `casa.residents` y en `persona.livesAt`. Se expone `window.FL_HOME` para mods.
+- En el core no hay eventos de "casa vacia" (revisado scripts/core y unsorted), asi que no habia nada que suprimir; si sale en un mod del Workshop, ese mod puede usar `FL_HOME`. **Pendiente: verlo en navegador.**
+
+## Gang Sets (2026-12-08, sin commit)
+Pack `gang-sets` nuevo (ver sección en `CONTEXT.md`). `content-packs.js?v=53` en `game.html`. Pendiente: i18n de los textos nuevos (freebuff), selector de ciudad (`cities.md` fases 2-4), Chicago, fases 3-5 de `gang.md`.
+
+## Gang 5 (2026-12-08, sin commit)
+Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a hijos, ver todo en navegador.
+
+- Real collabs (indie/prod/modeling): ver sección en CONTEXT.md. i18n ES/PT de los textos nuevos pendiente (freebuff). Falta revisar el video del Workshop (botón Install gris).

@@ -58,7 +58,10 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? "  ok   " : "  FAIL ") 
   ev('sList.querySelector("[data-mod=keepHeirloom]").click()');
 
   // mod de usuario: aparece en Mods y se puede apagar/quitar ahi
-  const id = ev('FL_MODS_USER.add({ name: "Mi Mod Test", code: "window.__mmt=1" })');
+  ev('(async () => { window.__mmtId = await FL_MODS_USER.add({ name: "Mi Mod Test", code: "window.__mmt=1" }); })()');
+  await wait(300);
+  const id = ev("window.__mmtId");
+  ok(!!id, "FL_MODS_USER.add devuelve el id cuando el mod se guarda");
   ev('sList.querySelector("[data-mltab=mods]").click()');
   ok(/Your mods/.test(txt()) && /Mi Mod Test/.test(txt()), "el mod instalado aparece en la pestaña Mods");
   ev('sList.querySelector("[data-um]").click()');

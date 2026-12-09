@@ -116,6 +116,24 @@ function fakeIDB() {
   await wait(800);
   ok(MSGS.some((m) => /Too big/.test(m)), "101 MB: 'Too big'");
 
+  // 6) instalar desde el Workshop (FL_MODS_USER.add): el codigo va al IndexedDB, no a localStorage
+  const pad2 = "z".repeat(4 * 1024 * 1024);
+  ev('(async () => { window.__shopId = await FL_MODS_USER.add({ name: "Shop mod", code: "window.__shop = 1; /*' + pad2 + '*/" }); })()');
+  await wait(1200);
+  const shopId = ev("window.__shopId");
+  ok(!!shopId, "add() devuelve el id del mod del Workshop");
+  const l3 = JSON.parse(ev('localStorage.getItem("fl-user-mods")'));
+  const shop = l3.find((m) => m.name === "Shop mod");
+  ok(!!shop && shop.idb === 1 && shop.code === undefined, "instalar desde el Workshop no mete el codigo en localStorage");
+  ok(!!shop && STORE.has(shop.id) && STORE.get(shop.id).length > 4e6, "el codigo del mod del Workshop queda en IndexedDB");
+  ok(ev("localStorage.getItem('fl-user-mods').length") < 2000, "la lista del Workshop sigue chica (" + ev("localStorage.getItem('fl-user-mods').length") + " bytes)");
+  QUOTA = true;
+  ev('(async () => { window.__shop2Id = await FL_MODS_USER.add({ name: "No room shop", code: "window.__nrshop = 1" }); })()');
+  await wait(600);
+  ok(ev("window.__shop2Id") === null, "sin espacio en el IndexedDB, add() devuelve null");
+  ok(!JSON.parse(ev('localStorage.getItem("fl-user-mods")')).some((m) => m.name === "No room shop"), "sin espacio no queda una entrada rota");
+  QUOTA = false;
+
   console.log(fails ? "\n" + fails + " FALLAS" : "\nTODO OK");
   w.close();
   process.exit(fails ? 1 : 0);

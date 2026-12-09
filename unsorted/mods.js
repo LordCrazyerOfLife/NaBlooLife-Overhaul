@@ -48,7 +48,7 @@
         name: "Gang Bang",
         icon: "special/gangbang.png",
         desc: "A new special career: join a street gang, rise from Prospect to Boss, hustle, fight for turf and keep the police heat down. Find it in Occupation, Special Careers.",
-        src: "../mod/content-packs/gang.js?v=11",
+        src: "../mod/content-packs/gang.js?v=14",
       },
       // [mod] carrera política (politician.js)
       17760704: {
