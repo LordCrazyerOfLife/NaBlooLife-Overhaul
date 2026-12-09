@@ -234,3 +234,19 @@ Pack `gang-sets` nuevo (ver sección en `CONTEXT.md`). `content-packs.js?v=53` e
 Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a hijos, ver todo en navegador.
 
 - Real collabs (indie/prod/modeling): ver sección en CONTEXT.md. i18n ES/PT de los textos nuevos pendiente (freebuff). Falta revisar el video del Workshop (botón Install gris).
+
+## Track: extension grande (2026-12-09)
+- Hecho: ver CONTEXT.md (seccion "Track: extension grande"). track.js ?v=21, track-data ?v=4, track-mini ?v=9, content-packs.js ?v=68. Tests Node OK (`track_extend_test.js`, `track_career_test.js`, `track_partners_test.js`), no visto en navegador. Sin commit.
+- Pendiente: i18n con freebuff (strings nuevos de track.js y nombres de pruebas), revisar en navegador, y la correccion de fama de la sesion anterior (`?v=` ya subidos en game.html).
+
+## QoL transversal (2026-12-09)
+- Hecho: ver CONTEXT.md ("QoL transversal"). qol-guard.js ?v=1 nuevo, nan-guard ?v=2, content-packs.js ?v=70, track.js ?v=22, bball-after ?v=2, 01-setup ?v=4. Tests Node OK (`qol_guard_test.js`), sin navegador, sin commit.
+- Pendiente: i18n (freebuff) del toast/panel "What changed", mirar `FL_QOL.report()` en el navegador para ver que listener de Age up es lento, y decidir si se quiere unificar listeners.
+
+## QoL 2 (2026-12-09)
+- Hecho: ver CONTEXT.md ("QoL 2"). qol-guard ?v=2, track ?v=23, content-packs.js ?v=71. Tests Node OK, no visto en navegador (ojo: la fila "Quality of life" en Ajustes y el panel Diagnostics son lo primero que hay que mirar), sin commit.
+- Pendiente: i18n (freebuff); extender "skip result screens" a NFL/NBA/gangs si se quiere.
+
+## Prision plus (2026-12-09)
+- Hecho: ver CONTEXT.md ("Prision: QoL + logic update"). `20-prison.js ?v=2`, test `prison_plus_test.js` OK en Node, no visto en navegador, sin commit.
+- Pendiente: i18n (freebuff); mirar en navegador la cabecera, los contadores, que el menu se reabra tras cada accion y las filas Parole Hearing / Visitors / Yearly Routine / Prison Log; no lei escape, riot, gangs, yard, regalos ni momentos (solo les puse `prBack`).

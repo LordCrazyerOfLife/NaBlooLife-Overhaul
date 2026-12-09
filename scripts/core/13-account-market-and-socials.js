@@ -2205,6 +2205,8 @@
                 continue;
               }
               if ((t.years++, t.banned || notSocial(e))) continue;
+              for (const k of ["subs", "fake", "momentum", "views", "posts", "postsYear", "viewsYear"])
+                Number.isFinite(t[k]) || (t[k] = 0);
               t.postsYear || (t.momentum *= 0.5);
               const o = Math.max(0, t.subs - t.fake);
               if (o) {

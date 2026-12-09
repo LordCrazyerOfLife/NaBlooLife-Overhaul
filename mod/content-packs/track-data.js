@@ -30,12 +30,24 @@
     E("JT", "Javelin", "throw", "dist", 98.48, 72.28, 44.0, 32.0, { pwr: 1.4, tec: 1.5, spd: 0.8, str: 0.6 }, { stages: "hcp" }),
     E("DEC", "Decathlon", "multi", "pts", 9126, 9126, 4900, 4900, { spd: 1.0, pwr: 1.0, end: 0.8, tec: 1.0, str: 0.6, men: 0.6 }, { stages: "cp", only: "m" }),
     E("HEP", "Heptathlon", "multi", "pts", 7291, 7291, 4300, 4300, { spd: 1.0, pwr: 1.0, end: 0.8, tec: 1.0, str: 0.6, men: 0.6 }, { stages: "cp", only: "w" }),
+    E("3000SC", "3000m Steeplechase", "dist", "time", T(7, 52.11), T(8, 44.32), T(10, 20), T(12, 0), { end: 1.9, tec: 1.0, spd: 0.5, men: 0.9, pwr: 0.4 }, { stages: "cp" }),
+    E("HAM", "Hammer Throw", "throw", "dist", 86.74, 82.98, 44.0, 35.0, { str: 1.6, pwr: 1.2, tec: 1.7, spd: 0.4 }, { stages: "cp" }),
+    E("XC", "Cross Country", "dist", "time", T(22, 0), T(17, 20), T(26, 30), T(21, 30), { end: 2.0, men: 1.1, dura: 0.8, tec: 0.3 }, { stages: "hc", xc: true }),
+    E("HM", "Half Marathon", "road", "time", T(56, 42), T(62, 52), T(95, 0), T(110, 0), { end: 2.2, men: 1.1, dura: 1.0, tec: 0.3 }, { stages: "cp", minAge: 18 }),
     E("MAR", "Marathon", "road", "time", T(120, 35), T(129, 56), T(190, 0), T(215, 0), { end: 2.2, men: 1.2, dura: 1.0, tec: 0.3 }, { stages: "p", minAge: 20 }),
   ];
+  // indoor versions: not pickable, they are the indoor twin of an outdoor event of yours (see IND_MAP)
+  EVENTS.push(
+    E("60", "60m", "sprint", "time", 6.34, 6.92, 7.4, 8.5, { spd: 1.5, acc: 2.0, tec: 0.7, men: 0.5 }, { stages: "hcp", indoorOnly: true }),
+    E("60H", "60m Hurdles", "hurdle", "time", 7.29, 7.67, 8.9, 9.4, { spd: 1.0, tec: 1.6, acc: 1.2, pwr: 0.6, men: 0.5 }, { stages: "hcp", indoorOnly: true, wName: "60m Hurdles" }),
+  );
+  const IND_MAP = { "100": "60", "200": "60", "110H": "60H", "400": "400", "800": "800", "1500": "1500", "1600": "1500", LJ: "LJ", HJ: "HJ", TJ: "TJ", PV: "PV", SP: "SP" };
   // team events (not part of the 21 individual events): the leg event decides who can run them
   const RELAYS = [
     { id: "4x100", name: "4x100m Relay", leg: "100", group: "sprint", kind: "time", wr: { m: 36.84, w: 40.82 }, hs: { m: 46.8, w: 54.0 } },
+    { id: "4x800", name: "4x800m Relay", leg: "800", group: "mid", kind: "time", wr: { m: 422.43, w: 470.17 }, hs: { m: 505, w: 590 } },
     { id: "4x400", name: "4x400m Relay", leg: "400", group: "sprint", kind: "time", wr: { m: 174.29, w: 195.17 }, hs: { m: 222, w: 258 } },
+    { id: "4x400mx", name: "4x400m Mixed Relay", leg: "400", group: "sprint", kind: "time", wr: { m: 188.8, w: 188.8 }, hs: { m: 240, w: 240 }, mixed: true },
   ];
   // body model: ideal BMI and height (cm) per group, used for a small edge (-12..+4) on the event score
   const BODY = {
@@ -52,5 +64,5 @@
   const BRANDS = ["Strideline", "Apex Kicks", "Volt Athletics", "Northpeak", "Gridiron Co.", "Meridian Sport", "Ironleaf"];
   const CLUBS = ["Pacific Track Club", "Rocky Mountain Elite", "Atlantic Distance Project", "Sunbelt Sprint Group", "Lakeshore Athletics", "Highland Harriers", "Metro Speed Lab"];
   const TIER1 = ["us", "jm", "ke", "et", "gb", "jp", "ca", "au", "fr", "de", "it", "es", "nl", "pl", "cn", "br", "cu", "ng", "za", "no", "se", "ug", "bw", "tr"];
-  window.FL_TRACK_DATA = { events: EVENTS, relays: RELAYS, body: BODY, peak: PEAK, ranks: RANKS, miniBy: MINI_BY, brands: BRANDS, clubs: CLUBS, tier1: TIER1 };
+  window.FL_TRACK_DATA = { events: EVENTS, relays: RELAYS, indMap: IND_MAP, body: BODY, peak: PEAK, ranks: RANKS, miniBy: MINI_BY, brands: BRANDS, clubs: CLUBS, tier1: TIER1 };
 })();

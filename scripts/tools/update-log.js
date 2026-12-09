@@ -10,6 +10,21 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-09-track-prison-qol", date: "2026-12-09", title: "Track, prison and quality of life", icon: "emoji/1f3c3.png",
+      items: [
+        "NEW: Track & Field grows up. Real rounds (heats, semifinals, finals), indoor seasons and World Indoors, World Juniors, Continental Games, a high school record, and new events: steeplechase, hammer, cross country, half marathon, 4x800 and the mixed 4x400.",
+        "NEW: Coach and agent in Track. Your coach shapes how you grow, you can work private sessions or switch, and a pro agent brings bigger deals for a cut.",
+        "NEW: Doping is a real risk. Performance enhancers speed you up, but big meets can test you: bans, stripped medals, lost sponsors, and a lifetime ban on the third offense.",
+        "NEW: A second act after Track. Retire and become a coach, TV analyst, meet director or agent.",
+        "NEW: Prison overhaul. The prison menu stays open after every action, shows time left and parole eligibility, and has Parole Hearings, Visitors, a Yearly Routine and a Prison Log.",
+        "NEW: Good behavior cuts your sentence (bad behavior adds time), juvie moves you to adult prison at 18 and a clean juvie record can be sealed, parole comes with check-ins, and repeat offenders get longer sentences. Relationships suffer while you are inside.",
+        "NEW: Settings > Quality of life. A What changed summary after Age up with the reasons, smoother stats, bigger touch rows, skip result screens, and a Diagnostics panel that copies one report.",
+        "FIX: Fame no longer shows NaN, the Fame bar tops out properly, a famous person no longer gets followers twice, and accounts that were stuck at 0 followers now grow with your fame. Track fame now also raises your overall Fame and followers.",
+        "FIX: Prison Infirmary and Cry are no longer unlimited, appeals have a cap, bribes show their odds, and a bad value can no longer wipe your fame or followers.",
+        "FIX: A mod file that fails to load now tells you instead of failing silently, and Track events that stop existing at your level (1600m, 3200m, cross country) turn into their closest event.",
+      ],
+    },
+    {
       id: "2026-12-07-bugfixes", date: "2026-12-07", title: "Bug fix batch", icon: "emoji/1f527.png",
       items: [
         "FIX: Installing mods from the Workshop no longer fails with \"Storage full\". The list of mods is now kept in the game's own database instead of the browser's small storage.",

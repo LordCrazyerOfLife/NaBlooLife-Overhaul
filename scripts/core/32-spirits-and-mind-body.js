@@ -170,15 +170,9 @@
           const e = state.art;
           if (state.dead || !e || !e.fameOn) return;
           const t = chance(0.12) ? rint(8, 15) * (chance(0.5) ? 1 : -1) : rint(-5, 5);
-          (e.fame = Math.max(1, Math.min(100, e.fame + t))), renderStats();
-          let a = 0;
-          for (const t in state.social) {
-            const o = state.social[t];
-            if (o.banned || notSocial(t)) continue;
-            const n = Math.round(e.fame ** 2 * rint(8, 45) * (1 + 0.1 * o.momentum));
-            (o.subs += n), (a += n);
-          }
-          a && say(`My fame earned me ${fmtN(a)} new followers on social media.`), socialStarCheck();
+          (e.fame = Math.max(1, clamp((Number.isFinite(e.fame) ? e.fame : 0) + t))), renderStats();
+          // followers from fame are handled once a year by fameSocialYear() (era-aware); no second grant here
+          socialStarCheck();
         });
       const FOUND_ITEMS = [
           ["Man Purse", "man purse", "emoji/1f45c.png"],

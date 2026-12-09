@@ -134,8 +134,8 @@
       id: "track-career",
       name: "Track & Field",
       icon: "emoji/1f3c3.png",
-      src: "../mod/content-packs/track.js?v=20",
-      deps: ["../mod/content-packs/track-data.js?v=3", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=8"],
+      src: "../mod/content-packs/track.js?v=23",
+      deps: ["../mod/content-packs/track-data.js?v=4", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=9"],
       desc: "A track and field life: pick up to three of 20 events (100m to the marathon, hurdles, jumps, throws, decathlon / heptathlon). High school regionals and state, college conference and NCAA, then the pro circuit: Diamond League, National Championships or Olympic Trials, national team selection, World Championships and the Olympic Games. Real marks anchored on the world records, personal bests, national and world records, world rankings, rivals, sponsors, a pro contract, 10 career ranks from High School Athlete to Track & Field Legend, event minigames, retirement and the Hall of Fame.",
     },
     {
@@ -473,7 +473,7 @@
       id: "bball-after",
       name: "Basketball After Career",
       icon: "bball/ball.png",
-      src: "../mod/content-packs/bball-after.js?v=1",
+      src: "../mod/content-packs/bball-after.js?v=2",
       deps: ["../mod/content-packs/nba.js?v=9"],
       desc: "Life after basketball: coach, GM, franchise owner, TV analyst, or academy owner.",
     },
@@ -561,7 +561,16 @@
   const addScript = (src, done) => {
     const s = document.createElement("script");
     (s.src = src), (s.async = !1); // async=false keeps the order the tags were added in
-    if (done) s.onload = s.onerror = done;
+    if (done) {
+      s.onload = done;
+      s.onerror = () => {
+        // a pack file that fails to load used to look like a success; now it is recorded and the player is told
+        (window.FL_PACKFAIL = window.FL_PACKFAIL || []).push(src);
+        console.warn("[content-packs] could not load", src);
+        try { window.FL_QOL && FL_QOL.toast("A mod file did not load: " + String(src).split("/").pop().split("?")[0]); } catch {}
+        done();
+      };
+    }
     document.head.append(s);
   };
   function inject(src, id) {
