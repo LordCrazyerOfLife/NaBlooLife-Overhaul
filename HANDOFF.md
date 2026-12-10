@@ -4,6 +4,23 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-10): embarazo base 60% (antes 30%)
+- La tirada de "Make Love" sin proteccion en `unsorted/marriage.js` (`x(e,t)`) pasa de base `0.3` a `0.6` (tope `0.7`). Con fertilidad 50 y <=30 anios: 60%; 31-35: 48%; 36-40: 30%; 41-45: 12%; con birth control x0.1; con proteccion sigue 3%.
+- La tirada de las aventuras de una noche (`scripts/core/22-love-and-pets.js`) no se toco (base 0.4, tope 0.85).
+- `marriage.js?v=9` en `game.html`. Solo `node --check`; no visto en navegador.
+
+## NUEVO (2026-12-10): Special Careers sin placeholders duplicados
+- En Ocupación salían dos filas "Model" y dos "Music Producer": el placeholder muerto del juego base (`sp-pack dis`, solo avisa "job pack is not available") y la fila real del pack creativo. `creative-core.js?v=6` borra el placeholder base equivalente antes de insertar sus filas (solo si tiene `.dis`, así no toca la fila viva de `musician.js`). `content-packs.js?v=82`.
+- Test: `node unsorted/dev/creative_smoke.js` = OK. El menú no se vio en navegador.
+
+## NUEVO (2026-12-10): Combat Sports (pack nuevo, sin commit, solo Node, NADA visto en navegador)
+- Pack `combat-sports` (`mod/content-packs/combat-sports.js?v=2` + `combat-data.js?v=2`; `content-packs.js?v=81`): kickboxing, Muay Thai, pro wrestling, wrestling amateur, judo, karate, taekwondo, BJJ, sambo y esgrima. Boxing y MMA se quedan en `unsorted/fighter.js` y el hub las enlaza (no se duplican).
+- Carrera completa (gimnasio/coach/atributos/entrenamiento, contratos, bolsas por epoca con `FL_SPORT_IDX`, rankings y campeones NPC que viven solos, cinturones y defensas, patrocinios, prensa, gimnasio y promocion propios, retiro y poscarrera, Salón de la Fama en localStorage).
+- **Divisiones femeninas:** cada deporte tiene su lista `wdiv` (rankings, campeonas y cinturones propios) y el hub deja cambiar de division. **Managers NPC:** 3 candidatos por año, negociacion de bolsa (hasta x1.33), comision 8-30%, piden subida o se van. **Merch:** linea propia en 3 niveles con ventas anuales por popularidad/titulos/epoca. **PPV:** desde 1985, parte de la taquilla de television en las peleas y en las carteleras propias. **Dinastias:** al retirarse se guarda el apellido en `fl_combat_dynasty`; una vida nueva con el mismo apellido entra como 2ª/3ª generacion con bonus de atributos, reputacion y nombre familiar.
+- **Bolsas con suelo de epoca (`eraF`):** antes un main event de 1975 pagaba $7 (el indice pro hunde los sueldos chicos); ahora el dinero de combate nunca baja de 1/3 del presente y los costos de cartelera acompanan.
+- Test: `cd unsorted && node dev/combat_sports_test.js` = OK (incluye femenino, managers, merch, PPV, dinastia y las pantallas nuevas). Pendiente: i18n ES/PT (freebuff), verlo en navegador.
+- Detalle completo en la última sección de `CONTEXT.md`.
+
 ## NUEVO (2026-12-09 noche): carreras, tope de tarjetas, 1800s Life, bugs (TODO sin commit, solo Node, NADA visto en navegador)
 Detalle en las últimas secciones de CONTEXT.md. Resumen:
 - **Tope 3-5 tarjetas/año:** `scripts/tools/event-budget.js` (jCard, openEvent, notice; lo demás al log). Switch Settings > Quality of life > "Fewer event cards".
