@@ -366,6 +366,13 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     openSpecialCareers = function () {
       const r = orig.apply(this, arguments);
       try {
+        // quita el placeholder muerto del juego base ("job pack is not available") cuando el pack ya trae esa carrera
+        const DEAD_PACK = { indie: ["musician"], prod: ["producer"], model: ["model"] };
+        for (const id of Object.keys(CAREERS))
+          for (const p of DEAD_PACK[id] || []) {
+            const dead = sList.querySelector(`[data-pack="${p}"].dis`);
+            if (dead) dead.remove();
+          }
         const first = sList.querySelector(".sp-pack");
         for (const id of Object.keys(CAREERS)) {
           const d = CAREERS[id];

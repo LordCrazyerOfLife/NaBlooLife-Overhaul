@@ -692,7 +692,7 @@
           : 50
         : (e.fertility ??= rint(20, 100)),
       n = r <= 30 ? 1 : r <= 35 ? 0.8 : r <= 40 ? 0.5 : 0.2;
-    return Math.min(0.7, (t ? 0.03 : 0.3) * Math.max(0.2, a / 50) * n * (bcOn ? 0.1 : 1)); // pill alone is not 100%
+    return Math.min(0.7, (t ? 0.03 : 0.6) * Math.max(0.2, a / 50) * n * (bcOn ? 0.1 : 1)); // pill alone is not 100%
   }
   function B(e) {
     l(e);

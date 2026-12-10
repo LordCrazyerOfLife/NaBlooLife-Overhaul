@@ -146,6 +146,14 @@
       desc: "A cross country life: JV and varsity, invitationals (Bob Firman, Woodbridge, Great American XC Festival, Brooks, RunningLane) by invitation, District, Regional, State, NXR and NXN with real team scoring, college recruiting (D-I, D-II, D-III, NAIA, NJCAA, visits, scholarships), conference and NCAA championships, All-American honors, then a pro club, sponsors and the World Cross Country Championships.",
     },
     {
+      id: "combat-sports",
+      name: "Combat Sports",
+      icon: "emoji/1f94a.png",
+      src: "../mod/content-packs/combat-sports.js?v=2",
+      deps: ["../mod/content-packs/combat-data.js?v=2"],
+      desc: "A fighting life outside boxing and MMA (those stay in the Fighter career): kickboxing, Muay Thai, pro wrestling, amateur wrestling, judo, karate, taekwondo, BJJ, sambo and fencing, in men's and women's divisions with separate rankings and champions. Pick a sport, join a gym (ten kinds, from a local boxing gym to a high-performance center), train nine attributes, hire an NPC manager who negotiates bigger purses for a cut, sign with a promotion, fight cards with rounds and judges (decisions, stoppages, submissions, DQs, no contests), climb rankings, win regional, national and world belts, take sponsors, media and a pay-per-view share, sell your own merchandise line, then retire into coaching, management, promotion ownership, a media career or business. Gyms, promotions and merch earn money every year, NPC fighters live their own careers, families keep the name through generations of fighters, and every sport, promotion, venue and medium only exists from its real start year (1800s bare-knuckle world to 2026 streaming).",
+    },
+    {
       id: "life-1800s",
       name: "1800s Life",
       icon: "emoji/1f3a9.png",
@@ -504,7 +512,7 @@
       id: "creative-core",
       name: "Creative Careers Core",
       icon: "special/musician.png",
-      src: "../mod/content-packs/creative-core.js?v=5",
+      src: "../mod/content-packs/creative-core.js?v=6",
       deps: [
         "../mod/content-packs/creative-sc-common.js?v=1",
         "../mod/content-packs/creative-sc-indie-a.js?v=1",
@@ -523,7 +531,7 @@
       name: "Indie Artist",
       icon: "special/musician.png",
       src: "../mod/content-packs/indie-music.js?v=4",
-      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=6", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Be your own label. Write, record and release songs, perform, promote, tour, take label offers or start your own label. Streams pay royalties every year. Find it in Occupation, Special Careers.",
     },
     {
@@ -531,7 +539,7 @@
       name: "Music Producer",
       icon: "special/producer.png",
       src: "../mod/content-packs/music-producer.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=6", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Make beats, sell them, work with artists for a fee and points, upgrade your studio and build a label. Find it in Occupation, Special Careers.",
     },
     {
@@ -539,7 +547,7 @@
       name: "Model",
       icon: "special/model.png",
       src: "../mod/content-packs/modeling.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=6", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Castings, shoots, runway seasons, covers, brand deals and agencies. From 14 with a guardian. Find it in Occupation, Special Careers.",
     },
     {
