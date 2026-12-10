@@ -150,7 +150,7 @@
   function openAnalyst() {
     const N = G(); const n = N.state(); const A = ensureAfter(n); const a = A.analyst; if (!a) return openAfter();
     rcard({ iconSrc: "emoji/1f3a4.png", title: "TV Analyst", lead: "You work at " + esc(a.network) + ".", rows: [["Years", String(a.years)], ["Fame", String(a.fame)]],
-      choices: [["Work season", analystSeason], ["Quit", () => { A.career = null; clearAfterJob(); openAfter(); }], ["Back", openAfter]] });
+      choices: [["Work season", analystSeason], ["Quit", () => { const go = () => { A.career = null; clearAfterJob(); openAfter(); }; typeof iosConfirm === "function" ? iosConfirm("Quit", "Are you sure you want to quit this job?", go) : go(); }], ["Back", openAfter]] });
   }
   function analystSeason() {
     const N = G(); const n = N.state(); const A = ensureAfter(n); const a = A.analyst; if (!a) return;

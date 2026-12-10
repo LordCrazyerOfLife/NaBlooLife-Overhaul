@@ -8647,13 +8647,14 @@
             o = evGap(e);
           return null != a && (!o || state.age - a < o);
         },
-        FL_EVENT_CAPS = { normal: 3, work: 5, extra: 1 },
+        FL_EVENT_CAPS = { normal: 2, work: 2, extra: 1 }, // event-budget.js caps the whole year at 3-5 cards
         flEventCounts = () => {
           if (!state.flEventCounts || state.flEventCounts.year !== state.age)
             state.flEventCounts = { year: state.age, normal: 0, work: 0, extra: 0 };
           return state.flEventCounts;
         },
-        flEventOk = (kind) => flEventCounts()[kind] < (FL_EVENT_CAPS[kind] || 0),
+        flEventOk = (kind) =>
+          flEventCounts()[kind] < (FL_EVENT_CAPS[kind] || 0) && (!window.FL_EVBUDGET || FL_EVBUDGET.room()),
         flEventTake = (kind) => {
           flEventCounts()[kind]++;
         };

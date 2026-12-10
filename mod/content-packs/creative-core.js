@@ -339,7 +339,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   // ---------------------------------------------------------------- puente con musician.js (label)
   const bridge = {
-    inLabel: () => !!(state.art && state.art.fameOn),
+    inLabel: () => !!(state.music && state.music.signed),
     syncFame: () => { try { const c = C(); if (state.art && typeof state.art.fame === "number") c.fame = Math.max(c.fame, clampN(state.art.fame, 0, 100)); } catch {} },
   };
 

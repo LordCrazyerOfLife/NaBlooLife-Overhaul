@@ -96,7 +96,7 @@
       id: "football-career",
       name: "Football Career",
       icon: "emoji/26bd.png",
-      src: "../mod/content-packs/futbol.js?v=32",
+      src: "../mod/content-packs/futbol.js?v=33",
       deps: ["../mod/content-packs/futbol-data.js?v=1", "../mod/content-packs/futbol-events.js?v=2", "../mod/content-packs/futbol-events-life.js?v=2"],
       desc: "A full BitLife-style football life: high-school team, academy, first team, league/cup/continental/national-team competitions, key match decisions, transfers, loans, contracts and a permanent trophy cabinet. Find it in Occupation, Special Careers.",
     },
@@ -118,7 +118,7 @@
       id: "nba-career",
       name: "NBA Career",
       icon: "bball/ball.png",
-      src: "../mod/content-packs/nba.js?v=5",
+      src: "../mod/content-packs/nba.js?v=6",
       deps: ["../mod/content-packs/nba-data.js?v=1"],
       desc: "A full NBA life with all 30 teams, coaches, rosters and logos: high school, college offers, the draft lottery, rookie scale and free-agent contracts, playoffs, awards (All-Star, All-NBA, MVP, DPOY, ROY, Finals MVP), sneaker deals, trades, injuries, 25+ events, retirement and the Hall of Fame. Find it in Occupation, Special Careers, Pro Athlete.",
     },
@@ -126,7 +126,7 @@
       id: "nfl-career",
       name: "NFL Career",
       icon: "sports/nfl/leagues/nfl.png",
-      src: "../mod/content-packs/nfl.js?v=4",
+      src: "../mod/content-packs/nfl.js?v=5",
       deps: ["../mod/content-packs/nfl-data.js?v=1", "../mod/content-packs/nfl-events.js?v=1"],
       desc: "A full NFL life with all 32 teams and logos: pick one of 13 positions (your body decides what fits), high school, college and the portal, the combine, the 7-round draft or undrafted free agency, rookie deals, fifth-year options, extensions, the franchise tag and free agency under the salary cap. The real 17-game schedule formula, a 14-team playoff bracket and the Super Bowl (play the final drive), awards (MVP, OPOY, DPOY, rookies, All-Pro, Pro Bowl), injuries by weeks, the concussion protocol, 40+ events, position drills as training minigames, retirement and a Hall of Fame vote five years later.",
     },
@@ -134,9 +134,32 @@
       id: "track-career",
       name: "Track & Field",
       icon: "emoji/1f3c3.png",
-      src: "../mod/content-packs/track.js?v=20",
-      deps: ["../mod/content-packs/track-data.js?v=3", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=8"],
+      src: "../mod/content-packs/track.js?v=24",
+      deps: ["../mod/content-packs/track-data.js?v=4", "../mod/content-packs/track-events.js?v=1", "../mod/content-packs/track-mini.js?v=9"],
       desc: "A track and field life: pick up to three of 20 events (100m to the marathon, hurdles, jumps, throws, decathlon / heptathlon). High school regionals and state, college conference and NCAA, then the pro circuit: Diamond League, National Championships or Olympic Trials, national team selection, World Championships and the Olympic Games. Real marks anchored on the world records, personal bests, national and world records, world rankings, rivals, sponsors, a pro contract, 10 career ranks from High School Athlete to Track & Field Legend, event minigames, retirement and the Hall of Fame.",
+    },
+    {
+      id: "xc-career",
+      name: "Cross Country",
+      icon: "emoji/1f3c3.png",
+      src: "../mod/content-packs/xc.js?v=1",
+      desc: "A cross country life: JV and varsity, invitationals (Bob Firman, Woodbridge, Great American XC Festival, Brooks, RunningLane) by invitation, District, Regional, State, NXR and NXN with real team scoring, college recruiting (D-I, D-II, D-III, NAIA, NJCAA, visits, scholarships), conference and NCAA championships, All-American honors, then a pro club, sponsors and the World Cross Country Championships.",
+    },
+    {
+      id: "life-1800s",
+      name: "1800s Life",
+      icon: "emoji/1f3a9.png",
+      src: "../mod/content-packs/life-1800s.js?v=1",
+      deps: ["../mod/content-packs/timeline.js?v=1", "../mod/content-packs/history-news-data.js?v=1"],
+      desc: "The historical era gets a social background (family trade, upbringing, parents' literacy, land, business or debts you inherit), schooling or child labor and literacy, Society & Leisure (pubs, theatre, fairs, newspapers, libraries, letters, balls), clubs and societies, moving town by coach, rail or steamer, cholera years, panics, railway mania, strikes, the workhouse, and real world news for 1800-1989.",
+    },
+    {
+      id: "career-events-pro",
+      name: "Special Career Events",
+      icon: "emoji/1f4bc.png",
+      src: "../mod/content-packs/career-events-pro.js?v=2",
+      deps: ["../mod/content-packs/career-events-pro-data.js?v=1", "../mod/content-packs/career-events-pro-data2.js?v=1"],
+      desc: "Yearly events of their own for Law Career, Movie Director, Drift, Racer, Judge, Artist, Politician and Zookeeper: real dilemmas of each job that move your money, mood and the career's reputation.",
     },
     {
       id: "sports-dock",
@@ -466,22 +489,22 @@
       name: "Basketball Leagues",
       icon: "bball/ball.png",
       src: "../mod/content-packs/bball-leagues.js?v=1",
-      deps: ["../mod/content-packs/nba.js?v=9"],
+      deps: ["../mod/content-packs/nba.js?v=10"],
       desc: "Extra basketball leagues and international play: G-League, Euro-style leagues, WNBA route, and Olympics/FIBA tournaments tied to NBA careers.",
     },
     {
       id: "bball-after",
       name: "Basketball After Career",
       icon: "bball/ball.png",
-      src: "../mod/content-packs/bball-after.js?v=1",
-      deps: ["../mod/content-packs/nba.js?v=9"],
+      src: "../mod/content-packs/bball-after.js?v=2",
+      deps: ["../mod/content-packs/nba.js?v=10"],
       desc: "Life after basketball: coach, GM, franchise owner, TV analyst, or academy owner.",
     },
     {
       id: "creative-core",
       name: "Creative Careers Core",
       icon: "special/musician.png",
-      src: "../mod/content-packs/creative-core.js?v=4",
+      src: "../mod/content-packs/creative-core.js?v=5",
       deps: [
         "../mod/content-packs/creative-sc-common.js?v=1",
         "../mod/content-packs/creative-sc-indie-a.js?v=1",
@@ -499,8 +522,8 @@
       id: "indie-music",
       name: "Indie Artist",
       icon: "special/musician.png",
-      src: "../mod/content-packs/indie-music.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=4", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      src: "../mod/content-packs/indie-music.js?v=4",
+      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Be your own label. Write, record and release songs, perform, promote, tour, take label offers or start your own label. Streams pay royalties every year. Find it in Occupation, Special Careers.",
     },
     {
@@ -508,7 +531,7 @@
       name: "Music Producer",
       icon: "special/producer.png",
       src: "../mod/content-packs/music-producer.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=4", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Make beats, sell them, work with artists for a fee and points, upgrade your studio and build a label. Find it in Occupation, Special Careers.",
     },
     {
@@ -516,7 +539,7 @@
       name: "Model",
       icon: "special/model.png",
       src: "../mod/content-packs/modeling.js?v=2",
-      deps: ["../mod/content-packs/creative-core.js?v=4", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=5", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Castings, shoots, runway seasons, covers, brand deals and agencies. From 14 with a guardian. Find it in Occupation, Special Careers.",
     },
     {
@@ -561,7 +584,16 @@
   const addScript = (src, done) => {
     const s = document.createElement("script");
     (s.src = src), (s.async = !1); // async=false keeps the order the tags were added in
-    if (done) s.onload = s.onerror = done;
+    if (done) {
+      s.onload = done;
+      s.onerror = () => {
+        // a pack file that fails to load used to look like a success; now it is recorded and the player is told
+        (window.FL_PACKFAIL = window.FL_PACKFAIL || []).push(src);
+        console.warn("[content-packs] could not load", src);
+        try { window.FL_QOL && FL_QOL.toast("A mod file did not load: " + String(src).split("/").pop().split("?")[0]); } catch {}
+        done();
+      };
+    }
     document.head.append(s);
   };
   function inject(src, id) {

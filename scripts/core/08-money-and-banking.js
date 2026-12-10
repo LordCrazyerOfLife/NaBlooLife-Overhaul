@@ -1349,6 +1349,7 @@
             ? `Move money from checking (${usd(state.money)}) into ${acctLabel(e)}.`
             : `Move money from ${acctLabel(e)} (${usd(o.bal)}) back to checking.`,
           go: (n) => {
+            if (!accts().includes(o) || ((n = Math.min(n, t ? state.money : o.bal)), !(n > 0))) return;
             (txNote = {
               memo: "transfer",
               type: "Funds Transfer",
@@ -1622,6 +1623,8 @@
                     ? `You have ${usd(state.money)} in ${a}. How much cash do you want to take out?`
                     : `You have ${usd(state.cash || 0)} in cash. How much do you want to put in ${a}?`,
                 go: (o) => {
+                  if (state.bankLock && e) return;
+                  if (((o = Math.min(o, e ? state.money : state.cash || 0)), !(o > 0))) return;
                   say(
                     e ? `I withdrew ${usd(o)} in cash from ${a}.` : `I deposited ${usd(o)} in cash at ${a}.`,
                   ),
@@ -1655,7 +1658,10 @@
         (l.oninput = d),
           d(),
           (document.getElementById("propX").onclick = i),
-          (document.getElementById("socGo").onclick = () => {
+          (document.getElementById("socGo").onclick = (ev2) => {
+            // one transaction per card: a fast double tap used to run it twice (negative balance, doubled cash)
+            if (moneySlider.busy === ev2.currentTarget) return;
+            moneySlider.busy = ev2.currentTarget;
             const e = r(+l.value);
             i(), screen.classList.remove("open"), bankSound(), s(e);
           }),

@@ -1783,8 +1783,8 @@
         const t = state.social[e],
           a = t.handle;
         t.handle = junkHandle();
-        const o = Math.min(t.subs, Math.round(0.5 * (t.nameFans || 0)));
-        return (t.subs -= o), (t.nameFans = 0), a;
+        const o = Math.max(0, Math.min(t.subs || 0, Math.round(0.5 * (t.nameFans || 0))));
+        return (t.subs = Math.max(0, (t.subs || 0) - o)), (t.nameFans = 0), a;
       };
       function offerCard(e, t) {
         const [, a] = socOf(e),
@@ -1970,8 +1970,11 @@
         for (const e of o) {
           const o = state.social[e],
             n = isMyName(e, a);
-          if (!((n && o.nameNoticed) || !0 === o.fansFound)) continue;
-          const s = Math.round(t * t * rint(5, 30) * (bigPlat(e) ? 1 : 0.15) * (n ? 1 : 0.6) * fameReach(e));
+          const found = (n && o.nameNoticed) || !0 === o.fansFound,
+            s = Math.round(
+              t * t * rint(5, 30) * (bigPlat(e) ? 1 : 0.15) * (n ? 1 : 0.6) * fameReach(e) * (found ? 1 : 0.08),
+            );
+          Number.isFinite(o.subs) || (o.subs = 0);
           (o.subs += s), (o.fameFans = (o.fameFans || 0) + s);
         }
         const n = o.filter(

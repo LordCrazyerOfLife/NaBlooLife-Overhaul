@@ -1096,13 +1096,14 @@
           (document.querySelector(".phone").classList.toggle("famous", !(!state.art || !state.art.fameOn)),
           state.art && state.art.fameOn)
         ) {
-          const e = Math.min(100, Math.max(state.art.fame, (ftOn() && state.fameFloor) || 0)),
+          Number.isFinite(state.art.fame) || (state.art.fame = 0);
+          const e = Math.round(Math.min(100, Math.max(state.art.fame, (ftOn() && state.fameFloor) || 0))),
             t = e;
           stats.insertAdjacentHTML(
             "beforeend",
             `<div class="stat-l">Fame<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>\n         ${statBar(
               t,
-              e > 100 ? "fame mega" : "fame",
+              e >= 100 ? "fame mega" : "fame",
             )
               .split(`>${t}%</span>`)
               .join(`>${e}%</span>`)}`,

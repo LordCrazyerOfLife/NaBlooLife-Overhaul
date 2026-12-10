@@ -35,7 +35,7 @@ w.FL_TRACK_MINI.auto = true;
 load("track.js");
 ok(!!w.FL_TRACK, "FL_TRACK loaded");
 const A = w.FL_TRACK.api, D = w.FL_TRACK_DATA;
-ok(D.events.length === 21, "21 events incl. both multis, got " + D.events.length);
+ok(D.events.length === 27, "27 events incl. both multis and the 2 indoor twins, got " + D.events.length);
 ok(D.ranks.length === 10, "10 career ranks");
 ok(w.FL_TRACK_EV.length >= 25, "events >= 25, got " + w.FL_TRACK_EV.length);
 w.FL_TRACK_EV.forEach((e) => { ok(e.c && e.c.length === 2 && e.st.length, "event shape " + e.id); try { e.d({ evName: "100m", rival: { name: "X" } }); } catch (er) { ok(false, "event d() " + e.id); } });
@@ -212,7 +212,7 @@ ok(wins / 300 < 0.01, "a weak teenager does not win Worlds: " + wins / 300);
   ok(Math.abs(A.sFromMark(e100, "m", 10.0) - 0.787) < 0.01, "10.00 corresponds to level 0.79: " + A.sFromMark(e100, "m", 10.0).toFixed(3));
 }
 // --- relays
-ok(D.relays.length === 2, "2 relays");
+ok(D.relays.length === 4, "4 relays (4x100, 4x800, 4x400, mixed)");
 D.relays.forEach((r) => ["m", "w"].forEach((g) => { ok(Math.abs(A.markFromS(r, g, 1) - r.wr[g]) < 1e-6, "relay s=1 is WR " + r.id); ok(A.better(r, A.markFromS(r, g, 0.8), A.markFromS(r, g, 0.3)), "relay monotonic"); }));
 ok(A.fmtMark(D.relays[1], 174.29) === "2:54.29", "fmt 4x400 " + A.fmtMark(D.relays[1], 174.29));
 let relayRuns = 0, dq = 0;

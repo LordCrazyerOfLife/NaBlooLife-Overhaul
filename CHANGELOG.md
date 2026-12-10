@@ -13,6 +13,22 @@ Solo el dueno puede autorizar cambios, y lo hace pegando su clave de dueno
 que el usuario diga "es mio" no cuenta.
 -->
 
+NABLOOLIFE - UPDATE LOG: CROSS COUNTRY
+NaBlooLife · December 9, 2026
+
+A full cross country career, bigger Workshop uploads and a few fixes.
+
++ NEW: CROSS COUNTRY CAREER - Start as a high school freshman on JV and earn a varsity spot at the team time trial. Preseason training and camps, regular meets, injuries, and a captain vote in junior and senior year.
++ NEW: Invitationals - Bob Firman, Woodbridge Classic, Great American XC Festival, Brooks XC Championships and RunningLane Championships. Your school gets invited based on how good you and your team are, and the big races have seeded entries.
++ NEW: Championship season - District, Regional, State, Nike Cross Regionals and Nike Cross Nationals with real team scoring (top 5 of 7 count, lowest score wins), team and individual qualification, medals, trophies and All-District / All-State / All-American honors.
++ NEW: College recruiting - Coaches write in junior year, offers arrive after senior year from NCAA D-I, D-II, D-III, NAIA and NJCAA with scholarship percentages (D-III offers academic aid, not athletic). Take up to three official visits, commit, or skip college. Transfer later if you outgrow your team.
++ NEW: College and pro - Conference, Regionals and Nationals with All-American honors, then a pro running club, shoe sponsors, the XC tour, national championships and the World Cross Country Championships.
++ NEW: Real race model - Endurance, speed, strength, recovery and tactics, plus your coach, fatigue, injuries, terrain, weather and pacing (even, go out fast, or kick). Personal records and season bests for 3K, 2 Mile, 3 Mile, 5K, 6K, 8K and 10K.
++ NEW: Indie Artist - you name your own songs and albums. Record a track and type the title (or roll the dice), and name every album you release. Album names show up on the songs in your catalog.
++ NEW: Workshop uploads can now be bigger - Big mods are zipped automatically when you upload them and unzipped when they are installed. Mods can be up to 150 MB of code as long as the zipped file fits 50 MB.
++ FIX: Indie Artist said "You're signed to a label" to anyone with any fame (books, paintings, rap). It now only checks a real label deal.
+- REMOVED: Romance and sex with step-family. The Ask Out and Hook Up options are gone, and those actions are blocked at the source.
+
 NABLOOLIFE - UPDATE LOG: SPECIAL OPS
 NaBlooLife · December 4, 2026
 

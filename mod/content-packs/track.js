@@ -23,7 +23,7 @@
   const ch = (p) => rnd() < p;
   const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 0.58;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const ifx = () => (typeof window.inflFx === "function" ? window.inflFx() : 1);
+  const ifx = () => (typeof window.FL_SPORT_IDX === "function" ? window.FL_SPORT_IDX() : typeof window.inflFx === "function" ? window.inflFx() : 1); // era-money.js: real pay by year
   const money = (n) => {
     n = Math.round(n);
     if (n >= 1e6) return (typeof cur === "function" ? cur() : "$") + (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
@@ -40,7 +40,17 @@
   const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const note = (title, text, cb) => notice(title, text, cb || null, true);
   const ICON = "emoji/1f3c3.png";
-  const card = (o) => { try { jCard({ tag: "T&F", ...o }); } catch (e) { warn("card", e); } };
+  const skipOn = () => { try { return localStorage.getItem("fl_qol_skip") === "1"; } catch { return false; } };
+  // with Settings > Quality of life > "Skip result screens" on, result cards marked skippable go straight past; their text still goes to the life log
+  const card = (o) => {
+    try {
+      if (o && o.skippable && typeof o.ok === "function" && !o.choices && skipOn()) {
+        sayIt(String(o.title) + ": " + String(o.skipText || o.lead || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim());
+        return o.ok();
+      }
+      jCard({ tag: "T&F", ...o });
+    } catch (e) { warn("card", e); }
+  };
   const DATA = () => window.FL_TRACK_DATA || { events: [], body: {}, peak: {}, ranks: [], miniBy: {}, brands: [], clubs: [], tier1: [] };
   const MINI = () => window.FL_TRACK_MINI;
   const EVT = (id) => DATA().events.find((e) => e.id === id);
@@ -53,10 +63,12 @@
   // ------------------------------------------------------------------ data model
   const SK = [["spd", "Speed"], ["acc", "Start and reaction"], ["end", "Endurance"], ["pwr", "Explosive power"], ["tec", "Technique"], ["str", "Strength"], ["men", "Mental toughness"], ["dura", "Durability"]];
   const SKN = Object.fromEntries(SK);
+  const STYLES = { sprint: { n: "Sprint specialist", sk: ["spd", "acc", "pwr"] }, endurance: { n: "Endurance guru", sk: ["end", "men", "dura"] }, tech: { n: "Technical coach", sk: ["tec", "acc", "spd"] }, power: { n: "Strength coach", sk: ["str", "pwr", "spd"] } };
+  const styleFor = (e) => ({ sprint: "sprint", mid: "endurance", dist: "endurance", road: "endurance", hurdle: "tech", jump: "tech", throw: "power", multi: "tech" })[e.group] || "sprint";
   const gOf = (n) => (n && n.g) || (state.gender === "f" ? "w" : "m");
   const evName = (e, g) => (g === "w" && e.wName ? e.wName : e.name);
   const STAGE_L = { hs: "h", college: "c", pro: "p" };
-  const availEv = (n, e, stage) => (!e.only || e.only === gOf(n)) && e.stages.includes(STAGE_L[stage || n.stage] || "p") && (!e.minAge || state.age >= e.minAge);
+  const availEv = (n, e, stage) => !e.indoorOnly && (!e.only || e.only === gOf(n)) && e.stages.includes(STAGE_L[stage || n.stage] || "p") && (!e.minAge || state.age >= e.minAge);
   const GROUPS = [["sprint", "Sprints"], ["mid", "Middle distance"], ["dist", "Distance"], ["hurdle", "Hurdles"], ["jump", "Jumps"], ["throw", "Throws"], ["multi", "Combined events"], ["road", "Road"]];
   const INJ = [
     ["a hamstring strain", 0.1, 0.25, 0, 9], ["shin splints", 0.15, 0.3, 0, 6], ["plantar fasciitis", 0.2, 0.4, 0, 4], ["an ankle sprain", 0.08, 0.2, 0, 7],
@@ -65,22 +77,30 @@
   const MEETS = {
     hsReg: { n: "Regional meet", mean: 0.34, sd: 0.07, lvl: "hs" }, hsState: { n: "State Championships", mean: 0.42, sd: 0.08, lvl: "hs" },
     hsNat: { n: "Prep Nationals", mean: 0.56, sd: 0.07, lvl: "hs" }, colConf: { n: "Conference Championships", mean: 0.5, sd: 0.08, lvl: "col" },
-    ncaaReg: { n: "NCAA Regionals", mean: 0.58, sd: 0.07, lvl: "col" }, ncaa: { n: "NCAA Championships", mean: 0.66, sd: 0.07, lvl: "col" },
+    ncaaReg: { n: "NCAA Regionals", mean: 0.58, sd: 0.07, lvl: "col" }, ncaa: { n: "NCAA Championships", mean: 0.66, sd: 0.07, lvl: "col", rounds: ["Prelims"] },
     dl: { n: "Diamond League", mean: 0.8, sd: 0.06, lvl: "pro" }, ct: { n: "Continental Tour", mean: 0.68, sd: 0.07, lvl: "pro" },
     dlFinal: { n: "Diamond League Final", mean: 0.84, sd: 0.05, lvl: "pro" }, nat: { n: "National Championships", mean: 0.62, sd: 0.09, lvl: "pro" },
-    natT1: { n: "National Championships", mean: 0.76, sd: 0.07, lvl: "pro" }, wc: { n: "World Athletics Championships", mean: 0.87, sd: 0.05, lvl: "pro" },
-    oly: { n: "Olympic Games", mean: 0.89, sd: 0.05, lvl: "pro" },
+    natT1: { n: "National Championships", mean: 0.76, sd: 0.07, lvl: "pro" }, wc: { n: "World Athletics Championships", mean: 0.87, sd: 0.05, lvl: "pro", rounds: ["Heats", "Semifinal"] },
+    oly: { n: "Olympic Games", mean: 0.89, sd: 0.05, lvl: "pro", rounds: ["Heats", "Semifinal"] },
+    hsInd: { n: "State Indoor Championships", mean: 0.4, sd: 0.08, lvl: "hs", indoor: true },
+    colInd: { n: "Indoor Conference Championships", mean: 0.48, sd: 0.08, lvl: "col", indoor: true },
+    ncaaInd: { n: "NCAA Indoor Championships", mean: 0.64, sd: 0.07, lvl: "col", indoor: true, rounds: ["Prelims"] },
+    proInd: { n: "Indoor Tour", mean: 0.76, sd: 0.06, lvl: "pro", indoor: true },
+    wi: { n: "World Indoor Championships", mean: 0.84, sd: 0.05, lvl: "pro", indoor: true, rounds: ["Heats"] },
+    cg: { n: "Continental Games", mean: 0.72, sd: 0.06, lvl: "pro", intl: true },
+    jr: { n: "World Junior Championships", mean: 0.6, sd: 0.07, lvl: "col", intl: true },
   };
   const PRIZE = {
     dl: [10000, 6000, 3500, 2500, 2000, 1500, 1200, 1000], dlFinal: [30000, 15000, 10000, 6000, 5000, 4000, 3000, 2000],
     nat: [10000, 5000, 3000, 2000, 1500, 1000, 800, 600], wc: [70000, 35000, 22000, 16000, 11000, 7000, 5000, 4000], oly: [100000, 50000, 30000, 20000, 15000, 10000, 8000, 6000],
+    wi: [20000, 10000, 6000, 4000, 3000, 2000, 1500, 1000], cg: [15000, 8000, 5000, 3000, 2000, 1500, 1000, 800],
   };
   const LEGENDS = { sprint: ["Usain Bolt", "100m / 200m", "9.58 / 19.19"], mid: ["David Rudisha", "800m", "1:40.91"], dist: ["Joshua Cheptegei", "5000m / 10,000m", "12:35 / 26:11"], hurdle: ["Karsten Warholm", "400m hurdles", "45.94"], jump: ["Mondo Duplantis", "Pole vault", "6.30 m"], throw: ["Ryan Crouser", "Shot put", "23.56 m"], multi: ["Kevin Mayer", "Decathlon", "9,126 pts"], road: ["Kelvin Kiptum", "Marathon", "2:00:35"] };
 
   // ------------------------------------------------------------------ calendar
   const calendar = (year) => {
     const oly = year >= 1896 && year % 4 === 0 && ![1916, 1940, 1944].includes(year);
-    return { oly, wc: !oly && year >= 1983 && year % 2 === 1, dl: year >= 2010 };
+    return { oly, wc: !oly && year >= 1983 && year % 2 === 1, dl: year >= 2010, wi: year >= 1987 && year % 2 === 0, cg: !oly && year >= 1930 && year % 4 === 2, jr: year >= 1986 && year % 2 === 0 };
   };
 
   // ------------------------------------------------------------------ state
@@ -90,9 +110,11 @@
     if (!n.sk || typeof n.sk !== "object") n.sk = {};
     SK.forEach(([k]) => { if (!(Number(n.sk[k]) > 0)) n.sk[k] = 35; });
     ["seasons", "awards", "history", "sponsors", "past", "rivals"].forEach((k) => { if (!Array.isArray(n[k])) n[k] = []; });
-    ["pbs", "sb", "wr", "nr", "rank", "exp", "cool", "ach"].forEach((k) => { if (!n[k] || typeof n[k] !== "object") n[k] = {}; });
+    ["pbs", "sb", "wr", "nr", "rank", "exp", "cool", "ach", "hsr"].forEach((k) => { if (!n[k] || typeof n[k] !== "object") n[k] = {}; });
     if (!n.medals || typeof n.medals !== "object") n.medals = {};
-    ["hs", "ncaa", "nat", "wc", "oly", "dl"].forEach((k) => { if (!n.medals[k]) n.medals[k] = { g: 0, s: 0, b: 0 }; });
+    ["hs", "ncaa", "nat", "wc", "oly", "dl", "wi", "cg", "jr"].forEach((k) => { if (!n.medals[k]) n.medals[k] = { g: 0, s: 0, b: 0 }; });
+    if (!Array.isArray(n.medalLog)) n.medalLog = [];
+    if (!n.dope || typeof n.dope !== "object") n.dope = { using: false, cycles: 0, bans: 0 };
     if (n.fit == null) n.fit = 70;
     if (n.trust == null) n.trust = 55;
     if (n.fame == null) n.fame = 6;
@@ -173,6 +195,15 @@
     const ran = n.sb && n.sb[e.id] != null ? cl(sFromMark(e, gOf(n), n.sb[e.id]), 0, 1.1) : stat;
     return cl(ran * 0.5 + stat * 0.5 + resultBonus(n), 0, 1.1);
   };
+  const mkCoach = (n, level, style) => ({ name: aiName(), style: style || styleFor(mainEv(n)), level: cl(Math.round(level), 30, 96), years: 0, fee: 0 });
+  const mkAgent = (lvl) => ({ name: aiName(), level: lvl || ri(35, 85), cut: Math.round((0.08 + rnd() * 0.07) * 100) / 100 });
+  const FALLBACK = { "1600": "1500", "3200": "5000", XC: "5000", "60": "100", "60H": "110H" };
+  // events that no longer exist at your level (1600m / 3200m are high school only, cross country has no pro season) become their closest cousin
+  function fixEvents(n) {
+    n.events = n.events.map((id) => { const e = EVT(id); if (e && availEv(n, e)) return id; const f = FALLBACK[id], fe = f && EVT(f); return fe && availEv(n, fe) ? f : null; }).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
+    if (!n.events.length) n.events = [(EVT("100") && availEv(n, EVT("100"))) ? "100" : "5000"];
+    if (!n.events.includes(n.main)) n.main = n.events[0];
+  }
   const mainEv = (n) => EVT(n.main) || DATA().events[0];
   const ovr = (n) => Math.round(evScore(n, mainEv(n)) * 100);
   const nrOf = (n, e) => {
@@ -220,12 +251,12 @@
     const t1 = DATA().tier1.includes(state.country);
     let mean = meet.mean, sd = meet.sd;
     if (meet === MEETS.nat && t1) { mean = MEETS.natT1.mean; sd = MEETS.natT1.sd; }
-    for (let i = 0; i < (count || 7); i++) field.push({ name: aiName(), cc: meet.lvl === "pro" && meet !== MEETS.nat && meet !== MEETS.natT1 ? pick(CC()) : state.country, s: cl(mean + gauss() * sd * 0.8, 0.05, 1.0) });
+    for (let i = 0; i < (count || 7); i++) field.push({ name: aiName(), cc: (meet.lvl === "pro" || meet.intl) && meet !== MEETS.nat && meet !== MEETS.natT1 ? pick(CC()) : state.country, s: cl(mean + gauss() * sd * 0.8, 0.05, 1.0) });
     field.sort((a, b) => b.s - a.s);
     if (field.length) field[0].s = cl(Math.max(field[0].s, mean + (meet === MEETS.ct ? 1.1 : 1.9) * sd), 0.05, 1.0);
     // a rival of yours shows up if they run this event
     const rv = n.rivals.find((r) => r.ev === e.id);
-    if (rv && ch(0.75) && field.length) { field[field.length - 1] = { name: rv.name, cc: rv.cc, s: cl(rv.s + gauss() * 0.01, 0.05, 1.02), rival: rv }; }
+    if (rv && !meet.noRival && ch(0.75) && field.length) { field[field.length - 1] = { name: rv.name, cc: rv.cc, s: cl(rv.s + gauss() * 0.01, 0.05, 1.02), rival: rv }; }
     return field;
   }
   // you in a race. grade: 0-100 from the minigame (50 = neutral)
@@ -236,7 +267,7 @@
     const field = pre && pre.field ? pre.field : mkField(n, e, meet, 7);
     // luck: about +-1% in time on a normal day. Bad days are easier than great days, and now and then somebody has a breakthrough or a disaster
     const luck = (sd) => { let x = gauss() * sd; if (x > 0) x *= 0.65; if (ch(0.06)) x += (ch(0.5) ? 0.05 : -0.07) * (0.5 + rnd()); return x; };
-    const form = luck(cl(0.036 - n.sk.men * 0.00018, 0.02, 0.036)) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0008 - (inj || 0) * 0.05;
+    const form = luck(cl(0.036 - n.sk.men * 0.00018, 0.02, 0.036)) + (n.fit - 70) * 0.0004 + ((grade == null ? 50 : grade) - 50) * 0.0008 - (inj || 0) * 0.05 + (n.dope && n.dope.using && n.stage !== "hs" ? 0.012 : 0) + (n.coach ? (n.coach.level - 60) * 0.00008 : 0);
     const me = { name: "YOU", cc: state.country, s: evScore(n, e) + form, you: true };
     let all = [...field, me].map((a) => ({ ...a, mark: markFromS(e, g, a.s + luck(a.you ? 0.004 : 0.024)) }));
     all.sort((a, b) => (better(e, a.mark, b.mark) ? -1 : 1));
@@ -270,6 +301,17 @@
   }
   // checks national and world records for a mark that is legal (a pro meet or championship)
   function checkRecords(n, e, mark, meetName, steps) {
+    if (n.stage === "hs") {
+      const hr = n.hsr[e.id] || (n.hsr[e.id] = { mark: markFromS(e, gOf(n), 0.7), who: "A prep legend" });
+      if (better(e, mark, hr.mark)) {
+        n.hsr[e.id] = { mark, who: "You" };
+        n.fame = cl(n.fame + 6); n.hype += 6;
+        addHL(n, { type: "hsr", text: `High school record in the ${evName(e, gOf(n))}: ${fmtMark(e, mark)}` });
+        sayIt(`I broke the national high school record in the ${evName(e, gOf(n))}.`);
+        steps.push(info("High school record", `${fmtMark(e, mark)} in the ${evName(e, gOf(n))}. The national high school record falls and the college coaches are lining up.`, [["New", fmtMark(e, mark)], ["Old", fmtMark(e, hr.mark)]], ICON));
+      }
+      return;
+    }
     if (n.stage !== "pro") return;
     const g = gOf(n);
     const wr = wrOf(n, e), nr = nrOf(n, e);
@@ -280,6 +322,7 @@
       n.wrCount = (n.wrCount || 0) + 1;
       n.fame = cl(n.fame + 25);
       n.hype += 15;
+      bridgeFame(n, 3);
       stat("Happiness", 15);
       addHL(n, { type: "wr", text: `World record in the ${nm}: ${fmtMark(e, mark)}` });
       sayIt(`I broke the ${nm} world record: ${fmtMark(e, mark)}.`);
@@ -306,7 +349,7 @@
       }], ["Let the sim decide", () => cb(null, { field })]],
     });
   }
-  function medalAdd(n, level, place) { const m = n.medals[level]; if (place === 1) m.g++; else if (place === 2) m.s++; else if (place === 3) m.b++; }
+  function medalAdd(n, level, place) { if (place <= 3) { n.medalLog.push({ y: yr(), level, place }); if (n.medalLog.length > 80) n.medalLog.shift(); } const m = n.medals[level]; if (place === 1) m.g++; else if (place === 2) m.s++; else if (place === 3) m.b++; }
   const medalWord = (p) => (p === 1 ? "gold" : p === 2 ? "silver" : "bronze");
   function prizeFor(key, place) { const t = PRIZE[key]; return t && place >= 1 && place <= t.length ? Math.round(t[place - 1] * ifx()) : 0; }
 
@@ -334,6 +377,7 @@
     card({ iconSrc: ICON, title: "Pick your event", lead: "This is your main event.", choices: [...evs.map((e) => [evName(e, g), () => begin(e.id, g)]), ["Back", startCareer]] });
   }
   function begin(evId, g) {
+    if (state.job && state.job.trackPost) state.job = null;
     const old = state.track && state.track.retired ? state.track.legacy : null;
     const past = state.track && Array.isArray(state.track.past) ? state.track.past.slice() : [];
     if (state.track && state.track.retired && state.track.seasons && state.track.seasons.length) past.push({ y: old ? old.y : yr(), ev: state.track.main, seasons: state.track.seasons.length, how: old ? old.how : "retired" });
@@ -357,6 +401,7 @@
     n.sk.men = cl(ri(35, 62), 20, 90);
     n.fit = cl(55 + hl * 35);
     n.exp[evId] = 2;
+    n.coach = mkCoach(n, 40 + ri(0, 18));
     if (stage === "college") { n.collegeYr = Math.max(1, state.age - 17); }
     sayIt(`I started a track and field career in the ${evName(e, g)}.`);
     snd("achievement");
@@ -378,7 +423,7 @@
         iconSrc: ICON, title: "No scholarship offers",
         lead: "Your times are not enough for a scholarship yet. You can walk on at a community college, pay your own way and prove yourself, or stop competing.",
         rows: [["Your pull", String(Math.round(appeal))], ["Needed", "52"]],
-        choices: [["Walk on at Metro Community College", () => { n.school = "Metro Community College"; n.pres = 25; n.stage = "college"; n.collegeYr = n.collegeYr || 1; n.trust = 55; n.ach.college = true; n.walkOn = true; sayIt("I walked on at Metro Community College."); next(); }],
+        choices: [["Walk on at Metro Community College", () => { n.school = "Metro Community College"; n.pres = 25; n.coach = mkCoach(n, 30 + ri(0, 8)); n.stage = "college"; n.collegeYr = n.collegeYr || 1; n.trust = 55; n.ach.college = true; n.walkOn = true; sayIt("I walked on at Metro Community College."); next(); }],
           ["Stop competing", () => { endCareer(n, "no scholarship"); }]],
       });
     }
@@ -393,7 +438,7 @@
       lead: appeal >= 80 ? "Every top program wants you." : appeal >= 60 ? "Several programs have you on their board." : appeal >= 40 ? "A couple of coaches have called." : "Few coaches know your name yet.",
       rows: [["Your pull", String(Math.round(appeal))], ["Offers", String(opts.length)]],
       choices: opts.map((o) => [`${o.c} (prestige ${o.pres})`, () => {
-        n.school = o.c; n.pres = o.pres; n.stage = "college"; n.collegeYr = n.collegeYr || 1; n.trust = 55; n.ach.college = true;
+        n.school = o.c; n.pres = o.pres; n.coach = mkCoach(n, 35 + o.pres * 0.55 + ri(-4, 6)); n.stage = "college"; n.collegeYr = n.collegeYr || 1; n.trust = 55; n.ach.college = true;
         sayIt(`I signed a track scholarship with ${o.c}.`);
         next();
       }]),
@@ -407,6 +452,8 @@
     n.contract = { club, sal: Math.round(sal * ifx()), yrs: ri(2, 4), kind: "Professional contract" };
     n.stage = "pro";
     n.ach.pro = true;
+    if (!n.coach || !n.coach.pro) { n.coach = mkCoach(n, 55 + ri(0, 25)); n.coach.pro = true; n.coach.fee = Math.round(n.contract.sal * 0.05 / 1000) * 1000; }
+    if (!n.agent) n.agent = mkAgent();
     syncJob(n);
     return n.contract;
   }
@@ -436,12 +483,14 @@
     else if (a <= p1) g = (n.pot - o) * 0.05 + gauss() * 0.6;
     else g = -(0.8 + rnd() * 1.6) - (a - p1) * 0.15;
     if (n.fit < 40) g -= 1;
+    if (n.dope && n.dope.using) g += 1.2;
     const used = {};
     n.events.forEach((id) => Object.keys(EVT(id).w).forEach((k) => (used[k] = 1)));
     SK.forEach(([k]) => {
       if (k === "dura") return;
       if (!used[k]) return;
       let d = g + gauss() * 0.7;
+      if (n.coach && STYLES[n.coach.style] && STYLES[n.coach.style].sk.includes(k)) d += ((n.coach.level - 55) / 60) * (0.5 + n.trust / 200);
       if (a > p1 && (k === "spd" || k === "acc" || k === "pwr")) d -= 0.8;
       if (a > p1 && (k === "end" || k === "men" || k === "tec")) d += 0.5;
       if (k === "men" && a < 32) d += 0.4;
@@ -478,7 +527,7 @@
     return (window.FL_TRACK_EV || []).filter((e) => e.st.includes(stage) && (!e.gate || e.gate(n)) && !(n.cool[e.id] && n.cool[e.id] > yr()));
   };
   function tick() {
-    if (!on() || state.dead) return hofCheck();
+    if (!on() || state.dead) { try { postYear(); } catch (e) { warn("post", e); } return hofCheck(); }
     const n = N();
     if (n.last === state.age) return;
     n.last = state.age;
@@ -486,7 +535,17 @@
     n.trainLeft = 4; n.intLeft = 2;
     n.sb = {}; n.res = [];
     const steps = [];
+    fixEvents(n);
     if (n.stage === "hs" && state.age >= 18) { n.collegeYr = 1; steps.push((next) => collegeOffers(next)); chain(steps); return; }
+    if (n.dope.using) n.dope.cycles++; else n.dope.cycles = Math.max(0, n.dope.cycles - 0.5);
+    if (n.coach) n.coach.years++;
+    if (n.ban && yr() <= n.ban.until) {
+      n.dope.using = false; n.fit = cl(n.fit - 4); n.hype = Math.max(0, n.hype - 5); n.fame = cl(n.fame - 2);
+      steps.push(info(`${yr()} · Suspended`, `You are serving your doping ban. No races this year. You can compete again in ${n.ban.until + 1}.`, [["Ban ends", String(n.ban.until + 1)]]));
+      chain(steps);
+      return;
+    }
+    if (n.ban) n.ban = null;
     growth(n);
     n.fit = cl(n.fit + 8 + ((Number(state.stats && state.stats.Health) || 50) - 50) / 6);
     n.hype = Math.max(0, n.hype - 3);
@@ -494,7 +553,7 @@
     if (n.stage === "hs") hsSeason(n, steps);
     else if (n.stage === "college") collegeSeason(n, steps);
     else proSeason(n, steps);
-    steps.push((next) => { fireHook("onSeasonEnd", n); next(); });
+    steps.push((next) => { bridgeFame(n, n.awards.some((a) => a.y === yr()) ? 2 : 1); fireHook("onSeasonEnd", n); next(); });
     chain(steps);
   }
   // medal ceremony: you walk in, get the medal hung round your neck and jump onto your step
@@ -785,31 +844,174 @@
     const id = "tfpod" + Date.now().toString(36);
     let stop = null;
     tfpodCss();
-    card({ iconSrc: ICON, title: "Medal ceremony", lead: tfpodHtml(r.all, place, id) + `<div style="margin-top:4px">${label}: you step up for ${word}.</div>`, ok: () => { if (stop) stop(); next(); } });
+    card({ iconSrc: ICON, title: "Medal ceremony", skippable: true, skipText: `${label}: you step up for ${word}.`, lead: tfpodHtml(r.all, place, id) + `<div style="margin-top:4px">${label}: you step up for ${word}.</div>`, ok: () => { if (stop) stop(); next(); } });
     setTimeout(() => { const el = document.getElementById(id); if (el) stop = tfpodPlay(el, place); }, 0);
   }
 
-  // runs every event you have in one meet, the main one interactive when asked
+  // ------------------------------------------------------------------ fame bridge: track fame also lifts the game's Fame and your social accounts
+  function bridgeFame(n, big) {
+    try {
+      const f = Math.round(cl(n.fame));
+      if (!state.art || f < 10) return;
+      state.art.fameOn = true;
+      if (!Number.isFinite(state.art.fame)) state.art.fame = 0;
+      state.art.fame = Math.max(state.art.fame, Math.min(100, f));
+      if (state.social && typeof socReach === "function") {
+        let tot = 0;
+        for (const k in state.social) {
+          const sa = state.social[k];
+          if (!sa || sa.banned || (typeof notSocial === "function" && notSocial(k)) || (typeof socEnded === "function" && socEnded(k))) continue;
+          const add = socReach(k, f * f * ri(6, 24) * (big || 1));
+          if (add > 0) { sa.subs = (Number.isFinite(sa.subs) ? sa.subs : 0) + add; tot += add; }
+        }
+        if (tot) sayIt(`My track career brought me ${tot.toLocaleString("en-US")} new followers.`);
+      }
+      render();
+    } catch (e) { warn("fame", e); }
+  }
+
+  // ------------------------------------------------------------------ indoor, rounds, doping tests
+  const indoorEvs = (n) => {
+    const map = DATA().indMap || {}, g = gOf(n), seen = new Set(), out = [];
+    n.events.map(EVT).filter((e) => e && availEv(n, e)).forEach((e) => {
+      const x = EVT(map[e.id]);
+      if (x && !seen.has(x.id) && (!x.only || x.only === g) && x.stages.includes(STAGE_L[n.stage] || "p")) { seen.add(x.id); out.push(x); }
+    });
+    return out;
+  };
+  const RND_OK = (e) => !["multi", "road"].includes(e.group) && !["10000", "XC"].includes(e.id);
+  const TESTED = { ncaa: 0.15, ncaaInd: 0.1, nat: 0.2, natT1: 0.2, wc: 0.35, oly: 0.4, dl: 0.15, dlFinal: 0.2, wi: 0.25, cg: 0.15 };
+  function dopeTest(n, key, label, frac, nx) {
+    const d = n.dope;
+    if (!d.using || n.stage === "hs" || (frac || 0) >= 0.85 || !TESTED[key] || !ch(TESTED[key])) return nx();
+    const p = cl(0.3 + d.cycles * 0.07 + (key === "oly" || key === "wc" ? 0.1 : 0) - n.sk.men * 0.001, 0.15, 0.75);
+    if (!ch(p)) return nx();
+    dopePositive(n, label, nx);
+  }
+  function dopePositive(n, label, nx) {
+    const d = n.dope;
+    d.bans++; d.using = false;
+    const yrs = d.bans >= 3 ? 99 : d.bans === 2 ? 4 : 2;
+    const lost = n.medalLog.filter((x) => x.y === yr());
+    lost.forEach((x) => { const m = n.medals[x.level]; if (!m) return; if (x.place === 1) m.g = Math.max(0, m.g - 1); else if (x.place === 2) m.s = Math.max(0, m.s - 1); else m.b = Math.max(0, m.b - 1); });
+    n.medalLog = n.medalLog.filter((x) => x.y !== yr());
+    const aw = n.awards.filter((a) => a.y === yr()).length;
+    n.awards = n.awards.filter((a) => a.y !== yr());
+    const m = n.medals, any = (x) => x.g + x.s + x.b > 0;
+    if (!any(m.oly)) n.ach.olyMedal = false;
+    if (!m.wc.g) n.ach.worldChamp = false;
+    if (!m.nat.g) n.ach.natChamp = false;
+    if (!m.ncaa.g) n.ach.ncaaChamp = false;
+    n.fame = cl(n.fame - 35); n.hype = 0; n.trust = cl(n.trust - 30);
+    stat("Happiness", -20);
+    n.sponsors = [];
+    const dropped = n.contract && ch(0.7);
+    if (dropped) { n.contract = null; clearJob(); }
+    n.ban = { until: yr() + yrs - 1, bans: d.bans };
+    addHL(n, { type: "ban", text: `Banned ${yrs > 50 ? "for life" : "for " + yrs + " years"} for doping` });
+    sayIt(`I tested positive at the ${label} and was banned ${yrs > 50 ? "for life" : "for " + yrs + " years"}.`);
+    card({
+      iconSrc: "emoji/1f6ab.png", title: "POSITIVE TEST",
+      lead: `The sample from the ${label} comes back positive. ${yrs > 50 ? "Third offense: a lifetime ban." : `You are banned for ${yrs} years.`} ${lost.length || aw ? "This year's medals and awards are stripped. " : ""}Sponsors walk away${dropped ? " and your club cuts you" : ""}.`,
+      rows: [["Ban", yrs > 50 ? "Life" : yrs + " years"], ["Medals stripped", String(lost.length)], ["Offense", String(d.bans)]],
+      ok: () => { if (d.bans >= 3) { endCareer(n, "banned for life"); return; } nx(); },
+    });
+  }
+
+  // medals, prize and awards for the smaller championships (World Indoors, Continental Games, Juniors, NCAA Indoor)
+  function minorAfter(n, medalKey, prizeKey, label) {
+    return (r) => {
+      const rm = r[n.main];
+      if (!rm || rm.dns) return;
+      const nm = evName(rm.e, gOf(n));
+      const pz = prizeFor(prizeKey, rm.place); if (pz) addMoney(pz);
+      if (rm.place <= 3) {
+        medalAdd(n, medalKey, rm.place);
+        n.fame = cl(n.fame + (rm.place === 1 ? 6 : 3)); n.hype += 4;
+        n.awards.push({ y: yr(), a: `${label} ${medalWord(rm.place)} · ${nm}`, k: prizeKey + rm.place });
+        if (rm.win) { addHL(n, { type: "title", text: `${label} champion in the ${nm}` }); sayIt(`I won the ${label} in the ${nm}.`); }
+      }
+    };
+  }
+  function indoorSeason(n, steps, ij) {
+    if (yr() < 1980 || !indoorEvs(n).length) return;
+    const f = ij.frac, cal = calendar(yr());
+    if (n.stage === "hs") {
+      runMeet(n, "hsInd", `${yr()} · State Indoor`, steps, { indoor: true, frac: f, after: (r) => { const rm = r[n.main]; if (rm && !rm.dns && rm.win) { n.awards.push({ y: yr(), a: `State indoor champion · ${evName(rm.e, gOf(n))}`, k: "hsind" }); n.fame = cl(n.fame + 3); } } });
+      return;
+    }
+    if (n.stage === "college") {
+      runMeet(n, "colInd", `${yr()} · Indoor Conference`, steps, { indoor: true, frac: f });
+      steps.push((next) => {
+        if (f >= 0.6 || rankOf(perfS(n, mainEv(n)), "col") > 90) return next();
+        const sub = [];
+        runMeet(n, "ncaaInd", `${yr()} · NCAA Indoor`, sub, { indoor: true, frac: f, interactive: true, after: minorAfter(n, "ncaa", "ncaaInd", "NCAA Indoor") });
+        chain([...sub, () => next()]);
+      });
+      return;
+    }
+    runMeet(n, "proInd", `${yr()} · Indoor Tour`, steps, { indoor: true, frac: f });
+    if (cal.wi) steps.push((next) => {
+      if (f >= 0.6 || rankOf(perfS(n, mainEv(n)), "pro") > 300) return next();
+      const sub = [];
+      runMeet(n, "wi", `${yr()} · World Indoor Championships`, sub, { indoor: true, frac: f, interactive: true, hard: true, icon: "emoji/1f3c6.png", after: minorAfter(n, "wi", "wi", "World Indoors") });
+      chain([...sub, () => next()]);
+    });
+  }
+  function juniorStep(n, steps, ij) {
+    steps.push((next) => {
+      if (!calendar(yr()).jr || state.age < 16 || state.age > 19 || ij.frac >= 0.6) return next();
+      const e = mainEv(n);
+      if (n.stage === "college" ? rankOf(perfS(n, e), "col") > 60 : !(n.stateWin || ovr(n) >= 58)) return next();
+      const sub = [];
+      runMeet(n, "jr", `${yr()} · World Junior Championships`, sub, { frac: ij.frac, interactive: true, hard: true, after: minorAfter(n, "jr", "jr", "World Juniors") });
+      chain([...sub, () => next()]);
+    });
+  }
+
+  // runs every event you have in one meet, the main one interactive when asked. Big meets have rounds (heats, semifinals) before the final.
   function runMeet(n, meetKey, label, steps, o) {
     o = o || {};
     const meet = MEETS[meetKey];
     const g = gOf(n);
-    const evs = n.events.map(EVT).filter((e) => availEv(n, e));
+    const evs = o.indoor ? indoorEvs(n) : n.events.map(EVT).filter((e) => e && availEv(n, e));
+    if (!evs.length) return {};
+    const mainId = o.indoor ? (DATA().indMap || {})[n.main] || null : n.main;
     const results = {};
+    const roundsOf = (e) => {
+      if (!meet.rounds || e.id !== mainId || !RND_OK(e) || (o.frac || 0) >= 0.6) return [];
+      return e.group === "jump" || e.group === "throw" ? ["Qualification"] : meet.rounds.slice();
+    };
     const doEvents = (done) => {
       const list = evs.slice();
       const one = () => {
         const e = list.shift();
         if (!e) return done();
-        const interactive = o.interactive && e.id === n.main && o.frac < 0.6;
+        const interactive = o.interactive && e.id === mainId && (o.frac || 0) < 0.6;
+        const names = roundsOf(e), info_ = [], fit0 = n.fit;
         const fin = (grade, pre) => {
           const r = resolve(n, e, meet, grade, o.frac, pre);
           r.e = e; r.meet = meet;
+          if (info_.length) { r.rounds = info_; n.fit = cl(fit0 - 1); }
           results[e.id] = r;
           if (o.frac >= 0.85) { r.dns = true; }
           one();
         };
-        if (interactive) playMain(n, e, meet, label, fin, o.hard); else fin(null);
+        const final = () => (interactive ? playMain(n, e, meet, label, fin, o.hard) : fin(null));
+        const step = () => {
+          const nm = names.shift();
+          if (!nm) return final();
+          const r = resolve(n, e, { ...meet, mean: meet.mean - 0.045, noRival: true }, null, o.frac);
+          const adv = r.place <= 4;
+          info_.push({ name: nm, place: r.place, mark: r.mark, adv });
+          n.fit = cl(n.fit - 2);
+          if (adv) return step();
+          n.fit = cl(fit0 - 1);
+          r.e = e; r.meet = meet; r.out = nm; r.rounds = info_; r.place = 8 + r.place; r.win = false; r.podium = false;
+          results[e.id] = r;
+          one();
+        };
+        step();
       };
       one();
     };
@@ -821,18 +1023,23 @@
         if (!r) return;
         if (o.frac >= 0.85) { rows.push([evName(e, g), "DNS (injured)"]); return; }
         const isPb = recordPb(n, e, r.mark, label);
-        if (e.id === n.main) {
-          lead = `${ord(r.place)} in the ${evName(e, g)}${r.win ? " (win)" : ""}: ${fmtMark(e, r.mark)}${isPb ? ", a personal best" : ""}.`;
-          r.all.slice(0, 5).forEach((a, i) => rows.push([`${i + 1}. ${a.you ? "YOU" : a.name} (${String(a.cc).toUpperCase()})`, fmtMark(e, a.mark)]));
-          if (r.place > 5) rows.push([`${r.place}. YOU`, fmtMark(e, r.mark)]);
+        if (e.id === mainId) {
+          if (r.rounds) r.rounds.forEach((x) => rows.push([x.name, `${ord(x.place)} · ${fmtMark(e, x.mark)}${x.adv ? " · through" : " · out"}`]));
+          if (r.out) lead = `You are knocked out in the ${r.out.toLowerCase()} of the ${evName(e, g)} (${ord(r.rounds[r.rounds.length - 1].place)} in your group).`;
+          else {
+            lead = `${ord(r.place)} in the ${evName(e, g)}${r.win ? " (win)" : ""}: ${fmtMark(e, r.mark)}${isPb ? ", a personal best" : ""}.`;
+            r.all.slice(0, 5).forEach((a, i) => rows.push([`${i + 1}. ${a.you ? "YOU" : a.name} (${String(a.cc).toUpperCase()})`, fmtMark(e, a.mark)]));
+            if (r.place > 5) rows.push([`${r.place}. YOU`, fmtMark(e, r.mark)]);
+          }
         } else rows.push([`${evName(e, g)}: ${ord(r.place)}`, fmtMark(e, r.mark) + (isPb ? " PB" : "")]);
       });
-      { const mr = results[n.main]; if (mr && !mr.dns) (n.res = n.res || []).push(mr.place); }
+      { const mr = mainId ? results[mainId] : null; if (mr && !mr.dns && !o.indoor) (n.res = n.res || []).push(mr.place); }
+      if (o.indoor && mainId && results[mainId]) results[n.main] = results[mainId];
       if (o.after) o.after(results);
       const sub = [];
       evs.forEach((e) => { const r = results[e.id]; if (r && !r.dns) checkRecords(n, e, r.mark, label, sub); });
-      const mainR = results[n.main], mainE = EVT(n.main);
-      chain([(nx) => card({ iconSrc: o.icon || ICON, title: label, lead: o.frac >= 0.85 ? "You cannot compete this season because of injury." : lead, rows, ok: nx }), (nx) => podiumStep(n, mainE, mainR, label, nx), ...sub, () => next()]);
+      const mainR = mainId ? results[mainId] : null, mainE = mainId ? EVT(mainId) : null;
+      chain([(nx) => card({ iconSrc: o.icon || ICON, title: label, skippable: true, lead: o.frac >= 0.85 ? "You cannot compete this season because of injury." : lead, rows, ok: nx }), (nx) => podiumStep(n, mainE, mainR, label, nx), ...sub, (nx) => dopeTest(n, meetKey, label, o.frac, nx), () => next()]);
     }));
     return results;
   }
@@ -843,6 +1050,7 @@
     const g = gOf(n);
     const e = mainEv(n);
     const res = {};
+    indoorSeason(n, steps, ij);
     runMeet(n, "hsReg", `${yr()} · Regional meet`, steps, { frac: ij.frac, icon: ICON });
     runMeet(n, "hsState", `${yr()} · State Championships`, steps, { frac: ij.frac, interactive: true, hard: true, after: (r) => {
       const rm = r[n.main];
@@ -865,6 +1073,7 @@
         chain([...pre, () => next()]);
       } else next();
     });
+    juniorStep(n, steps, ij);
     n.stateWin = false;
     n.fame = cl(n.fame + (ovr(n) - 38) / 10);
     n.hype += Math.max(0, (ovr(n) - 45) / 3);
@@ -873,7 +1082,7 @@
       const s = perfS(n, e);
       const r = rankOf(s, "hs");
       n.rank[e.id] = { r, lvl: "hs" };
-      card({ iconSrc: ICON, title: `${yr()} · Season wrap`, lead: `You finish the season ranked ${ord(r)} nationally in the ${evName(e, g)} among high schoolers.`, rows: [["Season best", fmtMark(e, n.sb[e.id])], ["Personal best", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]], ok: next });
+      card({ iconSrc: ICON, title: `${yr()} · Season wrap`, skippable: true, lead: `You finish the season ranked ${ord(r)} nationally in the ${evName(e, g)} among high schoolers.`, rows: [["Season best", fmtMark(e, n.sb[e.id])], ["Personal best", n.pbs[e.id] ? fmtMark(e, n.pbs[e.id].mark) : "-"], ["Overall", String(ovr(n))]], ok: next });
     });
     injuryStep(n, ij, steps);
     eventsStep(n, steps, "hs");
@@ -892,6 +1101,7 @@
       return;
     }
     const ij = injuryRoll(n);
+    indoorSeason(n, steps, ij);
     runMeet(n, "colConf", `${yr()} · Conference Championships`, steps, { frac: ij.frac, interactive: true, after: (r) => { const rm = r[n.main]; if (rm && rm.win && !rm.dns) { n.awards.push({ y: yr(), a: `Conference champion · ${evName(e, g)}`, k: "conf" }); n.fame = cl(n.fame + 4); } } });
     steps.push((next) => {
       const s = perfS(n, e);
@@ -912,6 +1122,7 @@
       pre.push(relayStep(n, "ncaa", `${yr()} NCAA Championships`, "ncaa", ij.frac));
       chain([...pre, () => next()]);
     });
+    juniorStep(n, steps, ij);
     n.fame = cl(n.fame + (ovr(n) - 42) / 8);
     n.hype += Math.max(0, (ovr(n) - 50) / 3);
     injuryStep(n, ij, steps);
@@ -937,6 +1148,7 @@
     const ij = injuryRoll(n);
     // the world moves too
     DATA().events.forEach((x) => { if (ch(0.04)) { const w = wrOf(n, x); const d = x.kind === "time" ? 1 - (0.001 + rnd() * 0.002) : 1 + (0.001 + rnd() * 0.002); if (w.who !== "You") n.wr[x.id] = { mark: w.mark * d, who: "An elite rival", y: yr() }; } });
+    indoorSeason(n, steps, ij);
     // Diamond League (or Grand Prix) and fees: auto sim, one summary card
     steps.push((next) => {
       const s0 = perfS(n, e);
@@ -955,10 +1167,10 @@
         lines.push([`Meet ${i + 1}`, `${ord(r.place)} · ${fmtMark(e, r.mark)}`]);
       };
       const finish = () => {
-        const fee = dlIn ? Math.round(Math.max(0, n.fame - 30) * 600 * ifx() * 3) : 0;
+        const fee = dlIn ? Math.round(Math.max(0, n.fame - 30) * 600 * ifx() * 3 * (n.agent ? 1 - n.agent.cut : 1)) : 0;
         n.dlPoints = pts;
         if (prize + fee > 0) addMoney(prize + fee);
-          card({ iconSrc: ICON, title: `${yr()} · ${nm}`, lead: ij.frac >= 0.85 ? `Injured: you cannot race the ${nm} this year.` : dlIn ? `Three meets on the circuit. You score ${pts} points.` : `You are not on the main circuit yet. Three Continental Tour meets for ${pts} points.`, rows: [...lines, ["Prize money", money(prize)], ["Appearance fees", money(fee)]], ok: () => chain([...recSteps, () => next()]) });
+          card({ iconSrc: ICON, title: `${yr()} · ${nm}`, skippable: true, lead: ij.frac >= 0.85 ? `Injured: you cannot race the ${nm} this year.` : dlIn ? `Three meets on the circuit. You score ${pts} points.` : `You are not on the main circuit yet. Three Continental Tour meets for ${pts} points.`, rows: [...lines, ["Prize money", money(prize)], ["Appearance fees", money(fee)]], ok: () => chain([...recSteps, () => next()]) });
       };
       if (ij.frac >= 0.85) return finish();
       // meet 1 of the circuit you PLAY (same year as nationals and the big one); the other two are auto-simmed
@@ -991,6 +1203,13 @@
       } });
       chain([...sub, () => next()]);
     });
+    // Continental Games (Commonwealth / Pan-Am / Asian style, years between the Olympics and the Worlds)
+    steps.push((next) => {
+      if (!cal.cg || ij.frac >= 0.6 || rankOf(perfS(n, e), "pro") > 1200) return next();
+      const sub = [];
+      runMeet(n, "cg", `${yr()} · Continental Games`, sub, { frac: ij.frac, interactive: true, icon: "emoji/1f3c6.png", after: minorAfter(n, "cg", "cg", "Continental Games") });
+      chain([...sub, () => next()]);
+    });
     // national team selection and the big one
     steps.push((next) => {
       const big = cal.oly ? "oly" : cal.wc ? "wc" : null;
@@ -1001,7 +1220,7 @@
       const sel = ij.frac < 0.6 && ((rm && rm.place <= 3) || rkSel <= 120 || (rm && rm.place <= 6 && rkSel <= 200));
       const label = big === "oly" ? `${yr()} Olympic Games` : `${yr()} World Championships`;
       if (!sel) {
-        const pool = relayFor(n) && ij.frac < 0.6 && rankOf(perfS(n, e), "pro") <= 430 && ch(0.6);
+        const pool = relayFor(n, big) && ij.frac < 0.6 && rankOf(perfS(n, e), "pro") <= 430 && ch(0.6);
         const lead = ij.frac >= 0.6 ? "Injury keeps you off the national team this year." : rm && rm.place <= 3 ? "You finish in the top three, but you do not have the qualifying standard." : "You miss the top three. The team goes without you.";
         if (pool) return card({ iconSrc: ICON, title: "Relay pool", lead: lead + " But the relay coach names you to the relay pool.", ok: () => { n.ach[big === "oly" ? "olympian" : "worldTeam"] = true; chain([relayStep(n, big, label, big, ij.frac), () => next()]); } });
         return card({ iconSrc: ICON, title: "National team", lead, ok: next });
@@ -1020,6 +1239,7 @@
           else if (big === "wc" && rr.place <= 3) n.awards.push({ y: yr(), a: `World Championships ${medalWord(rr.place)} · ${evName(e, g)}`, k: "wc" + rr.place });
         } });
         sub.push(relayStep(n, big, label, big, ij.frac));
+        if (mixedRelay(n)) sub.push(relayStep(n, big, label, big, ij.frac, mixedRelay(n)));
         chain([...sub, () => next()]);
       } });
     });
@@ -1051,8 +1271,10 @@
       n.sponsors.forEach((sp) => { pay += sp.pay; sp.yrs--; });
       n.sponsors = n.sponsors.filter((sp) => sp.yrs > 0);
       if (pay) addMoney(Math.round(pay * ifx()));
+      const cfee = n.coach && n.coach.fee ? n.coach.fee : 0;
+      if (cfee) addMoney(-cfee);
       if (n.contract) { n.contract.yrs--; }
-      card({ iconSrc: ICON, title: `${yr()} · Season wrap`, lead: `You finish the year ranked #${rk} in the world in the ${evName(e, g)}.${aoy ? " You are named World Athlete of the Year." : ""}${pay ? ` Sponsors paid you ${money(pay * ifx())}.` : ""}`, rows: rowsPb, ok: next });
+      card({ iconSrc: ICON, title: `${yr()} · Season wrap`, skippable: true, lead: `You finish the year ranked #${rk} in the world in the ${evName(e, g)}.${aoy ? " You are named World Athlete of the Year." : ""}${pay ? ` Sponsors paid you ${money(pay * ifx())}.` : ""}${cfee ? ` Your coach cost ${money(cfee)}.` : ""}`, rows: rowsPb, ok: next });
     });
     injuryStep(n, ij, steps);
     steps.push((next) => contractStep(n, next));
@@ -1071,17 +1293,22 @@
 
   // ------------------------------------------------------------------ relays (4x100 and 4x400)
   const EVX = (id) => EVT(id) || (DATA().relays || []).find((r) => r.id === id);
-  const relayFor = (n) => {
-    const R = DATA().relays || [];
+  const relayById = (id) => (DATA().relays || []).find((r) => r.id === id) || null;
+  const relayFor = (n, key) => {
     const sp = n.events.includes("100") || n.events.includes("200"), lp = n.events.includes("400") || n.events.includes("400H");
-    if (n.main === "100" || n.main === "200") return R[0];
-    if (n.main === "400" || n.main === "400H") return R[1];
-    return sp ? R[0] : lp ? R[1] : null;
+    const mid = n.events.some((id) => id === "800" || id === "1500" || id === "1600");
+    if (key === "ncaa" && ["800", "1500", "1600"].includes(n.main)) return relayById("4x800");
+    if (n.main === "100" || n.main === "200") return relayById("4x100");
+    if (n.main === "400" || n.main === "400H") return relayById("4x400");
+    if (key === "ncaa" && mid && !sp && !lp) return relayById("4x800");
+    return sp ? relayById("4x100") : lp ? relayById("4x400") : null;
   };
+  // the 4x400 mixed relay (World Championships and Olympics since 2019) for 400m runners
+  const mixedRelay = (n) => (yr() >= 2019 && (n.events.includes("400") || n.events.includes("400H")) ? relayById("4x400mx") : null);
   // you run a leg with three teammates from your country; the baton can drop, and the anchor leg is yours to play
-  function relayStep(n, meetKey, label, medalKey, frac) {
+  function relayStep(n, meetKey, label, medalKey, frac, rdef) {
     return (next) => {
-      const r = relayFor(n);
+      const r = rdef || relayFor(n, medalKey);
       if (!r || (frac || 0) >= 0.6) return next();
       const g = gOf(n), meet = MEETS[meetKey], t1 = DATA().tier1.includes(state.country);
       const leg = EVT(r.leg);
@@ -1119,7 +1346,7 @@
       };
       card({
         iconSrc: ICON, title: `${r.name}`, lead: `Your country sends a relay team to the ${label}. You run a leg and the baton exchanges have to be perfect.`,
-        choices: [["Run the anchor leg", () => MINI().play("sprint", { ovr: ovr(n), title: `${r.name} anchor`, hard: true, reps: 1, ev: r.leg }, run)], ["Let the sim decide", () => run(null)]],
+        choices: [["Run the anchor leg", () => MINI().play(DATA().miniBy[(EVT(r.leg) || {}).group] || "sprint", { ovr: ovr(n), title: `${r.name} anchor`, hard: true, reps: 1, ev: r.leg }, run)], ["Let the sim decide", () => run(null)]],
       });
     };
   }
@@ -1148,7 +1375,7 @@
     const titleBonus = Math.min(0.45, yrAw.reduce((s, a) => s + (BIG[a.k] || 0), 0));
     const tenure = Math.max((n.seasons || []).length, n.proYears || 0);
     const tenureBonus = Math.min(0.3, tenure * 0.03);
-    const chance = Math.min(0.95, (n.sponsorBump ? 0.9 : 0.55) + tenureBonus + titleBonus);
+    const chance = Math.min(0.95, ((n.sponsorBump ? 0.9 : 0.55) + tenureBonus + titleBonus) * (n.agent ? 1 + (n.agent.level - 50) / 250 : 1));
     if (n.sponsors.length >= 3 || rk > 3500 || n.fame < 5 || !ch(chance)) { n.sponsorBump = false; return next(); }
     n.sponsorBump = false;
     const used = n.sponsors.map((s) => s.brand);
@@ -1157,7 +1384,7 @@
     // pay follows world rank first (a #800 athlete does not make millions); fame, years and titles only nudge it
     const rankBase = rk <= 3 ? 900000 : rk <= 10 ? 600000 : rk <= 35 ? 350000 : rk <= 100 ? 180000 : rk <= 300 ? 90000 : rk <= 800 ? 40000 : rk <= 1500 ? 22000 : 12000;
     const nudge = Math.min(0.3, tenure * 0.015 + titleBonus * 0.4);
-    const pay = Math.round(rankBase * (0.85 + n.fame / 330) * (1 + nudge) / 1000) * 1000;
+    const pay = Math.round(rankBase * (0.85 + n.fame / 330) * (1 + nudge) * (n.agent ? (1 + (n.agent.level - 50) / 300) * (1 - n.agent.cut) : 1) / 1000) * 1000;
     const yrs = ri(2, 4);
     card({
       iconSrc: ICON, title: "Sponsorship offer",
@@ -1248,7 +1475,7 @@
   function legacy(n) {
     const m = n.medals;
     const a = (k) => n.awards.filter((x) => x.k === k).length;
-    return Math.round(m.oly.g * 28 + (m.oly.s + m.oly.b) * 9 + m.wc.g * 14 + (m.wc.s + m.wc.b) * 5 + m.nat.g * 3 + m.ncaa.g * 3 + m.dl.g * 2 + (n.wrCount || 0) * 20 + a("waoy") * 8 + a("natchamp") * 2 + (n.ach.ncaaChamp ? 3 : 0) + Math.min(10, n.proYears * 0.6));
+    return Math.round(m.oly.g * 28 + (m.oly.s + m.oly.b) * 9 + m.wc.g * 14 + (m.wc.s + m.wc.b) * 5 + m.nat.g * 3 + m.ncaa.g * 3 + m.dl.g * 2 + m.wi.g * 4 + m.cg.g * 3 + m.jr.g * 2 + (n.wrCount || 0) * 20 + a("waoy") * 8 + a("natchamp") * 2 + (n.ach.ncaaChamp ? 3 : 0) + Math.min(10, n.proYears * 0.6));
   }
   function rankIdx(n) {
     const a = n.ach;
@@ -1290,10 +1517,11 @@
     n.legacy.voted = true;
     const sc = legacy(n);
     n.legacy.score = sc;
-    const hof = sc >= 45 && ch(cl((sc - 35) / 60, 0, 0.97));
+    const dirty = !!(n.dope && (n.dope.bans > 0 || (n.dope.cycles >= 3 && ch(0.35))));
+    const hof = !dirty && sc >= 45 && ch(cl((sc - 35) / 60, 0, 0.97));
     n.legacy.hof = hof;
-    if (hof) { n.fame = 100; stat("Happiness", 12); sayIt("I was inducted into the Track & Field Hall of Fame."); }
-    card({ iconSrc: hof ? "emoji/1f3c6.png" : ICON, title: hof ? "Hall of Fame" : "Hall of Fame vote", lead: hof ? "The committee votes you in. A plaque, a ceremony and a standing ovation from the sport you gave everything to." : "You fall short of the votes this time. Your name will come up again.", rows: [["Legacy score", String(sc)]], ok: () => {} });
+    if (hof) { n.fame = 100; bridgeFame(n, 1); stat("Happiness", 12); sayIt("I was inducted into the Track & Field Hall of Fame."); }
+    card({ iconSrc: hof ? "emoji/1f3c6.png" : ICON, title: hof ? "Hall of Fame" : "Hall of Fame vote", lead: hof ? "The committee votes you in. A plaque, a ceremony and a standing ovation from the sport you gave everything to." : dirty ? "Old doping questions sink your candidacy. The committee passes." : "You fall short of the votes this time. Your name will come up again.", rows: [["Legacy score", String(sc)]], ok: () => {} });
   }
 
   // ------------------------------------------------------------------ screens
@@ -1323,6 +1551,7 @@
     let h = `<div class="sec">${esc(stageName(n))}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(rankName(n))}</b><span style="opacity:.75">${esc(evName(e, g))} · overall ${ovr(n)} · fitness ${Math.round(n.fit)}% · fame ${Math.round(n.fame)}%${rk ? " · rank #" + rk.r : ""}</span><span style="opacity:.6;margin-top:4px">Next: ${esc(ri_ >= 9 ? "You are at the top" : next)}</span>${n.inj ? `<span style="color:#e07070;margin-top:4px">Rehabbing ${esc(n.inj.name)}</span>` : ""}</div>`;
     h += `<div class="sec">Work</div>`;
     h += row("train", "emoji/1f3cb-fe0f.png", "Training", n.trainLeft > 0 ? `${n.trainLeft} sessions left this year` : "No sessions left this year");
+    h += row("coach", ICON, "Coach and team", n.coach ? `${n.coach.name} · ${STYLES[n.coach.style].n} · level ${n.coach.level}` : "No coach");
     h += row("events", ICON, "My events", n.events.map((id) => evName(EVT(id), g)).join(", "));
     h += row("skills", ICON, "Skills", `Overall ${ovr(n)}`);
     h += row("pbs", "emoji/1f4ca.png", "Personal bests", `${Object.keys(n.pbs).length} event${Object.keys(n.pbs).length === 1 ? "" : "s"} on record`);
@@ -1333,7 +1562,7 @@
     h += row("medals", "emoji/1f3c6.png", "Medals and awards", `Olympic ${medalStr(n.medals.oly)} · Worlds ${medalStr(n.medals.wc)}`);
     h += row("retire", "emoji/1f6aa.png", "Retire", "Hang up the spikes");
     sList.innerHTML = h;
-    wire({ train: openTrain, events: openEvents, skills: openSkills, pbs: openPbs, records: openRecords, interview: openInterview, rivals: openRivals, money: openMoney, medals: openMedals, retire: () => retireCard(n, false) });
+    wire({ coach: openCoach, train: openTrain, events: openEvents, skills: openSkills, pbs: openPbs, records: openRecords, interview: openInterview, rivals: openRivals, money: openMoney, medals: openMedals, retire: () => retireCard(n, false) });
   }
   const medalStr = (m) => `${m.g}-${m.s}-${m.b}`;
   function openHub0() {
@@ -1341,9 +1570,16 @@
     if (!openScreen("TRACK & FIELD", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
     let h = `<div class="sec">Track &amp; Field</div>`;
     if (n.retired && n.legacy) h += row("legacy", n.legacy.hof ? "emoji/1f3c6.png" : ICON, "Your last career", n.legacy.hof ? "Hall of Famer" : `Legacy score ${n.legacy.score}${n.legacy.voted ? "" : " · Hall of Fame vote in " + Math.max(0, (n.legacy.hofYear || 0) - yr()) + " years"}`);
+    if (n.retired) {
+      h += `<div class="sec">Second act</div>`;
+      if (n.post) h += plain(POST[n.post.kind].t, `Since ${n.post.since}`) + row("quitpost", ICON, "Leave the job", "Walk away from it");
+      else Object.keys(POST).forEach((k) => { const d = POST[k]; h += d.ok(n) ? row("post_" + k, ICON, d.n, `${d.d} · about ${money(d.pay(n) * ifx())}/yr`) : ""; });
+    }
     h += row("start", ICON, "Start a track and field career", "High school, college, pro and the Olympics (age 14-30)");
     sList.innerHTML = h;
-    wire({ start: () => startCareer(), legacy: () => note("Track & Field", n.legacy.hof ? "You are in the Hall of Fame." : "A career worth remembering.") });
+    const pmap = { quitpost: () => (typeof iosConfirm === "function" ? iosConfirm("Leave the job", "Are you sure you want to walk away from it?", () => { quitPost(n); openHub0(); }) : (quitPost(n), openHub0())) };
+    Object.keys(POST).forEach((k) => (pmap["post_" + k] = () => startPost(k)));
+    wire({ ...pmap, start: () => startCareer(), legacy: () => note("Track & Field", n.legacy.hof ? "You are in the Hall of Fame." : "A career worth remembering.") });
   }
   function openEvents() {
     const n = N(), g = gOf(n);
@@ -1377,6 +1613,7 @@
     const top = Object.keys(e.w).filter((k) => k !== "dura").sort((a, b) => e.w[b] - e.w[a]).slice(0, 5);
     h += top.map((k) => row(k, ICON, `Train ${SKN[k].toLowerCase()}`, `${n.sk[k]}`)).join("");
     h += row("rest", "emoji/1f4a4.png", "Rest and recovery", `Fitness ${Math.round(n.fit)}%`);
+    if (n.stage !== "hs" && !n.ban) h += row("dope", "emoji/1f48a.png", n.dope.using ? "Stop the program" : "Performance enhancers", n.dope.using ? "You are on a program. Every big meet can test you." : "Faster gains and a better form, but a real chance of a ban");
     sList.innerHTML = h;
     const use = () => { if (n.trainLeft <= 0) { note("No sessions left", "You are done for this year. Age up for more.", () => openTrain()); return false; } n.trainLeft--; return true; };
     const map = {};
@@ -1406,6 +1643,10 @@
       render();
       note("Treatment", healed ? `Your ${nm} is fully healed. You are cleared to compete.` : `The treatment on your ${nm} helps. You are closer to full recovery.`, () => openTrain());
     };
+    map.dope = () => {
+      if (n.dope.using) return card({ iconSrc: ICON, title: "Stop the program?", lead: "You come off it. The risk fades season by season.", choices: [["Stop", () => { n.dope.using = false; note("Clean", "You are off it. Your test risk starts to fall.", () => openTrain()); }], ["Keep going", () => openTrain()]] });
+      card({ iconSrc: "emoji/1f48a.png", title: "Performance enhancers", lead: "A fixer offers you a program nobody can see. You will gain faster and race better. If a test catches you: a 2-year ban, your medals stripped, no sponsors. A second offense is 4 years, a third is for life.", choices: [["Start the program", () => { n.dope.using = true; sayIt("I started taking performance enhancers."); note("Done", "It starts. Do not get caught.", () => openTrain()); }], ["Walk away", () => openTrain()]] });
+    };
     map.rest = () => { if (!use()) return; n.fit = cl(n.fit + 14); note("Rest", "A full week of recovery.", () => openTrain()); };
     wire(map);
   }
@@ -1429,7 +1670,7 @@
     if (!openScreen("RECORDS AND RANKINGS", () => openTrack())) return;
     const rows = n.events.map((id) => {
       const e = EVT(id), w = wrOf(n, e), r = nrOf(n, e), rk = n.rank[id];
-      return `<div class="sec">${esc(evName(e, g))}</div>${plain("World record", `${fmtMark(e, w.mark)} · ${w.who}`)}${plain("National record (" + cName(state.country) + ")", `${fmtMark(e, r.mark)} · ${r.who}`)}${plain("Your world rank", rk ? "#" + rk.r + (rk.lvl === "hs" ? " among high schoolers" : rk.lvl === "col" ? " among college" : "") : "Not ranked yet")}`;
+      return `<div class="sec">${esc(evName(e, g))}</div>${plain("World record", `${fmtMark(e, w.mark)} · ${w.who}`)}${plain("National record (" + cName(state.country) + ")", `${fmtMark(e, r.mark)} · ${r.who}`)}${n.stage === "hs" && n.hsr[id] ? plain("High school record", `${fmtMark(e, n.hsr[id].mark)} · ${n.hsr[id].who}`) : ""}${plain("Your world rank", rk ? "#" + rk.r + (rk.lvl === "hs" ? " among high schoolers" : rk.lvl === "col" ? " among college" : "") : "Not ranked yet")}`;
     }).join("");
     const lg = LEGENDS[mainEv(n).group];
     sList.innerHTML = rows + (lg ? `<div class="sec">Legend to chase</div>${plain(lg[0], `${lg[1]} · ${lg[2]}`)}` : "");
@@ -1451,11 +1692,85 @@
     const m = n.medals;
     const line = (t, x) => plain(t, `${x.g} gold · ${x.s} silver · ${x.b} bronze`);
     const aw = n.awards.slice().reverse().map((a) => plain(a.a, String(a.y))).join("");
-    sList.innerHTML = `<div class="sec">Medal table</div>${line("Olympic Games", m.oly)}${line("World Championships", m.wc)}${line("National Championships", m.nat)}${line("NCAA", m.ncaa)}${line("High school", m.hs)}${line("Diamond League wins", m.dl)}<div class="sec">Awards</div>` + (aw || `<div class="mm-foot" style="padding:12px 14px">Nothing yet.</div>`);
+    sList.innerHTML = `<div class="sec">Medal table</div>${line("Olympic Games", m.oly)}${line("World Championships", m.wc)}${line("National Championships", m.nat)}${line("NCAA", m.ncaa)}${line("High school", m.hs)}${line("Diamond League wins", m.dl)}${line("World Indoors", m.wi)}${line("Continental Games", m.cg)}${line("World Juniors", m.jr)}<div class="sec">Awards</div>` + (aw || `<div class="mm-foot" style="padding:12px 14px">Nothing yet.</div>`);
+  }
+
+  // ------------------------------------------------------------------ coach and agent
+  function openCoach() {
+    const n = N();
+    if (!openScreen("COACH AND TEAM", () => openTrack())) return;
+    const c = n.coach, a = n.agent;
+    let h = `<div class="sec">Coach</div>` + (c ? plain(c.name, `${STYLES[c.style].n} · level ${c.level} · trust ${Math.round(n.trust)}% · ${c.years} yr${c.fee ? " · " + money(c.fee) + "/yr" : ""}`) : plain("No coach", "You train alone"));
+    h += row("session", ICON, "Private session", "Uses 1 training session. Your coach works your key skills");
+    h += row("newcoach", ICON, "Look for a new coach", n.stage === "pro" ? "Costs more, trust starts over" : "Switch groups, trust starts over");
+    if (n.stage === "pro") {
+      h += `<div class="sec">Agent</div>` + (a ? plain(a.name, `level ${a.level} · takes ${Math.round(a.cut * 100)}% of sponsors and fees`) : plain("No agent", "Sponsors and fees come to you directly"));
+      h += row("newagent", ICON, a ? "Change agent" : "Hire an agent", "A better agent brings bigger deals");
+    }
+    sList.innerHTML = h;
+    const map = {};
+    map.session = () => {
+      if (!c) return note("Coach", "You have no coach.", () => openCoach());
+      if (n.trainLeft <= 0) return note("No sessions left", "You are done for this year. Age up for more.", () => openCoach());
+      n.trainLeft--;
+      const gain = c.level >= 75 ? ri(1, 3) : ri(0, 2);
+      STYLES[c.style].sk.slice(0, 2).forEach((k) => addSk(n, k, gain));
+      n.trust = cl(n.trust + 3);
+      render();
+      note("Private session", `${c.name} works you hard on ${STYLES[c.style].sk.slice(0, 2).map((k) => SKN[k].toLowerCase()).join(" and ")}${gain ? ` (+${gain})` : ". Nothing sticks today"}.`, () => openCoach());
+    };
+    map.newcoach = () => {
+      const pro = n.stage === "pro";
+      const cands = [0, 1, 2].map(() => { const k = mkCoach(n, 45 + n.fame * 0.25 + n.hype * 0.15 + ri(-10, 22), pick(Object.keys(STYLES))); if (pro) { k.pro = true; k.fee = Math.round((k.level * 900 * ifx()) / 1000) * 1000; } return k; });
+      card({ iconSrc: ICON, title: "Coaches", lead: "Your old coach will not forget it. Trust starts over.", choices: [...cands.map((k) => [`${k.name} · ${STYLES[k.style].n} · level ${k.level}${k.fee ? " · " + money(k.fee) + "/yr" : ""}`, () => { n.coach = k; n.trust = 40; sayIt(`I switched to a new coach, ${k.name}.`); openCoach(); }]), ["Cancel", () => openCoach()]] });
+    };
+    map.newagent = () => {
+      const cands = [0, 1, 2].map(() => mkAgent(cl(Math.round(40 + n.fame * 0.3 + ri(-10, 25)), 30, 96)));
+      card({ iconSrc: ICON, title: "Agents", lead: "Better agents take a bigger cut but bring more.", choices: [...cands.map((k) => [`${k.name} · level ${k.level} · ${Math.round(k.cut * 100)}%`, () => { n.agent = k; sayIt(`I signed with a new agent, ${k.name}.`); openCoach(); }]), ["Cancel", () => openCoach()]] });
+    };
+    wire(map);
+  }
+
+  // ------------------------------------------------------------------ life after the track
+  const POST = {
+    coach: { n: "Track coach", t: "Track Coach", e: "Youth track program", d: "Train the next generation of athletes", pay: (n) => 45000 + legacy(n) * 600, ok: () => true },
+    tv: { n: "TV analyst", t: "Sports Analyst", e: "Athletics broadcast", d: "Call the big meets on TV", pay: (n) => 38000 + n.fame * 900 + legacy(n) * 400, ok: (n) => n.fame >= 35 || legacy(n) >= 20 },
+    director: { n: "Meet director", t: "Meet Director", e: "International meet", d: "Run a Diamond League style meet", pay: (n) => 70000 + legacy(n) * 700, ok: (n) => legacy(n) >= 35 },
+    agent: { n: "Athlete agent", t: "Sports Agent", e: "Own agency", d: "Sign and manage young athletes", pay: (n) => 60000 + legacy(n) * 900, ok: (n) => legacy(n) >= 15 },
+  };
+  function syncPost(n) {
+    const d = POST[n.post.kind];
+    state.job = { t: d.t, c: "Track & Field", emp: d.e, pay: Math.round(d.pay(n) * ifx()), icon: ICON, trackPost: true };
+    render();
+  }
+  function quitPost(n) { n.post = null; if (state.job && state.job.trackPost) state.job = null; render(); }
+  function startPost(kind) {
+    const n = state.track, d = POST[kind];
+    if (!n || !n.retired || !d || !d.ok(n)) return;
+    if (state.job && !state.job.trackPost) return note("Track & Field", "You already have a job. Leave it first.");
+    if (state.age > 66) return note("Track & Field", "You are too old to start a new job in the sport.");
+    n.post = { kind, since: yr(), last: state.age, titles: 0 };
+    syncPost(n);
+    sayIt(`I became a ${d.t.toLowerCase()} after retiring from track and field.`);
+    note("Second act", `You are now a ${d.t.toLowerCase()}. ${d.d}.`, () => openHub0());
+  }
+  function postYear() {
+    const n = state.track;
+    if (!n || !n.retired || !n.post || state.dead || n.post.last === state.age) return;
+    n.post.last = state.age;
+    if (!state.job || !state.job.trackPost) { n.post = null; return; }
+    if (state.age >= 68) { quitPost(n); sayIt("I retired from my job in track and field."); return; }
+    syncPost(n);
+    const k = n.post.kind;
+    if (k === "coach" && ch(0.15)) { n.post.titles++; n.fame = cl(n.fame + 3); addMoney(Math.round(8000 * ifx())); sayIt("An athlete I coach won a national title."); note("Your athlete wins", "A kid you coach wins a national title and thanks you on the podium. The club gives you a bonus.", null); }
+    else if (k === "tv" && ch(0.12)) { n.fame = cl(n.fame + 4); sayIt("A clip of my commentary went viral."); note("Viral call", "Your call of a last-lap finish goes viral. The network gives you a raise.", null); }
+    else if (k === "director" && ch(0.15)) { n.fame = cl(n.fame + 2); addMoney(Math.round(25000 * ifx())); sayIt("The meet I direct broke attendance records."); note("Sold out", "Your meet sells out and a world record falls on your track.", null); }
+    else if (k === "agent" && ch(0.12)) { addMoney(Math.round(60000 * ifx())); sayIt("One of my clients signed a huge deal."); note("Big client", "One of your athletes signs a shoe deal and your cut is huge.", null); }
+    bridgeFame(n, 0.3);
   }
 
   // ------------------------------------------------------------------ boot
-  const api = { card, note, N, ovr: (n) => ovr(n || N()), ri, ch, cl, pick, stat, sayIt, addMoney, render, yr, money, snd, gauss, markFromS, sFromMark, perfS, fmtMark, better, evScore, evName, EVT, begin, calendar, rankOf, rankIdx, rankName, legacy, hofCheck, relayStep, relayFor, collegeOffers, firstPro, retireCard, retireNow: (n) => setTimeout(() => retireCard(n, false), 50), growth, injuryRoll, resolve, mkField, nrOf, wrOf, MEETS, availEv, bodyEdge, learn, coef };
+  const api = { card, note, N, ovr: (n) => ovr(n || N()), ri, ch, cl, pick, stat, sayIt, addMoney, render, yr, money, snd, gauss, markFromS, sFromMark, perfS, fmtMark, better, evScore, evName, EVT, begin, calendar, rankOf, rankIdx, rankName, legacy, hofCheck, relayStep, relayFor, collegeOffers, firstPro, retireCard, retireNow: (n) => setTimeout(() => retireCard(n, false), 50), growth, injuryRoll, resolve, indoorEvs, dopePositive, bridgeFame, startPost, postYear, mkCoach, fixEvents, relayById, mixedRelay, STYLES, mkField, nrOf, wrOf, MEETS, availEv, bodyEdge, learn, coef };
   function boot() {
     if (typeof state === "undefined" || typeof jCard !== "function" || typeof notice !== "function" || typeof sList === "undefined" || typeof openSpecialCareers !== "function" || !document.getElementById("ageBtn") || !window.FL_TRACK_DATA || !window.FL_TRACK_MINI) return setTimeout(boot, 80);
     const orig = window.openSpecialCareers;

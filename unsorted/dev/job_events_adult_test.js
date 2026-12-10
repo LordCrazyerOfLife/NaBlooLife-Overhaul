@@ -2,7 +2,7 @@
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const root = path.join(__dirname, "..");
 const ctx = { console, setTimeout: (f) => (f(), 0) }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ["jobs.js", "job-events-adult-1.js", "job-events-adult-2.js", "job-events-adult-3.js", "job-events-careers-1.js", "job-events-careers-2.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
+for (const f of ["jobs.js", "job-events-adult-1.js", "job-events-adult-2.js", "job-events-adult-3.js", "job-events-careers-1.js", "job-events-careers-2.js", "job-events-careers-3.js", "job-events-careers-4.js", "job-events-careers-5.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 let fails = 0; const bad = (m) => { if (fails++ < 40) console.log("FAIL", m); };
 const J = ctx.FL_JOBEV, JE = ctx.JOB_EVENTS, D = ctx.JOB_DATA;
 const FX = new Set(["h", "he", "s", "l", "m", "w", "r", "hit", "fire", "cut", "dye"]);

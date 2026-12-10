@@ -4,6 +4,21 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-09 noche): carreras, tope de tarjetas, 1800s Life, bugs (TODO sin commit, solo Node, NADA visto en navegador)
+Detalle en las últimas secciones de CONTEXT.md. Resumen:
+- **Tope 3-5 tarjetas/año:** `scripts/tools/event-budget.js` (jCard, openEvent, notice; lo demás al log). Switch Settings > Quality of life > "Fewer event cards".
+- **Carreras normales:** `unsorted/career-life.js` (jefe, aumentos, revisión anual con inflación, PIP, estrés, vacaciones, cursos, remoto, headhunters, despidos en recesiones, buscar otro trabajo). Switch "Deeper careers". `unsorted/old-ladders.js` (ascensos 1800s).
+- **Eventos:** `job-events-careers-3/4/5.js` (723), `job-events-1800s*.js` a-e (86 trabajos, 516), `career-events-pro` + data/data2 (310: Law, Director, Drift, Racer, Judge, Artist, Politician, Zoo + NBA, NFL, soccer, track, XC, indie, producer, model, chess, Wall Street), retiro con pensión en las 8 primeras.
+- **1800s Life** (`mod/content-packs/life-1800s.js`): origen social, escuela/trabajo infantil, alfabetización, Society, clubs, mudarse, emigrar, cortejo, eventos por año (cólera, pánicos, railway mania, huelgas, workhouse...), herencia y legado. Noticias 1800-1989 (`history-news-data.js` + `timeline.js`).
+- **Carreras por época:** `scripts/tools/career-era.js` las oculta hasta su año (NBA 1946, NFL 1920, streaming 2007...). Sueldos deportivos reales por año: `scripts/tools/era-money.js`.
+- **Bugs:** `scripts/tools/core-exports.js` (packs que llamaban `window.X` de consts del core: logs, sonidos, eraFx, errores), banco doble toque (core 08), eventos de trabajo dobles (core 05), lugares de boda modernos en el 1800s (`marriage.js`), iconos rotos.
+- **Tests (desde unsorted/):** event_budget, career_life, old_ladders, career_events_pro, life_1800s, career_era, era_money, core_exports, job_events_adult, job_events_1800s, history_news (+ qol_guard, track_career, nfl_career, xc, prison_plus siguen OK).
+- **Pendiente:** i18n ES/PT de todo lo nuevo (freebuff), probar en navegador (filas nuevas en Job/Activities, que career-era matchee los títulos reales de las filas, que las tarjetas de packs no se traben al ir al log), balance. No hecho: los 35 títulos `special` sin eventos propios; spec de eras 1900s/2000s y spec de lujo/negocios (salvo banco).
+
+## NUEVO (2026-12-09): Cross Country (pack xc.js)
+- Hecho, sin commit, solo Node (`node unsorted/dev/xc_test.js`). Ver CONTEXT.md. Pendiente: i18n ES/PT (freebuff) y probar visual.
+- Fix aparte: `inLabel()` en `creative-core.js` (?v=5) ahora usa `state.music.signed`, no `state.art.fameOn`.
+
 ## NUEVO (2026-12-08): Creative Careers (Indie Artist / Music Producer / Model)
 - Hecho todo (ver sección en CONTEXT.md). Sin commit, solo Node (`node unsorted/dev/creative_smoke.js | grep -i "FAIL|OK"`), nada visto en navegador.
 - Pendiente: i18n ES/PT de los textos nuevos (freebuff), probar visual en el juego. Mercado de valores avanzado + conglomerado también hecho (pack `wall-street`, ver CONTEXT.md). Tests: `node unsorted/dev/ws_smoke.js | grep -i "FAIL|OK"`.
@@ -233,3 +248,19 @@ Pack `gang-sets` nuevo (ver sección en `CONTEXT.md`). `content-packs.js?v=53` e
 Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a hijos, ver todo en navegador.
 
 - Real collabs (indie/prod/modeling): ver sección en CONTEXT.md. i18n ES/PT de los textos nuevos pendiente (freebuff). Falta revisar el video del Workshop (botón Install gris).
+
+## Track: extension grande (2026-12-09)
+- Hecho: ver CONTEXT.md (seccion "Track: extension grande"). track.js ?v=21, track-data ?v=4, track-mini ?v=9, content-packs.js ?v=68. Tests Node OK (`track_extend_test.js`, `track_career_test.js`, `track_partners_test.js`), no visto en navegador. Sin commit.
+- Pendiente: i18n con freebuff (strings nuevos de track.js y nombres de pruebas), revisar en navegador, y la correccion de fama de la sesion anterior (`?v=` ya subidos en game.html).
+
+## QoL transversal (2026-12-09)
+- Hecho: ver CONTEXT.md ("QoL transversal"). qol-guard.js ?v=1 nuevo, nan-guard ?v=2, content-packs.js ?v=70, track.js ?v=22, bball-after ?v=2, 01-setup ?v=4. Tests Node OK (`qol_guard_test.js`), sin navegador, sin commit.
+- Pendiente: i18n (freebuff) del toast/panel "What changed", mirar `FL_QOL.report()` en el navegador para ver que listener de Age up es lento, y decidir si se quiere unificar listeners.
+
+## QoL 2 (2026-12-09)
+- Hecho: ver CONTEXT.md ("QoL 2"). qol-guard ?v=2, track ?v=23, content-packs.js ?v=71. Tests Node OK, no visto en navegador (ojo: la fila "Quality of life" en Ajustes y el panel Diagnostics son lo primero que hay que mirar), sin commit.
+- Pendiente: i18n (freebuff); extender "skip result screens" a NFL/NBA/gangs si se quiere.
+
+## Prision plus (2026-12-09)
+- Hecho: ver CONTEXT.md ("Prision: QoL + logic update"). `20-prison.js ?v=2`, test `prison_plus_test.js` OK en Node, no visto en navegador, sin commit.
+- Pendiente: i18n (freebuff); mirar en navegador la cabecera, los contadores, que el menu se reabra tras cada accion y las filas Parole Hearing / Visitors / Yearly Routine / Prison Log; no lei escape, riot, gangs, yard, regalos ni momentos (solo les puse `prBack`).

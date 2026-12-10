@@ -1714,6 +1714,9 @@
           const e = state.job;
           if (state.dead || state.prison || !e || isMil() || !chance(0.4)) return;
           const t = careerEvents(e).filter((e) => !evSeen()[e.key]);
+          // share core 24's yearly "work" cap so the two work rollers don't stack
+          if (t.length && typeof flEventOk === "function" && !flEventOk("work")) return;
+          t.length && typeof flEventTake === "function" && flEventTake("work");
           t.length &&
             queueRoll(() => {
               state.job === e && openEvent(workEvent(any(t)));

@@ -40,7 +40,7 @@ function relay(n, meetKey, medalKey) {
 const run = (n, meet, medal, N) => { let dq = 0, gold = 0, pod = 0, ran = 0; for (let i = 0; i < N; i++) { const r = relay(n, meet, medal); ran++; if (r.dq) dq++; else { if (r.place === 1) gold++; if (r.place <= 3) pod++; } } return { dq, gold, pod, ran }; };
 
 // --- structure
-ok(D.relays.length === 2 && D.relays[0].leg === "100" && D.relays[1].leg === "400", "relays are 4x100 (leg 100) and 4x400 (leg 400)");
+ok(D.relays.length === 4 && A.relayById("4x100").leg === "100" && A.relayById("4x400").leg === "400", "relays 4x100 (leg 100) and 4x400 (leg 400)");
 ok(A.relayFor({ events: ["SP"], main: "SP" }) == null, "a thrower has no relay");
 ok(A.relayFor({ events: ["100"], main: "100" }).id === "4x100" && A.relayFor({ events: ["200"], main: "200" }).id === "4x100", "100m / 200m run the 4x100");
 ok(A.relayFor({ events: ["400"], main: "400" }).id === "4x400" && A.relayFor({ events: ["400H"], main: "400H" }).id === "4x400", "400m / 400H run the 4x400");

@@ -331,7 +331,7 @@
       `<div style="display:flex;justify-content:center;padding:10px 12px 2px"><canvas id="flBodyCv" width="${W}" height="${H}" style="width:min(70vw,300px);height:auto;border-radius:22px;border:2px solid rgba(39,128,168,.35);background:linear-gradient(#eaf6fb,#cfe7f3)"></canvas></div>` +
       `<div class="sec">Wardrobe (try anything on)</div>` +
       row('data-wd="top"', "emoji/1f455.png", "Top", nameOf("top")) +
-      row('data-wd="bottom"', "emoji/1f456.png", "Bottom", nameOf("bottom")) +
+      row('data-wd="bottom"', "emoji/1f455.png", "Bottom", nameOf("bottom")) +
       row('data-wd="shoes"', "emoji/1f45f.png", "Shoes", nameOf("shoes")) +
       row('data-wd="clear"', "emoji/1f9fa.png", "Take everything off", "Back to the basics");
     openScreen("FULL BODY", () => (typeof openAccessories === "function" ? openAccessories() : screen.classList.remove("open")), h);
@@ -352,7 +352,7 @@
     const title = { top: "TOPS", bottom: "BOTTOMS", shoes: "SHOES" }[slot];
     const h =
       `<div class="sec">${items.length} to try</div>` +
-      row('data-pk="none"', "emoji/274c.png", "Nothing", "Take it off") +
+      row('data-pk="none"', "emoji/1f6ab.png", "Nothing", "Take it off") +
       items.map((it, i) => row(`data-pk="${i}"`, it.file, esc(it.label), "Tap to wear")).join("");
     openScreen(title, open, h);
     sList.querySelectorAll("[data-pk]").forEach((el) => {
@@ -372,7 +372,7 @@
       const r = orig.apply(this, arguments);
       try {
         if (sTitle.textContent === "ACCESSORIES" && !(typeof isOldEra === "function" && isOldEra())) {
-          sList.insertAdjacentHTML("afterbegin", row('data-fb="1"', "emoji/1f9cd.png", "Full Body &amp; Wardrobe", "See your whole body and try on clothes"));
+          sList.insertAdjacentHTML("afterbegin", row('data-fb="1"', "emoji/1f6b6.png", "Full Body &amp; Wardrobe", "See your whole body and try on clothes"));
           const el = sList.querySelector('[data-fb="1"]');
           el && (el.onclick = () => (typeof play === "function" && play("choice"), open()));
         }

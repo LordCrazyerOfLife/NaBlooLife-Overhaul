@@ -22,7 +22,7 @@
   const ch = (p) => rnd() < p;
   const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 0.58;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const ifx = () => (typeof window.inflFx === "function" ? window.inflFx() : 1);
+  const ifx = () => (typeof window.FL_SPORT_IDX === "function" ? window.FL_SPORT_IDX() : typeof window.inflFx === "function" ? window.inflFx() : 1); // era-money.js: real pay by year
   const money = (n) => {
     n = Math.round(n);
     if (n >= 1e6) return (typeof cur === "function" ? cur() : "$") + (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";

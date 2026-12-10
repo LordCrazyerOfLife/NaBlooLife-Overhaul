@@ -103,6 +103,13 @@
             .join(""),
         ),
     y = (e) => +document.getElementById(e).value,
+    // historical era: no gas stations, hot tubs or cruise ships (proposal spots, venues, honeymoons)
+    OLDNO = /Hot Air Balloon|Roller Coaster|Hot Tub|Supermarket|Swingers|Marijuana|Fast Food|Gas Station|Dentist|Bowling|Ski Lodge|Fancy Resort|Country Club|Cruise Ship|Hotel Ballroom|Disney|Las Vegas|Dubai|Maldives|Cancun|Bali/i,
+    eraOk = (x) => {
+      if (!("function" == typeof isOldEra && isOldEra())) return !0;
+      const yr = state.birthYear + state.age;
+      return !OLDNO.test(x[0]) && !(/Eiffel/.test(x[0]) && yr < 1889);
+    },
     $ = (e, t) => {
       screen.classList.remove("open"), notice(e, t, null, !0);
     };
@@ -112,7 +119,7 @@
     if (state.age < 18 || loverAge(t) < 18)
       return notice("Proposal", "You both need to be at least 18 to get engaged.", null, !0);
     const n = (state.jewelry || []).filter((e) => "ring" === (e.noun || "ring")),
-      i = s(a).slice(0, 11);
+      i = s(a.filter(eraOk)).slice(0, 11);
     jCard({
       tag: loverTitle(t),
       person: c(t),
@@ -196,12 +203,12 @@
   }
   function v(e) {
     if (e.wedOpts && e.wedOpts.age === state.age) return e.wedOpts;
-    const t = s(n)
+    const t = s(n.filter(eraOk))
         .slice(0, 6)
         .map(([e, t]) => [e, localPrice(Math.round(t * (0.8 + 0.4 * Math.random())))]),
       o = [
         ["No honeymoon", 0],
-        ...s(i)
+        ...s(i.filter(eraOk))
           .slice(0, 9)
           .map(([e, t]) => [e, localPrice(Math.round(t * (0.8 + 0.4 * Math.random())))]),
       ];

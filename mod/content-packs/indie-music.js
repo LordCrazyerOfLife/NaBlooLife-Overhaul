@@ -30,6 +30,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       { id: "res", t: "Residency", min: 18, fame: 55, pay: 150000, ic: E("1f3e2") },
     ];
     const O = () => C().indie;
+    const SONGS_YR = 14, DRAFTS_MAX = 14; // songs you can record per year (they do not use up your actions) and the drafts folder size
+    const songsLeft = () => { acts(ID); return SONGS_YR - ((O().yr && O().yr.songs) || 0); };
     const lvl = () => LV[X.levelOf(C().fame).i];
     const best = (o) => (o.catalog || []).reduce((m, s) => Math.max(m, s.streams || 0), 0);
 
@@ -91,7 +93,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         `<div class="sec">${esc(o.name)}</div>` +
         row("iStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Skill ${o.skill}`), piece(`${fmt(X.totalFol(c))} followers`), piece(`Box ${money(c.cash)}`)].join(" · "), false, " ") +
         `<div class="sec">${esc("This year")} · ${a.left}/${a.max}</div>` +
-        row("iWrite", E("1f4dd"), "Write & Record", dis() ? doneTxt : o.drafts.length >= 6 ? "Your drafts folder is full. Release something." : "Make a new song. The studio you pick changes the quality.", dis(o.drafts.length >= 6)) +
+        row("iWrite", E("1f4dd"), "Write & Record", songsLeft() <= 0 ? "You have recorded " + SONGS_YR + " songs this year. Rest your voice." : o.drafts.length >= DRAFTS_MAX ? "Your drafts folder is full. Release something." : `Make a new song (${songsLeft()}/${SONGS_YR} left this year). The studio you pick changes the quality.`, songsLeft() <= 0 || o.drafts.length >= DRAFTS_MAX) +
         row("iRel", E("1f3b6"), "Release", dis() ? doneTxt : `${o.drafts.length} song${o.drafts.length === 1 ? "" : "s"} ready to drop`, dis(!o.drafts.length)) +
         row("iPerf", E("1f3a4"), "Perform", dis() ? doneTxt : "Open mics, bars, festivals. Pays by your fame.", dis()) +
         row("iPromo", E("1f4e3"), "Promote", dis() ? doneTxt : "Challenges, lives, podcasts, ads. Beef if you dare.", dis()) +
@@ -120,8 +122,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
     // ---------------------------------------------------------------- write & record
     function writeFlow() {
-      const a = acts(ID);
-      if (a.left <= 0) return main();
+      if (songsLeft() <= 0 || O().drafts.length >= DRAFTS_MAX) return main();
       jCard({
         tag: NAME, iconSrc: E("1f4dd"), title: "Where Do You Record?", lead: "The room matters more than you'd think.", rows: [],
         choices: [
@@ -135,14 +136,18 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     }
     function cut(tier, cost) {
       const c = C(), o = O();
-      acts(ID).use();
+      o.yr.songs = (o.yr.songs || 0) + 1; // recording counts toward the yearly song limit, not your actions
       scene(ID, "ind_write", () =>
         scene(ID, "ind_record", () => {
           const q = clampN(Math.round(o.skill * 0.55 + tier * 12 + (c.team.engineer ? 8 : 0) + ri(0, 28) + (o.hype || 0) * 0.05), 5, 98);
-          const title = X.pick(X.NAMES.song) + (rnd() < 0.3 ? " " + ri(2, 9) : "");
-          if (o.drafts.length + o.catalog.length < MAXSONGS) o.drafts.push({ id: Date.now() + ri(0, 999), title, q, genre: o.genre, y: state.age, out: false });
-          apply(ID, { skill: tier > 0 ? 1 : 0 });
-          card(NAME, ICON, `"${title}" is done`, q >= 75 ? "You knew it the second the take ended. This one's special." : q >= 50 ? "It's solid. It could grow on people." : "It's rough. Maybe the next one.", [["Quality", String(q)]], main);
+          const fallback = X.pick(X.NAMES.song) + (rnd() < 0.3 ? " " + ri(2, 9) : "");
+          const saved = (title) => {
+            if (o.drafts.length + o.catalog.length < MAXSONGS) o.drafts.push({ id: Date.now() + ri(0, 999), title, q, genre: o.genre, y: state.age, out: false });
+            apply(ID, { skill: tier > 0 ? 1 : 0 });
+            card(NAME, ICON, `"${title}" is done`, q >= 75 ? "You knew it the second the take ended. This one's special." : q >= 50 ? "It's solid. It could grow on people." : "It's rough. Maybe the next one.", [["Quality", String(q)]], main);
+          };
+          // you name your own songs (the dice and Cancel still give a random title)
+          X.askName({ tag: NAME, title: "Name the Song", lead: `The take is down (quality ${q}). What do you call it?`, def: fallback, dice: X.NAMES.song, btn: "Save song", onGo: saved, onNo: () => saved(fallback) });
         }),
       );
     }
@@ -317,17 +322,23 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     // ---------------------------------------------------------------- catálogo y charts
     function catalog() {
       const o = O();
-      const items = o.catalog.slice().reverse().map((s) => ({ id: s.id, icon: E("1f3b5"), t: `${s.title}${s.viral ? " 🔥" : ""}`, s: `Q${s.q} · ${fmt(s.streams || 0)} streams · age ${s.y}` }));
+      const items = o.catalog.slice().reverse().map((s) => ({ id: s.id, icon: E("1f3b5"), t: `${s.title}${s.viral ? " 🔥" : ""}`, s: `Q${s.q} · ${fmt(s.streams || 0)} streams · age ${s.y}${s.album ? ` · on "${s.album}"` : ""}` }));
       const albumReady = o.catalog.filter((s) => s.out && !s.inAlbum).length;
       const head = `<div class="sec">${o.catalog.length} songs · ${o.albums} albums</div>` + (albumReady >= 8 ? row("iAlb", E("1f3b6"), "Release an album", `Bundle ${Math.min(albumReady, 14)} songs. Big fame and sales boost.`, false) : row("iAlb0", E("1f3b6"), "Album", `Needs 8 released songs not yet in an album (${albumReady})`, true));
       X.pickList("Catalog", items, () => catalog(), main, head);
       click("iAlb", () => {
         const pool = o.catalog.filter((s) => s.out && !s.inAlbum).slice(0, 14);
         const avg = pool.reduce((n, s) => n + s.q, 0) / pool.length;
-        pool.forEach((s) => (s.inAlbum = true));
-        o.albums++;
-        const sales = Math.round(avg * pool.length * 18);
-        card(NAME, E("1f3b6"), "Album out", `${pool.length} songs, one story. Critics noticed.`, apply(ID, { fame: avg >= 60 ? 5 : 3, cash: sales, fol: Math.round(avg * 40), hype: 10, news: `${o.name} releases an album` }), () => (checkMilestones(), main()));
+        const fallback = `${X.pick(X.NAMES.song)}${rnd() < 0.5 ? " (The Album)" : ""}`;
+        const out = (title) => {
+          pool.forEach((s) => ((s.inAlbum = true), (s.album = title)));
+          o.albums++;
+          (o.albumList = o.albumList || []).push({ title, y: state.age, songs: pool.length, q: Math.round(avg) });
+          const sales = Math.round(avg * pool.length * 18);
+          card(NAME, E("1f3b6"), `"${title}" is out`, `${pool.length} songs, one story. Critics noticed.`, apply(ID, { fame: avg >= 60 ? 5 : 3, cash: sales, fol: Math.round(avg * 40), hype: 10, news: `${o.name} releases the album "${title}"` }), () => (checkMilestones(), main()));
+        };
+        // you name your own albums
+        X.askName({ tag: NAME, title: "Name the Album", lead: `${pool.length} songs, one record. What is it called?`, def: fallback, dice: X.NAMES.song, btn: "Release album", onGo: out, onNo: () => catalog() });
       });
     }
     function chartScreen() {
@@ -429,7 +440,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     }
 
     X.reg(ID, {
-      name: NAME, icon: ICON, min: 10, acts: 4, open, yearly,
+      name: NAME, icon: ICON, min: 10, acts: 8, open, yearly,
       pitch: "Be your own label. Write, record, release, tour. Everything you earn is yours.",
       status: (o) => `${o.name} · ${LV[X.levelOf(C().fame).i]} · fame ${C().fame}`,
       events: (o, c) => [["ind_viral", o.catalog.some((s) => s.out) ? 1 : 0], ["ind_hater", c.fame >= 8 ? 1.2 : 0], ["ind_award", c.fame >= 15 ? 1 : 0], ["ind_burnout", 0.7], ["ind_tour", c.fame >= 12 ? 0.8 : 0], ["ind_label", c.fame >= 10 && !o.deal ? 1 : 0]],

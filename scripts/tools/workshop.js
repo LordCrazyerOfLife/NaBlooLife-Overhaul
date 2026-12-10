@@ -11,7 +11,21 @@
   const SB_KEY = "sb_publishable_F3ZziyonGyM3aFW-9mY9Yw_7N4RqDkI";
   const BUCKET = "mod-files";
   const SES_KEY = "fl-ws-session";
-  const MAX_CODE = 50 * 1024 * 1024; // free-plan Supabase file limit
+  const MAX_CODE = 150 * 1024 * 1024; // size of the mod code itself (after unzipping)
+  const MAX_UPLOAD = 50 * 1024 * 1024; // free-plan Supabase file limit: what is actually stored, so big mods are gzipped
+  const GZ_FROM = 1024 * 1024; // mods over 1 MB are stored gzipped; smaller ones stay plain text
+  const gzOn = () => typeof CompressionStream === "function" && typeof DecompressionStream === "function";
+  async function pipeBytes(blob, stream) { return new Response(blob.stream().pipeThrough(stream)); }
+  async function gzipText(text) { return (await pipeBytes(new Blob([text]), new CompressionStream("gzip"))).blob(); }
+  // downloads are plain text (old mods) or gzip (starts with 1f 8b)
+  async function bytesToText(buf) {
+    const u = new Uint8Array(buf);
+    if (u.length > 2 && u[0] === 0x1f && u[1] === 0x8b) {
+      if (!gzOn()) throw new Error("This browser cannot unzip big mods. Update your browser.");
+      return (await pipeBytes(new Blob([u]), new DecompressionStream("gzip"))).text();
+    }
+    return new TextDecoder().decode(u);
+  }
   const MAX_IMG = 2 * 1024 * 1024;
   const IMG_OK = { "image/png": "png", "image/webp": "webp", "image/jpeg": "jpg" };
   const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
@@ -163,7 +177,7 @@
       if (!u) throw new Error("Invalid file path");
       const r = await fetch(u);
       if (!r.ok) throw new Error(`Could not download the mod (${r.status})`);
-      return r.text();
+      return bytesToText(await r.arrayBuffer());
     },
     bump: (id) => req("/rest/v1/rpc/bump_download", { method: "POST", body: { p_id: id } }).catch(() => {}),
     async currentVersions(ids) {
@@ -445,7 +459,7 @@
         row('data-w="browse"', "serial/magnifier.png", "Browse mods", "Find and install mods") +
         row('data-w="inst"', "emoji/1f4e6.png", "Installed", n ? `${n} update${n > 1 ? "s" : ""} available` : "Your Workshop mods") +
         '<div class="sec">Make your own</div>' +
-        row('data-w="ai"', "emoji/2728.png", "Make a mod", "Chat with an AI and get a mod you can install") +
+        // AI chat ("Make a mod") disabled: row hidden. openMakeMod() still exists; re-add the row to turn it back on.
         row('data-w="aimods"', "emoji/1f4e6.png", "My AI mods", `${aiMods().length} made with the AI · turn them on or off`) +
         row('data-w="up"', "emoji/1f4e6.png", "Upload a mod", "Share a mod with everyone") +
         row('data-w="mine"', "emoji/1f4cb.png", "My mods", "Edit, update or delete yours") +
@@ -715,7 +729,7 @@
           : `<div class="ws-card"><h5>New version of</h5><div class="ws-big">${esc(existing.name)}</div></div>`) +
         `<div class="ws-card"><h5>The mod</h5><div class="ws-2">` + fld("Version", `<input class="ws-in" id="wsVer" value="${isNew ? "1.0.0" : ""}" placeholder="1.0.1" maxlength="20">`) + `<div></div></div>` +
         fld("What changed", `<textarea class="ws-in" id="wsLog" maxlength="1000" placeholder="Optional"></textarea>`) +
-        fld("Mod file", pick("wsFile", ".js,text/javascript,application/javascript", false, "Choose .js", `Your mod's .js file · max ${bytes(MAX_CODE)}`), "It goes to review first. Nobody can install it until it is approved.") + `</div>` +
+        fld("Mod file", pick("wsFile", ".js,text/javascript,application/javascript", false, "Choose .js", `Your mod's .js file · max ${bytes(MAX_CODE)} (big files are zipped automatically, the zipped size must fit ${bytes(MAX_UPLOAD)})`), "It goes to review first. Nobody can install it until it is approved.") + `</div>` +
         `<button class="ws-btn" id="wsSubmit">Submit for review</button><button class="ws-btn sec" id="wsCancel">Cancel</button></div>`,
       isNew ? (prefill ? () => openMakeMod() : openHome) : openMine,
       () => {
@@ -752,7 +766,10 @@
               for (let i = 0; i < meta.shots.length; i++) await api.upload(shotPaths[i], meta.shots[i], meta.shots[i].type);
               await api.createMod({ id: modId, author_id: uid, author_name: meta.author_name, name: meta.name, summary: meta.summary, description: meta.description, tags: meta.tags, icon_path: iconPath, shots: shotPaths });
             }
-            await api.upload(codePath, new Blob([code], { type: "text/javascript" }), "text/javascript");
+            let body = new Blob([code], { type: "text/javascript" });
+            if (code.length > GZ_FROM && gzOn()) body = new Blob([await gzipText(code)], { type: "text/javascript" });
+            if (body.size > MAX_UPLOAD) throw new Error(`Even compressed the mod is ${bytes(body.size)}. The upload limit is ${bytes(MAX_UPLOAD)}.`);
+            await api.upload(codePath, body, "text/javascript");
             await api.addVersion({ mod_id: modId, version: ver, changelog: val("wsLog").trim(), code_path: codePath, size_bytes: code.length, status: "pending" });
             note("Sent for review", "Your mod is in the queue. When it is approved it shows up in Browse.");
             openMine();

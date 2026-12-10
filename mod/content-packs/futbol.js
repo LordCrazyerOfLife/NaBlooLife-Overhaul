@@ -529,8 +529,8 @@
     const fameF = 1 + clampN(fame, 0, 100) / 70;
     // [mod] superstar premium: the elite earn far more than the flat curve gave them
     const star = 1 + (Math.max(0, skill - 85) / 10) * (rep >= 85 ? 1 : 0.35) + (fame > 70 ? (fame - 70) / 100 : 0) * (rep >= 85 ? 1 : 0);
-    const infl = typeof window.inflFx === "function" ? window.inflFx() : 1; // same 3%/yr as job salaries
-    return Math.max(45000, Math.round((base * skillF * fameF * star * infl) / 10000) * 10000);
+    const infl = typeof window.FL_SPORT_IDX === "function" ? window.FL_SPORT_IDX() : typeof window.inflFx === "function" ? window.inflFx() : 1; // era-money.js: real pay by year
+    return Math.max(Math.round(45000 * Math.min(1, infl)), Math.round((base * skillF * fameF * star * infl) / 10000) * 10000);
   }
 
   function syncJob(f) {

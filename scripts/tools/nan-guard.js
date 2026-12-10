@@ -69,6 +69,27 @@
         else if (typeof v === "number") { record("stats." + k, v, lastStats[k] ?? 50); state.stats[k] = lastStats[k] ?? 50; }
       }
     }
+    // fame and followers (these were the source of the "NaN fame" and the 0-follower reports)
+    if (state.art && typeof state.art === "object") {
+      for (const k of ["fame", "fans"]) {
+        const v = state.art[k];
+        if (finite(v)) lastStats["art." + k] = v;
+        else if (typeof v === "number" || v === undefined) { if (v !== undefined || k === "fame") { record("art." + k, v, lastStats["art." + k] ?? 0); state.art[k] = lastStats["art." + k] ?? 0; } }
+      }
+    }
+    if (state.social && typeof state.social === "object") {
+      for (const id of Object.keys(state.social)) {
+        const a = state.social[id];
+        if (!a || typeof a !== "object") continue;
+        for (const k of ["subs", "fake", "momentum", "views", "posts"]) {
+          const v = a[k], key = "social." + id + "." + k;
+          if (finite(v)) lastStats[key] = v;
+          else if (v !== undefined || k === "subs" || k === "momentum") { record(key, v, lastStats[key] ?? 0); a[k] = lastStats[key] ?? 0; }
+        }
+      }
+    }
+    if (typeof state.respect === "number" && !finite(state.respect)) { record("respect", state.respect, lastStats.respect ?? 40); state.respect = lastStats.respect ?? 40; }
+    else if (finite(state.respect)) lastStats.respect = state.respect;
     if (finite(state.age)) lastAge = state.age;
     else if (typeof state.age === "number" && lastAge != null) { record("age", state.age, lastAge); state.age = lastAge; }
   }

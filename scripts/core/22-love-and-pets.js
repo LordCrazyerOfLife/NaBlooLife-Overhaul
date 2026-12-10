@@ -492,8 +492,13 @@
         if (!chance(t ? 0.5 : 0.1 + a / 400)) return;
         (state.art.fameOn = !0),
           (state.art.fame = Math.max(state.art.fame, rint(8, 20))),
-          (state.socialite = !0),
-          renderStats();
+          (state.socialite = !0);
+        for (const k in state.social) {
+          const s = state.social[k];
+          if (s.banned || notSocial(k) || socEnded(k)) continue;
+          s.subs = (Number.isFinite(s.subs) ? s.subs : 0) + socReach(k, state.art.fame ** 2 * rint(10, 40));
+        }
+        renderStats();
         const o = e.find((e) => e.celebDate.fame === a);
         say(`I became a famous socialite thanks to my relationship with ${o.first} ${o.last}.`),
           setTimeout(
