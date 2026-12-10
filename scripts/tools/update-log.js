@@ -10,6 +10,54 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-09-careers-1800s", date: "2026-12-09", title: "Careers, fewer cards and 1800s Life", icon: "emoji/1f4bc.png",
+      items: [
+        "NEW: 3 to 5 event cards per year. No more 9-12 popups every Age up: extra news goes to your life log, important moments (offers, arrests, births, inheritances) always show. Settings > Quality of life > Fewer event cards.",
+        "NEW: Deeper careers for every job. Your boss is a real person, ask for a raise, yearly reviews with raises that follow inflation, bonuses, performance plans, stress and burnout, vacation days, courses and certifications, hybrid work from 2010 and remote from 2020, headhunters with counteroffers, layoffs in real recessions, and Look for Another Job.",
+        "NEW: Over 1,500 new career events: 723 written for specific professions, 516 for 1800s and early 1900s jobs (they had none), and 310 for special careers and the big packs (NBA, NFL, soccer, track, cross country, music, modeling, chess, Wall Street).",
+        "NEW: Law, Movie Director, Drift, Racer, Judge, Artist, Politician and Zookeeper can now retire with a pension.",
+        "NEW: 1800s Life. Your family's trade and class, schooling or child labor, literacy, Society & Leisure (pubs, theatre, fairs, newspapers, libraries, letters, balls), clubs and societies, moving town by coach, rail or steamer, emigrating to America, Australia and more, courtship with family blessings and dowries, cholera years, financial panics, railway mania, strikes, the workhouse, and land or a family business that passes to your heir.",
+        "NEW: 1800s trades have promotions now: apprentice to journeyman to master, sailor to ship captain, clerk to office manager.",
+        "NEW: Real world news for every year from 1800 to 1989, by country.",
+        "CHANGE: Careers only appear when they exist: no NBA before 1946, no NFL before 1920, no astronauts before 1959, no streaming before 2007. Pro sports pay follows the real year.",
+        "FIX: Drift, JDM and Body Genes now write their log lines, My Cartel no longer errors, Go Live and minigames have sound again, WW2 Roles choices apply their effects, and the Mod Menu tools work.",
+        "FIX: A fast double tap on Withdraw/Deposit/Transfer could run the transaction twice.",
+        "FIX: Two work events in the same year, salaries frozen at the hiring wage, proposals at gas stations in 1850, broken icons.",
+      ],
+    },
+    {
+      id: "2026-12-09-track-prison-qol", date: "2026-12-09", title: "Track, prison and quality of life", icon: "emoji/1f3c3.png",
+      items: [
+        "NEW: Track & Field grows up. Real rounds (heats, semifinals, finals), indoor seasons and World Indoors, World Juniors, Continental Games, a high school record, and new events: steeplechase, hammer, cross country, half marathon, 4x800 and the mixed 4x400.",
+        "NEW: Coach and agent in Track. Your coach shapes how you grow, you can work private sessions or switch, and a pro agent brings bigger deals for a cut.",
+        "NEW: Doping is a real risk. Performance enhancers speed you up, but big meets can test you: bans, stripped medals, lost sponsors, and a lifetime ban on the third offense.",
+        "NEW: A second act after Track. Retire and become a coach, TV analyst, meet director or agent.",
+        "NEW: Prison overhaul. The prison menu stays open after every action, shows time left and parole eligibility, and has Parole Hearings, Visitors, a Yearly Routine and a Prison Log.",
+        "NEW: Good behavior cuts your sentence (bad behavior adds time), juvie moves you to adult prison at 18 and a clean juvie record can be sealed, parole comes with check-ins, and repeat offenders get longer sentences. Relationships suffer while you are inside.",
+        "NEW: Settings > Quality of life. A What changed summary after Age up with the reasons, smoother stats, bigger touch rows, skip result screens, and a Diagnostics panel that copies one report.",
+        "FIX: Fame no longer shows NaN, the Fame bar tops out properly, a famous person no longer gets followers twice, and accounts that were stuck at 0 followers now grow with your fame. Track fame now also raises your overall Fame and followers.",
+        "FIX: Prison Infirmary and Cry are no longer unlimited, appeals have a cap, bribes show their odds, and a bad value can no longer wipe your fame or followers.",
+        "FIX: A mod file that fails to load now tells you instead of failing silently, and Track events that stop existing at your level (1600m, 3200m, cross country) turn into their closest event.",
+      ],
+    },
+    {
+      id: "2026-12-07-bugfixes", date: "2026-12-07", title: "Bug fix batch", icon: "emoji/1f527.png",
+      items: [
+        "FIX: Installing mods from the Workshop no longer fails with \"Storage full\". The list of mods is now kept in the game's own database instead of the browser's small storage.",
+        "FIX: Every new email said \"already taken\". The chance now depends on the name, so random names are free again.",
+        "FIX: Accounts are no longer suspended for not posting.",
+        "FIX: You can now take off a \"new hairstyle\" and go back to normal hair, and it stays that way after aging.",
+        "FIX: Bank Heist: after grabbing a hostage you could get stuck and unable to move. Swipes and the pad now respond properly, and Abort sits further from Dig in. Same swipe fix for burglary.",
+        "FIX: Jewel Heist: in the restroom you can now see shoes under the door of an occupied stall, and the first push on one only warns you instead of calling the police.",
+        "FIX: A parent in prison can no longer come out to play golf or go to the beach with you.",
+        "FIX: Fame showed up twice on the main screen.",
+        "FIX: Boxing/MMA: a fight can no longer freeze the ring, it finishes on its own if something goes wrong.",
+        "FIX: Suspect screen (Dexter): the top text no longer overlaps the title.",
+        "FIX: Kids no longer get asked for help with a job interview.",
+        "CHANGE: Relatives who ask to borrow money ask for a normal amount, not a percentage of your fortune.",
+      ],
+    },
+    {
       id: "2026-12-05-living-world", date: "2026-12-05", title: "Living world", icon: "emoji/1f310.png",
       items: [
         "NEW: Living World. Every birthday the people around you live a year on their own: promotions, layoffs, new businesses, retirement, moving abroad, weddings, babies, school crushes, new hobbies, trips, money trouble and even fame. You hear about it in your log.",

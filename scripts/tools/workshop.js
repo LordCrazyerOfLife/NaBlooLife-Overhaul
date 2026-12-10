@@ -521,6 +521,7 @@
         `<div class="ws-stats"><span class="ws-stat">v${esc(m.cur.version)}</span><span class="ws-stat">${m.downloads} downloads</span><span class="ws-stat">${bytes(m.cur.size_bytes || 0)}</span></div>` +
         (m.tags && m.tags.length ? `<div style="margin-bottom:4px">${tagsOf(m)}</div>` : "") +
         `<button class="ws-btn" id="wsInst">${mine ? (upd ? `Update to v${esc(m.cur.version)}` : `Installed (v${esc(mine.wsVersion)}) · reinstall`) : "Install"}</button>` +
+        (mine ? `<button class="ws-btn sec dng" id="wsUninst">Uninstall</button>` : "") +
         (shots.length ? `<div class="ws-shots" style="margin-top:12px">${shots.map((u) => `<img src="${esc(u)}" loading="lazy" alt="">`).join("")}</div>` : "") +
         `<div class="ws-card" style="margin-top:12px"><h5>About</h5><div class="ws-desc">${esc(m.description || m.summary)}</div></div>` +
         (m.cur.changelog ? `<div class="ws-card"><h5>What's new in v${esc(m.cur.version)}</h5><div class="ws-desc">${esc(m.cur.changelog)}</div></div>` : "") +
@@ -529,6 +530,13 @@
       () => openBrowse(),
       () => {
         document.getElementById("wsInst").onclick = (e) => confirmInstall(m, m.cur, e.currentTarget);
+        const un = document.getElementById("wsUninst");
+        un && (un.onclick = () => {
+          if (!un.dataset.sure) return (un.dataset.sure = 1), (un.textContent = "Tap again to uninstall");
+          FL_MODS_USER.remove(mine.id);
+          note("Uninstalled", `${m.name} was removed. Reload the game to stop it completely.`);
+          openDetail(m.id);
+        });
         loadReviews(m, !!mine);
         document.getElementById("wsRep").onclick = () =>
           requireLogin(() => {

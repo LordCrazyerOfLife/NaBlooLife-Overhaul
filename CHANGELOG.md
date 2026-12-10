@@ -25,6 +25,7 @@ A full cross country career, bigger Workshop uploads and a few fixes.
 + NEW: College and pro - Conference, Regionals and Nationals with All-American honors, then a pro running club, shoe sponsors, the XC tour, national championships and the World Cross Country Championships.
 + NEW: Real race model - Endurance, speed, strength, recovery and tactics, plus your coach, fatigue, injuries, terrain, weather and pacing (even, go out fast, or kick). Personal records and season bests for 3K, 2 Mile, 3 Mile, 5K, 6K, 8K and 10K.
 + NEW: Indie Artist - you name your own songs and albums. Record a track and type the title (or roll the dice), and name every album you release. Album names show up on the songs in your catalog.
++ NEW: Indie Artist - up to 14 songs per year (recording no longer uses an action), 8 actions per year instead of 4, and a drafts folder that holds 14.
 + NEW: Workshop uploads can now be bigger - Big mods are zipped automatically when you upload them and unzipped when they are installed. Mods can be up to 150 MB of code as long as the zipped file fits 50 MB.
 + FIX: Indie Artist said "You're signed to a label" to anyone with any fame (books, paintings, rap). It now only checks a real label deal.
 - REMOVED: Romance and sex with step-family. The Ask Out and Hook Up options are gone, and those actions are blocked at the source.

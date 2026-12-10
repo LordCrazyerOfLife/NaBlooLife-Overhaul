@@ -1722,6 +1722,9 @@
             } catch (err) {
               // never leave the ring frozen: finish the fight with the auto-sim
               console.error("[fighter] round loop failed", err);
+              try {
+                setTimeout(() => notice("Fight interrupted", "Something went wrong in the ring, so the fight was finished for you. If this keeps happening, report it with this text: " + String((err && err.message) || err).slice(0, 160), null, !0), 600);
+              } catch {}
               f = !0;
               try {
                 a.end || a.auto();
