@@ -146,6 +146,13 @@
       desc: "A cross country life: JV and varsity, invitationals (Bob Firman, Woodbridge, Great American XC Festival, Brooks, RunningLane) by invitation, District, Regional, State, NXR and NXN with real team scoring, college recruiting (D-I, D-II, D-III, NAIA, NJCAA, visits, scholarships), conference and NCAA championships, All-American honors, then a pro club, sponsors and the World Cross Country Championships.",
     },
     {
+      id: "social-life",
+      name: "Social Life",
+      icon: "emoji/1f465.png",
+      src: "../mod/content-packs/social-life.js?v=2",
+      desc: "A relationship engine on top of Family, Friends and Love. Every person gets a personality (20 traits, interests, hobbies, ambitions, budget style), ten separate values (affection, trust, respect, familiarity, loyalty, compatibility, communication, reliability, tension, influence), their own memories and a friendship stage that takes years to climb. Talk, visit, write letters, telegrams, call, text or video call depending on the year, give gifts that matter or fall flat, help them out, clear the air after a conflict, start social groups, keep rivals, get introduced to their friends, and read the news when their lives move on their own. Dating apps and social networks arrive with the era (personal ads, dance halls, video dating, online profiles, swipes, timelines and followers), a full wedding planner covers guests, attire, food, rings, music, photographs, flowers and transport, a professional network adds mentors, referrals and introductions tied to your career, and the NPC-NPC world runs on its own: friendships, romances, breakups, rivalries, gossip and invitations.",
+    },
+    {
       id: "combat-sports",
       name: "Combat Sports",
       icon: "emoji/1f94a.png",

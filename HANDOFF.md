@@ -4,6 +4,13 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-10): Social Life, motor de relaciones (pack nuevo, sin commit, solo Node, NADA visto en navegador)
+- `mod/content-packs/social-life.js?v=2` + entrada en `content-packs.js?v=84`. Fila "Social Life" dentro de Relaciones (wrapper de `openRelationships`).
+- Perfiles NPC con 20 rasgos y gustos, **10 atributos separados** (affection, trust, respect, familiarity, loyalty, compatibility, communication, reliability, tension, influence), memorias con importancia, etapas de amistad que exigen años (Lifelong = 15 años), 3 acciones sociales al año, comunicación fechada (carta 1800, telegrama 1844, teléfono 1915, email 1993, SMS 1995, chat 2003, video 2012), regalos con catálogo por época y reacción según gustos, conflictos con 4 salidas, rivalidades, grupos sociales y autonomía anual de los NPC (trabajo, boda, hijos, mudanza, roces, amistades entre ellos) con noticias y poda a 60 personas.
+- **Reusa** `state.friends/lovers/family/parents` y sincroniza su `rel` clásico; no duplica el sistema del core ni toca la boda ni el árbol familiar existentes.
+- **Completado despues:** apps de citas y redes con perfiles/posts (12 plataformas fechadas; match, salir y empezar a salir crea la pareja del core), planificador de boda por 8 categorías con total, invitados reales y cierre via `MARRIAGE.weddingCard` (+ `checkWedding`), red profesional con jefe/mentor/referral/introducciones ligada a `career-life.js` (`FL_CAREER.addRep`, `_headhunter`), y simulación NPC-NPC profunda (amistades, romances, rupturas, rivalidades, rumores, drama de grupos e invitaciones a bodas/nacimientos).
+- **Test:** `node unsorted/dev/social_life_test.js` = OK (incluye vida completa 1800-1890, ~15 KB de estado, apps, boda, mentoría, 40 años de mundo NPC y clics por las pantallas nuevas). **Pendiente:** i18n (freebuff) y verlo en navegador.
+
 ## NUEVO (2026-12-10): embarazo base 60% (antes 30%)
 - La tirada de "Make Love" sin proteccion en `unsorted/marriage.js` (`x(e,t)`) pasa de base `0.3` a `0.6` (tope `0.7`). Con fertilidad 50 y <=30 anios: 60%; 31-35: 48%; 36-40: 30%; 41-45: 12%; con birth control x0.1; con proteccion sigue 3%.
 - La tirada de las aventuras de una noche (`scripts/core/22-love-and-pets.js`) no se toco (base 0.4, tope 0.85).
