@@ -4,6 +4,14 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-11): premios de modelaje (sin commit, solo Node, NADA visto en navegador)
+- `premios modelaje.png` va a `unsorted/_art-src/grids/` y `split_premios_modelaje.py` lo corta en 32 imagenes (`unsorted/modeling/aw-01..32.png`).
+- `modeling.js?v=3`: 8 premiaciones x 4 categorias, nominaciones por tipo de modelo/fama/portafolio, tarjeta "Awards Season", fila "Awards" en el JOB y `o.awards`. `content-packs.js?v=85`. Test `node unsorted/dev/modeling_awards_test.js` = TODO OK. Pendiente: i18n (freebuff) y verlo en navegador.
+
+## NUEVO (2026-12-11): premios musicales (sin commit, solo Node, NADA visto en navegador)
+- `premios musicales.png` va a `unsorted/_art-src/grids/` y `split_premios.py` lo corta en 48 imagenes (`unsorted/musician/awards/aw-01..48.png`).
+- `musician.js?v=11`: 12 premiaciones x 4 categorias, nominaciones por genero/popularidad, tarjeta "Awards Season", vitrina en fila "Awards" del JOB y `state.music.awards`. Test `node unsorted/dev/musician_awards_test.js` = TODO OK. Pendiente: i18n (freebuff) y verlo en navegador.
+
 ## NUEVO (2026-12-10): Social Life, motor de relaciones (pack nuevo, sin commit, solo Node, NADA visto en navegador)
 - `mod/content-packs/social-life.js?v=2` + entrada en `content-packs.js?v=84`. Fila "Social Life" dentro de Relaciones (wrapper de `openRelationships`).
 - Perfiles NPC con 20 rasgos y gustos, **10 atributos separados** (affection, trust, respect, familiarity, loyalty, compatibility, communication, reliability, tension, influence), memorias con importancia, etapas de amistad que exigen años (Lifelong = 15 años), 3 acciones sociales al año, comunicación fechada (carta 1800, telegrama 1844, teléfono 1915, email 1993, SMS 1995, chat 2003, video 2012), regalos con catálogo por época y reacción según gustos, conflictos con 4 salidas, rivalidades, grupos sociales y autonomía anual de los NPC (trabajo, boda, hijos, mudanza, roces, amistades entre ellos) con noticias y poda a 60 personas.

@@ -27,6 +27,18 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       { id: "lux", t: "Luxury campaign", fame: 55, pay: [100000, 1000000], ic: E("1f48e") },
     ];
     const MAG = ["Allure Noir", "Vesper Magazine", "Atelier Monthly", "The Gloss", "Haute Quarterly", "Muse & Co"];
+    const AW = [
+      ["vogue", "Vogue Award", null, 45],
+      ["cfda", "CFDA Award", ["high fashion", "runway"], 50],
+      ["britfash", "British Fashion Award", null, 40],
+      ["elle", "Elle Style Award", null, 35],
+      ["si", "Sports Illustrated Award", ["fitness", "commercial", "plus-size"], 45],
+      ["id", "i-D Cover Star", ["high fashion", "influencer-model"], 40],
+      ["mdc", "Models.com Award", null, 30],
+      ["heart", "Heart of Fashion Award", ["plus-size", "parts model", "influencer-model"], 30],
+    ];
+    const AW_CATS = ["Model of the Year", "New Face of the Year", "Runway Model of the Year", "Campaign of the Year"];
+    const awPic = (s, c) => `modeling/aw-${String(s * 4 + c + 1).padStart(2, "0")}.png`;
     const O = () => C().model;
     const lvl = () => LV[X.levelOf(C().fame).i];
     const looks = () => (state.stats && state.stats.Looks) || 0;
@@ -49,7 +61,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Model")) return;
       let bonus = 0;
       try { bonus = (state.jobs || []).some((e) => e.c === "Modeling Agency") ? 8 : 0; } catch {}
-      X.startCareer(ID, { name, type, camera: 10 + bonus + ri(0, 6), walk: 8 + ri(0, 6), fit: 10 + ri(0, 8), agency: null, portfolio: [], covers: 0, ms: {}, ambassador: [], own: null });
+      X.startCareer(ID, { name, type, camera: 10 + bonus + ri(0, 6), walk: 8 + ri(0, 6), fit: 10 + ri(0, 8), agency: null, portfolio: [], covers: 0, ms: {}, ambassador: [], own: null, awards: [] });
       news(`${name} is scouted as a new face`);
       card(NAME, ICON, name, minor() ? "Your guardian comes to every shoot. Rules are rules, and good ones." : "Polaroids, a borrowed portfolio and a lot of nerves.", [], main);
     }
@@ -75,6 +87,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         `<div class="sec">Your Career</div>` +
         row("mAg", E("1f3e2"), o.agency ? esc(o.agency.n) : "Agency", o.agency ? `Takes ${Math.round(o.agency.cut * 100)}% · until age ${o.agency.end}${o.agency.exclusive ? " · exclusive" : ""}` : "Freelance. Sign with an agency for better jobs.", false) +
         row("mPort", E("1f4d6"), "Portfolio", `${o.portfolio.length} jobs · ${o.covers} cover${o.covers === 1 ? "" : "s"}`, false) +
+        row("mAw", E("1f3c6"), "Awards", (o.awards || []).length ? `${o.awards.length} troph${o.awards.length === 1 ? "y" : "ies"} on the shelf` : "No awards yet", false) +
         row("mChart", E("1f4c8"), "News", "Headlines from the fashion world", false) +
         row("mTeam", E("1f91d"), "Team", Object.entries(c.team).filter(([, v]) => v).map(([k]) => k).join(", ") || "Nobody yet", false) +
         (c.fame >= 50 && state.age >= 30 && !o.own ? row("mOwn", E("1f3e2"), "Open your own agency", `Mentor the next generation. ${money(price(30000))}`, false) : "") +
@@ -88,6 +101,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       click("mCare", care);
       click("mAg", agency);
       click("mPort", portfolio);
+      click("mAw", awardsShelf);
       click("mChart", newsScreen);
       click("mTeam", () => (screenOpen("Team", main), (sList.innerHTML = X.teamRows(ID).join("")), X.teamBind(ID, main)));
       click("mOwn", ownAgency);
@@ -263,6 +277,73 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         typeof queuePopup === "function" ? queuePopup(() => card(NAME, ICON, `Milestone: ${t}`, l, rows)) : card(NAME, ICON, `Milestone: ${t}`, l, rows);
       }
     }
+    // ---------------------------------------------------------------- premios
+    function awNoms() {
+      const o = O(), c = C(), out = [];
+      const had = o.awards || [];
+      if (!(c.fame >= 20)) return out;
+      AW.forEach(([id, show, types, need], s) => {
+        if (types && !types.includes(o.type)) return;
+        if (c.fame < need) return;
+        AW_CATS.forEach((cat, k) => {
+          if (had.some((a) => a.id === id && a.cat === cat)) return;
+          if (k === 0 && c.fame < need + 10) return;
+          if (k === 1 && state.age - (o.born || state.age) > 4) return;
+          if (k === 2 && o.portfolio.length < 3) return;
+          if (k === 3 && !o.portfolio.some((p) => p.k === "camp" || p.k === "lux" || p.k === "cover")) return;
+          out.push({ id, show, cat, s, c: k });
+        });
+      });
+      return out;
+    }
+    function awWin(n) {
+      const o = O(), c = C();
+      return clampN(0.1 + c.fame / 180 + looks() / 500 + o.portfolio.length / 150 - n.s / 100, 0.03, 0.85);
+    }
+    function awCard(title, lead, html) {
+      ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${NAME}</div><h4><span>${esc(title)}</span></h4><div class="lead">${lead}</div><div>${html}</div><button class="jm-apply ev-btn" id="mcOk">OK</button></div>`;
+      ev.style.overflow = "visible";
+      evWrap.classList.add("open");
+      document.getElementById("mcOk").onclick = () => (evWrap.classList.remove("open"), (ev.style.overflow = ""), checkMilestones(), main());
+    }
+    function awShow(list) {
+      const o = O();
+      o.awards ||= [];
+      const won = [];
+      for (const n of list) if (rnd() < awWin(n)) { won.push(n); o.awards.push({ id: n.id, cat: n.cat, age: state.age }); }
+      if (won.length) apply(ID, { fame: won.length * 2, rep: 2 });
+      const html = list.map((n) => {
+        const w = won.includes(n);
+        return `<div style="display:inline-block;width:31%;text-align:center;margin:2px 0;opacity:${w ? 1 : 0.4}"><img src="${awPic(n.s, n.c)}" style="width:92px;height:92px;object-fit:contain"><br><b>${esc(n.cat)}</b><br><small>${esc(n.show)}${w ? " · WON" : " · lost"}</small></div>`;
+      }).join("");
+      news(won.length ? `${o.name} wins ${won.map((n) => n.cat).join(", ")} at the ${won[0].show}` : `${o.name} leaves the ${list[0].show} empty-handed`);
+      awCard("Awards", won.length ? `You won ${won.length} award${won.length > 1 ? "s" : ""}!` : "You went home without a trophy.", html);
+    }
+    function awardsYear(o, c) {
+      if (o.awYear === state.age || c.fame < 20) return;
+      const noms = awNoms();
+      if (!noms.length) return;
+      o.awYear = state.age;
+      if (rnd() > 0.75) return;
+      const s = pick([...new Set(noms.map((n) => n.s))]);
+      const list = noms.filter((n) => n.s === s).slice(0, 3);
+      queuePopup(() => jCard({
+        tag: NAME, iconSrc: E("1f3c6"), title: "Awards Season",
+        lead: `You were nominated for ${list.length} ${list.length > 1 ? "categories" : "category"} at the ${list[0].show}.<br><br>Will you attend the ceremony?`,
+        rows: list.map((n) => [n.cat, n.show]),
+        choices: [["Attend the ceremony", () => awShow(list)], ["Skip it", () => news(`${o.name} skipped the ${list[0].show}`)]],
+      }));
+    }
+    function awardsShelf() {
+      const o = O();
+      o.awards ||= [];
+      if (!o.awards.length) return card(NAME, E("1f3c6"), "Awards", "You have not won any fashion awards yet.", [], main);
+      const html = o.awards.map((a) => {
+        const s = AW.findIndex((x) => x[0] === a.id), k = AW_CATS.indexOf(a.cat);
+        return s < 0 || k < 0 ? "" : `<div style="display:inline-block;width:31%;text-align:center;margin:2px 0"><img src="${awPic(s, k)}" style="width:92px;height:92px;object-fit:contain"><br><b>${esc(a.cat)}</b><br><small>${esc(AW[s][1])}</small></div>`;
+      }).join("");
+      awCard(`${o.awards.length} award${o.awards.length > 1 ? "s" : ""}`, "Your trophy shelf:", html);
+    }
     function yearly(o, c) {
       // embajadas y agencia propia pagan cada año
       let inc = o.ambassador.length * (15000 + c.fame * 800);
@@ -275,6 +356,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       o.camera = clampN(o.camera + 1, 0, 100);
       if (c.fol.ig > 0 || c.fol.tt > 0) { c.fol.ig += Math.round(c.fame * 15); }
       checkMilestones();
+      awardsYear(o, c);
     }
     function ending(o, c) {
       if (c.fame >= 85) return ["Supermodel Icon", "Billboards, covers and a name even your grandmother can pronounce."];
@@ -301,7 +383,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       status: (o) => `${o.name} · ${LV[X.levelOf(C().fame).i]} · fame ${C().fame}`,
       events: (o, c) => [["mod_scandal", c.fame >= 10 ? 1 : 0], ["mod_paparazzi", c.fame >= 20 ? 1 : 0], ["mod_award", c.fame >= 20 ? 1 : 0], ["mod_care", 0.8], ["mod_agency", o.agency ? 0.8 : 0], ["mod_brand", c.fame >= 10 ? 0.8 : 0]],
     });
-    window.FL_MODELING = { open, state: O };
+    window.FL_MODELING = { open, state: O, awards: awNoms };
     console.log("[modeling] loaded");
   }
 })();

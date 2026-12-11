@@ -553,7 +553,7 @@
       id: "modeling",
       name: "Model",
       icon: "special/model.png",
-      src: "../mod/content-packs/modeling.js?v=2",
+      src: "../mod/content-packs/modeling.js?v=3",
       deps: ["../mod/content-packs/creative-core.js?v=6", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Castings, shoots, runway seasons, covers, brand deals and agencies. From 14 with a guardian. Find it in Occupation, Special Careers.",
     },

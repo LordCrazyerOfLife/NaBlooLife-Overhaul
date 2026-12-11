@@ -280,7 +280,7 @@
       chance(0.5)
         ? `${pickR(d)} of ${pickR(u).replace(/^Cartels$/, "the Cartels")}`
         : `The ${pickR(i)} ${pickR(l)}`,
-    p = () => (state.music ||= { releases: [], tried: {}, toured: -1, concert: -1, released: -1 }),
+    p = () => (state.music ||= { releases: [], tried: {}, toured: -1, concert: -1, released: -1, awards: [] }),
     b = () => (state.job && state.job.music ? state.job : null),
     h = () => !!b(),
     g = (e) => new Audio(`sounds/${e}.wav`).play().catch(() => {}),
@@ -729,6 +729,12 @@
       r("disco", e("disc"), "Discography", "<span>View your discography</span>", CHEV, !n.releases.length) +
       r("practice", e("mic"), "Practice", "<span>Work on your skills</span>") +
       r(
+        "awards",
+        e("notes"),
+        "Awards",
+        `<span>Your trophy shelf${n.awards && n.awards.length ? ` (${n.awards.length})` : ""}</span>`,
+      ) +
+      r(
         "quit",
         "cars/ui-hand-waving.png",
         "Quit",
@@ -746,6 +752,7 @@
       concert: oe,
       disco: z,
       practice: q,
+      awards: awShelf,
       quit: se,
       tour: re,
     };
@@ -869,7 +876,114 @@
       [1e6, "Platinum", "platinum"],
       [5e5, "Gold", "gold"],
     ],
-    U = (e) => V.find((t) => e >= t[0]) || null;
+    U = (e) => V.find((t) => e >= t[0]) || null,
+    AW = [
+      ["grammy", "Grammy Award", null, 55],
+      ["ama", "American Music Award", null, 40],
+      ["billboard", "Billboard Music Award", null, 35],
+      ["vma", "MTV VMA", null, 45],
+      ["brit", "Brit Award", ["Pop", "Rock", "Alternative"], 50],
+      ["bet", "BET Award", ["Rap", "Rhythm and Blues"], 40],
+      ["soultrain", "Soul Train Award", ["Rhythm and Blues", "Rap"], 35],
+      ["cma", "CMA Award", ["Country"], 30],
+      ["dove", "GMA Dove Award", ["Worship"], 25],
+      ["metal", "Metal Hammer Award", ["Heavy Metal", "Rock", "Alternative"], 35],
+      ["mama", "MAMA Award", ["K-Pop"], 30],
+      ["mercury", "Mercury Prize", ["Alternative", "Folk"], 30],
+    ],
+    AW_CATS = ["Best New Artist", "Best Song", "Best Album", "Artist of the Year"],
+    awPic = (e, t) => `musician/awards/aw-${String(e * 4 + t + 1).padStart(2, "0")}.png`,
+    awSales = (e) => (e.releases || []).reduce((e, t) => e + (t.copies || 0), 0);
+  function awNoms() {
+    const e = p(),
+      t = e.awards || [],
+      o = [];
+    if (!b() || (e.pop || 0) < 25) return o;
+    return (
+      AW.forEach(([n, r, s, i], l) => {
+        if (s && !s.includes(e.genre)) return;
+        if ((e.pop || 0) < i) return;
+        AW_CATS.forEach((c, d) => {
+          if (t.some((e) => e.id === n && e.cat === c)) return;
+          if (0 === d && e.releases.length > 3) return;
+          if (1 === d && !e.releases.some((e) => e.single && !e.flop && state.age - e.age <= 2)) return;
+          if (2 === d && !e.releases.some((e) => !e.single && state.age - e.age <= 2)) return;
+          if (3 === d && (e.pop || 0) < i + 15) return;
+          o.push({ id: n, name: r, cat: c, i: l, c: d });
+        });
+      }),
+      o
+    );
+  }
+  function awWin(e, t) {
+    return clamp(0.1 + (t.pop || 0) / 180 + y(t.role) / 500 + Math.min(0.2, awSales(t) / 5e7) - e.i / 100, 0.03, 0.85);
+  }
+  function awCeremony(e) {
+    const t = p(),
+      a = (t.awards ||= []),
+      o = [],
+      n = [];
+    for (const r of e) chance(awWin(r, t)) ? (o.push(r), a.push({ id: r.id, cat: r.cat, age: state.age })) : n.push(r);
+    o.length && ((t.pop = clamp((t.pop || 0) + o.length * rint(2, 4))), $());
+    const r = o
+        .map(
+          (e) =>
+            `<div style="text-align:center;display:inline-block;width:31%;margin:2px 0"><img src="${awPic(e.i, e.c)}" style="width:96px;height:96px;object-fit:contain"><br><b>${e.cat}</b><br><small>${e.name}</small></div>`,
+        )
+        .join(""),
+      s = n.map((e) => `<li>${e.cat} — ${e.name}</li>`).join("");
+    say(
+      o.length
+        ? `I won ${o.map((e) => e.cat).join(", ")} at the ${o[0].name}.`
+        : `I lost every award I was nominated for at the ${e[0].name}.`,
+    ),
+      notice(
+        o.length ? "Award Winner" : "Empty-handed",
+        o.length ? `You won ${o.length} award${o.length > 1 ? "s" : ""}!` : "You went home without a trophy.",
+        null,
+        !0,
+        (r ? `<div>${r}</div>` : "") + (s ? `<ul style="text-align:left">${s}</ul>` : ""),
+      );
+  }
+  function awShelf() {
+    const e = p(),
+      t = e.awards || [];
+    if (!t.length) return notice("Awards", "You have not won any music awards yet.", null, !0);
+    const a = t
+      .map((t) => {
+        const a = AW.findIndex((e) => e[0] === t.id),
+          o = AW_CATS.indexOf(t.cat);
+        return a < 0 || o < 0
+          ? ""
+          : `<div style="text-align:center;display:inline-block;width:31%;margin:2px 0"><img src="${awPic(a, o)}" style="width:96px;height:96px;object-fit:contain"><br><b>${t.cat}</b><br><small>${AW[a][1]}</small></div>`;
+      })
+      .join("");
+    notice(`${t.length} award${t.length > 1 ? "s" : ""}`, "Your trophy shelf:", null, !0, `<div>${a}</div>`);
+  }
+  function awYear() {
+    const e = p();
+    if (!h() || state.dead || e.awYear === state.age || (e.pop || 0) < 25) return;
+    const t = awNoms();
+    if (!t.length) return;
+    e.awYear = state.age;
+    if (!chance(0.75)) return;
+    const a = pickR([...new Set(t.map((e) => e.i))]),
+      o = ne(t.filter((e) => e.i === a)).slice(0, 3);
+    queuePopup(() =>
+      jCard({
+        tag: "Music",
+        iconSrc: e("notes"),
+        title: "Awards Season",
+        surprise: !0,
+        lead: `You were nominated for ${o.length} ${o.length > 1 ? "categories" : "category"} at the ${AW[a][1]}.<br><br>Will you attend the ceremony?`,
+        rows: o.map((e) => [e.cat, AW[a][1]]),
+        choices: [
+          ["Attend the ceremony", () => setTimeout(() => awCeremony(o), 80)],
+          ["Skip it", () => say(`I skipped the ${AW[a][1]}.`)],
+        ],
+      }),
+    );
+  }
   function J(a) {
     const o = p(),
       n = t[o.genre].subs;
@@ -1348,7 +1462,8 @@
         t.toured === state.age - 1 ||
         (t.pop = clamp((t.pop || 0) - rint(2, 6))),
         $(),
-        t.band && chance(0.2) && (t.band.rel = clamp(t.band.rel - rint(1, 5)));
+        t.band && chance(0.2) && (t.band.rel = clamp(t.band.rel - rint(1, 5))),
+        awYear();
       const n = { label: t.label, role: t.role, band: t.band },
         r = state.age >= t.start + t.term,
         s = state.age > t.start && t.released !== state.age - 1;
@@ -1425,5 +1540,5 @@
       "beforeend",
       "<style>\n  .phone.musician .profile,.phone.musician .stats,.phone.musician .home{background:#fff8ee url(musician/bar.png) 0 0/120px 120px repeat}\n  .phone.musician.dark .profile,.phone.musician.dark .stats,.phone.musician.dark .home{background:#1d1a17 url(musician/bar-dm.png) 0 0/120px 120px repeat}\n  </style>",
     ),
-    (window.MUSICIAN = { openMusician: C, openMusicJob: D, state: p });
+    (window.MUSICIAN = { openMusician: C, openMusicJob: D, state: p, awards: awNoms });
 })();
