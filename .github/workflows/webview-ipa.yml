@@ -1,19 +1,15 @@
 name: WebView IPA
 
-# Thin iOS app: a full-screen Capacitor WKWebView over the live site (no game files inside).
-# The game updates by itself, so the IPA rarely needs a new build.
+# Thin iOS app (a few MB): it holds only a small loader. On the first launch with internet it downloads
+# www.zip (the whole game) and keeps it on the phone, so after that it opens and plays offline.
 # The .ipa is UNSIGNED: install it with Sideloadly, AltStore or TrollStore, which sign it with your Apple ID.
 on:
   workflow_dispatch:
-    inputs:
-      url:
-        description: "Page the WebView opens"
-        required: true
-        default: "https://www.nabloolife.com/game.html"
   push:
     branches: ["**"]
     paths:
       - ".github/workflows/webview-ipa.yml"
+      - "webview-ios/shell/**"
 
 permissions:
   contents: write
@@ -34,39 +30,39 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Create the Capacitor project
-        env:
-          WEB_URL: ${{ inputs.url || 'https://www.nabloolife.com/game.html' }}
+      - name: Create the Capacitor shell
         run: |
           set -euo pipefail
           mkdir -p webview-ios/www
-          cat > webview-ios/www/index.html <<'EOF'
-          <!doctype html>
-          <meta charset="utf-8" />
-          <title>NaBlooLife</title>
-          <body style="margin:0;background:#000"></body>
-          EOF
+          cp webview-ios/shell/index.html webview-ios/shell/boot.js webview-ios/www/
           cat > webview-ios/package.json <<'EOF'
           {
-            "name": "nabloolife-webview-ios",
+            "name": "nabloolife-offline-ios",
             "private": true,
             "version": "1.0.0",
             "dependencies": {
-              "@capacitor/cli": "^6.2.0",
-              "@capacitor/core": "^6.2.0",
-              "@capacitor/ios": "^6.2.0"
+              "@capacitor/cli": "^7.0.0",
+              "@capacitor/core": "^7.0.0",
+              "@capacitor/ios": "^7.0.0",
+              "@capgo/capacitor-updater": "7.0.2"
             }
           }
           EOF
-          cat > webview-ios/capacitor.config.json <<EOF
+          cat > webview-ios/capacitor.config.json <<'EOF'
           {
-            "appId": "com.nabloolife.webview",
+            "appId": "com.nabloolife.offline",
             "appName": "NaBlooLife",
             "webDir": "www",
-            "backgroundColor": "#000000",
-            "server": {
-              "url": "$WEB_URL",
-              "cleartext": false
+            "backgroundColor": "#1d3a6b",
+            "plugins": {
+              "CapacitorUpdater": {
+                "autoUpdate": false,
+                "statsUrl": "",
+                "appReadyTimeout": 60000,
+                "resetWhenUpdate": false,
+                "autoDeletePrevious": false,
+                "autoDeleteFailed": false
+              }
             },
             "ios": {
               "contentInset": "never",
@@ -75,7 +71,8 @@ jobs:
           }
           EOF
           cd webview-ios
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --legacy-peer-deps
+          cp node_modules/@capgo/capacitor-updater/dist/plugin.js www/capgo-updater.js
 
       - name: Add the iOS project and turn on full screen
         working-directory: webview-ios
@@ -93,7 +90,7 @@ jobs:
           set_plist UIViewControllerBasedStatusBarAppearance bool false
           set_plist UIRequiresFullScreen bool true
           set_plist CFBundleVersion "${{ github.run_number }}"
-          echo "version ${{ github.run_number }}"
+          set_plist CFBundleShortVersionString "1.0.${{ github.run_number }}"
 
       - name: Build the app without signing
         working-directory: webview-ios/ios/App
@@ -116,20 +113,22 @@ jobs:
           echo "app: $APP"
           mkdir -p dist/Payload
           cp -R "$APP" dist/Payload/
-          (cd dist && zip -qry NaBlooLife-webview-unsigned.ipa Payload && rm -rf Payload)
+          (cd dist && zip -qry NaBlooLife-offline-unsigned.ipa Payload && rm -rf Payload)
           ls -lh dist
 
       - uses: actions/upload-artifact@v5
         with:
-          name: NaBlooLife-webview-ipa
-          path: dist/NaBlooLife-webview-unsigned.ipa
+          name: NaBlooLife-ios-offline
+          path: dist/NaBlooLife-offline-unsigned.ipa
           retention-days: 30
           compression-level: 0
 
+      # public, permanent download link: releases/download/latest/<file> always points at the newest build
       - name: Publish to the "latest" release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
-            --title "Latest build" --notes "Newest automatic build." || true
-          gh release upload latest dist/NaBlooLife-webview-unsigned.ipa --clobber
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest dist/NaBlooLife-offline-unsigned.ipa --clobber

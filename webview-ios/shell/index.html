@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>NaBlooLife</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; height: 100%; background: #1d3a6b; color: #fff; }
+      body {
+        font: 16px/1.45 -apple-system, system-ui, "Helvetica Neue", sans-serif;
+        display: flex; align-items: center; justify-content: center;
+        padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+        box-sizing: border-box;
+      }
+      main { width: 100%; max-width: 420px; text-align: center; }
+      h1 { font-size: 22px; margin: 0 0 8px; }
+      p { margin: 0 0 18px; color: #dbe6f7; }
+      #status { min-height: 44px; }
+      .wrap { height: 8px; border-radius: 999px; background: #ffffff26; overflow: hidden; margin: 0 0 18px; }
+      #bar { height: 100%; width: 0%; background: #7fd3ff; transition: width 0.2s linear; }
+      button {
+        display: block; width: 100%; margin: 0 0 10px; padding: 14px 16px;
+        border: 0; border-radius: 12px; background: #7fd3ff; color: #10233d;
+        font: inherit; font-weight: 600;
+      }
+      button.secondary { background: #ffffff1f; color: #fff; font-weight: 500; }
+      button:disabled { opacity: 0.5; }
+      small { display: block; margin-top: 14px; color: #9fb4d4; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>NaBlooLife</h1>
+      <div class="wrap"><div id="bar"></div></div>
+      <p id="status">Checking the phone…</p>
+      <button id="download">Download the game</button>
+      <button id="online" class="secondary">Play online instead</button>
+      <small>The download is big (a few hundred MB). Do it once, with Wi-Fi. After that the game opens and plays without internet.</small>
+    </main>
+    <script src="capgo-updater.js"></script>
+    <script src="boot.js"></script>
+  </body>
+</html>

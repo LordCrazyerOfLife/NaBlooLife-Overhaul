@@ -1,0 +1,85 @@
+name: Offline bundle (www.zip)
+
+# Builds the whole game as one mobile/www zip and publishes it as www.zip on the "latest" release.
+# The thin iOS app (WebView IPA) downloads that zip once and then plays without internet.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "unsorted/_art-src/**"
+      - "unsorted/dev/**"
+      - ".github/workflows/webview-ipa.yml"
+      - "webview-ios/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: www-zip
+  cancel-in-progress: true
+
+jobs:
+  bundle:
+    name: www.zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install the tools
+        run: |
+          set -euo pipefail
+          command -v zip >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq zip; }
+          (cd mobile && npm install --no-audit --no-fund)
+          # outside the repo: prepare-www copies the whole repo into mobile/www
+          mkdir -p "$RUNNER_TEMP/updater"
+          (cd "$RUNNER_TEMP/updater" && npm init -y >/dev/null && npm install --no-audit --no-fund --legacy-peer-deps @capgo/capacitor-updater@7.0.2)
+
+      # --webp is fine on iOS 14+. Do NOT pass --ogg: iOS WKWebView can't play Ogg Vorbis
+      - name: Build the game into mobile/www
+        working-directory: mobile
+        run: node prepare-www.mjs --webp
+
+      - name: Add the offline updater to the bundle
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/updater/node_modules/@capgo/capacitor-updater/dist/plugin.js" mobile/www/capgo-updater.js
+          # the app calls notifyAppReady on every launch, otherwise the updater rolls back
+          cat > mobile/www/index.html <<'EOF'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;height:100%;background:#1d3a6b}</style></head><body>
+          <script src="capgo-updater.js"></script>
+          <script>try{Capacitor.Plugins.CapacitorUpdater.notifyAppReady()}catch(e){try{capacitorCapacitorUpdater.CapacitorUpdater.notifyAppReady()}catch(e2){}}</script>
+          <script>location.replace("game.html")</script>
+          </body></html>
+          EOF
+
+      - name: Zip the bundle
+        run: |
+          set -euo pipefail
+          rm -f mobile/www.zip
+          (cd mobile/www && zip -qr -1 ../www.zip . -x '.*' -x '*/.*')
+          ls -lh mobile/www.zip
+          node -e 'console.log("bundle size: " + (require("fs").statSync("mobile/www.zip").size / 1e6).toFixed(1) + " MB")'
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nabloolife-www
+          path: mobile/www.zip
+          retention-days: 14
+          compression-level: 0
+
+      # public, permanent link: releases/download/latest/www.zip always points at the newest build
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest mobile/www.zip --clobber

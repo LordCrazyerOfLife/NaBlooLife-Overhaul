@@ -1,4 +1,9 @@
 mobile/www/
+mobile/www.zip
+webview-ios/www/
+webview-ios/node_modules/
+webview-ios/ios/
+webview-ios/package-lock.json
 mobile/node_modules/
 mobile/android/
 mobile/package-lock.json

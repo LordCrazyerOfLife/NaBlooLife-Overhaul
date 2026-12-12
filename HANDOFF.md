@@ -6,6 +6,14 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-11): IPA delgada + juego descargado para jugar sin internet (NADA compilado ni visto)
+- Idea: la IPA pesa poco (solo un cascaron con el cargador) y en el primer arranque con internet baja el juego completo y lo deja en el telefono; despues abre y juega sin conexion.
+- `.github/workflows/www-zip.yml` (nuevo): corre `node mobile/prepare-www.mjs --webp`, mete `capgo-updater.js` + un `index.html` que llama `notifyAppReady()`, hace `mobile/www.zip` (~todo el juego) y lo sube a la release `latest` como `www.zip`. Se dispara al pushear a `main` o a mano.
+- `.github/workflows/webview-ipa.yml` (reescrito): Capacitor 7 + `@capgo/capacitor-updater@7.0.2`; `autoUpdate:false`, `statsUrl:''`, `appReadyTimeout:60000`. La web del app son `webview-ios/shell/index.html` y `boot.js` (cargador con barra, "Download the game" y "Play online instead"). Baja `https://github.com/.../releases/download/latest/www.zip`, `set({id})` y queda instalado. IPA: `NaBlooLife-offline-unsigned.ipa` en la release `latest`.
+- Sin `server.url`: el app ya no carga la web en vivo; el juego sale del zip descargado (`capacitor://localhost`).
+- El plugin exige `notifyAppReady()` en cada arranque o revierte al bundle anterior: el `index.html` del zip lo llama; el cargador tambien. Version del bundle: `2.0.<segundos>` (solo tiene que crecer).
+- NO probado: hace falta macOS para compilar y un iPhone para ver si descarga, descomprime y abre sin internet.
+
 ## NUEVO (2026-12-12): IPA tipo WebView (full screen)
 - `.github/workflows/webview-ipa.yml`: shell Capacitor 6 en `webview-ios/` (nuevo, no toca `mobile/`) con `server.url` a la web en vivo y plist en pantalla completa; IPA sin firmar para Sideloadly/AltStore. Push de ese archivo o `workflow_dispatch` con `url`.
 - `fullscreen.js?v=4` oculta el boton FULL SCREEN dentro de la app nativa. No se pudo compilar aqui (hace falta macOS); el run de Actions es la unica prueba.
