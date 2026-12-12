@@ -32,8 +32,10 @@
   async function check() {
     if (!navigator.onLine) return;
     var info = await meta();
-    var current = await U.current();
-    if (current && current.version === info.version) return;
+    // current() answers { bundle, native }; older builds answer the bundle itself
+    var res = await U.current();
+    var current = res && (res.bundle || res);
+    if (current && String(current.version) === String(info.version)) return;
 
     var next = null;
     try {
