@@ -9,6 +9,7 @@ on:
       - "**/*.md"
       - "unsorted/_art-src/**"
       - "unsorted/dev/**"
+      - "offline/**"
   workflow_dispatch:
 
 permissions:

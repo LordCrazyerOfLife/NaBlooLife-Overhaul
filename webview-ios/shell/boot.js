@@ -3,6 +3,9 @@
 const ZIP_URL =
   "https://github.com/LordCrazyerOfLife/NaBlooLife-Overhaul/releases/download/latest/www.zip";
 const SITE = "https://www.nabloolife.com/game.html";
+// the "Offline bundle" workflow writes this on every push to main (raw.githubusercontent sends CORS *)
+const META =
+  "https://raw.githubusercontent.com/LordCrazyerOfLife/NaBlooLife-Overhaul/main/offline/update.json";
 
 const $ = (id) => document.getElementById(id);
 
@@ -68,6 +71,18 @@ async function boot() {
   buttons(true);
 }
 
+// newest published version; the app uses the same numbers, so it never downloads the same build twice
+async function remoteMeta() {
+  try {
+    const res = await fetch(META + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return null;
+    const d = await res.json();
+    return d && d.version && d.url ? d : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function install() {
   const U = updater();
   buttons(false);
@@ -84,9 +99,10 @@ async function install() {
   } catch (e) {}
 
   try {
+    const remote = await remoteMeta();
     // any version above the built-in one works; the number only has to grow
-    const version = "2.0." + (Math.floor(Date.now() / 1000) % 1000000);
-    const bundle = await U.download({ url: ZIP_URL, version });
+    const version = remote ? remote.version : "2.0." + (Math.floor(Date.now() / 1000) % 1000000);
+    const bundle = await U.download({ url: remote ? remote.url : ZIP_URL, version });
     status("Unpacking the game… this takes a minute.");
     bar(100);
     await U.set({ id: bundle.id });

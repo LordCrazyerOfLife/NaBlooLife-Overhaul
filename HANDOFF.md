@@ -14,6 +14,10 @@
 - El plugin exige `notifyAppReady()` en cada arranque o revierte al bundle anterior: el `index.html` del zip lo llama; el cargador tambien. Version del bundle: `2.0.<segundos>` (solo tiene que crecer).
 - Compilado en Actions (main `9b309e0`): `Offline bundle` y `WebView IPA` en verde. Release `latest`: `NaBlooLife-offline-unsigned.ipa` 4.3 MB y `www.zip` 229.5 MB (revisado el zip: `index.html` parcheado, `capgo-updater.js` y `game.html` en la raiz).
 - NO probado en iPhone: falta ver si descarga, descomprime y abre sin internet. El IPA viejo `NaBlooLife-webview-unsigned.ipa` (0.7 MB, cargaba la web en vivo) sigue en la release; ya no se usa.
+- Actualizacion automatica (nuevo): `www-zip.yml` escribe `offline/update.json` (`{"version":"2.0.<run>","url":".../www.zip"}`) y lo commitea a `main`; el commit lo hace `github-actions[bot]`, asi que no dispara otros workflows (`offline/**` esta en `paths-ignore` de build-apk y build-ipa).
+- `webview-ios/bundle/updater-auto.js` va dentro del zip: lo inyecta `www-zip.yml` en `www/game.html` (`<script src="/updater-auto.js" defer>`), corre solo en el app nativo, a los 12 s; lee `offline/update.json` desde `raw.githubusercontent.com` (manda CORS), y si la version es distinta hace `download` en silencio y `next({id})` = se aplica en el siguiente arranque, sin popup ni recarga.
+- `boot.js` tambien lee `offline/update.json` para instalar la primera vez con la misma version, y no vuelve a bajar lo mismo.
+- El cargador (la pantalla de descarga) es parte del IPA, no del zip: para cambiarlo hay que recompilar la IPA. Una vez instalado el juego, el zip manda.
 
 ## NUEVO (2026-12-12): IPA tipo WebView (full screen)
 - `.github/workflows/webview-ipa.yml`: shell Capacitor 6 en `webview-ios/` (nuevo, no toca `mobile/`) con `server.url` a la web en vivo y plist en pantalla completa; IPA sin firmar para Sideloadly/AltStore. Push de ese archivo o `workflow_dispatch` con `url`.

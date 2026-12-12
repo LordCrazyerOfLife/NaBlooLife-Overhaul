@@ -11,6 +11,7 @@ on:
       - "unsorted/dev/**"
       - ".github/workflows/webview-ipa.yml"
       - "webview-ios/**"
+      - "offline/update.json"
   workflow_dispatch:
 
 permissions:
@@ -50,6 +51,23 @@ jobs:
         run: |
           set -euo pipefail
           cp "$RUNNER_TEMP/updater/node_modules/@capgo/capacitor-updater/dist/plugin.js" mobile/www/capgo-updater.js
+          cp webview-ios/bundle/updater-auto.js mobile/www/updater-auto.js
+          # silent auto-update inside the game page (the site build keeps game.html untouched)
+          cat > "$RUNNER_TEMP/inject.mjs" <<'EOF'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const f = "mobile/www/game.html";
+          let t = readFileSync(f, "utf8");
+          if (!t.includes("updater-auto.js")) {
+            t = t.replace(/<\/body>/i, '<script src="/updater-auto.js" defer></script></body>');
+            writeFileSync(f, t);
+          }
+          if (!readFileSync(f, "utf8").includes("updater-auto.js")) {
+            console.error("inject failed: no </body> in game.html");
+            process.exit(1);
+          }
+          console.log("updater-auto.js injected");
+          EOF
+          node "$RUNNER_TEMP/inject.mjs"
           # the app calls notifyAppReady on every launch, otherwise the updater rolls back
           cat > mobile/www/index.html <<'EOF'
           <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;height:100%;background:#1d3a6b}</style></head><body>
@@ -83,3 +101,22 @@ jobs:
           gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
             --title "Latest build" --notes "Newest automatic build of main." || true
           gh release upload latest mobile/www.zip --clobber
+
+      # the app reads this file on the site to know if its downloaded game is old
+      - name: Publish the version marker on the site
+        run: |
+          set -euo pipefail
+          mkdir -p offline
+          printf '{"version":"2.0.%s","url":"https://github.com/%s/releases/download/latest/www.zip"}\n' \
+            "${{ github.run_number }}" "$GITHUB_REPOSITORY" > offline/update.json
+          cat offline/update.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add offline/update.json
+          if git diff --cached --quiet; then
+            echo "version unchanged"
+            exit 0
+          fi
+          git commit -q -m "Offline bundle version 2.0.${{ github.run_number }}"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
