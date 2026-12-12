@@ -1,0 +1,135 @@
+name: WebView IPA
+
+# Thin iOS app: a full-screen Capacitor WKWebView over the live site (no game files inside).
+# The game updates by itself, so the IPA rarely needs a new build.
+# The .ipa is UNSIGNED: install it with Sideloadly, AltStore or TrollStore, which sign it with your Apple ID.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Page the WebView opens"
+        required: true
+        default: "https://www.nabloolife.com/game.html"
+  push:
+    branches: ["**"]
+    paths:
+      - ".github/workflows/webview-ipa.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webview-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: WebView IPA (unsigned)
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Create the Capacitor project
+        env:
+          WEB_URL: ${{ inputs.url || 'https://www.nabloolife.com/game.html' }}
+        run: |
+          set -euo pipefail
+          mkdir -p webview-ios/www
+          cat > webview-ios/www/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8" />
+          <title>NaBlooLife</title>
+          <body style="margin:0;background:#000"></body>
+          EOF
+          cat > webview-ios/package.json <<'EOF'
+          {
+            "name": "nabloolife-webview-ios",
+            "private": true,
+            "version": "1.0.0",
+            "dependencies": {
+              "@capacitor/cli": "^6.2.0",
+              "@capacitor/core": "^6.2.0",
+              "@capacitor/ios": "^6.2.0"
+            }
+          }
+          EOF
+          cat > webview-ios/capacitor.config.json <<EOF
+          {
+            "appId": "com.nabloolife.webview",
+            "appName": "NaBlooLife",
+            "webDir": "www",
+            "backgroundColor": "#000000",
+            "server": {
+              "url": "$WEB_URL",
+              "cleartext": false
+            },
+            "ios": {
+              "contentInset": "never",
+              "scrollEnabled": false
+            }
+          }
+          EOF
+          cd webview-ios
+          npm install --no-audit --no-fund
+
+      - name: Add the iOS project and turn on full screen
+        working-directory: webview-ios
+        run: |
+          set -euo pipefail
+          npx cap add ios
+          npx cap sync ios
+          PLIST=ios/App/App/Info.plist
+          set_plist() {
+            /usr/libexec/PlistBuddy -c "Set :$1 $2" "$PLIST" 2>/dev/null \
+              || /usr/libexec/PlistBuddy -c "Add :$1 $2" "$PLIST"
+          }
+          # no status bar, no view controller controlling it, no iPad split screen
+          set_plist UIStatusBarHidden bool true
+          set_plist UIViewControllerBasedStatusBarAppearance bool false
+          set_plist UIRequiresFullScreen bool true
+          set_plist CFBundleVersion "${{ github.run_number }}"
+          echo "version ${{ github.run_number }}"
+
+      - name: Build the app without signing
+        working-directory: webview-ios/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+
+      - name: Pack the IPA
+        run: |
+          set -euo pipefail
+          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" | head -1)
+          test -n "$APP" || { echo "::error::No .app was built"; exit 1; }
+          echo "app: $APP"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          (cd dist && zip -qry NaBlooLife-webview-unsigned.ipa Payload && rm -rf Payload)
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NaBlooLife-webview-ipa
+          path: dist/NaBlooLife-webview-unsigned.ipa
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build." || true
+          gh release upload latest dist/NaBlooLife-webview-unsigned.ipa --clobber

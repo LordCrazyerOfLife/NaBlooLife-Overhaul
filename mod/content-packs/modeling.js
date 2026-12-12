@@ -383,7 +383,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       status: (o) => `${o.name} · ${LV[X.levelOf(C().fame).i]} · fame ${C().fame}`,
       events: (o, c) => [["mod_scandal", c.fame >= 10 ? 1 : 0], ["mod_paparazzi", c.fame >= 20 ? 1 : 0], ["mod_award", c.fame >= 20 ? 1 : 0], ["mod_care", 0.8], ["mod_agency", o.agency ? 0.8 : 0], ["mod_brand", c.fame >= 10 ? 0.8 : 0]],
     });
-    window.FL_MODELING = { open, state: O, awards: awNoms };
+    window.FL_MODELING = { open, state: O, awards: awNoms, year: awardsYear, win: awWin, show: awShow };
     console.log("[modeling] loaded");
   }
 })();

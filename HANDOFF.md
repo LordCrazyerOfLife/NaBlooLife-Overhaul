@@ -4,6 +4,18 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-11): pantalla completa en iPhone/iPad (NADA visto en dispositivo)
+- El iPhone no tiene Fullscreen API para paginas web; Safari y Chrome iOS usan WebKit, asi que una pagina normal no puede ocultar sus barras. Solo queda instalar en pantalla de inicio (Safari > Compartir), y en Chrome iOS eso no funciona.
+- `game.html`: añadidos `apple-mobile-web-app-capable`, `status-bar-style=black-translucent` y `apple-mobile-web-app-title`; `fullscreen.js?v=3`.
+- `fullscreen.js`: en iPhone/iPad el boton se vuelve icono (`.fs-icon` en `style/game.css`) y abre una tarjeta con los pasos (una vez por navegador). Android/escritorio igual que antes.
+- `manifest.webmanifest`: `display_override`. Pendiente: i18n del texto de la tarjeta y probarlo en un telefono real.
+
+## NUEVO (2026-12-11): cuantos premios se ganan + bug de `awYear` (solo Node, NADA visto en navegador)
+- `musician.js` tenia un bug: `awYear` tapaba el helper de iconos (`const e = p()` + `e("notes")`), asi que la tarjeta "Awards Season" crasheaba y la musica nunca daba premios. Arreglado (`?v=13`).
+- Exportes nuevos para test: `MUSICIAN.year/win/ceremony`, `FL_MODELING.year/win/show`.
+- Tests de simulacion (300 carreras cada uno, 25 años musica / 15 modelaje): musica 13.3 trofeos (act local), 14.9 (nacional), 15.3 (superestrella); techo 48, pero un genero como Pop solo opta a 20. Modelaje 4.8 / 10.6 / 14.2 trofeos; techo 32, high fashion opta a 24. Comandos: `node unsorted/dev/awards_rate_music_test.js` y `node unsorted/dev/awards_rate_modeling_test.js`, ambos TODO OK.
+- `modeling.js?v=4`, `content-packs.js?v=86`.
+
 ## NUEVO (2026-12-11): premios de modelaje (sin commit, solo Node, NADA visto en navegador)
 - `premios modelaje.png` va a `unsorted/_art-src/grids/` y `split_premios_modelaje.py` lo corta en 32 imagenes (`unsorted/modeling/aw-01..32.png`).
 - `modeling.js?v=3`: 8 premiaciones x 4 categorias, nominaciones por tipo de modelo/fama/portafolio, tarjeta "Awards Season", fila "Awards" en el JOB y `o.awards`. `content-packs.js?v=85`. Test `node unsorted/dev/modeling_awards_test.js` = TODO OK. Pendiente: i18n (freebuff) y verlo en navegador.

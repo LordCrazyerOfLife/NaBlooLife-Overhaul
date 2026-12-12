@@ -2551,3 +2551,18 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - Arte: `premios modelaje.png` movido a `unsorted/_art-src/grids/` y cortado con `unsorted/_art-src/split_premios_modelaje.py` (8x4 = 32) a `unsorted/modeling/aw-01..32.png` (200x200).
 - `mod/content-packs/modeling.js?v=3`: 8 premiaciones (Vogue, CFDA, British Fashion, Elle Style, Sports Illustrated, i-D Cover Star, Models.com, Heart of Fashion) x 4 categorias (Model of the Year, New Face, Runway Model, Campaign) = 32 trofeos. Nominaciones por tipo de modelo, fama, antiguedad (New Face solo 4 años) y portafolio. Tarjeta "Awards Season" una vez al año; ganar depende de fama, looks y portafolio. Fila "Awards" en el JOB con la vitrina; `o.awards` guarda los ganados. `FL_MODELING.awards` exportado.
 - `content-packs.js?v=85` en game.html (entrada del pack a `?v=3`). Test: `cd unsorted && node dev/modeling_awards_test.js` = TODO OK. i18n pendiente (freebuff). No visto en navegador.
+
+## 2026-12-11: cuantos premios se ganan (simulacion Node) + bug de `awYear`
+- **Bug arreglado:** en `musician.js`, `awYear` hacia `const e = p()` y luego `iconSrc: e("notes")`, tapando el helper de iconos del modulo. La tarjeta "Awards Season" lanzaba `TypeError: e is not a function` en cuanto salia una nominacion (la carrera musical nunca mostraba premios). Ahora el estado se llama `s`. `musician.js?v=13`.
+- Exportes para test: `MUSICIAN.year/win/ceremony` y `FL_MODELING.year/win/show` (antes solo `awards`).
+- `unsorted/dev/awards_rate_music_test.js` (300 carreras de 25 años, PRNG con semilla, asiste siempre): act local 12.9 ceremonias / 13.3 trofeos; act nacional 12.7 / 14.9; superestrella 11.3 / 15.3 (min 15, max 16). Techo 48; con genero Pop solo hay 5 premiaciones (20 trofeos posibles).
+- `unsorted/dev/awards_rate_modeling_test.js` (300 carreras de 15 años): modelo local 7.0 ceremonias / 4.8 trofeos; nacional 9.7 / 10.6; top 11.4 / 14.2 (max 20); plus-size top 11.3 / 14.3 (max 21). Techo 32; high fashion solo entra a 6 premiaciones (24 posibles).
+- Versiones: `musician.js?v=13`, `modeling.js?v=4`, `content-packs.js?v=86`. Ambos tests nuevos imprimen TODO OK. Nada visto en navegador.
+
+## 2026-12-11: pantalla completa en iPhone/iPad (sin ver en dispositivo)
+- El iPhone no tiene la Fullscreen API para paginas web (iPad si, desde 16.4; Safari y Chrome en iOS usan WebKit, asi que fallan igual). Una pagina normal no puede ocultar las barras del navegador.
+- Unica via real: instalar en pantalla de inicio (Safari > Compartir > Añadir a pantalla de inicio). En Chrome iOS ese atajo NO abre sin barras; hay que usar Safari.
+- `game.html`: faltaba `apple-mobile-web-app-capable` (solo estaba `mobile-web-app-capable`); añadidos ese meta, `apple-mobile-web-app-status-bar-style=black-translucent` (notch negro) y `apple-mobile-web-app-title`. `fullscreen.js?v=3`.
+- `scripts/tools/fullscreen.js?v=3`: si no hay API y es iPhone/iPad, el boton FULL SCREEN se convierte en un icono de 32 px (clase `.fs-icon` en `style/game.css`) que abre una tarjeta con los pasos para instalar (una vez por navegador, `localStorage.fl-fs-hint`, se cierra sola a los 15 s). En Android/escritorio sigue igual; si ya corre instalada (standalone) el boton se oculta.
+- `manifest.webmanifest`: `display_override: ["fullscreen","standalone","minimal-ui"]`.
+- Texto de la tarjeta nuevo en ingles: pendiente i18n (freebuff).

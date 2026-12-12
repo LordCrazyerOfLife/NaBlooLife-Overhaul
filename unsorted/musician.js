@@ -961,11 +961,11 @@
     notice(`${t.length} award${t.length > 1 ? "s" : ""}`, "Your trophy shelf:", null, !0, `<div>${a}</div>`);
   }
   function awYear() {
-    const e = p();
-    if (!h() || state.dead || e.awYear === state.age || (e.pop || 0) < 25) return;
+    const s = p();
+    if (!h() || state.dead || s.awYear === state.age || (s.pop || 0) < 25) return;
     const t = awNoms();
     if (!t.length) return;
-    e.awYear = state.age;
+    s.awYear = state.age;
     if (!chance(0.75)) return;
     const a = pickR([...new Set(t.map((e) => e.i))]),
       o = ne(t.filter((e) => e.i === a)).slice(0, 3);
@@ -1540,5 +1540,5 @@
       "beforeend",
       "<style>\n  .phone.musician .profile,.phone.musician .stats,.phone.musician .home{background:#fff8ee url(musician/bar.png) 0 0/120px 120px repeat}\n  .phone.musician.dark .profile,.phone.musician.dark .stats,.phone.musician.dark .home{background:#1d1a17 url(musician/bar-dm.png) 0 0/120px 120px repeat}\n  </style>",
     ),
-    (window.MUSICIAN = { openMusician: C, openMusicJob: D, state: p, awards: awNoms });
+    (window.MUSICIAN = { openMusician: C, openMusicJob: D, state: p, awards: awNoms, year: awYear, win: awWin, ceremony: awCeremony });
 })();
