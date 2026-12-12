@@ -6,6 +6,15 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-12): pack Celebrity World (sin commit, solo Node, nada visto en navegador)
+- `mod/content-packs/celebrity-world.js` (nuevo): mundo de famosos simulado desde 1800. 164 celebridades en 9 industrias, con carrera, premios, pareja, rivales, negocios, patrocinios, cuentas por epoca y prensa. Simula al pulsar Age.
+- Sistemas: paparazzi + agencias de fotos con ofertas y exclusivas, 15 medios ficticios con su anio de fundacion y archivo de noticias (380), rumores con desenlace, controversias con estado de verificacion (nunca un rumor = hecho), beefs con diss tracks, romances, filtraciones, premios reales respetando su fundacion, alfombra roja, fiestas con invitaciones por fama, redes por era, fanbases y guerras de fans, momentos virales.
+- Jugador: entrar en una industria y construir fama (separada de sentimiento, respeto, atencion, fans y patrocinadores; fama por region), publicar, entrevistas, declaraciones/apologia/correccion, accion legal, caridad, bajar perfil, fiestas, invitaciones, contratar equipo de prensa con sueldo. Como persona normal: foto, charla, negocio, patrocinio, invitar.
+- Fila "Celebrity World" en Activities (`#actCeleb`). Registrado en `scripts/tools/content-packs.js` (`?v=1`). `game.html` no cambia. Textos en ingles: pendiente i18n.
+- Famosos reales: lista aparte de 165 personas reales (1800-2026) con datos publicos y una linea de "conocido por". Solo ficha de consulta: la simulacion, los escandalos y las noticias siguen siendo de los famosos ficticios. Se filtran por epoca.
+- Update log del juego: entrada nueva "Celebrity World" (2026-12-12) al inicio de `UPDATES` en `scripts/tools/update-log.js`, `?v=11` en `game.html`. `CHANGELOG.md` no se toco (tiene aviso de no editar).
+- Test: `node unsorted/dev/celebrity_world_test.js` -> "OK: todo pasó". 45 anios simulados, estado ~551 KB. No visto en navegador.
+
 ## NUEVO (2026-12-11): IPA delgada + juego descargado para jugar sin internet (NADA compilado ni visto)
 - Idea: la IPA pesa poco (solo un cascaron con el cargador) y en el primer arranque con internet baja el juego completo y lo deja en el telefono; despues abre y juega sin conexion.
 - `.github/workflows/www-zip.yml` (nuevo): corre `node mobile/prepare-www.mjs --webp`, mete `capgo-updater.js` + un `index.html` que llama `notifyAppReady()`, hace `mobile/www.zip` (~todo el juego) y lo sube a la release `latest` como `www.zip`. Se dispara al pushear a `main` o a mano.

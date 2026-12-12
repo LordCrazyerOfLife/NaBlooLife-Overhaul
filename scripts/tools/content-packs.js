@@ -153,6 +153,13 @@
       desc: "A relationship engine on top of Family, Friends and Love. Every person gets a personality (20 traits, interests, hobbies, ambitions, budget style), ten separate values (affection, trust, respect, familiarity, loyalty, compatibility, communication, reliability, tension, influence), their own memories and a friendship stage that takes years to climb. Talk, visit, write letters, telegrams, call, text or video call depending on the year, give gifts that matter or fall flat, help them out, clear the air after a conflict, start social groups, keep rivals, get introduced to their friends, and read the news when their lives move on their own. Dating apps and social networks arrive with the era (personal ads, dance halls, video dating, online profiles, swipes, timelines and followers), a full wedding planner covers guests, attire, food, rings, music, photographs, flowers and transport, a professional network adds mentors, referrals and introductions tied to your career, and the NPC-NPC world runs on its own: friendships, romances, breakups, rivalries, gossip and invitations.",
     },
     {
+      id: "celebrity-world",
+      name: "Celebrity World",
+      icon: "emoji/1f31f.png",
+      src: "../mod/content-packs/celebrity-world.js?v=1",
+      desc: "A living entertainment industry from 1800 to today. More than a hundred simulated celebrities in music, film, fashion, sport, creators, business, comedy, journalism and food: they age, release projects, win awards, date, marry, break up, feud, retire and come back. Paparazzi, photo agencies and press outlets (fictional, with real founding eras) chase them; rumours carry a status that moves between unverified, disputed, substantiated and debunked; controversies bring sponsorships, apologies and slow recovery; social platforms arrive with their era; awards seasons, red carpets, diss tracks, leaks, viral moments, private parties and fanbase wars run on their own. Read the news archive, meet famous people, attend galas, hire a press office (publicist, manager, crisis consultant, lawyer), issue statements, sue over privacy, or go into show business yourself and build fame across regions.",
+    },
+    {
       id: "combat-sports",
       name: "Combat Sports",
       icon: "emoji/1f94a.png",

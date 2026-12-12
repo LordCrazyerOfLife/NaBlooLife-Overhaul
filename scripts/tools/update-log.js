@@ -10,6 +10,22 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-12-celebrity-world", date: "2026-12-12", title: "Celebrity World", icon: "emoji/1f31f.png",
+      items: [
+        "NEW: Celebrity World (content pack). A living entertainment industry from 1800 to today. Over 160 simulated celebrities in music, film and TV, fashion, sport, creators, business, comedy, journalism and food. They age, release projects, win awards, date, marry, split up, feud, retire and come back on their own, and new stars appear every year.",
+        "NEW: Real stars, facts only. A separate list of 165 real people from 1800 to today (music, film, sport, fashion, business, comedy, books, food and creators) with country, field, birth and death years and one line about what they are known for. They stay out of the simulation: the game never invents stories, relationships or controversies about a real person.",
+        "NEW: Paparazzi and photo agencies. Get photographed outside a restaurant, an airport or a hotel, then pose, give a few lines, walk past, ask for privacy or call a lawyer. Agencies offer money for exclusive pictures, and you can pay for a controlled shoot with your own captions.",
+        "NEW: Press and controversies. 15 fictional outlets with real founding eras, a news archive with verification status, and stories that move between unverified, disputed, investigating, substantiated and debunked. A rumour is never treated as a fact.",
+        "NEW: Rumours, feuds and diss tracks. Relationship, career, business and social rumours with outcomes (confirmed, denied, partially confirmed, debunked, never confirmed). Music rivalries release fictional response tracks with streams, reactions and consequences, and old rivals can make peace.",
+        "NEW: Awards, red carpets and parties. Real award institutions respect their founding year (Oscars 1929, Grammys 1959, Cannes 1946, Ballon d'Or 1956 and more), plus fictional ceremonies for older eras. Snubs, refusals, emotional speeches, fashion fights, galas, premieres and private parties with invitations that depend on your fame.",
+        "NEW: Social networks by era, fanbases and fan wars. Platforms appear in the years they exist, fanbases have size, reputation, engagement, merchandise demand and mood, and two releases on the same day can start a fan campaign.",
+        "NEW: Your own career. Go into music, film, fashion, sport, creators, business, comedy, books or food and build fame that is separate from sentiment, industry respect, media attention, fan loyalty and sponsor confidence, and that changes by region. Post, give interviews, make statements, apologise, ask for corrections, sue over privacy, do charity work, lie low or host a party.",
+        "NEW: Press office. Hire a publicist, a talent manager, a social media manager, a crisis consultant, a lawyer and a media advisor. Each one costs a yearly salary and changes what your statements can do.",
+        "NEW: Meet famous people as an ordinary person. Ask for a photo, start a conversation, propose a business deal, ask for an endorsement or invite them to your event, with odds that depend on your own standing.",
+        "NEW: Celebrity World sits in Activities and runs when you press Age. It is a content pack, so you can turn it off in Mods without touching your save.",
+      ],
+    },
+    {
       id: "2026-12-09-careers-1800s", date: "2026-12-09", title: "Careers, fewer cards and 1800s Life", icon: "emoji/1f4bc.png",
       items: [
         "NEW: 3 to 5 event cards per year. No more 9-12 popups every Age up: extra news goes to your life log, important moments (offers, arrests, births, inheritances) always show. Settings > Quality of life > Fewer event cards.",
