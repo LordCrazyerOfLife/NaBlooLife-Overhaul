@@ -205,12 +205,12 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     return (g[2] || 1) * own * (n.coachQ || 1);
   }
   const BLOCKS = {
-    cond: { t: "Conditioning", k: ["cond", "stam"], fat: 8, ico: "emoji/1f3c3.png" },
-    str: { t: "Strength work", k: ["str"], fat: 10, ico: "emoji/1f4aa.png" },
-    agi: { t: "Agility drills", k: ["agi"], fat: 7, ico: "emoji/1f938.png" },
-    tech: { t: "Technique", k: ["tech"], fat: 5, ico: "emoji/1f94b.png" },
-    def: { t: "Defense", k: ["def"], fat: 6, ico: "emoji/1f6e1-fe0f.png" },
-    film: { t: "Film study", k: ["comp", "disc"], fat: 0, ico: "emoji/1f9e0.png" },
+    cond: { t: "Conditioning", k: ["cond", "stam"], fat: 6, ico: "emoji/1f3c3.png" },
+    str: { t: "Strength work", k: ["str"], fat: 7, ico: "emoji/1f4aa.png" },
+    agi: { t: "Agility drills", k: ["agi"], fat: 5, ico: "emoji/1f938.png" },
+    tech: { t: "Technique", k: ["tech"], fat: 4, ico: "emoji/1f94b.png" },
+    def: { t: "Defense", k: ["def"], fat: 5, ico: "emoji/1f6e1-fe0f.png" },
+    film: { t: "Film study", k: ["comp", "disc", "exp"], fat: 0, ico: "emoji/1f9e0.png" },
     rest: { t: "Recovery session", k: [], fat: -18, ico: "emoji/1f9ca.png" },
   };
   function trainBlock(n, key) {
@@ -222,7 +222,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (b.k.length) {
       for (const k of b.k) {
         const room = (100 - n.attrs[k]) / 100;
-        const gain = ri(1, 3) * gymBonus(n) * (0.55 + room);
+        const gain = ri(1, 3) * gymBonus(n) * (0.6 + room * 1.3) * (k === "exp" ? 0.7 : 1);
         n.attrs[k] = cl(n.attrs[k] + gain);
         out.push(`${ATTR_NAME[k]} +${gain.toFixed(1)}`);
       }
@@ -238,16 +238,16 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     return out;
   }
   function newYear(n) {
-    n.sess = 3 + Math.floor(n.attrs.disc / 25);
-    n.fat = cl(n.fat - ri(20, 34));
+    n.sess = 4 + Math.floor(n.attrs.disc / 18);
+    n.fat = cl(n.fat - ri(26, 40));
     n.health = cl(n.health + ri(2, 8));
-    n.attrs.exp = cl(n.attrs.exp + (n.rec.w + n.rec.l ? 1.2 : 0.4));
+    n.attrs.exp = cl(n.attrs.exp + (n.rec.w + n.rec.l ? ri(3, 5) : 1.5));
     if (n.attrs.disc > 60 && ch(0.1)) n.attrs.disc = cl(n.attrs.disc + 1);
     if (n.attrs.cond > 50 && ch(0.15)) for (const k of ["tech", "def", "agi"]) n.attrs[k] = cl(n.attrs[k] + 1.5);
     const fee = gymById(n.gym)[3] * 12;
     if (fee) { addMoney(-Math.min(fee, Math.max(0, Number(state.money) || 0))); }
     // aging
-    if (state.age >= 30) { n.attrs.stam = cl(n.attrs.stam - ri(0, 2)); if (state.age >= 34) { n.attrs.agi = cl(n.attrs.agi - ri(0, 2)); n.attrs.cond = cl(n.attrs.cond - 1); } }
+    if (state.age >= 33) { n.attrs.stam = cl(n.attrs.stam - ri(0, 2)); if (state.age >= 36) { n.attrs.agi = cl(n.attrs.agi - ri(0, 2)); n.attrs.cond = cl(n.attrs.cond - 1); } }
   }
 
   // ------------------------------------------------------------------ fight engine
@@ -656,7 +656,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         // offers
         if (!n.offer && ch(0.8)) n.offer = makeOffer(n);
         // retirement window
-        if (state.age >= 45) retire(n, "age");
+        if (state.age >= 48) retire(n, "age");
       } else {
         if (n.biz.gym) { const gi = gymIncome(n); if (gi) addMoney(gi); }
         if (n.merch.level) { const ms = merchSales(n); if (ms) { n.merch.earn += ms; addMoney(ms); } }

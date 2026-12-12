@@ -6,6 +6,27 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-12): fix "switch life" abre una vida nueva (solo lectura de codigo, no visto en navegador)
+- Causa probable: `bitlifepp-pick` (orden de vida nueva) manda sobre `bitlifepp-active` al arrancar (`PICK` en `01-setup-and-stats.js`). Si queda un pick viejo, `switchLife` recarga y el juego crea una vida nueva.
+- Otra causa: `restoreLife` trataba cualquier fallo (incluido el timeout de 5 s de `livesDb`) como "vida borrada" y el arranque quitaba `ACTIVE_KEY`.
+- Arreglado en `scripts/core/27-family-tree-data.js`: `switchLife` borra el pick, mira el registro en IndexedDB antes de recargar y avisa si no existe; `restoreLife` reintenta una vez y distingue "no playable save" de "db error"; el arranque solo borra `ACTIVE_KEY` si el registro no existe. `?v=` de `27` a 3 en `game.html`.
+- Falta probarlo en navegador con dos vidas guardadas.
+
+## NUEVO (2026-12-12): test de 1000 vidas por skills (solo Node, nada visto en navegador)
+- `unsorted/dev/skills_lives_test.js` (nuevo): `node unsorted/dev/skills_lives_test.js [vidas]` (por defecto 1000). Por carrera juega vidas desde los 18 con juego optimo (gasta todas las sesiones de entrenamiento en el skill mas bajo) y cuenta vidas con TODOS los skills al maximo.
+- Cubre los 10 deportes de combate (MMA, pro wrestling/WWE, boxeo... los que ya existen en 2026), NBA, NFL y atletismo. Futbol, basketball viejo y los packs creativos no estan en el test.
+- Antes del rebalanceo: 0 vidas con todo al maximo (media final combate ~70, NBA ~66, NFL ~49, atletismo ~56).
+- Rebalanceo aplicado (2026-12-12) en `nba.js`, `nfl.js`, `track.js` y `combat-sports.js`: topes a 100, `pot` hasta 100 (+1 si llegas al tope antes de los 30), NFL sin skills fijos en 20 y con fila de durabilidad, atletismo entrena los 8 skills y `growth` sube tambien los ajenos al evento, decadencia desde los 33, retiro de combate a los 48, `exp` tambien se entrena en `film`, mas sesiones y menos grasa por bloque. `?v=` subido en `scripts/tools/content-packs.js` (nba 7, nfl 6, track 25, combat 3).
+- Resultado con 1000 vidas por carrera (13000 vidas): 12989 vidas llegan a tener todos los skills al maximo en algun anio (combate 999-1000 por deporte, NBA 999, NFL 1000, atletismo 993). Media final: combate ~99.5, NFL ~88, atletismo ~85, NBA ~81.
+- El test ahora tiene `ONLY=nba` (filtra carreras) y `ATTRS=1` (media final por skill). Cuenta una vida como lograda si en algun anio tiene todo al maximo, no solo al retirarse.
+- Sin commit todavia.
+
+## NUEVO (2026-12-12): test de carreras de Celebrity World (solo Node, nada visto en navegador)
+- `unsorted/dev/celebrity_careers_test.js` (nuevo): `node unsorted/dev/celebrity_careers_test.js [semillas]`. Corre el pack en un sandbox `vm` (azar determinista), entra en cada industria y simula 45 anios (20 a 65), entrevista + publicacion cada anio.
+- Resultado con 6 semillas: las 9 industrias llegan al 100% de fama en ~20-23 anios (54/54 carreras) y el jugador se retira con 2.6 premios de media (0-7).
+- Business da 0 premios siempre: `AWARDS` no tiene ninguna institucion con `ind: "business"`. Si se quiere arreglar, hay que agregar un premio de negocios (ej. ficticio desde 1900) o dejar que business compita en otro premio.
+- El pack no tiene retiro para el jugador; el test usa los 65 anios como corte. Sin commit todavia.
+
 ## NUEVO (2026-12-12): pack Celebrity World (sin commit, solo Node, nada visto en navegador)
 - `mod/content-packs/celebrity-world.js` (nuevo): mundo de famosos simulado desde 1800. 164 celebridades en 9 industrias, con carrera, premios, pareja, rivales, negocios, patrocinios, cuentas por epoca y prensa. Simula al pulsar Age.
 - Sistemas: paparazzi + agencias de fotos con ofertas y exclusivas, 15 medios ficticios con su anio de fundacion y archivo de noticias (380), rumores con desenlace, controversias con estado de verificacion (nunca un rumor = hecho), beefs con diss tracks, romances, filtraciones, premios reales respetando su fundacion, alfombra roja, fiestas con invitaciones por fama, redes por era, fanbases y guerras de fans, momentos virales.

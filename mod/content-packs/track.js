@@ -390,7 +390,7 @@
     const sm = (Number(state.stats && state.stats.Smarts) || 50) / 100;
     const e = EVT(evId);
     const base = 22 + (state.age - 14) * 3 + hl * 8 + ri(0, 6);
-    n.pot = cl(Math.round(42 + Math.pow(rnd(), 3.2) * 55 + sm * 5 + gauss() * 2), 45, 99);
+    n.pot = cl(Math.round(62 + Math.pow(rnd(), 1.3) * 44 + sm * 5 + gauss() * 2), 55, 100);
     SK.forEach(([k]) => {
       let v = base + gauss() * 4;
       if ((e.w[k] || 0) >= 1.2) v += ri(3, 10);
@@ -478,25 +478,26 @@
     const e = mainEv(n);
     const [p0, p1] = DATA().peak[e.group] || [24, 30];
     const o = ovr(n);
+    if (n.pot < 100 && o >= n.pot - 2 && a <= 30 && ch(0.5)) n.pot = Math.min(100, n.pot + 1);
     let g;
-    if (a < p0) g = (n.pot - o) * 0.2 + rnd() * 1.5;
-    else if (a <= p1) g = (n.pot - o) * 0.05 + gauss() * 0.6;
-    else g = -(0.8 + rnd() * 1.6) - (a - p1) * 0.15;
+    if (a < p0) g = (n.pot - o) * 0.32 + rnd() * 1.7;
+    else if (a <= p1) g = (n.pot - o) * 0.1 + gauss() * 0.6;
+    else g = -(0.6 + rnd() * 1.3) - (a - p1) * 0.1;
     if (n.fit < 40) g -= 1;
     if (n.dope && n.dope.using) g += 1.2;
     const used = {};
     n.events.forEach((id) => Object.keys(EVT(id).w).forEach((k) => (used[k] = 1)));
     SK.forEach(([k]) => {
       if (k === "dura") return;
-      if (!used[k]) return;
-      let d = g + gauss() * 0.7;
+      const off = !used[k];
+      let d = (g + gauss() * 0.7) * (off ? 0.8 : 1);
       if (n.coach && STYLES[n.coach.style] && STYLES[n.coach.style].sk.includes(k)) d += ((n.coach.level - 55) / 60) * (0.5 + n.trust / 200);
       if (a > p1 && (k === "spd" || k === "acc" || k === "pwr")) d -= 0.8;
       if (a > p1 && (k === "end" || k === "men" || k === "tec")) d += 0.5;
       if (k === "men" && a < 32) d += 0.4;
-      n.sk[k] = cl(Math.round((n.sk[k] || 35) + d), 15, 99);
+      n.sk[k] = cl(Math.round((n.sk[k] || 35) + d), 15, 100);
     });
-    n.sk.dura = cl(Math.round(n.sk.dura + (a > p1 ? -1.2 : 0.2) + gauss() * 0.4), 15, 99);
+    n.sk.dura = cl(Math.round(n.sk.dura + (a > p1 ? -1.2 : 0.45) + gauss() * 0.4), 15, 100);
     n.events.forEach((id) => (n.exp[id] = (n.exp[id] || 0) + 1));
   }
   function injuryRoll(n) {
@@ -511,7 +512,7 @@
       frac = Math.min(1, f);
       n.fit = cl(n.fit - 10);
       if (f > 1) n.inj = { name: i[0], carry: f - 1 };
-      if (i[3] >= 2) ["spd", "pwr", "dura"].forEach((k) => (n.sk[k] = cl(n.sk[k] - ri(1, 3), 15, 99)));
+      if (i[3] >= 2) ["spd", "pwr", "dura"].forEach((k) => (n.sk[k] = cl(n.sk[k] - ri(1, 3), 15, 100)));
       got = { name: i[0], frac, sev: i[3] };
     }
     return { frac, got };
@@ -532,7 +533,7 @@
     if (n.last === state.age) return;
     n.last = state.age;
     if (state.age <= 17 && n.stage !== "hs") { n.stage = "hs"; n.contract = null; n.sponsors = []; clearJob(); }
-    n.trainLeft = 4; n.intLeft = 2;
+    n.trainLeft = 6; n.intLeft = 2;
     n.sb = {}; n.res = [];
     const steps = [];
     fixEvents(n);
@@ -1415,7 +1416,7 @@
       choices: [["Embrace it", () => { n.fame = cl(n.fame + 5); n.hype += 4; note("Rivalry", "The next meet sells out because of you two.", next); }], ["Keep it respectful", () => { addSk(n, "men", 1); n.trust = cl(n.trust + 2); note("Rivalry", "You shake hands after every race. People respect it.", next); }]],
     });
   }
-  const addSk = (n, k, d) => { n.sk[k] = cl(Math.round((Number(n.sk[k]) || 35) + d), 15, 99); };
+  const addSk = (n, k, d) => { n.sk[k] = cl(Math.round((Number(n.sk[k]) || 35) + d), 15, 100); };
 
   // ------------------------------------------------------------------ events
   function fxApply(n, fx) {
@@ -1610,8 +1611,9 @@
     const treatCost = n.inj ? Math.round(localPrice(1500) * Math.max(1, Math.min(4, n.inj.carry || 1))) : 0;
     if (n.inj) h += row("treat", "emoji/1f3e5.png", `Treat ${n.inj.name}`, `Physio and doctors · ${money(treatCost)} · cuts the recovery by a season`);
     h += row("drill", ICON, MINI().names[mini][0], "Event drill: the grade gives skill points");
-    const top = Object.keys(e.w).filter((k) => k !== "dura").sort((a, b) => e.w[b] - e.w[a]).slice(0, 5);
+    const top = [...new Set([...Object.keys(e.w), ...SK.map(([k]) => k)])].filter((k) => k !== "dura").sort((a, b) => (e.w[b] || 0) - (e.w[a] || 0));
     h += top.map((k) => row(k, ICON, `Train ${SKN[k].toLowerCase()}`, `${n.sk[k]}`)).join("");
+    h += row("dura", "emoji/1f9b4.png", "Durability work", `Durability ${n.sk.dura}`);
     h += row("rest", "emoji/1f4a4.png", "Rest and recovery", `Fitness ${Math.round(n.fit)}%`);
     if (n.stage !== "hs" && !n.ban) h += row("dope", "emoji/1f48a.png", n.dope.using ? "Stop the program" : "Performance enhancers", n.dope.using ? "You are on a program. Every big meet can test you." : "Faster gains and a better form, but a real chance of a ban");
     sList.innerHTML = h;
@@ -1628,7 +1630,7 @@
       };
       MINI().play(mini, { ovr: ovr(n), ev: e.id }, done);
     };
-    top.forEach((k) => (map[k] = () => { if (!use()) return; const before = n.sk[k]; addSk(n, k, ch(0.6) ? ri(1, 2) : 1); const got = n.sk[k] - before; n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}${got ? ` (+${got})` : " (maxed out)"}.`, () => openTrain()); }));
+    top.forEach((k) => (map[k] = () => { if (!use()) return; const before = n.sk[k]; addSk(n, k, ch(0.85) ? ri(1, 3) : 0); const got = n.sk[k] - before; n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${SKN[k].toLowerCase()}${got ? ` (+${got})` : " (maxed out)"}.`, () => openTrain()); }));
     map.treat = () => {
       if (!n.inj) return openTrain();
       if ((Number(state.money) || 0) < treatCost) return note("Not enough money", `Treatment costs ${money(treatCost)}.`, () => openTrain());
@@ -1647,6 +1649,7 @@
       if (n.dope.using) return card({ iconSrc: ICON, title: "Stop the program?", lead: "You come off it. The risk fades season by season.", choices: [["Stop", () => { n.dope.using = false; note("Clean", "You are off it. Your test risk starts to fall.", () => openTrain()); }], ["Keep going", () => openTrain()]] });
       card({ iconSrc: "emoji/1f48a.png", title: "Performance enhancers", lead: "A fixer offers you a program nobody can see. You will gain faster and race better. If a test catches you: a 2-year ban, your medals stripped, no sponsors. A second offense is 4 years, a third is for life.", choices: [["Start the program", () => { n.dope.using = true; sayIt("I started taking performance enhancers."); note("Done", "It starts. Do not get caught.", () => openTrain()); }], ["Walk away", () => openTrain()]] });
     };
+    map.dura = () => { if (!use()) return; addSk(n, "dura", ch(0.7) ? ri(1, 2) : 0); n.fit = cl(n.fit + 1); render(); note("Durability work", "Core, mobility and strength work to hold up over a long season.", () => openTrain()); };
     map.rest = () => { if (!use()) return; n.fit = cl(n.fit + 14); note("Rest", "A full week of recovery.", () => openTrain()); };
     wire(map);
   }

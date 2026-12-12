@@ -441,7 +441,7 @@
     const hl = (Number(state.stats && state.stats.Health) || 55) / 100;
     const sm = (Number(state.stats && state.stats.Smarts) || 50) / 100;
     const base = 33 + (state.age - 14) * 3.5 + hl * 12 + ri(0, 10);
-    n.pot = cl(Math.round(44 + Math.pow(rnd(), 1.9) * 50 + sm * 6 + gauss() * 3), 45, 99);
+    n.pot = cl(Math.round(52 + Math.pow(rnd(), 1.6) * 52 + sm * 6 + gauss() * 3), 45, 100);
     SK.forEach(([k]) => (n.sk[k] = cl(Math.round(base + gauss() * 5), 20, 85)));
     n.fit = cl(55 + hl * 35);
     n.hypeStart = 0;
@@ -596,17 +596,18 @@
   const growth = (n) => {
     const a = state.age;
     const o = ovr(n);
+    if (n.pot < 100 && o >= n.pot - 2 && a <= 30 && ch(0.5)) n.pot = Math.min(100, n.pot + 1);
     let g;
     if (a <= 24) g = (n.pot - o) * 0.2 + rnd() * 1.6;
-    else if (a <= 28) g = (n.pot - o) * 0.06 + gauss() * 0.7;
-    else if (a <= 31) g = -rnd() * 1.4;
+    else if (a <= 29) g = (n.pot - o) * 0.06 + gauss() * 0.7;
+    else if (a <= 33) g = -rnd() * 1.2;
     else g = -(1 + rnd() * 2.2);
     if (n.fit < 40) g -= 1;
     SK.forEach(([k]) => {
       let d = g + gauss() * 0.8;
       if (k === "ath" && a >= 28) d -= 1;
       if (k === "shoot" && a >= 30) d += 0.5;
-      n.sk[k] = cl(Math.round(n.sk[k] + d), 15, 99);
+      n.sk[k] = cl(Math.round(n.sk[k] + d), 15, 100);
     });
   };
   function tick() {
@@ -614,12 +615,12 @@
     const n = N();
     if (n.last === state.age) return;
     n.last = state.age;
-    n.trainLeft = 4;
+    n.trainLeft = 5;
     n.intLeft = 2;
     const steps = [];
     if (n.rehab && n.rehab.season === state.age && !n.rehab.done) {
       const mod = Number(n.rehab.skill) || 0;
-      if (mod) SK.forEach(([k]) => (n.sk[k] = cl((Number(n.sk[k]) || 30) + mod, 15, 99)));
+      if (mod) SK.forEach(([k]) => (n.sk[k] = cl((Number(n.sk[k]) || 30) + mod, 15, 100)));
       n.rehab.done = true;
     }
     growth(n);
@@ -1236,7 +1237,7 @@
   };
   const fxApply = (n, fx) => {
     if (!fx) return;
-    if (fx.skill) SK.forEach(([k]) => (n.sk[k] = cl(n.sk[k] + fx.skill, 15, 99)));
+    if (fx.skill) SK.forEach(([k]) => (n.sk[k] = cl(n.sk[k] + fx.skill, 15, 100)));
     if (fx.fame) n.fame = cl(n.fame + fx.fame);
     if (fx.trust) n.trust = cl(n.trust + fx.trust);
     if (fx.fit) n.fit = cl(n.fit + fx.fit);
@@ -1688,7 +1689,7 @@
         n.trainLeft--;
         const rate = r && r.attempts ? r.made / r.attempts : shotWin(simShot(ctx, "freethrow")) ? 0.6 : 0.3;
         const gain = rate >= 0.9 ? ri(2, 3) : rate >= 0.7 ? ri(1, 2) : rate >= 0.5 ? (ch(0.6) ? 1 : 0) : ch(0.25) ? 1 : 0;
-        n.sk.shoot = cl(n.sk.shoot + gain, 15, 99);
+        n.sk.shoot = cl(n.sk.shoot + gain, 15, 100);
         n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 2)));
         render();
         note("Shooting practice", `${r && r.attempts ? `${r.made} of ${r.attempts} from the line. ` : ""}${gain ? `Your shooting gets better (+${gain}).` : "A rough day, nothing sticks."}`, () => openTrain());
@@ -1702,7 +1703,7 @@
     FOCUS.forEach(([k, nm]) => (map[k] = () => {
       if (n.trainLeft <= 0) return note("No sessions left", "You are done for this year. Age up for more.");
       n.trainLeft--;
-      n.sk[k] = cl(n.sk[k] + (ch(0.75) ? ri(1, 2) : 0), 15, 99);
+      n.sk[k] = cl(n.sk[k] + (ch(0.8) ? ri(1, 2) : 0), 15, 100);
       n.fit = cl(n.fit + (n.inj ? 1 : ri(2, 4)));
       stat("Health", ri(1, 2));
       render();

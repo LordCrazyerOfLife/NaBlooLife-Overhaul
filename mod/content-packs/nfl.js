@@ -78,7 +78,7 @@
   const START = { QB: 70, RB: 64, WR: 66, TE: 64, OT: 66, IOL: 65, EDGE: 68, DT: 66, LB: 65, CB: 67, S: 65, K: 55, P: 55 };
   const RISK = { QB: -0.05, RB: 0.1, WR: 0.03, TE: 0.04, OT: 0.0, IOL: 0.0, EDGE: 0.04, DT: 0.03, LB: 0.06, CB: 0.05, S: 0.04, K: -0.28, P: -0.28 };
   const NEIGH = { QB: ["TE", "S"], RB: ["WR", "CB"], WR: ["RB", "CB", "TE"], TE: ["OT", "WR"], OT: ["IOL", "TE"], IOL: ["OT", "DT"], EDGE: ["LB", "DT"], DT: ["EDGE", "IOL"], LB: ["S", "EDGE"], CB: ["S", "WR"], S: ["CB", "LB"], K: ["P"], P: ["K"] };
-  const FOCUS_BY = (pos) => SK.filter(([k]) => W[pos][k] >= 0.5 && k !== "dura");
+  const FOCUS_BY = (pos) => SK.filter(([k]) => k !== "dura");
   // [name, min weeks, max weeks, severity 0-2, weight]
   const INJ = [
     ["a concussion", 1, 3, 0, 7], ["a hamstring strain", 2, 4, 0, 9], ["a high ankle sprain", 4, 6, 1, 6], ["a low ankle sprain", 1, 3, 0, 9],
@@ -155,11 +155,11 @@
   // soft caps from the body: a 175 cm QB tops out his arm, a 170 kg DT is never fast
   function skCap(n, k) {
     const b = bodyOf();
-    if (!b) return 99;
+    if (!b) return 100;
     const bmi = b.w / Math.pow(b.h / 100, 2);
-    if (k === "spd") return Math.round(cl(99 - Math.max(0, bmi - 34) * 6, 40, 99));
-    if (k === "arm" && n.pos === "QB" && b.h < 182) return Math.round(cl(82 + (b.h - 175) * 1.2, 70, 99));
-    return 99;
+    if (k === "spd") return Math.round(cl(99 - Math.max(0, bmi - 38) * 5, 55, 100));
+    if (k === "arm" && n.pos === "QB" && b.h < 182) return Math.round(cl(90 + (b.h - 175) * 1.2, 75, 100));
+    return 100;
   }
   const setSk = (n, k, v) => { n.sk[k] = cl(Math.round(v), 15, skCap(n, k)); };
   const addSk = (n, k, d) => setSk(n, k, (Number(n.sk[k]) || 40) + d);
@@ -482,14 +482,14 @@
     const hl = (Number(state.stats && state.stats.Health) || 55) / 100;
     const sm = (Number(state.stats && state.stats.Smarts) || 50) / 100;
     const base = 30 + (state.age - 14) * 3.2 + hl * 10 + ri(0, 8);
-    n.pot = cl(Math.round(52 + Math.pow(rnd(), 1.5) * 45 + sm * 6 + gauss() * 3), 52, 99);
+    n.pot = cl(Math.round(70 + Math.pow(rnd(), 1.2) * 40 + sm * 6 + gauss() * 3), 60, 100);
     SK.forEach(([k]) => {
       const w = W[pos][k];
       let v = base + gauss() * 4;
       if (w >= 1.2) v += ri(4, 12);
       else if (w >= 0.5) v += ri(0, 6);
       else if (w > 0) v -= ri(0, 6);
-      else v = 20;
+      else v = 56;
       n.sk[k] = cl(Math.round(v), 15, 85);
     });
     n.sk.dura = cl(Math.round(52 + hl * 28 + ri(-8, 8)), 25, 90);
@@ -621,22 +621,23 @@
     const a = state.age;
     const o = ovr(n);
     const [p0, p1] = PEAK[n.pos];
+    if (n.pot < 100 && o >= n.pot - 2 && a <= 30 && ch(0.5)) n.pot = Math.min(100, n.pot + 1);
     let g;
-    if (a < p0) g = (n.pot - o) * 0.22 + rnd() * 1.6;
-    else if (a <= p1) g = (n.pot - o) * 0.05 + gauss() * 0.7;
-    else g = -(1 + rnd() * 2) - (a - p1) * 0.15;
+    if (a < p0) g = (n.pot - o) * 0.35 + rnd() * 1.8;
+    else if (a <= p1) g = (n.pot - o) * 0.12 + gauss() * 0.7;
+    else g = -(0.6 + rnd() * 1.4) - (a - p1) * 0.1;
     if (n.fit < 40) g -= 1;
     SK.forEach(([k]) => {
       if (k === "lead" || k === "dura") return;
-      if (!(W[n.pos][k] > 0)) return;
-      let d = g + gauss() * 0.8;
+      const off = !(W[n.pos][k] > 0);
+      let d = (g + gauss() * 0.8) * (off ? 1 : 1);
       if ((k === "spd" || k === "elu") && a > p1) d -= 1;
       if (k === "iq" && a < 31) d += 0.6;
       if (k === "leg" && a > p1 && (n.pos === "K" || n.pos === "P")) d = d * 0.4;
       addSk(n, k, d);
     });
-    n.sk.dura = cl(Math.round(n.sk.dura + (a > p1 ? -1.2 : 0.2) + gauss() * 0.4), 15, 99);
-    n.sk.lead = cl(Math.round(n.sk.lead + (n.stage === "pro" ? 0.5 : 0.3) + gauss() * 0.5), 15, 99);
+    n.sk.dura = cl(Math.round(n.sk.dura + (a > p1 ? -1.2 : 0.2) + gauss() * 0.4), 15, 100);
+    n.sk.lead = cl(Math.round(n.sk.lead + (n.stage === "pro" ? 1.3 : 0.5) + gauss() * 0.5), 15, 100);
   };
   function injuryRoll(n) {
     let missed = 0;
@@ -674,7 +675,7 @@
     const n = N();
     if (n.last === state.age) return;
     n.last = state.age;
-    n.trainLeft = 4;
+    n.trainLeft = 6;
     n.intLeft = 2;
     const steps = [];
     if (n.stage === "hs" && state.age >= 18) {
@@ -1206,6 +1207,7 @@
     h += row("film", "emoji/1f3ac.png", "Film study", `Football IQ ${n.sk.iq}`);
     h += row("gym", "emoji/1f3cb-fe0f.png", "Weight room", `Power ${n.sk.pwr} · durability ${n.sk.dura}`);
     h += FOCUS_BY(n.pos).map(([k, nm]) => row(k, ICON, `Train ${nm.toLowerCase()}`, `${n.sk[k]}`)).join("");
+    h += row("dura", "emoji/1f9b4.png", "Durability work", `Durability ${n.sk.dura}`);
     h += row("rest", "emoji/1f4a4.png", "Rest and recovery", `Fitness ${Math.round(n.fit)}%`);
     sList.innerHTML = h;
     const use = () => { if (n.trainLeft <= 0) { note("No sessions left", "You are done for this year. Age up for more.", () => openTrain()); return false; } n.trainLeft--; return true; };
@@ -1236,7 +1238,8 @@
     };
     map.film = () => { if (!use()) return; addSk(n, "iq", ch(0.8) ? ri(1, 2) : 0); n.trust = cl(n.trust + 1); render(); note("Film study", "You break down every snap of last week's tape.", () => openTrain()); };
     map.gym = () => { if (!use()) return; addSk(n, "pwr", ch(0.7) ? 1 : 0); addSk(n, "dura", ch(0.6) ? 1 : 0); n.fit = cl(n.fit + 3); stat("Health", 1); render(); note("Weight room", "Heavy squats, light conversation.", () => openTrain()); };
-    FOCUS_BY(n.pos).forEach(([k, nm]) => (map[k] = () => { if (!use()) return; addSk(n, k, ch(0.75) ? ri(1, 2) : 0); n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${nm.toLowerCase()}.`, () => openTrain()); }));
+    FOCUS_BY(n.pos).forEach(([k, nm]) => (map[k] = () => { if (!use()) return; addSk(n, k, ch(0.85) ? ri(1, 3) : 0); n.fit = cl(n.fit + (n.inj ? 1 : ri(1, 3))); stat("Health", ri(0, 2)); render(); note("Training", `You put in the work on your ${nm.toLowerCase()}.`, () => openTrain()); }));
+    map.dura = () => { if (!use()) return; addSk(n, "dura", ch(0.7) ? ri(1, 2) : 0); n.fit = cl(n.fit + 1); render(); note("Durability work", "Core work and recovery so your body lasts the season.", () => openTrain()); };
     map.rest = () => { if (!use()) return; n.fit = cl(n.fit + 14); note("Rest", "A full week of recovery.", () => openTrain()); };
     wire(map);
   }

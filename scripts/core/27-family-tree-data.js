@@ -76,19 +76,54 @@
         a.append(t), o && (t.offsetWidth, t.classList.add("on")), setTimeout(e, o ? 5400 : rint(900, 1300));
       }
       function switchLife(e) {
-        const t = () => {
+        // [fix] before switching we check that the target life is really saved on this device
+        // and we delete a leftover "pick" (a new-life order). Otherwise the reload opened character
+        // creation instead of the chosen life.
+        const back = state.lifeId,
+          t = () => {
+            try {
+              localStorage.removeItem("bitlifepp-pick");
+            } catch {}
             try {
               localStorage.setItem(ACTIVE_KEY, e);
             } catch {}
             blReload();
           },
+          fail = () => {
+            try {
+              back && localStorage.setItem(ACTIVE_KEY, back);
+            } catch {}
+            notice(
+              "Could not switch",
+              "That life is not saved on this device anymore. Check My Lives again.",
+              null,
+              true,
+            );
+          },
+          go = () =>
+            dbDo("readonly", (t) => t.get(e))
+              .then((r) => {
+                if (!r || !r.state || (r.summary && r.summary.dead)) return fail();
+                saveLife().then(t, t);
+              })
+              .catch(fail),
           a = document.querySelector(".phone");
-        a.classList.contains("flui") && !a.classList.contains("y2018")
-          ? lifeLoading(() => saveLife().then(t, t))
-          : saveLife().then(t, t);
+        a.classList.contains("flui") && !a.classList.contains("y2018") ? lifeLoading(go) : go();
       }
       async function restoreLife(e) {
-        const t = await dbDo("readonly", (t) => t.get(e));
+        // [fix] a slow IndexedDB open used to look like "no save" and opened a new life. Retry once,
+        // and keep the two errors apart: "no playable save" (the record is gone) and "db error" (try later).
+        let t = null;
+        try {
+          t = await dbDo("readonly", (t) => t.get(e));
+        } catch (err) {
+          await new Promise((r) => setTimeout(r, 300));
+          try {
+            t = await dbDo("readonly", (t) => t.get(e));
+          } catch (err2) {
+            throw new Error("db error");
+          }
+        }
         if (!t || !t.state || (t.summary && t.summary.dead)) throw new Error("no playable save");
         const a = t.state,
           o = new Set();
@@ -157,10 +192,13 @@
         (document.querySelector(".phone").classList.add("picking"),
         restoreLife(RESUME_ID)
           .catch((e) => {
-            console.warn("Saved life not found, starting a new one", e);
-            try {
-              localStorage.removeItem(ACTIVE_KEY);
-            } catch {}
+            console.warn("Could not load the saved life", e);
+            // [fix] only forget the active life when the record is really gone; a database error
+            // must not throw the player into character creation.
+            if (e && "no playable save" === e.message)
+              try {
+                localStorage.removeItem(ACTIVE_KEY);
+              } catch {}
             return showStartScreen(), "new";
           })
           .then((e) => {
