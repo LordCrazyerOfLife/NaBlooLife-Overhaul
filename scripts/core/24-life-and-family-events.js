@@ -386,7 +386,7 @@
                 "Buy one at the gift shop",
                 () => {
                   const t = localPrice(rint(20, 80));
-                  (state.money = Math.max(0, state.money - t)),
+                  (state.money = (state.money - t)),
                     o(
                       "Winner",
                       `You bought ${e} for ${usd(t)} and won the scavenger hunt!`,
@@ -448,7 +448,7 @@
                 "Rent a car",
                 () => {
                   const t = localPrice(rint(60, 150));
-                  (state.money = Math.max(0, state.money - t)),
+                  (state.money = (state.money - t)),
                     o(
                       "Road trip",
                       `You rented a car for ${usd(t)} and saw the whole island.`,

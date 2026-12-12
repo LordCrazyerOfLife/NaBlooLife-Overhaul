@@ -1781,7 +1781,7 @@
               "Gesture back",
               () => {
                 ce(-5),
-                  (state.money = Math.max(0, state.money - 1e3 * rint(5, 25))),
+                  (state.money = (state.money - 1e3 * rint(5, 25))),
                   renderStats(),
                   say("I made a rude gesture at a heckler and was fined."),
                   S("Fined", "The league fined you for your gesture.");

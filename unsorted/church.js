@@ -3664,7 +3664,7 @@
       state.stats.Health = o(state.stats.Health + e);
     },
     Fe = (e) => {
-      state.money = Math.max(0, state.money + e);
+      state.money = (state.money + e);
     },
     We = (e, a) => {
       e && (e.rel = o((e.rel ?? 50) + a));

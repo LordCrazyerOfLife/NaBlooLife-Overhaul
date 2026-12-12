@@ -685,6 +685,10 @@
       function cur() {
         return CURRENCY[state.country] || "$";
       }
+      // [debt] a negative balance is written -$500, not $-500
+      function signOf(n) {
+        return (Number(n) || 0) < 0 ? "-" : "";
+      }
       // [content packs] true when the pack is on (or the loader is missing)
       function packOn(id) {
         return !window.CONTENT_PACKS || window.CONTENT_PACKS.isOn({ id });
@@ -1124,11 +1128,14 @@
               ? e.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
               : Math.round(e).toLocaleString("en-US");
           };
-        (e.textContent = cur() + t(bankTotal())), e.classList.toggle("zero", !bankTotal());
+        // [debt] a negative balance shows as -$500, not $-500
+        (e.textContent = signOf(bankTotal()) + cur() + t(Math.abs(bankTotal()))), e.classList.toggle("zero", !bankTotal());
         const a = document.getElementById("cash");
-        a && ((a.textContent = cur() + t(state.cash || 0)), a.classList.toggle("zero", !state.cash)),
+        a && ((a.textContent = signOf(state.cash || 0) + cur() + t(Math.abs(state.cash || 0))), a.classList.toggle("zero", !state.cash)),
           (document.querySelector(".home").style.backgroundPosition = `0 -${stats.offsetHeight}px`),
-          "function" == typeof sadWatch && sadWatch();
+          "function" == typeof sadWatch && sadWatch(),
+          // keep the line under the avatar in sync with special careers that do not set state.job
+          "function" == typeof renderJobLine && renderJobLine();
       }
       const clamp = (e) => Math.max(0, Math.min(100, e)),
         mindOf = () =>

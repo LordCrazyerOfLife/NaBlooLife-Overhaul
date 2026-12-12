@@ -101,7 +101,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       click("mCare", care);
       click("mAg", agency);
       click("mPort", portfolio);
-      click("mAw", awardsShelf);
+      click("mAw", () => awardsShelf());
       click("mChart", newsScreen);
       click("mTeam", () => (screenOpen("Team", main), (sList.innerHTML = X.teamRows(ID).join("")), X.teamBind(ID, main)));
       click("mOwn", ownAgency);
@@ -300,11 +300,11 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const o = O(), c = C();
       return clampN(0.1 + c.fame / 180 + looks() / 500 + o.portfolio.length / 150 - n.s / 100, 0.03, 0.85);
     }
-    function awCard(title, lead, html) {
+    function awCard(title, lead, html, back) {
       ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${NAME}</div><h4><span>${esc(title)}</span></h4><div class="lead">${lead}</div><div>${html}</div><button class="jm-apply ev-btn" id="mcOk">OK</button></div>`;
       ev.style.overflow = "visible";
       evWrap.classList.add("open");
-      document.getElementById("mcOk").onclick = () => (evWrap.classList.remove("open"), (ev.style.overflow = ""), checkMilestones(), main());
+      document.getElementById("mcOk").onclick = () => (evWrap.classList.remove("open"), (ev.style.overflow = ""), back ? back() : (checkMilestones(), main()));
     }
     function awShow(list) {
       const o = O();
@@ -334,15 +334,15 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         choices: [["Attend the ceremony", () => awShow(list)], ["Skip it", () => news(`${o.name} skipped the ${list[0].show}`)]],
       }));
     }
-    function awardsShelf() {
+    function awardsShelf(back) {
       const o = O();
       o.awards ||= [];
-      if (!o.awards.length) return card(NAME, E("1f3c6"), "Awards", "You have not won any fashion awards yet.", [], main);
+      if (!o.awards.length) return card(NAME, E("1f3c6"), "Awards", "You have not won any fashion awards yet.", [], back || main);
       const html = o.awards.map((a) => {
         const s = AW.findIndex((x) => x[0] === a.id), k = AW_CATS.indexOf(a.cat);
         return s < 0 || k < 0 ? "" : `<div style="display:inline-block;width:31%;text-align:center;margin:2px 0"><img src="${awPic(s, k)}" style="width:92px;height:92px;object-fit:contain"><br><b>${esc(a.cat)}</b><br><small>${esc(AW[s][1])}</small></div>`;
       }).join("");
-      awCard(`${o.awards.length} award${o.awards.length > 1 ? "s" : ""}`, "Your trophy shelf:", html);
+      awCard(`${o.awards.length} award${o.awards.length > 1 ? "s" : ""}`, "Your trophy shelf:", html, back);
     }
     function yearly(o, c) {
       // embajadas y agencia propia pagan cada año
@@ -383,6 +383,23 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       status: (o) => `${o.name} · ${LV[X.levelOf(C().fame).i]} · fame ${C().fame}`,
       events: (o, c) => [["mod_scandal", c.fame >= 10 ? 1 : 0], ["mod_paparazzi", c.fame >= 20 ? 1 : 0], ["mod_award", c.fame >= 20 ? 1 : 0], ["mod_care", 0.8], ["mod_agency", o.agency ? 0.8 : 0], ["mod_brand", c.fame >= 10 ? 0.8 : 0]],
     });
+    // the awards also live on the Assets screen (same shelf the acting career adds there)
+    const _openAssetsModel = window.openAssets;
+    window.openAssets = function () {
+      const r = typeof _openAssetsModel === "function" ? _openAssetsModel.apply(this, arguments) : undefined;
+      try {
+        const o = state.creative && state.creative.model;
+        if (!o || !o.on || !(o.awards || []).length) return r;
+        if (typeof sTitle === "undefined" || sTitle.textContent !== "ASSETS") return r;
+        const n = o.awards.length;
+        const html = `<div class="row" id="modAwards"><img src="modeling/aw-01.png" style="object-fit:contain"><div class="t"><b>Awards</b><span>${n} troph${n === 1 ? "y" : "ies"} on your shelf</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
+        const inv = document.getElementById("invRow");
+        inv ? inv.insertAdjacentHTML("afterend", html) : sList.insertAdjacentHTML("afterbegin", html);
+        const el = document.getElementById("modAwards");
+        el && (el.onclick = () => { typeof play === "function" && play("choice"); awardsShelf(window.openAssets); });
+      } catch (e) { console.warn("[modeling] assets row", e); }
+      return r;
+    };
     window.FL_MODELING = { open, state: O, awards: awNoms, year: awardsYear, win: awWin, show: awShow };
     console.log("[modeling] loaded");
   }

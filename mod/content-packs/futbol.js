@@ -603,7 +603,7 @@
       if (f.contract) f.contract.wage = next;
     }
     if (obj.money) {
-      state.money = Math.max(0, (Number(state.money) || 0) + obj.money);
+      state.money = ((Number(state.money) || 0) + obj.money);
       if (obj.money > 0) playSnd("chaChing");
     }
     if (obj.hap && state.stats) {
@@ -2684,7 +2684,7 @@
     const bonuses = goals * 3000 + assists * 1500 + apps * 900 + (leagueWon ? 150000 : 0) + (cupWon ? 90000 : 0) + (contWon ? 220000 : 0);
     const gross = (f.wage || 0) + bonuses;
     const net = Math.round(gross * 0.58);
-    state.money = Math.max(0, (Number(state.money) || 0) + net);
+    state.money = ((Number(state.money) || 0) + net);
 
     // Reputation / relationships
     f.fame = clampN(f.fame + (goals * 0.4 + assists * 0.2 + Math.max(0, rating - 6.6) * 3 + (leagueWon ? 4 : 0) + (contWon ? 6 : 0)) * 0.7 - (rating < 6 ? 1.5 : 0), 0, 100);
@@ -2781,7 +2781,7 @@
     f.loan = null;
     f.qualified = false;
     f.fame = clampN(f.fame + 3, 0, 100);
-    state.money = Math.max(0, (Number(state.money) || 0) + Math.round(f.wage * 0.12));
+    state.money = ((Number(state.money) || 0) + Math.round(f.wage * 0.12));
     syncJob(f);
   }
 
@@ -3037,7 +3037,7 @@
             f.contract = { wage: f.wage, years: 4, release: f.wage * 12 };
             f.clubRel = clampN(f.clubRel + 8, 0, 100);
             f.coachRel = clampN(f.coachRel + 5, 0, 100);
-            state.money = Math.max(0, (Number(state.money) || 0) + Math.round(f.wage * 0.15));
+            state.money = ((Number(state.money) || 0) + Math.round(f.wage * 0.15));
             syncJob(f);
             sayIt(`I signed a new contract with ${f.club.name}.`);
             card({

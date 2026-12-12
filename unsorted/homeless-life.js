@@ -31,7 +31,7 @@
   };
 
   const cash = (n) => {
-    state.money = Math.max(0, (Number(state.money) || 0) + n);
+    state.money = ((Number(state.money) || 0) + n);
   };
 
   const stat = (key, n) => {

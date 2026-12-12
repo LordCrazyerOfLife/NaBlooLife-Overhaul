@@ -272,7 +272,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     function yearly(o, c) {
       // alquiler del estudio
       const rent = price(GEAR[tier(o)].rent);
-      if (rent) { if (c.cash >= rent) c.cash -= rent; else { const rest = rent - c.cash; c.cash = 0; state.money = Math.max(0, state.money - rest); } }
+      if (rent) { if (c.cash >= rent) c.cash -= rent; else { const rest = rent - c.cash; c.cash = 0; state.money = (state.money - rest); } }
       // regalías por puntos
       let inc = 0;
       for (const p of o.points) {

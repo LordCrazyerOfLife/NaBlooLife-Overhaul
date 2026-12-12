@@ -1539,6 +1539,23 @@
     document.head.insertAdjacentHTML(
       "beforeend",
       "<style>\n  .phone.musician .profile,.phone.musician .stats,.phone.musician .home{background:#fff8ee url(musician/bar.png) 0 0/120px 120px repeat}\n  .phone.musician.dark .profile,.phone.musician.dark .stats,.phone.musician.dark .home{background:#1d1a17 url(musician/bar-dm.png) 0 0/120px 120px repeat}\n  </style>",
-    ),
+    );
+    // music awards also show on the Assets screen (same shelf the acting career adds there)
+    const _openAssetsMusic = window.openAssets;
+    window.openAssets = function () {
+      const r = typeof _openAssetsMusic === "function" ? _openAssetsMusic.apply(this, arguments) : undefined;
+      try {
+        const m = state.music;
+        if (!m || !(m.awards || []).length) return r;
+        if (typeof sTitle === "undefined" || sTitle.textContent !== "ASSETS") return r;
+        const n = m.awards.length;
+        const html = `<div class="row" id="musAwards"><img src="${e("notes")}" style="object-fit:contain"><div class="t"><b>Awards</b><span>${n} troph${n === 1 ? "y" : "ies"} on your shelf</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
+        const inv = document.getElementById("invRow");
+        inv ? inv.insertAdjacentHTML("afterend", html) : sList.insertAdjacentHTML("afterbegin", html);
+        const el = document.getElementById("musAwards");
+        el && (el.onclick = () => { typeof play === "function" && play("choice"); awShelf(); });
+      } catch (err) { console.warn("[musician] assets row", err); }
+      return r;
+    };
     (window.MUSICIAN = { openMusician: C, openMusicJob: D, state: p, awards: awNoms, year: awYear, win: awWin, ceremony: awCeremony });
 })();

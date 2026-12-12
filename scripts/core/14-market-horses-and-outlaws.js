@@ -1264,9 +1264,9 @@
       const eraFx = (e) => {
           for (const [t, a] of Object.entries(e || {}))
             "money" === t
-              ? (state.money = cents(Math.max(0, state.money + eraCash(a))))
+              ? (state.money = cents((state.money + eraCash(a))))
               : "cash" === t
-                ? (state.money = cents(Math.max(0, state.money + a)))
+                ? (state.money = cents((state.money + a)))
                 : "Respect" === t
                   ? (state.respect = clamp((state.respect ?? 40) + a))
                   : t in state.stats && (state.stats[t] = clamp(state.stats[t] + a));

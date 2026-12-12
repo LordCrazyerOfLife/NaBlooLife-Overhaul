@@ -338,7 +338,7 @@
                         "Visit the gift shop instead",
                         () => {
                           const e = localPrice(rint(8, 40));
-                          (state.money = Math.max(0, state.money - e)),
+                          (state.money = (state.money - e)),
                             fx({ Happiness: +rint(2, 5) }, ""),
                             renderStats();
                           const t = any(P);

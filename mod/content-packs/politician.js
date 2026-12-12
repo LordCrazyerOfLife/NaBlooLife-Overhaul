@@ -429,7 +429,7 @@
       `<h4><img src="${ICON}" alt=""><span>${T("Name Your Campaign", "Ponle nombre a tu campaña", "Dê um nome à sua campanha")}</span></h4>` +
       `<div class="lead">${T("This is the name voters will see on the ballot and in the news.", "Este es el nombre que los votantes verán en la papeleta y en las noticias.", "Este é o nome que os eleitores verão na cédula e nas notícias.")}</div>` +
       `<label class="hr-lab">${T("Campaign name:", "Nombre de la campaña:", "Nome da campanha:")}</label>` +
-      `<div class="hr-sel"><input id="pCampName" maxlength="32" autocomplete="off" spellcheck="false" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8d1dc;font:inherit;color:#24313f"></div>` +
+      `<div class="hr-sel txt"><input id="pCampName" maxlength="32" autocomplete="off" spellcheck="false" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8d1dc;font:inherit;color:#24313f"></div>` +
       `<button class="jm-apply ev-btn" id="pCampGo">${T("Use this name", "Usar este nombre", "Usar este nome")}</button>`;
     ev.style.overflow = "visible";
     evWrap.classList.add("open");

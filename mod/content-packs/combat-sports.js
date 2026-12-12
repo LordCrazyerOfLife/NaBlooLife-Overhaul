@@ -38,7 +38,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   const warn = (w, e) => { try { console.warn("[combat] " + w, e); } catch {} };
   const sayIt = (s) => { try { typeof say === "function" && say(s); } catch {} };
   const render = () => { try { renderStats(); } catch {} };
-  const addMoney = (v) => { state.money = Math.max(0, (Number(state.money) || 0) + v); render(); };
+  const addMoney = (v) => { state.money = ((Number(state.money) || 0) + v); render(); };
   const ord = (v) => v + (v % 100 >= 11 && v % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][v % 10] || "th");
   const note = (t, x, cb) => notice(t, x, cb || null, true);
   const skipOn = () => { try { return localStorage.getItem("fl_qol_skip") === "1"; } catch { return false; } };

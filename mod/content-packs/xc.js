@@ -31,7 +31,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   const sayIt = (s) => { try { typeof say === "function" && say(s); } catch {} };
   const render = () => { try { renderStats(); } catch {} };
   const stat = (k, d) => { if (state.stats && state.stats[k] != null) state.stats[k] = cl((Number(state.stats[k]) || 0) + d); };
-  const addMoney = (v) => { state.money = Math.max(0, (Number(state.money) || 0) + v); render(); };
+  const addMoney = (v) => { state.money = ((Number(state.money) || 0) + v); render(); };
   const ord = (v) => v + (v % 100 >= 11 && v % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][v % 10] || "th");
   const note = (t, x, cb) => notice(t, x, cb || null, true);
   const ICON = "emoji/1f3c3.png";

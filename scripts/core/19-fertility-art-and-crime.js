@@ -1240,7 +1240,20 @@
           ev.classList.remove("death18"),
           (ev.style.overflow = h ? "visible" : "");
         const f = () => {
-            evWrap.classList.remove("open"), (ev.style.overflow = "");
+            if (!evWrap.classList.contains("open")) return;
+            const card = ev.firstElementChild;
+            if (!card) {
+              evWrap.classList.remove("open"), (ev.style.overflow = "");
+              return;
+            }
+            evWrap.classList.add("ev-closing"), card.classList.add("jcw-out");
+            setTimeout(() => {
+              // a choice may have opened the next card in this same wrap: don't hide that one
+              if (ev.firstElementChild === card && ev.contains(card)) {
+                evWrap.classList.remove("open"), (ev.style.overflow = "");
+              }
+              card.classList.remove("jcw-out"), evWrap.classList.remove("ev-closing");
+            }, 150);
           },
           g = (t) => {
             f(),

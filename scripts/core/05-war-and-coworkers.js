@@ -279,7 +279,7 @@
             ])
               o[e] && (i[t] = clamp(i[t] + o[e]));
             o.perf && (t.perf = clamp(t.perf + o.perf)),
-              o.money && (state.money = Math.max(0, state.money + o.money)),
+              o.money && (state.money = (state.money + o.money)),
               o.rel && a && (a.rel = clamp(a.rel + o.rel));
             const l = [],
               c = [];
@@ -299,7 +299,7 @@
             }
             o.njp &&
               ((t.perf = clamp(t.perf - 10)),
-              (state.money = Math.max(0, state.money - Math.round(t.pay / 24))),
+              (state.money = (state.money - Math.round(t.pay / 24))),
               l.push("You received an Article 15 and forfeited half a month's pay.")),
               renderStats();
             const d = n(s);

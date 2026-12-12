@@ -1389,7 +1389,7 @@
                   if (!chance(0.55)) {
                     const fine = localPrice(5000);
                     return (
-                      (state.money = Math.max(0, state.money - fine)),
+                      (state.money = (state.money - fine)),
                       (state.record = (state.record || 0) + 1),
                       renderStats(),
                       t(),

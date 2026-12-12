@@ -230,7 +230,7 @@
       `<h4><img src="${NAME_ICON}" alt=""><span>A Name of His Own</span></h4>` +
       `<div class="lead">He wants to try a new name. Type one, or pick a suggestion. He can always change it again.</div>` +
       `<label class="hr-lab">Name:</label>` +
-      `<div class="hr-sel"><input id="flFemName" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(current)}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8d1dc;font:inherit;color:#24313f"></div>` +
+      `<div class="hr-sel txt"><input id="flFemName" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(current)}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8d1dc;font:inherit;color:#24313f"></div>` +
       `<div style="margin:6px 0 10px">${chips}</div>` +
       `<button class="jm-apply ev-btn" id="flFemNameGo">Use this name</button>` +
       `<button class="jm-apply ev-btn gy" id="flFemNameKeep">Keep ${esc(current)}</button></div>`;

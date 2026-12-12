@@ -6,6 +6,41 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-12): arma al ser robado, parto, mas traducciones
+- **Arma en robos:** `25` da la opcion de disparar a cualquiera con arma (antes solo con el pack `game-features-v2`); `jewel-robbery.js` agrega la opcion en cada robo de joya. No duplican la del pack `arms-events`. `?v=`: 25 a 4, jewel-robbery a 3. No visto en navegador.
+- **Parto:** `queuePopup` (`29`) acepta prioridad; `babyCard`/`miscarriageCard` (`22`) van al frente de la cola para que el bebe no espere anios detras de otras tarjetas. `?v=`: 22 a 3, 29 a 6. No visto en navegador.
+- **i18n:** lotes 1 y 2 (~220 frases) en es/pt/fr/id, `?v=3` de los 4 `i18n/*.js`. Quedan ~54.000 frases en es/pt (ver CONTEXT).
+- **Cancelado:** pasar los ingresos a efectivo (bolsillo) en vez del banco. El jugador dijo "el cambio dejalo".
+- **Descarga de mods del Workshop:** el limite de `install()` en `scripts/tools/workshop.js` paso de 25 s a 5 min (300000 ms), porque los mods largos daban "timed out" con datos lentos. `?v=` de workshop.js a 25. Solo `node --check`; no probado instalando un mod.
+- **Prioridad de tarjetas (no visto en navegador):** `queuePopup(fn, nivel)` en `29` acepta un nivel y mete la tarjeta en la cola por prioridad (3 critica, 2 necesaria, 1 importante, 0 evento normal; `true` = 3). Parto y muerte van primero, luego escuela/salud/arresto/draft, luego el resto de eventos. Marcadas con `, 2` / `, 3` / `, 1`: `29` (principal, detencion, expulsado, suspendido, retenido, denuncia), `30` (beca, dejaste la escuela, aprendiz), `04` (fin de servicio, reclutamiento, guerra), `25` (diagnosticos). `?v=`: 25 a 5, 29 a 7, 30 a 1, 04 a 1. Test: `dev/popup_priority_test.js` (ok).
+
+## NUEVO (2026-12-12): reportes del jugador (no visto en navegador)
+- **Flecha/lista rara en el nombre** de las carreras creativas: era la decoracion `.hr-sel::after` sobre un `input` de texto en `askName` (`creative-core.js`). Ahora `.hr-sel txt` (sin flecha) y `autocomplete="new-password"` contra el historial de Chrome.
+- **"Desempleado" en carreras especiales:** `renderJobLine` (`23`) ahora consulta `window.FL_JOBLINE`; `creative-core` registra Model / Indie Artist / Music Producer. `renderStats` (`01`) y `startCareer` refrescan la linea.
+- **Animaciones:** `.jcw` entra con fade+pop y sale (`ev-closing`) esperando 150 ms; `notice` igual (`nw-closing`). `style/game.css`, `19`, `29`.
+- **Main Menu > Configure > Fewer event cards** (`26`): toggle de `fl_qol_evcap`.
+- **Vitrina:** modelaje (`modeling.js`) y musica (`musician.js`) agregan la fila Awards en ASSETS, como acting.
+- `?v=` en `game.html` (`01`=6, `19`=6, `23`=5, `26`=8, `29`=5, `musician`=14) y `content-packs.js` (`creative-core`=7, `modeling`=5). Solo Node (`node --check`, `modeling_awards_test`, `musician_awards_test`, `creative_smoke` OK). **Falta verlo en navegador** (nombre sin flecha, linea del avatar, pop de tarjetas, toggle del menu, fila Awards en ASSETS). i18n HECHO (2026-12-12): "Fewer event cards", "On: 3 to 5 cards a year", "Off: every event card shows", "Model", "Indie Artist", "Music Producer", "1 trophy on your shelf" + regla de "N trophies on your shelf", y las filas de Settings > Quality of life, en es/pt/fr/id. `python build_i18n.py` y `?v=2` en los 4 `<script>` de `game.html`. Falta el lote grande (ver CONTEXT).
+
+## NUEVO (2026-12-12): vida nueva sin recargar la pagina (no visto en navegador, probar primero)
+- El usuario dijo que seguia recargandose. Faltaba una entrada: el selector del PRIMER inicio (`showPicker`, 3 personas, en `27`) seguia llamando a `orderNewLife` (recarga). Ahora usa `startLifeHere` y solo recarga si no puede.
+- `startLifeHere(pick)` (`26`) tambien quita `#picker` y `picking`; avisa por consola (`[inplace] reload fallback: motivo`) cuando cae en la recarga, para saber por que.
+- `?v=` de `26` a 7 y `27` a 5.
+- Probarlo en navegador: crear vida normal (pais y cara elegidos, nombre), subir de edad 2-3 anios, cerrar y abrir para ver que la vida se retomo. Si sale rara, lo primero a mirar es que campo de `state` falto comparando con una vida creada por la via vieja.
+
+## NUEVO (2026-12-12): vida nueva vuelve al creador (no visto en navegador)
+- Por que recarga: la vida se construye al cargar la pagina, asi que "New Life" escribe la eleccion en `bitlifepp-pick` y recarga. Eso se queda.
+- Por que volvia al creador: si `localStorage` no guardaba la orden (lleno/modo privado) o si habia otra recarga antes del primer guardado, no habia pick ni guardado que retomar.
+- Arreglado: helper `orderNewLife()` en `scripts/core/26-menus-and-saves.js` (verifica la escritura y avisa en vez de recargar), usado en las tres entradas; la vida nueva se guarda al segundo de arrancar (`27`). `?v=` de `26` a 5 y `27` a 4.
+- Falta probarlo en navegador creando una vida nueva.
+
+## NUEVO (2026-12-12): el saldo puede quedar negativo (deudas), no visto en navegador
+- El core y los packs tenian `Math.max(0, state.money ...)` en las deducciones, asi que una multa o una factura te dejaba en 0 y no se podia deber nada.
+- Quitado en 46 archivos (core, packs y mods de `unsorted/`): restas y sumas de `state.money`, y los `addMoney` de los packs. Tambien en `horse-farm`/`offroad`/`crime-extra`, que normalizaban el saldo a 0.
+- `usd()` (`02`) y el numero del header (`01`, nuevo `signOf`) muestran `-$500`; antes salia `$-500`.
+- Se conservan los pagos parciales (`Math.min(lo que tienes, coste)`) y los clamps sobre dinero de NPC.
+- `?v=` subido en `game.html` y `scripts/tools/content-packs.js`. `node --check` pasa en todos los `.js` tocados. Falta ver en el juego que una multa deja el saldo en negativo y que las pantallas no se rompen.
+
 ## NUEVO (2026-12-12): fix "switch life" abre una vida nueva (solo lectura de codigo, no visto en navegador)
 - Causa probable: `bitlifepp-pick` (orden de vida nueva) manda sobre `bitlifepp-active` al arrancar (`PICK` en `01-setup-and-stats.js`). Si queda un pick viejo, `switchLife` recarga y el juego crea una vida nueva.
 - Otra causa: `restoreLife` trataba cualquier fallo (incluido el timeout de 5 s de `livesDb`) como "vida borrada" y el arranque quitaba `ACTIVE_KEY`.

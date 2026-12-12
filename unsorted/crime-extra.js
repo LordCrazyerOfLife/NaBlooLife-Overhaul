@@ -36,7 +36,7 @@
   };
   const cash = () => Number(state.money) || 0;
   const addMoney = (n) => {
-    state.money = Math.max(0, cash() + n);
+    state.money = cash() + n;
     render();
   };
   const note = (title, text, cb) => notice(title, text, cb || null, true);

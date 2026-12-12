@@ -34,7 +34,7 @@
   const sayIt = (s) => { try { typeof say === "function" && say(s); } catch {} };
   const render = () => { try { renderStats(); } catch {} };
   const stat = (k, d) => { if (state.stats) state.stats[k] = cl((Number(state.stats[k]) || 0) + d); };
-  const addMoney = (n) => { state.money = Math.max(0, (Number(state.money) || 0) + n); render(); };
+  const addMoney = (n) => { state.money = ((Number(state.money) || 0) + n); render(); };
   const yr = () => (Number(state.birthYear) || 2000) + (Number(state.age) || 0);
   const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const f1 = (v) => Math.round(v * 10) / 10;

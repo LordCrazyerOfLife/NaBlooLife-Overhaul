@@ -5702,3 +5702,247 @@ Start Dragon Ball Z	Empezar Dragon Ball Z	Começar Dragon Ball Z
 back to base form	volver a la forma base	voltar à forma base
 +1 dragon ball	+1 esfera del dragón	+1 esfera do dragão
 I can't use {f}: not enough power or full ki.	No puedo usar {f}: no tengo suficiente poder o el ki no está lleno.	Não consigo usar {f}: falta poder ou o ki não está cheio.
+## --- 2026-12-12: event card cap, quality of life, creative jobs ---
+Fewer event cards	Menos tarjetas de eventos	Menos cartões de eventos
+On: 3 to 5 cards a year	Activado: de 3 a 5 tarjetas al año	Ativado: de 3 a 5 cartões por ano
+Off: every event card shows	Desactivado: salen todas las tarjetas	Desativado: todos os cartões aparecem
+Model	Modelo	Modelo
+Indie Artist	Artista independiente	Artista independente
+Quality of life	Calidad de vida	Qualidade de vida
+Deeper careers	Carreras más profundas	Carreiras mais profundas
+What changed	Qué cambió	O que mudou
+Smoother stats	Estadísticas más fluidas	Estatísticas mais fluidas
+Bigger touch rows	Filas más grandes al tocar	Linhas maiores para tocar
+Skip result screens	Saltar pantallas de resultados	Pular telas de resultado
+Diagnostics	Diagnóstico	Diagnóstico
+Copy a report if something looks broken	Copia un informe si algo se ve mal	Copie um relatório se algo parecer quebrado
+3 to 5 cards per year; the rest goes to your life log	3 a 5 tarjetas al año; el resto va a tu registro de vida	3 a 5 cartões por ano; o resto vai para o seu registro de vida
+Boss, raises, reviews, stress, courses and job offers in every job	Jefe, aumentos, evaluaciones, estrés, cursos y ofertas en cada trabajo	Chefe, aumentos, avaliações, estresse, cursos e ofertas em cada emprego
+A small summary after Age up, tap it for the reasons	Un resumen corto tras cumplir años; tócalo para ver los motivos	Um resumo curto ao fazer aniversário; toque para ver os motivos
+Merge stat redraws that happen in the same frame	Junta los redibujos de estadísticas del mismo cuadro	Junta as atualizações de estatísticas do mesmo quadro
+Taller rows on touch screens	Filas más altas en pantallas táctiles	Linhas mais altas em telas de toque
+Track and Field: go straight past result cards; the lines still go to your life log	Atletismo: salta las tarjetas de resultado; las líneas igual van a tu registro de vida	Atletismo: pule os cartões de resultado; as linhas vão para o seu registro de vida
+1 trophy on your shelf	1 trofeo en tu vitrina	1 troféu na sua estante
+Music Producer	Productor musical	Produtor musical
+## --- 2026-12-12 batch 1: workplaces and jobs ---
+Small Business	Pequeña empresa	Pequena empresa
+Bronze Star	Estrella de Bronce	Estrela de Bronze
+The Newspaper	El periódico	O jornal
+Record Label	Disquera	Gravadora
+Law Firm	Bufete de abogados	Escritório de advocacia
+The Television	La televisión	A televisão
+Silver Star	Estrella de Plata	Estrela de Prata
+Police Department	Departamento de policía	Departamento de polícia
+Pro Sports	Deporte profesional	Esporte profissional
+Engineering Firm	Firma de ingeniería	Empresa de engenharia
+Modeling Agency	Agencia de modelos	Agência de modelos
+Fire Department	Departamento de bomberos	Corpo de bombeiros
+Nursing School	Escuela de enfermería	Escola de enfermagem
+Space Agency	Agencia espacial	Agência espacial
+Design Studio	Estudio de diseño	Estúdio de design
+Sterling Silver	Plata de ley	Prata de lei
+The Radio	La radio	O rádio
+Graphic Design	Diseño gráfico	Design gráfico
+Computer Science	Ciencias de la computación	Ciência da computação
+Fast Food	Comida rápida	Fast-food
+Film Studio	Estudio de cine	Estúdio de cinema
+Personal Trainer	Entrenador personal	Personal trainer
+Cleaning Service	Servicio de limpieza	Serviço de limpeza
+Veterinary Clinic	Clínica veterinaria	Clínica veterinária
+Information Systems	Sistemas de información	Sistemas de informação
+The Store	La tienda	A loja
+Postal Service	Servicio postal	Serviço postal
+Criminal Justice	Justicia penal	Justiça criminal
+Medical Office	Consultorio médico	Consultório médico
+Pharmacy School	Escuela de farmacia	Escola de farmácia
+Veterinary School	Escuela de veterinaria	Escola de veterinária
+The Doctor	El médico	O médico
+Financial Advisor	Asesor financiero	Consultor financeiro
+Own Business	Negocio propio	Negócio próprio
+Car Wash	Lavadero de autos	Lava-rápido
+Adult Entertainment	Entretenimiento para adultos	Entretenimento adulto
+Network TV	Televisión en cadena	TV aberta
+The Theater	El teatro	O teatro
+Dental School	Escuela de odontología	Escola de odontologia
+Factory Worker	Obrero de fábrica	Operário de fábrica
+Current Holding	Tenencia actual	Posição atual
+Auto Shop	Taller de autos	Oficina mecânica
+Chimney Sweep	Deshollinador	Limpador de chaminés
+Grocery Store	Supermercado	Mercearia
+Fashion House	Casa de moda	Casa de moda
+Software Engineer	Ingeniero de software	Engenheiro de software
+Sell Drugs	Vender drogas	Vender drogas
+Stable Hand	Mozo de cuadra	Tratador de cavalos
+Auto Mechanic	Mecánico automotriz	Mecânico de automóveis
+Bowling Alley	Bolera	Boliche
+Collect Debts	Cobrar deudas	Cobrar dívidas
+Travel Agency	Agencia de viajes	Agência de viagens
+Mystery Shopper	Comprador misterioso	Cliente secreto
+Animation Studio	Estudio de animación	Estúdio de animação
+Political Science	Ciencias políticas	Ciência política
+Lieutenant General	Teniente general	Tenente-general
+University District	Distrito universitario	Bairro universitário
+Line Cook	Cocinero de línea	Cozinheiro de linha
+Cave Miner	Minero de cueva	Minerador de caverna
+Field Trip	Excursión escolar	Passeio escolar
+Dock Worker	Estibador	Estivador
+Fishing Trip	Viaje de pesca	Passeio de pesca
+Dental Office	Consultorio dental	Consultório odontológico
+Staff Sergeant	Sargento de primera	Primeiro-sargento
+Logging Company	Maderera	Madeireira
+Computer Programmer	Programador	Programador
+Coal Miner	Minero de carbón	Minerador de carvão
+Dance Studio	Estudio de danza	Estúdio de dança
+Blood Curse	Maldición de sangre	Maldição de sangue
+Weak Thrall	Esclavo débil	Servo fraco
+Animal Form	Forma animal	Forma animal
+Holy See	Santa Sede	Santa Sé
+Pink Diamond	Diamante rosa	Diamante rosa
+Guinea Pig	Conejillo de indias	Porquinho-da-índia
+Road Rage	Furia al volante	Fúria no trânsito
+spec ops	operaciones especiales	operações especiais
+a patrol	una patrulla	uma patrulha
+the fighting	los combates	os combates
+## --- 2026-12-12 batch 2: ranks, school and life ---
+Swimming Pool	Piscina	Piscina
+Birth Control	Control de natalidad	Controle de natalidade
+Group Therapy	Terapia grupal	Terapia em grupo
+Street Hustler	Callejero	Malandro de rua
+Sergeant Major	Sargento mayor	Sargento-mor
+Vampiric Power	Poder vampírico	Poder vampírico
+General Manager	Gerente general	Gerente geral
+Magic Mushrooms	Hongos mágicos	Cogumelos mágicos
+Catholic Church	Iglesia católica	Igreja católica
+Public Speaking	Oratoria	Oratória
+Sales Associate	Vendedor	Vendedor
+Security Feature	Función de seguridad	Recurso de segurança
+The Neighborhood	El barrio	O bairro
+Light Heavyweight	Semipesado	Meio-pesado
+Professional Athlete	Atleta profesional	Atleta profissional
+Farm Hand	Peón de granja	Peão de fazenda
+Tour Guide	Guía turístico	Guia de turismo
+Car Dealer	Vendedor de autos	Vendedor de carros
+Broken Toy	Juguete roto	Brinquedo quebrado
+Summer Job	Trabajo de verano	Trabalho de verão
+Food Fight	Guerra de comida	Guerra de comida
+Gym Injury	Lesión en el gimnasio	Lesão na academia
+the bombing	el bombardeo	o bombardeio
+Big Birthday	Cumpleaños redondo	Aniversário marcante
+Funeral Home	Funeraria	Funerária
+Care Package	Paquete de ayuda	Encomenda de carinho
+Business Idea	Idea de negocio	Ideia de negócio
+Major General	General de división	General de divisão
+Self-medicate	Automedicarse	Se automedicar
+Civil Engineer	Ingeniero civil	Engenheiro civil
+Wedding Invite	Invitación de boda	Convite de casamento
+Barracks Party	Fiesta del cuartel	Festa do quartel
+Hostage Rescue	Rescate de rehenes	Resgate de reféns
+Master Sergeant	Sargento maestro	Sargento-mestre
+Company Command	Mando de compañía	Comando de companhia
+Trucking Company	Empresa de camiones	Transportadora
+Dance Instructor	Instructor de baile	Instrutor de dança
+Retirement Party	Fiesta de jubilación	Festa de aposentadoria
+First Lieutenant	Teniente primero	Primeiro-tenente
+Second Lieutenant	Teniente segundo	Segundo-tenente
+Brigadier General	General de brigada	General de brigada
+Veterinary Surgeon	Cirujano veterinario	Cirurgião veterinário
+Lieutenant Colonel	Teniente coronel	Tenente-coronel
+Agricultural Specialist	Especialista agrícola	Especialista agrícola
+14K Gold	Oro de 14 kilates	Ouro 14 quilates
+Old Stead	Viejo rancho	Velho sítio
+Bait Shop	Tienda de carnada	Loja de iscas
+Still Life	Naturaleza muerta	Natureza-morta
+Cost Basis	Costo base	Custo base
+Blood Bath	Baño de sangre	Banho de sangue
+Solar Flare	Erupción solar	Erupção solar
+Point Guard	Base	Armador
+Moving Away	Mudanza	Mudança
+House Party	Fiesta en casa	Festa em casa
+1-Yr Return	Rendimiento a 1 año	Retorno de 1 ano
+The Kitchen	La cocina	A cozinha
+Marked Soul	Alma marcada	Alma marcada
+Truck Driver	Camionero	Caminhoneiro
+Vice Admiral	Vicealmirante	Vice-almirante
+Green Berets	Boinas verdes	Boinas verdes
+Acting Skill	Habilidad de actuación	Habilidade de atuação
+Running Late	Voy tarde	Estou atrasado
+Nursing Home	Asilo de ancianos	Asilo de idosos
+Science Fair	Feria de ciencias	Feira de ciências
+Spelling Bee	Concurso de ortografía	Soletrando
+The Neighbor	El vecino	O vizinho
+Church Social	Reunión de la iglesia	Encontro da igreja
+Store Manager	Gerente de tienda	Gerente de loja
+Pilot Trainee	Piloto en prácticas	Piloto em treino
+Deodorant Lab	Laboratorio de desodorantes	Laboratório de desodorante
+Team Strength	Fuerza del equipo	Força do time
+Hand-Me-Downs	Ropa heredada	Roupas usadas
+Vice President	Vicepresidente	Vice-presidente
+Clinical Nurse	Enfermero clínico	Enfermeiro clínico
+Moving Company	Mudancera	Empresa de mudanças
+Acting Classes	Clases de actuación	Aulas de atuação
+Study Theology	Estudiar teología	Estudar teologia
+Midlife Crisis	Crisis de la mediana edad	Crise da meia-idade
+Musical Comedy	Comedia musical	Comédia musical
+Special Careers	Carreras especiales	Carreiras especiais
+Associate Nurse	Enfermero auxiliar	Enfermeiro auxiliar
+Legal Secretary	Secretario legal	Secretário jurídico
+Apprentice Chef	Chef aprendiz	Chef aprendiz
+Investment Bank	Banco de inversión	Banco de investimento
+Plastic Surgeon	Cirujano plástico	Cirurgião plástico
+Charitable Work	Trabajo benéfico	Trabalho beneficente
+Flight Attendant	Azafata	Comissário de bordo
+School President	Presidente estudiantil	Presidente do grêmio
+Travel Associate	Agente de viajes	Agente de viagens
+Insurance Agency	Agencia de seguros	Agência de seguros
+Borrowed Clothes	Ropa prestada	Roupas emprestadas
+Imaginary Friend	Amigo imaginario	Amigo imaginário
+Portfolio Report	Informe de cartera	Relatório da carteira
+Gold Cuban Chain	Cadena cubana de oro	Corrente cubana de ouro
+Massage Therapist	Masajista	Massoterapeuta
+Managing Director	Director gerente	Diretor-gerente
+Exhibit Associate	Asistente de exhibición	Assistente de exposição
+Advanced Clinician	Clínico avanzado	Clínico avançado
+Department Manager	Jefe de departamento	Chefe de departamento
+Assistant Principal	Subdirector	Vice-diretor
+Assistant Superintendent	Asistente del superintendente	Assistente do superintendente
+Strip Club	Club de striptease	Casa noturna
+Dating App	App de citas	App de namoro
+Budget Cut	Recorte de presupuesto	Corte de orçamento
+Budget Cuts	Recortes de presupuesto	Cortes de orçamento
+Lost Tooth	Diente caído	Dente perdido
+Barn Dance	Baile del establo	Baile do celeiro
+Gas Chamber	Cámara de gas	Câmara de gás
+Broken Vase	Florero roto	Vaso quebrado
+Call Center	Centro de llamadas	Call center
+high fashion	alta costura	alta costura
+Martial Arts	Artes marciales	Artes marciais
+Family Visit	Visita familiar	Visita da família
+Power Outage	Apagón	Queda de energia
+Black Diamond	Diamante negro	Diamante negro
+Liberal Party	Partido liberal	Partido liberal
+Railway Worker	Ferroviario	Ferroviário
+Tank Commander	Comandante de tanque	Comandante de tanque
+Transit Authority	Autoridad de tránsito	Autoridade de trânsito
+Look the other way	Hacer la vista gorda	Fazer vista grossa
+Hold out	Aguanta	Aguente
+the road	la carretera	a estrada
+Co-Pilot	Copiloto	Copiloto
+pop star	estrella pop	estrela pop
+miss you	te extraño	sinto sua falta
+Nap Time	Hora de la siesta	Hora do cochilo
+Zit Joke	Broma de granos	Piada de espinha
+Job Loss	Pérdida del empleo	Perda do emprego
+Bad Word	Palabrota	Palavrão
+Hair Dye	Tinte de pelo	Tinta de cabelo
+Pop Quiz	Examen sorpresa	Prova surpresa
+Game Day	Día de partido	Dia de jogo
+Law Clerk	Pasante de derecho	Estagiário jurídico
+Sous Chef	Sous chef	Sous chef
+Burn Them	Quémalos	Queime eles
+Bear Trap	Trampa para osos	Armadilha de urso
+Tech Help	Ayuda técnica	Ajuda técnica
+a tornado	un tornado	um tornado
+## --- 2026-12-12 gun choices ---
+Draw your gun and shoot first	Saca tu arma y dispara primero	Saque sua arma e atire primeiro
+Pull your gun and shoot	Saca tu arma y dispara	Saque sua arma e atire
+Shoot and defend myself with my firearm	Disparar y defenderme con mi arma	Atirar e me defender com minha arma

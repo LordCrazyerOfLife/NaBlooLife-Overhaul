@@ -66,7 +66,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
       const key = STATS[k];
       S.stats[key] = cl((Number(S.stats[key]) || 0) + n);
     }
-    if (eff.$) S.money = Math.max(0, (Number(S.money) || 0) + Math.round(eff.$));
+    if (eff.$) S.money = (Number(S.money) || 0) + Math.round(eff.$);
     if (v && eff.dmg) v.cond = cl((Number(v.cond) || 100) - eff.dmg);
     return S;
   }

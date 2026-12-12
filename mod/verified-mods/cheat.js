@@ -323,7 +323,7 @@
       if (raw === null) return;
       const amt = Math.round(parseFloat(raw));
       if (!Number.isFinite(amt) || !amt) return;
-      state.money = Math.max(0, (state.money || 0) + amt);
+      state.money = ((state.money || 0) + amt);
       renderStats();
       say(amt > 0 ? `I found ${usd(amt)}... from somewhere.` : `I lost ${usd(-amt)} somehow.`);
     }, true);

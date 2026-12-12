@@ -1670,8 +1670,8 @@
                   })
                 : e.keep
                   ? chance(0.08)
-                    ? queuePopup(() => miscarriageCard(e))
-                    : void queuePopup(() => babyCard(e))
+                    ? queuePopup(() => miscarriageCard(e), !0)
+                    : void queuePopup(() => babyCard(e), !0)
                   : say(
                       `My fling, ${e.other.first}, told me ${"f" === e.other.g ? "she" : "he"} was pregnant, but decided not to keep the baby.`,
                     ),
@@ -2417,7 +2417,7 @@
               600,
             ));
         }),
-          (state.money = Math.max(0, state.money - e)),
+          (state.money = (state.money - e)),
           renderStats();
       });
       const SALON = [

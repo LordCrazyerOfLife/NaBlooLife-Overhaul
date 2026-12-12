@@ -39,6 +39,13 @@
           e("jobpacks", t("top-hat"), "Job Packs", "Collect them all", "", "dis") +
           e("expansion", "emoji/1f4bc.png", "Expansion Packs", "") +
           e("settings", t("gear"), "Settings", "", CHEV, "") +
+          e(
+            "evcap",
+            t((() => { try { return localStorage.getItem("fl_qol_evcap") === "0" ? "CheckboxUnchecked" : "CheckboxChecked"; } catch { return "CheckboxChecked"; } })()),
+            "Fewer event cards",
+            (() => { try { return localStorage.getItem("fl_qol_evcap") === "0" ? "Off: every event card shows" : "On: 3 to 5 cards a year"; } catch { return "On: 3 to 5 cards a year"; } })(),
+            DOTS,
+          ) +
           e("themes", t("moon-crescent"), "Themes", "") +
           e("redeem", t("star"), "Redeem Code", "Redeem a gift code", DOTS) +
           '<div class="mm-foot">NaBlooLife v0.2<br>99% bug-free. The other 1% is a feature.<span class="solo">Made by Nan089111 and ItzBloodie.dev</span></div>';
@@ -85,6 +92,12 @@
           },
           settings: () => {
             syncProfile(), openModSettings(), (sBack.onclick = openMainMenu);
+          },
+          evcap: () => {
+            try {
+              localStorage.setItem("fl_qol_evcap", localStorage.getItem("fl_qol_evcap") === "0" ? "1" : "0");
+            } catch {}
+            play("choice"), openMainMenu();
           },
           jobpacks: () => notice("Error", "Job Packs are not available right now.", null, !0),
           themes: openThemes,
@@ -1686,6 +1699,171 @@
       function startNewLife() {
         openNewLifeMenu({ closable: lifeLive && !state.dead });
       }
+      // [inplace] start a plain new life without reloading the page. Returns false for any case we
+      // do not build here (royal, famous, heir, other species, old era): the caller then reloads.
+      function startLifeHere(pick) {
+        try {
+          const bail = (why) => (console.warn("[inplace] reload fallback:", why), !1);
+          if (!pick || !pick.first) return bail("no pick");
+          if (pick.royal || pick.famous || pick.heir || pick.era || pick.nkRuling) return bail("royal/famous/heir/era");
+          if (pick.species && "human" !== pick.species) return bail("other species");
+          if ("function" != typeof randomLook || "undefined" == typeof BIRTH_TRAITS)
+            return bail("helpers missing");
+          const g = "f" === pick.g ? "f" : "m",
+            id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+          for (const k of Object.keys(state)) delete state[k];
+          Object.assign(state, {
+            age: 0,
+            money: Number(pick.money) || 0,
+            cash: 0,
+            dead: !1,
+            gender: g,
+            birthGender: g,
+            lifeId: id,
+            stats: { Happiness: 90, Health: 100, Smarts: 40, Looks: 70 },
+            parents: [],
+            family: [],
+            lovers: [],
+            exes: [],
+            props: [],
+            pets: [],
+            ills: [],
+          });
+          // look
+          state.look = randomLook(g, 0);
+          if (pick.look) {
+            const f = pick.look,
+              cut = state.look.hairCut;
+            Object.assign(state.look, f, { beard: 0 }),
+              (state.lookLater = {
+                hairCut: f.hairCut,
+                xHair: f.xHair || null,
+                tats: f.tats || null,
+                faceTat: f.faceTat || null,
+                scar: f.scar || 0,
+                patch: f.patch || 0,
+              }),
+              (state.look.hairCut = cut),
+              delete state.look.xHair,
+              delete state.look.tats;
+          }
+          // stats, money, body and mind
+          if (pick.stats)
+            for (const s of Object.keys(state.stats))
+              null != pick.stats[s] && (state.stats[s] = Math.max(0, Math.min(100, +pick.stats[s])));
+          pick.height && (state.bodyPick = +pick.height);
+          pick.attrs && (state.attrs = { ...pick.attrs });
+          pick.mind &&
+            (state.mind = {
+              mh: Math.max(0, Math.min(100, +pick.mind.mh)),
+              ins: Math.max(0, Math.min(100, +pick.mind.ins)),
+              low: 0,
+              happy: 0,
+            });
+          pick.sexuality && (state.sexuality = pick.sexuality);
+          state.era = null;
+          state.birthYear =
+            pick.birthYear >= 1980 && pick.birthYear <= 2026
+              ? pick.birthYear
+              : 1990 + Math.floor(37 * Math.random());
+          // country and city
+          state.country = pick.country && COUNTRIES[pick.country] ? pick.country : Object.keys(COUNTRIES)[0];
+          const [countryName, capital] = COUNTRIES[state.country] || ["", ""];
+          state.city = (pick.city && pick.country === state.country && pick.city) || capital;
+          state.species = "human";
+          state.nkHeir = !1;
+          // genes
+          const custom = Array.isArray(pick.genes) && (pick.genes.length || pick.genesNone);
+          state.customGenes = !!custom;
+          state.genes = custom
+            ? pick.genes.filter((x) => BT[x])
+            : BIRTH_TRAITS.filter((x) => Math.random() < x.base * (x.fOnly ? 0.1 : 1)).map((x) => x.id);
+          "function" == typeof geneLook && geneLook(state.look, state.genes);
+          // talent
+          if (pick.talent && TALENTS[pick.talent]) {
+            state.talent = pick.talent;
+            for (const [w, v] of Object.entries(TALENTS[pick.talent].fx))
+              state.stats[w] = Math.max(0, Math.min(100, state.stats[w] + v));
+          }
+          // name and parents
+          state.first = pick.first;
+          SURNAME = pick.last || ("function" == typeof ulast ? ulast() : SURNAME);
+          const pname = document.getElementById("pname");
+          pname && (pname.textContent = `${state.first} ${SURNAME}`);
+          const pl = (t) => {
+              const r = randomLook(t, 30);
+              return { look: r, gender: t };
+            },
+            dad = pl("m"),
+            mom = pl("f");
+          state.parents = [
+            {
+              first: "function" == typeof uname ? uname("m") : "John",
+              role: "Father",
+              pron: "him",
+              gender: "m",
+              look: dad.look,
+              ageAtBirth: 29 + Math.floor(12 * Math.random()),
+              rel: 85 + Math.floor(15 * Math.random()),
+            },
+            {
+              first: "function" == typeof uname ? uname("f") : "Mary",
+              role: "Mother",
+              pron: "her",
+              gender: "f",
+              look: mom.look,
+              ageAtBirth: 24 + Math.floor(12 * Math.random()),
+              rel: 85 + Math.floor(15 * Math.random()),
+            },
+          ];
+          // screen
+          const flag = document.querySelector(".phone > .profile .pflag");
+          flag && ((flag.src = `flags/${state.country}.png`), (flag.alt = countryName));
+          log.innerHTML = `<div class="year"><h3>Age: 0 years<span class="yr"> (${state.birthYear})</span></h3><p>I was born a ${g === "f" ? "female" : "male"} in ${state.city}, ${countryName}.</p></div>`;
+          if (!(state.first && state.country && state.look && state.stats && 2 === state.parents.length))
+            return bail("incomplete birth state");
+          try {
+            localStorage.setItem(ACTIVE_KEY, id);
+          } catch {}
+          lifeLive = !0;
+          document.getElementById("nlm")?.remove(),
+            document.getElementById("picker")?.remove();
+          document.querySelector(".phone")?.classList.remove("picking");
+          "function" == typeof applyTheme && applyTheme(liveTheme());
+          "function" == typeof renderStats && renderStats();
+          "function" == typeof renderAvatar && renderAvatar();
+          saveLife();
+          "function" == typeof openMainMenu && openMainMenu();
+          return !0;
+        } catch (e) {
+          console.warn("[inplace] could not start the life here", e);
+          return !1;
+        }
+      }
+      // [fix] the new life is built after a reload from "bitlifepp-pick". If the browser drops it
+      // (full storage, private mode) we must not reload: that dropped the player into character creation again.
+      function orderNewLife(pick) {
+        let ok = !1;
+        try {
+          localStorage.removeItem("bitlifepp-pick");
+          localStorage.setItem("bitlifepp-pick", JSON.stringify(pick));
+          ok = !!localStorage.getItem("bitlifepp-pick");
+          ok && localStorage.removeItem(ACTIVE_KEY);
+        } catch {}
+        if (!ok) {
+          try {
+            notice(
+              "Could not start",
+              "Your browser blocked saving the new life. Free some space or leave private mode, then try again.",
+              null,
+              !0,
+            );
+          } catch {}
+          return !1;
+        }
+        blReload();
+        return !0;
+      }
       (window.blSaveLife = saveLife),
         (window.blLifeStats = () => {
           if (!lifeLive || !state.lifeId || !COUNTRIES[state.country]) return null;
@@ -2258,10 +2436,10 @@
               e.sexuality
             ] || "Straight",
         };
-        try {
-          localStorage.setItem("bitlifepp-pick", JSON.stringify(w)), localStorage.removeItem(ACTIVE_KEY);
-        } catch {}
-        lifeLoading(() => saveLife().then(blReload, blReload));
+        lifeLoading(() => {
+          const n = () => orderNewLife(w);
+          saveLife().then(n, n);
+        });
       }
       function pastLifeOf(e) {
         const t = state.age,
@@ -2554,14 +2732,12 @@
                 ...e,
               };
             o.lookMods = ["hairPack", ...TAT_GANGS.map((e) => e.mod)].filter((e) => mods[e]);
+            // [inplace] start the life right here; only fall back to the reload when we cannot
             const n = () => {
-              try {
-                localStorage.setItem("bitlifepp-pick", JSON.stringify(o)),
-                  localStorage.removeItem(ACTIVE_KEY);
-              } catch {}
-              blReload();
+              if (startLifeHere(o)) return;
+              orderNewLife(o);
             };
-            lifeLoading(() => saveLife().then(n, n));
+            saveLife().then(n, n);
           },
           $ = (e, t, a) =>
             `<button class="nl-btn ${"f" === d.g ? "c-pink" : "c-blue"} nl-two" data-go="${e}"><b>${t}</b><small>${a}</small></button>`,

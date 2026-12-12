@@ -392,25 +392,23 @@
                   (t.onclick = () =>
                     ((t) => {
                       play("choice");
-                      try {
-                        localStorage.setItem(
-                          "bitlifepp-pick",
-                          JSON.stringify({
-                            g: t.g,
-                            first: t.first,
-                            last: t.last,
-                            look: {
-                              skin: t.look.skin,
-                              eyes: t.look.eyes,
-                              hair: t.look.hair,
-                              seed: t.look.seed,
-                            },
-                          }),
-                        ),
-                          lifeLoading(() => blReload());
-                      } catch {
-                        e.remove();
-                      }
+                      const pick = {
+                        g: t.g,
+                        first: t.first,
+                        last: t.last,
+                        look: {
+                          skin: t.look.skin,
+                          eyes: t.look.eyes,
+                          hair: t.look.hair,
+                          seed: t.look.seed,
+                        },
+                      };
+                      // [fix] if the browser drops the order we stay here instead of reloading
+                      lifeLoading(() => {
+                        // [inplace] start it here; only reload if that is not possible
+                        if (startLifeHere(pick)) return e.remove();
+                        orderNewLife(pick) || e.remove();
+                      });
                     })(n));
               });
           };
@@ -436,6 +434,22 @@
         document.querySelector(".phone").classList.add("picking"), openNewLifeMenu({ closable: !1 });
       }
       PICKING && !RESUME_ID && showStartScreen();
+      // [fix] save the new life right away so a second reload resumes it instead of
+      // landing in character creation again (the record did not exist yet).
+      if (PICK) {
+        let tries = 0;
+        const saveOnce = setInterval(() => {
+          tries++;
+          let ready = !1;
+          try {
+            ready = !!lifeLive && !!state.lifeId;
+          } catch {}
+          if (ready) {
+            clearInterval(saveOnce);
+            try { saveLife(); } catch {}
+          } else if (tries > 20) clearInterval(saveOnce);
+        }, 1000);
+      }
       const tutDone = (() => {
         try {
           return !!localStorage.getItem("bitlifepp-tut-age");

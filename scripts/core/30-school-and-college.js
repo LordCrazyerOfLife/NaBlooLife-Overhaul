@@ -37,7 +37,7 @@
                 ["Years Studying Harder", t.studyYears],
               ],
             }),
-          ));
+          2));
       }
       const UNI_WORDS = [
           "State University",
@@ -976,7 +976,7 @@
                     null,
                     !0,
                   ),
-                ));
+                2));
         }
         const t = state.appr;
         if (t)
@@ -995,7 +995,7 @@
                     null,
                     !0,
                   ),
-                );
+                1);
             }
           } else say(`I gave up my ${t.trade.toLowerCase()} apprenticeship.`), (state.appr = null);
       });

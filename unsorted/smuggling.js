@@ -793,7 +793,7 @@
     if (!g && (h < 5e3 || (h < 25e3 && chance(0.75)))) {
       const a = Math.round(0.5 * h + 500);
       return (
-        (state.money = Math.max(0, state.money - a)),
+        (state.money = (state.money - a)),
         renderStats(),
         C(3),
         (t.status = "lost"),

@@ -145,7 +145,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       ev.innerHTML =
         `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Gang</div><h4><span>Found Your Own ${esc(OTYPES[ty].t)}</span></h4>` +
         `<div class="lead">Name it and claim a block in ${esc(city)}. You start alone, no members. Four people join every year, and you can recruit more.</div>` +
-        `<label class="hr-lab">Name:</label><div class="hr-sel"><input id="gsName" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(rn())}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8c8c8;font-size:16px;box-sizing:border-box"></div>` +
+        `<label class="hr-lab">Name:</label><div class="hr-sel txt"><input id="gsName" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(rn())}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8c8c8;font-size:16px;box-sizing:border-box"></div>` +
         `<button class="jm-apply ev-btn gy" id="gsDice">Random name</button>` +
         `<button class="jm-apply ev-btn" id="gsGo">Found it</button><button class="jm-apply ev-btn gy" id="gsNo">Cancel</button></div>`;
       ev.style.overflow = "visible";

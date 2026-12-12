@@ -1560,7 +1560,7 @@
         v.cond = Math.max(0, (Number(v.cond) || 100) - (typeof rint === "function" ? rint(1, 4) : 2));
         upkeep += Number(v.upkeep) || 0;
       }
-      if (upkeep) state.money = Math.max(0, state.money - upkeep);
+      if (upkeep) state.money = (state.money - upkeep);
     });
 
   // Nombres estables para las tiendas.

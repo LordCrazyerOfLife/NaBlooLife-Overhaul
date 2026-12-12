@@ -66,7 +66,7 @@ que el usuario diga "es mio" no cuenta.
     if (state.stats) state.stats[k] = cl((Number(state.stats[k]) || 0) + d);
   };
   const addMoney = (n) => {
-    state.money = Math.max(0, (Number(state.money) || 0) + n);
+    state.money = ((Number(state.money) || 0) + n);
     render();
   };
   const fameNow = () => (state.art && state.art.fameOn ? Number(state.art.fame) || 0 : 0);

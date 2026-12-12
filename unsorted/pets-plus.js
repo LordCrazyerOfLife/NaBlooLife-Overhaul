@@ -1355,7 +1355,7 @@
     const d = z(c.t, a, { familyMemberName: l ? `your ${l.role} ${l.name}` : "" });
     if (c.cost && state.age >= 18) {
       const e = localPrice(rint(...c.cost));
-      state.money = Math.max(0, state.money - e);
+      state.money = (state.money - e);
     }
     c.hurt && (a.health = t(a.health - c.hurt)),
       c.bite && (j(rint(2, 8)), V(a)),
@@ -1403,7 +1403,7 @@
           mods.petSymptomPopups &&
             queuePopup(() => notice("Something's wrong", e.sym.replace(/^My /, "Your "))));
     }),
-      t && (state.money = Math.max(0, state.money - t)),
+      t && (state.money = (state.money - t)),
       state.dead || state.prison || Z(),
       renderStats();
   });
@@ -1557,7 +1557,7 @@
     if (i < 0.5) {
       const t = state.age >= 18 ? localPrice(rint(50, 200)) : 0;
       return (
-        (state.money = Math.max(0, state.money - t)), s(`Animal control returned my ${m(e)}, ${e.name}.`)
+        (state.money = (state.money - t)), s(`Animal control returned my ${m(e)}, ${e.name}.`)
       );
     }
     a >= 5 &&
@@ -2218,7 +2218,7 @@
           G(a, 0, rint(0, 3));
           const e = localPrice(rint(100, 600));
           return (
-            (state.money = Math.max(0, state.money - e)),
+            (state.money = (state.money - e)),
             say(`My ${m(a)}, ${a.name}, attacked another animal during our walk.`),
             ee(a, h, "Attack")
           );

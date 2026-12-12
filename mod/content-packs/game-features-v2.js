@@ -251,7 +251,7 @@ que el usuario diga "es mio" no cuenta.
       }
     } else if (act === "gift") {
       const cost = Math.min(state.money || 0, 250);
-      state.money = Math.max(0, (state.money || 0) - cost);
+      state.money = ((state.money || 0) - cost);
       ex.rel = Math.min(100, ex.rel + 15);
       renderStats();
       say(`I sent my ex, ${ex.first}, a lovely gift.`);
@@ -766,7 +766,7 @@ que el usuario diga "es mio" no cuenta.
       const price = this.cost(code, weeks);
       if ((Number(state.money) || 0) < price)
         return notice("Can't afford it", `You need ${usd(price)} for this trip.`, null, true);
-      state.money = Math.max(0, (Number(state.money) || 0) - price);
+      state.money = ((Number(state.money) || 0) - price);
       state.visit = {
         code,
         city,

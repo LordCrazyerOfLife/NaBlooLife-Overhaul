@@ -214,7 +214,7 @@ que el usuario diga "es mio" no cuenta.
       }],
       ["Pull over and talk", () => {
         const fine = price(ri(300, 1400));
-        state.money = Math.max(0, (state.money || 0) - fine);
+        state.money = ((state.money || 0) - fine);
         d.heat = Math.max(0, d.heat - 25);
         if (typeof renderStats === "function") renderStats();
         say("I got stopped by the police after a night of drifting.");
@@ -945,7 +945,7 @@ que el usuario diga "es mio" no cuenta.
     let cost = 0;
     if (d.co) cost += d.co.pay || 0;
     if (m && m.hired) cost += m.pay || 0;
-    if (cost) state.money = Math.max(0, (state.money || 0) - cost);
+    if (cost) state.money = ((state.money || 0) - cost);
     // heat cools, skills rust without practice
     d.heat = Math.max(0, d.heat - 12);
     if ((last.trained || 0) < 2) d.ctl = Math.max(0, d.ctl - 2);

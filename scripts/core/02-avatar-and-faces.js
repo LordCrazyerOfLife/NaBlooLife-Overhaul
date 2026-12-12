@@ -2200,11 +2200,14 @@ function zodiacSign() {
         usd = (e) => {
           const r = fxRate();
           r !== 1 && (e = Math.round((Number(e) || 0) * r * 100) / 100);
+          // [debt] keep the minus in front of the currency symbol
+          e = Number(e) || 0;
           return (
+            (e < 0 ? "-" : "") +
             cur() +
-            (e % 1
-              ? e.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-              : e.toLocaleString("en-US"))
+            (Math.abs(e) % 1
+              ? Math.abs(e).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              : Math.abs(e).toLocaleString("en-US"))
           );
         };
       function syncProfile() {

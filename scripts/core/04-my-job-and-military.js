@@ -169,7 +169,7 @@
                   ["Take my discharge", () => mil1800Leave()],
                 ],
               }),
-            ),
+            1),
           t && 1898 === a && !state.war1898 && /army|navy|marines|revenue/.test(t.k))
         ) {
           state.war1898 = !0;
@@ -237,7 +237,7 @@
                 ],
               ],
             }),
-          );
+          3);
         }
         if (t || "m" !== PG()) return;
         const o = inConfederacy(),
@@ -329,7 +329,7 @@
               ],
             ],
           }),
-        );
+        3);
       }),
         document.getElementById("ageBtn").addEventListener("click", () => {
           const e = state.job,

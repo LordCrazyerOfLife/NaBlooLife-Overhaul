@@ -591,7 +591,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     if (!NIGHT) return openParties();
     const p = NIGHT.p;
     if (o.log) sayIt(o.log);
-    if (o.cash) state.money = Math.max(0, (Number(state.money) || 0) + o.cash);
+    if (o.cash) state.money = ((Number(state.money) || 0) + o.cash);
     if (o.effects) {
       try {
         fx(o.effects, "");

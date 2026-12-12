@@ -1464,7 +1464,7 @@
           () => {
             o.hype = clamp(o.hype + rint(8, 15));
             const t = localPrice(rint(5, 50) * (o.tier + 1) * 100);
-            (state.money = Math.max(0, state.money - t)),
+            (state.money = (state.money - t)),
               renderStats(),
               say(`I shoved ${w(a)} at the press conference and was fined ${usd(t)}.`),
               notice(
@@ -2371,7 +2371,7 @@
               if (chance(0.25))
                 return (
                   say("A guy I sparred on the street sued me."),
-                  (state.money = Math.max(0, state.money - localPrice(1e3 * rint(5, 30)))),
+                  (state.money = (state.money - localPrice(1e3 * rint(5, 30)))),
                   renderStats(),
                   notice("Lawsuit", "You hit him a little too hard. He sued you and won.", null, !0)
                 );
@@ -2725,7 +2725,7 @@
             "Hit back",
             () => {
               const t = localPrice(100 * rint(10, 80));
-              (state.money = Math.max(0, state.money - t)),
+              (state.money = (state.money - t)),
                 (e.hype = clamp(e.hype + rint(5, 10))),
                 he(
                   "Chaos",
@@ -2762,7 +2762,7 @@
             "Get a second opinion",
             () => {
               const e = localPrice(1e3 * rint(2, 8));
-              (state.money = Math.max(0, state.money - e)),
+              (state.money = (state.money - e)),
                 he(
                   "Second opinion",
                   `The specialist charged ${usd(e)} and told you the same thing.`,

@@ -62,7 +62,7 @@ que el usuario diga "es mio" no cuenta.
     const sign = (n) => (n > 0 ? "+" : "") + n;
     if (f.m) {
       const m = Math.round(price(Math.abs(f.m))) * Math.sign(f.m);
-      state.money = Math.max(0, state.money + m);
+      state.money = (state.money + m);
       if (m > 0 && typeof chaChing === "function") chaChing();
       rows.push(["Money", (m > 0 ? "+" : "-") + money(Math.abs(m))]);
     }

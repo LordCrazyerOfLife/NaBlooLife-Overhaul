@@ -499,7 +499,7 @@
                   );
                 }
                 const e = localPrice(1e3 * rint(2, 15));
-                state.money = Math.max(0, state.money - e);
+                state.money = (state.money - e);
                 LifeEvents.applyEffects(state, { happiness: -6, stress: 8 });
                 say(`I sued ${t.name} over my ${a} and lost.`),
                   notice(
@@ -1223,8 +1223,21 @@
             });
         })();
       const _renderAvatar = renderAvatar;
+      // packs with a special career (modeling, indie, producer...) register a label here
+      function specialJobLine() {
+        try {
+          const hs = window.FL_JOBLINE;
+          if (!Array.isArray(hs)) return null;
+          for (let i = hs.length - 1; i >= 0; i--) {
+            const r = hs[i]();
+            if (r && r[1]) return r;
+          }
+        } catch {}
+        return null;
+      }
       function renderJobLine() {
         const e = state.age,
+          spj = state.job ? null : specialJobLine(),
           t = (e) => `emoji/${e}.png`,
           [a, o] = state.prison
             ? [
@@ -1247,7 +1260,9 @@
                       ? ["occ/job-retire.png", "Retired"]
                       : state.job
                         ? [state.job.icon || jobIcon(state.job), state.job.t]
-                        : state.school && state.school.college
+                        : spj
+                          ? [spj[0], spj[1]]
+                          : state.school && state.school.college
                           ? ["school/apple.png", `${state.school.level} Student`]
                           : e < 6
                             ? ["kid/baby-bottle.png", "Infant"]

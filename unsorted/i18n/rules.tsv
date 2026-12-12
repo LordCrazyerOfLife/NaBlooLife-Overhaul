@@ -430,3 +430,8 @@
 ^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron todavía no puede darme $1: no tengo suficiente poder ($2).	Shenlong ainda não pode me dar $1: falta poder ($2).
 ^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron no puede darme $1: necesito el ki lleno ($2).	Shenlong não pode me dar $1: preciso do ki cheio ($2).
 ^Shenron! I wish for the power of (.+)\.$	¡Shenron! Deseo el poder de $1.	Shenlong! Eu desejo o poder de $1.
+## --- 2026-12-12: event card cap, quality of life, creative jobs ---
+^(\d+) trophies on your shelf$	$1 trofeos en tu vitrina	$1 troféus na sua estante
+## --- 2026-12-12 gun choices ---
+^I drew my gun and fired\. The thief dropped my (.+) and ran\.$	Saqué mi arma y disparé. El ladrón soltó mi $1 y se fue corriendo.	Saquei minha arma e atirei. O ladrão largou meu $1 e fugiu.
+^I drew and fired, but he got to me first\. He still took my (.+)\.$	Saqué el arma y disparé, pero él me llegó primero. Igual se llevó mi $1.	Saquei a arma e atirei, mas ele chegou primeiro. Mesmo assim levou meu $1.

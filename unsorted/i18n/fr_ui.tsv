@@ -5673,3 +5673,246 @@ Start Dragon Ball Z	Démarrer Dragon Ball Z
 back to base form	retour à la forme de base
 +1 dragon ball	+1 Dragon Ball
 I can't use {f}: not enough power or full ki.	Je ne peux pas utiliser {f}: pas assez de puissance ou ki non plein.
+## --- 2026-12-12: event card cap, quality of life, creative jobs ---
+Fewer event cards	Moins de cartes d'événements
+On: 3 to 5 cards a year	Activé : 3 à 5 cartes par an
+Off: every event card shows	Désactivé : toutes les cartes s'affichent
+Model	Mannequin
+Indie Artist	Artiste indépendant
+Quality of life	Qualité de vie
+Deeper careers	Carrières plus profondes
+What changed	Ce qui a changé
+Smoother stats	Statistiques plus fluides
+Bigger touch rows	Lignes plus grandes au toucher
+Skip result screens	Passer les écrans de résultat
+Diagnostics	Diagnostic
+Copy a report if something looks broken	Copie un rapport si quelque chose semble cassé
+3 to 5 cards per year; the rest goes to your life log	3 à 5 cartes par an ; le reste va dans ton journal de vie
+Boss, raises, reviews, stress, courses and job offers in every job	Patron, augmentations, évaluations, stress, formations et offres dans chaque emploi
+A small summary after Age up, tap it for the reasons	Un petit résumé après avoir vieilli ; touche-le pour voir les raisons
+Merge stat redraws that happen in the same frame	Regroupe les redessins de stats d'une même image
+Taller rows on touch screens	Lignes plus hautes sur écran tactile
+Track and Field: go straight past result cards; the lines still go to your life log	Athlétisme : passe les cartes de résultat ; les lignes vont quand même dans ton journal de vie
+1 trophy on your shelf	1 trophée sur ton étagère
+## --- 2026-12-12 batch 1: workplaces and jobs ---
+Small Business	Petite entreprise
+Bronze Star	Étoile de bronze
+The Newspaper	Le journal
+Record Label	Maison de disques
+Law Firm	Cabinet d'avocats
+The Television	La télévision
+Silver Star	Étoile d'argent
+Police Department	Commissariat
+Pro Sports	Sport pro
+Engineering Firm	Bureau d'ingénierie
+Modeling Agency	Agence de mannequins
+Fire Department	Pompiers
+Nursing School	École d'infirmières
+Space Agency	Agence spatiale
+Design Studio	Studio de design
+Sterling Silver	Argent massif
+The Radio	La radio
+Graphic Design	Design graphique
+Computer Science	Informatique
+Fast Food	Restauration rapide
+Film Studio	Studio de cinéma
+Personal Trainer	Coach sportif
+Cleaning Service	Service de nettoyage
+Veterinary Clinic	Clinique vétérinaire
+Information Systems	Systèmes d'information
+The Store	Le magasin
+Postal Service	Service postal
+Criminal Justice	Justice pénale
+Medical Office	Cabinet médical
+Pharmacy School	École de pharmacie
+Veterinary School	École vétérinaire
+The Doctor	Le médecin
+Financial Advisor	Conseiller financier
+Own Business	Entreprise personnelle
+Car Wash	Lavage auto
+Adult Entertainment	Divertissement pour adultes
+Network TV	Télé hertzienne
+The Theater	Le théâtre
+Dental School	École dentaire
+Factory Worker	Ouvrier d'usine
+Current Holding	Position actuelle
+Auto Shop	Garage auto
+Chimney Sweep	Ramoneur
+Grocery Store	Épicerie
+Fashion House	Maison de mode
+Software Engineer	Ingénieur logiciel
+Sell Drugs	Vendre de la drogue
+Stable Hand	Palefrenier
+Auto Mechanic	Mécanicien auto
+Bowling Alley	Bowling
+Collect Debts	Recouvrer des dettes
+Travel Agency	Agence de voyages
+Mystery Shopper	Client mystère
+Animation Studio	Studio d'animation
+Political Science	Sciences politiques
+Lieutenant General	Général de corps d'armée
+University District	Quartier universitaire
+Line Cook	Commis de cuisine
+Cave Miner	Mineur de caverne
+Field Trip	Sortie scolaire
+Dock Worker	Docker
+Fishing Trip	Partie de pêche
+Dental Office	Cabinet dentaire
+Staff Sergeant	Sergent-chef
+Logging Company	Entreprise forestière
+Computer Programmer	Programmeur
+Coal Miner	Mineur de charbon
+Dance Studio	Studio de danse
+Blood Curse	Malédiction de sang
+Weak Thrall	Serviteur faible
+Animal Form	Forme animale
+Holy See	Saint-Siège
+Pink Diamond	Diamant rose
+Guinea Pig	Cochon d'Inde
+Road Rage	Rage au volant
+spec ops	opérations spéciales
+a patrol	une patrouille
+the fighting	les combats
+## --- 2026-12-12 batch 2: ranks, school and life ---
+Swimming Pool	Piscine
+Birth Control	Contraception
+Group Therapy	Thérapie de groupe
+Street Hustler	Débrouillard de rue
+Sergeant Major	Sergent-major
+Vampiric Power	Pouvoir vampirique
+General Manager	Directeur général
+Magic Mushrooms	Champignons magiques
+Catholic Church	Église catholique
+Public Speaking	Art oratoire
+Sales Associate	Vendeur
+Security Feature	Fonction de sécurité
+The Neighborhood	Le quartier
+Light Heavyweight	Mi-lourd
+Professional Athlete	Athlète pro
+Farm Hand	Ouvrier agricole
+Tour Guide	Guide touristique
+Car Dealer	Concessionnaire
+Broken Toy	Jouet cassé
+Summer Job	Job d'été
+Food Fight	Bataille de nourriture
+Gym Injury	Blessure à la salle
+the bombing	le bombardement
+Big Birthday	Grand anniversaire
+Funeral Home	Pompes funèbres
+Care Package	Colis de soin
+Business Idea	Idée d'entreprise
+Major General	Général de division
+Self-medicate	S'automédiquer
+Civil Engineer	Ingénieur civil
+Wedding Invite	Invitation de mariage
+Barracks Party	Fête à la caserne
+Hostage Rescue	Libération d'otages
+Master Sergeant	Sergent-major chef
+Company Command	Commandement de compagnie
+Trucking Company	Entreprise de camionnage
+Dance Instructor	Professeur de danse
+Retirement Party	Fête de départ à la retraite
+First Lieutenant	Lieutenant
+Second Lieutenant	Sous-lieutenant
+Brigadier General	Général de brigade
+Veterinary Surgeon	Chirurgien vétérinaire
+Lieutenant Colonel	Lieutenant-colonel
+Agricultural Specialist	Spécialiste agricole
+14K Gold	Or 14 carats
+Old Stead	Vieux domaine
+Bait Shop	Magasin d'appâts
+Still Life	Nature morte
+Cost Basis	Prix de revient
+Blood Bath	Bain de sang
+Solar Flare	Éruption solaire
+Point Guard	Meneur
+Moving Away	Déménagement
+House Party	Fête à la maison
+1-Yr Return	Rendement sur 1 an
+The Kitchen	La cuisine
+Marked Soul	Âme marquée
+Truck Driver	Chauffeur de camion
+Vice Admiral	Vice-amiral
+Green Berets	Bérets verts
+Acting Skill	Talent d'acteur
+Running Late	En retard
+Nursing Home	Maison de retraite
+Science Fair	Foire scientifique
+Spelling Bee	Concours d'orthographe
+The Neighbor	Le voisin
+Church Social	Réunion paroissiale
+Store Manager	Chef de magasin
+Pilot Trainee	Pilote stagiaire
+Deodorant Lab	Labo de déodorant
+Team Strength	Force de l'équipe
+Hand-Me-Downs	Vêtements d'occasion
+Vice President	Vice-président
+Clinical Nurse	Infirmier clinicien
+Moving Company	Déménageurs
+Acting Classes	Cours de théâtre
+Study Theology	Étudier la théologie
+Midlife Crisis	Crise de la quarantaine
+Musical Comedy	Comédie musicale
+Special Careers	Carrières spéciales
+Associate Nurse	Infirmier auxiliaire
+Legal Secretary	Secrétaire juridique
+Apprentice Chef	Apprenti cuisinier
+Investment Bank	Banque d'affaires
+Plastic Surgeon	Chirurgien plasticien
+Charitable Work	Œuvres caritatives
+Flight Attendant	Steward
+School President	Président des élèves
+Travel Associate	Agent de voyage
+Insurance Agency	Agence d'assurance
+Borrowed Clothes	Vêtements empruntés
+Imaginary Friend	Ami imaginaire
+Portfolio Report	Rapport de portefeuille
+Gold Cuban Chain	Chaîne cubaine en or
+Massage Therapist	Masseur
+Managing Director	Directeur général
+Exhibit Associate	Assistant d'exposition
+Advanced Clinician	Clinicien confirmé
+Department Manager	Chef de rayon
+Assistant Principal	Proviseur adjoint
+Assistant Superintendent	Adjoint du surintendant
+Strip Club	Club de strip-tease
+Dating App	App de rencontre
+Budget Cut	Coupe budgétaire
+Budget Cuts	Coupes budgétaires
+Lost Tooth	Dent perdue
+Barn Dance	Bal country
+Gas Chamber	Chambre à gaz
+Broken Vase	Vase cassé
+Call Center	Centre d'appel
+high fashion	haute couture
+Martial Arts	Arts martiaux
+Family Visit	Visite familiale
+Power Outage	Panne de courant
+Black Diamond	Diamant noir
+Liberal Party	Parti libéral
+Railway Worker	Cheminot
+Tank Commander	Chef de char
+Transit Authority	Régie des transports
+Look the other way	Fermer les yeux
+Hold out	Tiens bon
+the road	la route
+Co-Pilot	Copilote
+pop star	star de la pop
+miss you	tu me manques
+Nap Time	Sieste
+Zit Joke	Blague sur les boutons
+Job Loss	Perte d'emploi
+Bad Word	Gros mot
+Hair Dye	Coloration
+Pop Quiz	Interro surprise
+Game Day	Jour de match
+Law Clerk	Clerc d'avocat
+Sous Chef	Sous-chef
+Burn Them	Brûle-les
+Bear Trap	Piège à ours
+Tech Help	Aide technique
+a tornado	une tornade
+## --- 2026-12-12 gun choices ---
+Draw your gun and shoot first	Dégaine ton arme et tire le premier
+Pull your gun and shoot	Dégaine ton arme et tire
+Shoot and defend myself with my firearm	Tirer et me défendre avec mon arme

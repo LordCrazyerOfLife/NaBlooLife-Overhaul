@@ -413,7 +413,7 @@
   }
   async function install(mod, ver, btn) {
     if (!window.FL_MODS_USER) throw new Error("The mod system is not loaded. Reload the game and try again.");
-    const code = await Promise.race([api.code(ver.code_path), new Promise((_, no) => setTimeout(() => no(new Error("Could not download the mod (timed out). Check your connection.")), 25000))]);
+    const code = await Promise.race([api.code(ver.code_path), new Promise((_, no) => setTimeout(() => no(new Error("Could not download the mod (timed out). Check your connection.")), 300000))]);
     const err = api.checkCode(code);
     if (err) throw new Error(err);
     const old = installed().find((m) => m.wsId === mod.id);

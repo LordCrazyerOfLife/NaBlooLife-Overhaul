@@ -1,0 +1,551 @@
+id_events.tsv	{1}-{2}% of face · wants {3} more this year{4}	{1}-{2}% of face · wants {3} more this year{4}
+id_events.tsv	{1} has offered you a contract to play {2} in the {3} '{4}'.{5}	{1} has offered you a contract to play {2} in the {3} '{4}'.{5}
+id_events.tsv	Casting Calls · {1} · {2} audition{3} left	Casting Calls · {1} · {2} audition{3} left
+id_events.tsv	I was cast as {1} ({2}) in {3} '{4}' and got paid {5}.	I was cast as {1} ({2}) in {3} '{4}' and got paid {5}.
+id_events.tsv	I broke into {1} and stole {2} painting{3} worth an estimated {4}.	I broke into {1} and stole {2} painting{3} worth an estimated {4}.
+id_events.tsv	I finished my {1} season as a professional basketball player, averaging {2} points, {3} rebounds and {4} assists for the {5} ({6}-{7}, {8} in the {9}).	I finished my {1} season as a professional basketball player, averaging {2} points, {3} rebounds and {4} assists for the {5} ({6}-{7}, {8} in the {9}).
+id_events.tsv	To {1} · worth {2}	To {1} · worth {2}
+id_events.tsv	Raided · took {1}	Raided · took {1}
+id_events.tsv	I collected {1} owed to {2} from {3} {4} and kept {5}.	I collected {1} owed to {2} from {3} {4} and kept {5}.
+id_events.tsv	{1} · Age {2} · Pope since {3}	{1} · Age {2} · Pope since {3}
+id_events.tsv	After {1} ballot{2}, Cardinal {3} {4} of {5} was elected Pope and took the name {6}.	After {1} ballot{2}, Cardinal {3} {4} of {5} was elected Pope and took the name {6}.
+id_events.tsv	He served as Pope {1} for {2} year{3}, from {4} to {5}. {6}{7}	He served as Pope {1} for {2} year{3}, from {4} to {5}. {6}{7}
+id_events.tsv	{1} · {2} for {3} · paper for {4}	{1} · {2} for {3} · paper for {4}
+id_events.tsv	{n} said, "We gave you everything. Why would you ever need to steal?"	{n} said, "We gave you everything. Why would you ever need to steal?"
+id_events.tsv	Batches up to {1} · {2} cooks a year	Batches up to {1} · {2} cooks a year
+id_events.tsv	Read your books · {1} left this year	Read your books · {1} left this year
+id_events.tsv	Batches up to {1} · {2} cooks a year · makes {3}	Batches up to {1} · {2} cooks a year · makes {3}
+id_events.tsv	{1} cook{2} and {3} harvest{4} left this year · batches up to {5}	{1} cook{2} and {3} harvest{4} left this year · batches up to {5}
+id_events.tsv	enough for {1} · {2}	enough for {1} · {2}
+id_events.tsv	{1} {2} from you · {3} more {4} they'll buy this year	{1} {2} from you · {3} more {4} they'll buy this year
+id_events.tsv	{1}EA agents raid your {2}. They seize {3}every piece of equipment and every supply you had. Your crew scatters.	{1}EA agents raid your {2}. They seize {3}every piece of equipment and every supply you had. Your crew scatters.
+id_events.tsv	Your {1}, {2}, has remarried! {3} married {4} {5}, a {6}-year-old {7}, and they honeymooned in {8}.	Your {1}, {2}, has remarried! {3} married {4} {5}, a {6}-year-old {7}, and they honeymooned in {8}.
+id_events.tsv	Your {1} wants you to move into {2}'s house with {3}{4}.	Your {1} wants you to move into {2}'s house with {3}{4}.
+id_events.tsv	My {1}, {2}, and my {3}, {4}, had a baby {5}: my new {6}, {7}.	My {1}, {2}, and my {3}, {4}, had a baby {5}: my new {6}, {7}.
+id_events.tsv	I thanked {rel} {name} for $20 in my birthday card.	I thanked {rel} {name} for $20 in my birthday card.
+id_events.tsv	{rel} {name} gave me $100 for my future.	{rel} {name} gave me $100 for my future.
+id_events.tsv	I met my {rel} {name}'s imaginary friend.	I met my {rel} {name}'s imaginary friend.
+id_events.tsv	I sent my {rel} {name} $500 after {he} lost {his} job.	I sent my {rel} {name} $500 after {he} lost {his} job.
+id_events.tsv	Your {rel} {name} slips you $20 "for being a good kid."	Your {rel} {name} slips you $20 "for being a good kid."
+id_events.tsv	You're visiting your {rel} {name}'s very fancy house.	You're visiting your {rel} {name}'s very fancy house.
+id_events.tsv	Your {rel} {name} asks if {he} can borrow $40 until Friday.	Your {rel} {name} asks if {he} can borrow $40 until Friday.
+id_events.tsv	Your {rel} {name} asks to borrow $500.	Your {rel} {name} asks to borrow $500.
+id_events.tsv	I lent my {rel} {name} $500.	I lent my {rel} {name} $500.
+id_events.tsv	I kept my distance from my {rel} {name}'s kids.	I kept my distance from my {rel} {name}'s kids.
+id_events.tsv	My {rel} {name}'s crypto tip quadrupled!	My {rel} {name}'s crypto tip quadrupled!
+id_events.tsv	I ignored my {rel} {name}'s crypto tip.	I ignored my {rel} {name}'s crypto tip.
+id_events.tsv	{1} session{2} left this year · {3}	{1} session{2} left this year · {3}
+id_events.tsv	{1}/year · until age {2}	{1}/year · until age {2}
+id_events.tsv	I got a part-time job as {1} {2} at {3}{4}.	I got a part-time job as {1} {2} at {3}{4}.
+id_events.tsv	You got a part-time job as {1} {2} at {3}!{4}{5}	You got a part-time job as {1} {2} at {3}!{4}{5}
+id_events.tsv	{1} · from {2} a month	{1} · from {2} a month
+id_events.tsv	Active Conflicts · {1}	Active Conflicts · {1}
+id_events.tsv	You earned this {1} in {2}{3} in the {4}{5}{6}.	You earned this {1} in {2}{3} in the {4}{5}{6}.
+id_events.tsv	{1} · earned at age {2}	{1} · earned at age {2}
+id_events.tsv	{1} Guitar & Drum	{1} Guitar & Drum
+id_events.tsv	Your {1}br/{2}ba {3}.	Your {1}br/{2}ba {3}.
+id_events.tsv	{1} · Fame {2}% · {3} followers	{1} · Fame {2}% · {3} followers
+id_events.tsv	Available Balance {1} · {2}% APY	Available Balance {1} · {2}% APY
+id_events.tsv	{1} in all · {2} last year	{1} in all · {2} last year
+id_events.tsv	My {1}, {2}, unlocked my bank account{3}.	My {1}, {2}, unlocked my bank account{3}.
+id_events.tsv	{1} paid in all · {2} last year	{1} paid in all · {2} last year
+id_events.tsv	Passbook Savings · {1}	Passbook Savings · {1}
+id_events.tsv	{1} · {2} entr{3} in the passbook	{1} · {2} entr{3} in the passbook
+id_events.tsv	Loan · {1} owed	Loan · {1} owed
+id_events.tsv	{1} due each year · {2} year{3} left	{1} due each year · {2} year{3} left
+id_events.tsv	Cash Kept at Home · {1}	Cash Kept at Home · {1}
+id_events.tsv	{1} yours · {2} from strangers	{1} yours · {2} from strangers
+id_events.tsv	{1}Open Discord in your browser	{1}Open Discord in your browser
+id_events.tsv	{1} gave my account back after I appealed{2}{3}.	{1} gave my account back after I appealed{2}{3}.
+id_events.tsv	I sold my {1} username @{2} to {3}{4} for {5}.	I sold my {1} username @{2} to {3}{4} for {5}.
+id_events.tsv	I sold my {1} username @{2} to {3} for {4}{5}.	I sold my {1} username @{2} to {3} for {4}{5}.
+id_events.tsv	I emailed {1} an offer of {2} for @{3} on {4}. They never replied.	I emailed {1} an offer of {2} for @{3} on {4}. They never replied.
+id_events.tsv	Asking {1} in {2} · listed {3}	Asking {1} in {2} · listed {3}
+id_events.tsv	{1} accounts · {2} · {3} threads	{1} accounts · {2} · {3} threads
+id_events.tsv	{1} · Joined {2} · {3} posts	{1} · Joined {2} · {3} posts
+id_events.tsv	Trade Tix for Robux ({1} Tix = R$ 1)	Trade Tix for Robux ({1} Tix = R$ 1)
+id_events.tsv	You have {1} Tix. This year's rate is {2} Tix for R$ 1.	You have {1} Tix. This year's rate is {2} Tix for R$ 1.
+id_events.tsv	You need at least {1} Tix to get R$ 1.	You need at least {1} Tix to get R$ 1.
+id_events.tsv	I canceled my {1} membership.	I canceled my {1} membership.
+id_events.tsv	(including the R$ 100 signing bonus)	(including the R$ 100 signing bonus)
+id_events.tsv	I restarted my {1} membership.	I restarted my {1} membership.
+id_events.tsv	Your {1} membership is active again{2}.	Your {1} membership is active again{2}.
+id_events.tsv	Subscribed · {1} months	Subscribed · {1} months
+id_events.tsv	Boosting · {1} months	Boosting · {1} months
+id_events.tsv	{1} (verified · {2} servers)	{1} (verified · {2} servers)
+id_events.tsv	Working at Discord got me the Staff badge and {1} new followers on @{2}.	Working at Discord got me the Staff badge and {1} new followers on @{2}.
+id_events.tsv	Tap to eat · {1}	Tap to eat · {1}
+id_events.tsv	{1} · {2} · {3} yrs · health {4}%	{1} · {2} · {3} yrs · health {4}%
+id_events.tsv	Day {1} of {2} · in {3}	Day {1} of {2} · in {3}
+id_events.tsv	Wanted Posters · {1} caught · {2} hunts left this year	Wanted Posters · {1} caught · {2} hunts left this year
+id_events.tsv	Last seen near {1} · Danger {2}{3}	Last seen near {1} · Danger {2}{3}
+id_events.tsv	{1} · {2} · day {3} of {4}	{1} · {2} · day {3} of {4}
+id_events.tsv	Not licensed · {1} for this year	Not licensed · {1} for this year
+id_events.tsv	Go Out · {1}	Go Out · {1}
+id_events.tsv	{1} in your Assets · {2}	{1} in your Assets · {2}
+id_events.tsv	Ammunition · {1} cartridges · {2} shells	Ammunition · {1} cartridges · {2} shells
+id_events.tsv	You missed! The {1} is running. You have {2} more {3}{4} loaded in your {5}.	You missed! The {1} is running. You have {2} more {3}{4} loaded in your {5}.
+id_events.tsv	Sell Everything · {1}	Sell Everything · {1}
+id_events.tsv	Your Map · {1}	Your Map · {1}
+id_events.tsv	Supplies · {1} candles · {2} {3}	Supplies · {1} candles · {2} {3}
+id_events.tsv	Minerals · about {1}	Minerals · about {1}
+id_events.tsv	Last Harvest · {1}	Last Harvest · {1}
+id_events.tsv	Fields · {1} of {2} acres planted · work {3} of {4}	Fields · {1} of {2} acres planted · work {3} of {4}
+id_events.tsv	{1} · seed {2} an acre · sells for {3} a {4}	{1} · seed {2} an acre · sells for {3} a {4}
+id_events.tsv	Your {1} acres can't keep more than {2} {3}s.	Your {1} acres can't keep more than {2} {3}s.
+id_events.tsv	Hard Times · {1}	Hard Times · {1}
+id_events.tsv	{1} · owned since {2}{3}	{1} · owned since {2}{3}
+id_events.tsv	Last Year · {1}	Last Year · {1}
+id_events.tsv	Workers · {1} of {2}	Workers · {1} of {2}
+id_events.tsv	Wages · {1} Pay	Wages · {1} Pay
+id_events.tsv	Insured · {1} a year	Insured · {1} a year
+id_events.tsv	Not insured · {1} a year to be paid {2} if it burns	Not insured · {1} a year to be paid {2} if it burns
+id_events.tsv	{1} · room for {2} {3}	{1} · room for {2} {3}
+id_events.tsv	Age {1} · {2} · {3} a year	Age {1} · {2} · {3} a year
+id_events.tsv	Ideas in {1} · {2}	Ideas in {1} · {2}
+id_events.tsv	Patented {1} · expires {2} · earned {3}	Patented {1} · expires {2} · earned {3}
+id_events.tsv	It works! Your {1} is finished{2}. Patent it and earn royalties for years, or sell the idea outright.	It works! Your {1} is finished{2}. Patent it and earn royalties for years, or sell the idea outright.
+id_events.tsv	Go Cutting · {1} · you can haul {2} board feet	Go Cutting · {1} · you can haul {2} board feet
+id_events.tsv	{1} an ounce · {2} this year · {3} in 5 years	{1} an ounce · {2} this year · {3} in 5 years
+id_events.tsv	Your Vault · worth {1}	Your Vault · worth {1}
+id_events.tsv	Worth {1} · {2} since you bought in {3}	Worth {1} · {2} since you bought in {3}
+id_events.tsv	{1} an ounce · {2}	{1} an ounce · {2}
+id_events.tsv	You and your {1}, {2}, are {3} about {4}.	You and your {1}, {2}, are {3} about {4}.
+id_events.tsv	You delivered {1} {2} to your {3}, {4}'s, {5}!{6}	You delivered {1} {2} to your {3}, {4}'s, {5}!{6}
+id_events.tsv	At the {1} Games in {2}, {3} won gold in {4}{5}.	At the {1} Games in {2}, {3} won gold in {4}{5}.
+id_events.tsv	{1} cooked for the family from the age of {2} and opened {3} first restaurant in {4} in {5}.	{1} cooked for the family from the age of {2} and opened {3} first restaurant in {4} in {5}.
+id_events.tsv	Like many children of the Stone Age, {1} never grew up: {2} died of {3} at just {4}{5} old.	Like many children of the Stone Age, {1} never grew up: {2} died of {3} at just {4}{5} old.
+id_events.tsv	Juggling {1}{2}{3} with school stressed me out, and my grades slipped.	Juggling {1}{2}{3} with school stressed me out, and my grades slipped.
+id_events.tsv	Universities in {1} · {2}	Universities in {1} · {2}
+id_events.tsv	In progress · {1} year{2} left	In progress · {1} year{2} left
+id_events.tsv	Ages {1}–{2}{3} · {4} years	Ages {1}–{2}{3} · {4} years
+id_events.tsv	suggests that {1}, author of a bestselling vampire romance series, is your favorite author, and you intend to grant {2} the nation's highest honor for {3} contribution to literature	suggests that {1}, author of a bestselling vampire romance series, is your favorite author, and you intend to grant {2} the nation's highest honor for {3} contribution to literature
+id_events.tsv	You sold your {1} at {2} to {3} for {4}!{5}	You sold your {1} at {2} to {3} for {4}!{5}
+id_events.tsv	Sell your {1}br/{2}ba {3} today!	Sell your {1}br/{2}ba {3} today!
+id_events.tsv	{n} said, "We knew you had it in you. We just didn't know you'd do it without asking us for a cent."	{n} said, "We knew you had it in you. We just didn't know you'd do it without asking us for a cent."
+id_events.tsv	{1} Coupon · {2}-yr term	{1} Coupon · {2}-yr term
+id_events.tsv	{1} each · {2} cash left	{1} each · {2} cash left
+id_events.tsv	{1}% commission · {2} yrs experience	{1}% commission · {2} yrs experience
+id_events.tsv	Day {1}/365 · {2} on the last trading day	Day {1}/365 · {2} on the last trading day
+id_events.tsv	Your Portfolio · Weeks 1-{1}	Your Portfolio · Weeks 1-{1}
+id_events.tsv	Week {1} · {2} · Day {3}/7	Week {1} · {2} · Day {3}/7
+id_events.tsv	You have chosen to marry {1} {2} at {3} {4}{5}.	You have chosen to marry {1} {2} at {3} {4}{5}.
+id_events.tsv	Your {1}, {2}, found out you cheated on {3}{4}!	Your {1}, {2}, found out you cheated on {3}{4}!
+id_events.tsv	I signed a {1}-year contract with {2} to produce {3} music {4}.	I signed a {1}-year contract with {2} to produce {3} music {4}.
+id_events.tsv	and your band, {1},	and your band, {1},
+id_events.tsv	At a family reunion, a distant cousin's friend kept asking {rel} {name} about @{h}.	At a family reunion, a distant cousin's friend kept asking {rel} {name} about @{h}.
+id_events.tsv	A game studio emailed {rel} {name} asking about the {n} name @{h}.	A game studio emailed {rel} {name} asking about the {n} name @{h}.
+id_events.tsv	Your cousin told {rel} {name} that strangers are messaging them about @{h} too.	Your cousin told {rel} {name} that strangers are messaging them about @{h} too.
+id_events.tsv	{Rel} {name} brags about @{h} to their friends every week.	{Rel} {name} brags about @{h} to their friends every week.
+id_events.tsv	{Rel} {name} screenshotted a buyer's offer for @{h} and sent it to the family.	{Rel} {name} screenshotted a buyer's offer for @{h} and sent it to the family.
+id_events.tsv	{Rel} {name} wants a shoutout from @{h} for their small business.	{Rel} {name} wants a shoutout from @{h} for their small business.
+id_events.tsv	I hated every outfit my {mom} picked out.	I hated every outfit my {mom} picked out.
+id_events.tsv	My {mom} gave me $500.	My {mom} gave me $500.
+id_events.tsv	I can feel my {petSpecies} {petName}'s ribs more than I used to.	I can feel my {petSpecies} {petName}'s ribs more than I used to.
+id_events.tsv	My {1} was arrested for {2} and sentenced to {3} year{4} in prison.	My {1} was arrested for {2} and sentenced to {3} year{4} in prison.
+id_events.tsv	{1} was sentenced to {2} year{3} in prison.	{1} was sentenced to {2} year{3} in prison.
+id_events.tsv	{1} review{2} on {3}{4}	{1} review{2} on {3}{4}
+id_events.tsv	My {1} was booked for {2} nights on {3} and earned {4}{5}.	My {1} was booked for {2} nights on {3} and earned {4}{5}.
+id_events.tsv	Hidden at home · {1}	Hidden at home · {1}
+id_events.tsv	{1} purchased lists · {2} unused targets	{1} purchased lists · {2} unused targets
+id_events.tsv	{1} · {2}% quality · {3} targets	{1} · {2}% quality · {3} targets
+id_events.tsv	{1}% quality · {2}/{3} targets left · List #{4}	{1}% quality · {2}/{3} targets left · List #{4}
+id_events.tsv	{1}% data quality · {2}/{3} unused targets. {4}	{1}% data quality · {2}/{3} unused targets. {4}
+id_events.tsv	{1} · Target used{2}	{1} · Target used{2}
+id_events.tsv	{1} · {2} security · Haul {3}–{4}	{1} · {2} security · Haul {3}–{4}
+id_events.tsv	My SIM-swap partner, {1}, ran off with all {2} of the {3} we stole from {4} and quit {5} job.	My SIM-swap partner, {1}, ran off with all {2} of the {3} we stole from {4} and quit {5} job.
+id_events.tsv	Jobs this year · {1} open	Jobs this year · {1} open
+id_events.tsv	Delivered · made {1}	Delivered · made {1}
+id_events.tsv	The lottery jackpot is huge. Buy $100 worth of tickets?	The lottery jackpot is huge. Buy $100 worth of tickets?
+id_events.tsv	An email says you won $10,000. Just pay a $300 processing fee!	An email says you won $10,000. Just pay a $300 processing fee!
+id_events.tsv	{1} · {2}-Year Price	{1} · {2}-Year Price
+id_events.tsv	Your Stocks · {1}	Your Stocks · {1}
+id_events.tsv	{1} · {2} this year	{1} · {2} this year
+id_events.tsv	The Market in {1} · {2} this year	The Market in {1} · {2} this year
+id_events.tsv	This Year {1} · Total Profit {2}	This Year {1} · Total Profit {2}
+id_events.tsv	Week {1} of {2} · {3} weeks left	Week {1} of {2} · {3} weeks left
+id_events.tsv	{1} spent {2} life as {3} and was remembered as {4} and {5}. {6} died of {7} at {8}.	{1} spent {2} life as {3} and was remembered as {4} and {5}. {6} died of {7} at {8}.
+id_events.tsv	{1} was born in {2} in {3}. {4}The family remembers {5} as {6} and {7}.	{1} was born in {2} in {3}. {4}The family remembers {5} as {6} and {7}.
+id_events.tsv	{1} passed away in {2} from {3}, aged {4}{5}.	{1} passed away in {2} from {3}, aged {4}{5}.
+id_events.tsv	{1} founded the royal line in {2}, becoming the very first {3} of {4}. Every {5} royal since descends from {6}.	{1} founded the royal line in {2}, becoming the very first {3} of {4}. Every {5} royal since descends from {6}.
+id_events.tsv	Active duty · {1}, {2}	Active duty · {1}, {2}
+id_events.tsv	You are now working undercover against the {1}. You have {2} years to gather enough evidence.{3}	You are now working undercover against the {1}. You have {2} years to gather enough evidence.{3}
+id_events.tsv	- {1} {2}{3}{4}: worth {5} now, they paid {6} ({7}){8}.	- {1} {2}{3}{4}: worth {5} now, they paid {6} ({7}){8}.
+id_events.tsv	YOUR OWN HISTORY WITH THE PLAYER (from the player's life story, written by the player as "I"; "{1}" is you): {2}	YOUR OWN HISTORY WITH THE PLAYER (from the player's life story, written by the player as "I"; "{1}" is you): {2}
+id_events.tsv	{1} ({2}) wallet address: {3}	{1} ({2}) wallet address: {3}
+id_rules.tsv	^Puzzle rating (\d+) · (\d+) solved$	Puzzle rating {1} · {2} solved
+id_rules.tsv	^(\d+) rounds · fee (\S+) \+ travel$	{1} rounds · fee {2} + travel
+id_rules.tsv	^(\d+) rounds · fee (\S+)$	{1} rounds · fee {2}
+id_rules.tsv	^Rapid 5\+3 vs a real opponent · (\d+\??)$	Rapid 5+3 vs a real opponent · {1}
+id_rules.tsv	^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\. I won (.+)\.$	I played the {1} and scored {2}/{3}, finishing {4}{5}. I won {6}.
+id_rules.tsv	^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\.$	I played the {1} and scored {2}/{3}, finishing {4}{5}.
+id_rules.tsv	^(\d+)W (\d+)D (\d+)L$	{1}W {2}D {3}L
+id_rules.tsv	^Puzzle · rated (\d+)$	Puzzle · rated {1}
+id_rules.tsv	^(.+) · (Prospect|Soldier|Enforcer|Lieutenant|Shot Caller|Boss)$	{1} · {2}
+id_rules.tsv	^Buy · (.+)$	Buy · {1}
+id_rules.tsv	^Term (\d+)–(\d+) · Election in (\d+) years?$	Term {1}–{2} · Election in {3} years?
+id_rules.tsv	^(\d{4})–(\d{4}) · Election in (\d+) years?$	{1}–{2} · Election in {3} years?
+id_rules.tsv	^(\d{4}) · (\d+) years?$	{1} · {2} years?
+id_rules.tsv	^(.+) · ([d.,]+[kMBM]*)$	{1} · {2}
+id_rules.tsv	^([^:]+): (.+) · Power (.+)$	{1}: {2} · Power {3}
+id_rules.tsv	^(.+) · ([\d.,]+[kMBM]*)$	{1} · {2}
+id_new.tsv	{1} · skill {2}★ · loyalty {3}%	{1} · skill {2}★ · loyalty {3}%
+id_new.tsv	{1}W {2}D {3}L	{1}W {2}D {3}L
+id_new.tsv	Puzzle · rated {1}	Puzzle · rated {1}
+id_new.tsv	IM {1}/3 · GM {2}/3	IM {1}/3 · GM {2}/3
+id_new.tsv	Puzzle rating {1} · {2} solved	Puzzle rating {1} · {2} solved
+id_new.tsv	Rapid 5+3 vs a real opponent · {1}{2}	Rapid 5+3 vs a real opponent · {1}{2}
+id_new.tsv	{1} per {2} · {3} this year · {4} in 5 years{5}	{1} per {2} · {3} this year · {4} in 5 years{5}
+id_new.tsv	{1} · needs {2} power · {3}	{1} · needs {2} power · {3}
+id_new.tsv	{1} · needs age {2}	{1} · needs age {2}
+id_new.tsv	{1}: I appear behind {2}. {3}% damage.	{1}: I appear behind {2}. {3}% damage.
+id_new.tsv	{1}% health · {2} ki	{1}% health · {2} ki
+id_new.tsv	{1}/yr · Smarts {2}+	{1}/yr · Smarts {2}+
+id_new.tsv	Ruler of {1} · {2} yrs	Ruler of {1} · {2} yrs
+id_new.tsv	{1} won · {2} nominations	{1} won · {2} nominations
+id_new.tsv	{1}/{2} cast{3} · {4} crew hired	{1}/{2} cast{3} · {4} crew hired
+id_new.tsv	{1}pitch chance {2}% · {3}	{1}pitch chance {2}% · {3}
+id_new.tsv	Casting a {1} · {2}	Casting a {1} · {2}
+id_new.tsv	age {1} (b. {2}) · {3} · star {4} · talent {5} · {6}{7}{8}{9}	age {1} (b. {2}) · {3} · star {4} · talent {5} · {6}{7}{8}{9}
+id_new.tsv	{1} · RT {2}% · IMDb {3}{4}	{1} · RT {2}% · IMDb {3}{4}
+id_new.tsv	Chase him · bet {1}	Chase him · bet {1}
+id_new.tsv	Take the bet · {1}	Take the bet · {1}
+id_new.tsv	Pit and cool it down · {1}	Pit and cool it down · {1}
+id_new.tsv	{1}/yr · {2} win{3}	{1}/yr · {2} win{3}
+id_new.tsv	{1} has been your friend for a while. Tonight {2} asks a question {3} has clearly rehearsed: "What if I tried dressing more... feminine?" {4} watches you, half-smiling, half-terrified.	{1} has been your friend for a while. Tonight {2} asks a question {3} has clearly rehearsed: "What if I tried dressing more... feminine?" {4} watches you, half-smiling, half-terrified.
+id_new.tsv	{1} · {2} · {3} {4} · {5}G {6}A · {7}	{1} · {2} · {3} {4} · {5}G {6}A · {7}
+id_new.tsv	{1} car{2} · tap to {3} the list	{1} car{2} · tap to {3} the list
+id_new.tsv	Buy it · {1}	Buy it · {1}
+id_new.tsv	{1} (Not owned · {2})	{1} (Not owned · {2})
+id_new.tsv	{1} cut · {2} · {3} audit risk	{1} cut · {2} · {3} audit risk
+id_new.tsv	{1} cut · up to {2} a year · only {3} base risk	{1} cut · up to {2} a year · only {3} base risk
+id_new.tsv	{client} contra el Estado	{client} contra el Estado
+id_new.tsv	{1} on retainer · Skill {2}/100 · {3}/yr	{1} on retainer · Skill {2}/100 · {3}/yr
+id_new.tsv	{1} yr · {2}/yr	{1} yr · {2}/yr
+id_new.tsv	{1} · skill {2} · fee {3}%	{1} · skill {2} · fee {3}%
+id_new.tsv	{1} · {2} yr · {3}/yr	{1} · {2} yr · {3}/yr
+id_new.tsv	Overall {1} · Potential {2}	Overall {1} · Potential {2}
+id_new.tsv	Talk to the press · {1} left this year	Talk to the press · {1} left this year
+id_new.tsv	{1} title{2} · {3} honors	{1} title{2} · {3} honors
+id_new.tsv	High school · age {1}	High school · age {1}
+id_new.tsv	Hall of Famer · {1} titles	Hall of Famer · {1} titles
+id_new.tsv	{1}/{2} · {3} yds · {4} TD · {5} INT · rating {6}	{1}/{2} · {3} yds · {4} TD · {5} INT · rating {6}
+id_new.tsv	{1} car · {2} yds · {3} TD · {4} rec · {5} rec yds	{1} car · {2} yds · {3} TD · {4} rec · {5} rec yds
+id_new.tsv	{1} rec · {2} yds · {3} TD	{1} rec · {2} yds · {3} TD
+id_new.tsv	{1} starts · {2} sacks allowed · {3} penalties · grade {4}	{1} starts · {2} sacks allowed · {3} penalties · grade {4}
+id_new.tsv	{1} tkl · {2} sacks · {3} TFL · {4} FF	{1} tkl · {2} sacks · {3} TFL · {4} FF
+id_new.tsv	{1} tkl · {2} sacks · {3} INT · {4} PD	{1} tkl · {2} sacks · {3} INT · {4} PD
+id_new.tsv	{1} tkl · {2} INT · {3} PD	{1} tkl · {2} INT · {3} PD
+id_new.tsv	{1}/{2} FG · long {3} · {4} XP	{1}/{2} FG · long {3} · {4} XP
+id_new.tsv	{1} punts · {2} avg · {3} inside the 20	{1} punts · {2} avg · {3} inside the 20
+id_new.tsv	Pick #{1} · Round {2}	Pick #{1} · Round {2}
+id_new.tsv	{1} yr · {2}/yr · {3}% guaranteed	{1} yr · {2}/yr · {3}% guaranteed
+id_new.tsv	{1} Super Bowl{2} · {3} honors	{1} Super Bowl{2} · {3} honors
+id_new.tsv	Power {1} · durability {2}	Power {1} · durability {2}
+id_new.tsv	Tape, then the cold tub.{1}{2} You leave fresher than you came in.	Tape, then the cold tub.{1}{2} You leave fresher than you came in.
+id_new.tsv	{1} wins · {2} losses · Rep {3}	{1} wins · {2} losses · Rep {3}
+id_new.tsv	{1} · {2}/4 evidence reviewed	{1} · {2}/4 evidence reviewed
+id_new.tsv	Fame {1} · {2} sold · {3} earned	Fame {1} · {2} sold · {3} earned
+id_new.tsv	Age 25+ · Smarts {1}	Age 25+ · Smarts {1}
+id_new.tsv	· {1}/{2} hurdles clean	· {1}/{2} hurdles clean
+id_new.tsv	State champion · {1}	State champion · {1}
+id_new.tsv	All-State · {1}	All-State · {1}
+id_new.tsv	Prep All-American · {1}	Prep All-American · {1}
+id_new.tsv	Conference champion · {1}	Conference champion · {1}
+id_new.tsv	NCAA All-American · {1}	NCAA All-American · {1}
+id_new.tsv	NCAA champion · {1}	NCAA champion · {1}
+id_new.tsv	World champion · {1}	World champion · {1}
+id_new.tsv	World Championships {1} · {2}	World Championships {1} · {2}
+id_new.tsv	Diamond League champion · {1}	Diamond League champion · {1}
+id_new.tsv	Olympic {1} · Worlds {2}	Olympic {1} · Worlds {2}
+id_new.tsv	Physio and doctors · {1} · cuts the recovery by a season	Physio and doctors · {1} · cuts the recovery by a season
+id_new.tsv	Head to head: {1} wins, {2} losses · level {3}	Head to head: {1} wins, {2} losses · level {3}
+id_new.tsv	{1} a year · {2} year{3} left	{1} a year · {2} year{3} left
+id_new.tsv	{1} gold · {2} silver · {3} bronze	{1} gold · {2} silver · {3} bronze
+id_new.tsv	{1} won · {2} costly · {3} lost	{1} won · {2} costly · {3} lost
+id_new.tsv	{1}: year report	{1}: year report
+id_new.tsv	{1} species · {2} of {3} enclosures built	{1} species · {2} of {3} enclosures built
+id_new.tsv	{1} in your section · {2} in the zoo	{1} in your section · {2} in the zoo
+id_new.tsv	{1} animals · reputation {2}%	{1} animals · reputation {2}%
+id_new.tsv	{1} · {2} big cats	{1} · {2} big cats
+id_new.tsv	Every price, salary and balance is still kept in US dollars, but it is shown in the money of the country you live in at an approximate exchange rate, so a $2 car in the Dominican Republic reads RD$118. Switching it off shows plain dollars again straight away.	Every price, salary and balance is still kept in US dollars, but it is shown in the money of the country you live in at an approximate exchange rate, so a $2 car in the Dominican Republic reads RD$118. Switching it off shows plain dollars again straight away.
+id_new.tsv	Custom source · {1}	Custom source · {1}
+id_new.tsv	{1} year{2} old · {3} · {4}	{1} year{2} old · {3} · {4}
+id_new.tsv	{1} compan{2} · your stake {3}	{1} compan{2} · your stake {3}
+id_new.tsv	{1} to open · {2}	{1} to open · {2}
+id_new.tsv	{1} · {2} location{3} · cash {4} · debt {5}{6}{7}{8}	{1} · {2} location{3} · cash {4} · debt {5}{6}{7}{8}
+id_new.tsv	Last year: revenue {1} · profit {2}	Last year: revenue {1} · profit {2}
+id_new.tsv	{1}/{2} on the shelves · hype {3}	{1}/{2} on the shelves · hype {3}
+id_new.tsv	{1} rival chains · pressure {2}%	{1} rival chains · pressure {2}%
+id_new.tsv	Ops {1} · Marketing {2} · Finance {3}	Ops {1} · Marketing {2} · Finance {3}
+id_new.tsv	Open {1} location{2} ({3})	Open {1} location{2} ({3})
+id_new.tsv	{1} · hype {2} · tap to remove	{1} · hype {2} · tap to remove
+id_new.tsv	{1} · stock cost {2}	{1} · stock cost {2}
+id_new.tsv	{1} locations · strength {2} · buy for {3}	{1} locations · strength {2} · buy for {3}
+id_new.tsv	{1} compan{2} · stake {3}	{1} compan{2} · stake {3}
+id_new.tsv	Hits: {1} · Rounds: {2}	Hits: {1} · Rounds: {2}
+id_new.tsv	{1} wins · {2} losses	{1} wins · {2} losses
+id_new.tsv	I sent {rel} {name} a taxi.	I sent {rel} {name} a taxi.
+id_new.tsv	You gave your {1} to {2}. They loved it!{3}	You gave your {1} to {2}. They loved it!{3}
+id_new.tsv	Survival · {1} action{2} left this year	Survival · {1} action{2} left this year
+id_new.tsv	Listed at {1}/mo · vacant{2}	Listed at {1}/mo · vacant{2}
+id_new.tsv	Market {1} · {2}% of market	Market {1} · {2}% of market
+id_new.tsv	{1} · {2} · lease {3}y left	{1} · {2} · lease {3}y left
+id_new.tsv	{1} tenant{2} · {3}/mo	{1} tenant{2} · {3}/mo
+id_new.tsv	· {1} failed, retrying	· {1} failed, retrying
+id_new.tsv	Downloading · {1}/{2} packs · {3} saved{4}	Downloading · {1}/{2} packs · {3} saved{4}
+id_new.tsv	Complete · {1} saved on this device{2}	Complete · {1} saved on this device{2}
+id_new.tsv	{1}/{2} packs · {3} of {4}{5}	{1}/{2} packs · {3} of {4}{5}
+id_new.tsv	CrazyLion7777 SillyMuffin21 SillyTiger111 FastRobot456 CoolLion1818181 SleepyPirate17 BluePenguin9000 JollyDuck2008 BlueDino111 LuckyMonkey21 FuzzyRobot4444 GreenDragon9000 PurpleMuffin12 FastWizard21 RedOtter123 SleepyPanda456 HappyFox17 TinyPuppy2008 BigSkater2008 HappyPanda9000 SleepyDino12345 SweetDuck1234 MightyPirate456 MightySkater1212 LuckyPuppy1818181 CoolTiger1818181 SillyMonkey4444 BigMuffin7777 RedDragon12345 MagicCookie111 RedWizard12345 BigPuppy2007 MightyOtter12 WildPanda1818181 HappyPirate9000 CrazyRobot4444 SleepyNinja111 FuzzyMuffin7777 FunDuck7777 MightyDuck17 SuperNinja1234 BigPirate21 PurpleBunny777 GreenNinja4444 HappyLion777 MightyLion2007 BigCookie1818181 BraveDuck1212 SuperDino111 CoolFrog12345 FuzzyShark12345 BraveCookie99 JollyPirate1212 SleepyPuppy12345 CoolWizard21 MightyNinja456 WackyPuppy9000 JollyBunny7777 SweetPanda4444 CoolSkater1234 MegaPuppy4444 SleepyPenguin123 BlueFrog1212 BravePanda12345 SillyPirate1818181 RedPirate2007 FuzzyRobot12 CrazyWizard123 PurpleShark456 BraveFox1818181 FunPanda4444 BlueNinja101 FunRobot2008 FastPirate111 MegaOtter99 JollySkater111 CoolPuppy1818181 MightyPenguin12 CoolMonkey7777 GreenWizard99 WildTiger4444 SunnySkater4444 SleepyPuppy2007 WildSkater21 SweetShark1818181 LuckyBear1212 MightyOtter9000 MagicFrog2007 BraveBunny17 BravePanda99 RedBunny4444 SweetCookie1212 CrazyTurtle101 WackyBear456 BraveShark2008 JollyLion1234 SunnyShark17 MegaKitten99 BraveMuffin1234 HappyMonkey12 BraveMonkey1212 FastFox99 SunnyDragon17 LuckyShark777 GreenTiger111 HappyLion99 MagicTurtle17 SweetBunny99 PurpleFox9000 HappyBunny9000 CrazyRobot2008 WackyLion7777 PurpleWizard456 MegaFrog17 BigCookie4444 WackyTurtle7777 GreenDuck1818181 MagicPenguin456 JollyDuck1234 WackyFox12	CrazyLion7777 SillyMuffin21 SillyTiger111 FastRobot456 CoolLion1818181 SleepyPirate17 BluePenguin9000 JollyDuck2008 BlueDino111 LuckyMonkey21 FuzzyRobot4444 GreenDragon9000 PurpleMuffin12 FastWizard21 RedOtter123 SleepyPanda456 HappyFox17 TinyPuppy2008 BigSkater2008 HappyPanda9000 SleepyDino12345 SweetDuck1234 MightyPirate456 MightySkater1212 LuckyPuppy1818181 CoolTiger1818181 SillyMonkey4444 BigMuffin7777 RedDragon12345 MagicCookie111 RedWizard12345 BigPuppy2007 MightyOtter12 WildPanda1818181 HappyPirate9000 CrazyRobot4444 SleepyNinja111 FuzzyMuffin7777 FunDuck7777 MightyDuck17 SuperNinja1234 BigPirate21 PurpleBunny777 GreenNinja4444 HappyLion777 MightyLion2007 BigCookie1818181 BraveDuck1212 SuperDino111 CoolFrog12345 FuzzyShark12345 BraveCookie99 JollyPirate1212 SleepyPuppy12345 CoolWizard21 MightyNinja456 WackyPuppy9000 JollyBunny7777 SweetPanda4444 CoolSkater1234 MegaPuppy4444 SleepyPenguin123 BlueFrog1212 BravePanda12345 SillyPirate1818181 RedPirate2007 FuzzyRobot12 CrazyWizard123 PurpleShark456 BraveFox1818181 FunPanda4444 BlueNinja101 FunRobot2008 FastPirate111 MegaOtter99 JollySkater111 CoolPuppy1818181 MightyPenguin12 CoolMonkey7777 GreenWizard99 WildTiger4444 SunnySkater4444 SleepyPuppy2007 WildSkater21 SweetShark1818181 LuckyBear1212 MightyOtter9000 MagicFrog2007 BraveBunny17 BravePanda99 RedBunny4444 SweetCookie1212 CrazyTurtle101 WackyBear456 BraveShark2008 JollyLion1234 SunnyShark17 MegaKitten99 BraveMuffin1234 HappyMonkey12 BraveMonkey1212 FastFox99 SunnyDragon17 LuckyShark777 GreenTiger111 HappyLion99 MagicTurtle17 SweetBunny99 PurpleFox9000 HappyBunny9000 CrazyRobot2008 WackyLion7777 PurpleWizard456 MegaFrog17 BigCookie4444 WackyTurtle7777 GreenDuck1818181 MagicPenguin456 JollyDuck1234 WackyFox12
+id_events.tsv	{1}-{2}% of face · wants {3} more this year{4}	{1}-{2}% of face · wants {3} more this year{4}
+id_events.tsv	Casting Calls · {1} · {2} audition{3} left	Casting Calls · {1} · {2} audition{3} left
+id_events.tsv	I was cast as {1} ({2}) in {3} '{4}' and got paid {5}.	I was cast as {1} ({2}) in {3} '{4}' and got paid {5}.
+id_events.tsv	I broke into {1} and stole {2} painting{3} worth an estimated {4}.	I broke into {1} and stole {2} painting{3} worth an estimated {4}.
+id_events.tsv	I finished my {1} season as a professional basketball player, averaging {2} points, {3} rebounds and {4} assists for the {5} ({6}-{7}, {8} in the {9}).	I finished my {1} season as a professional basketball player, averaging {2} points, {3} rebounds and {4} assists for the {5} ({6}-{7}, {8} in the {9}).
+id_events.tsv	To {1} · worth {2}	To {1} · worth {2}
+id_events.tsv	I collected {1} owed to {2} from {3} {4} and kept {5}.	I collected {1} owed to {2} from {3} {4} and kept {5}.
+id_events.tsv	{1} · Age {2} · Pope since {3}	{1} · Age {2} · Pope since {3}
+id_events.tsv	After {1} ballot{2}, Cardinal {3} {4} of {5} was elected Pope and took the name {6}.	After {1} ballot{2}, Cardinal {3} {4} of {5} was elected Pope and took the name {6}.
+id_events.tsv	He served as Pope {1} for {2} year{3}, from {4} to {5}. {6}{7}	He served as Pope {1} for {2} year{3}, from {4} to {5}. {6}{7}
+id_events.tsv	{1} · {2} for {3} · paper for {4}	{1} · {2} for {3} · paper for {4}
+id_events.tsv	Batches up to {1} · {2} cooks a year	Batches up to {1} · {2} cooks a year
+id_events.tsv	Read your books · {1} left this year	Read your books · {1} left this year
+id_events.tsv	Batches up to {1} · {2} cooks a year · makes {3}	Batches up to {1} · {2} cooks a year · makes {3}
+id_events.tsv	{1} cook{2} and {3} harvest{4} left this year · batches up to {5}	{1} cook{2} and {3} harvest{4} left this year · batches up to {5}
+id_events.tsv	enough for {1} · {2}	enough for {1} · {2}
+id_events.tsv	{1} {2} from you · {3} more {4} they'll buy this year	{1} {2} from you · {3} more {4} they'll buy this year
+id_events.tsv	{1}EA agents raid your {2}. They seize {3}every piece of equipment and every supply you had. Your crew scatters.	{1}EA agents raid your {2}. They seize {3}every piece of equipment and every supply you had. Your crew scatters.
+id_events.tsv	Your {1}, {2}, has remarried! {3} married {4} {5}, a {6}-year-old {7}, and they honeymooned in {8}.	Your {1}, {2}, has remarried! {3} married {4} {5}, a {6}-year-old {7}, and they honeymooned in {8}.
+id_events.tsv	Your {1} wants you to move into {2}'s house with {3}{4}.	Your {1} wants you to move into {2}'s house with {3}{4}.
+id_events.tsv	My {1}, {2}, and my {3}, {4}, had a baby {5}: my new {6}, {7}.	My {1}, {2}, and my {3}, {4}, had a baby {5}: my new {6}, {7}.
+id_events.tsv	I thanked {rel} {name} for $20 in my birthday card.	I thanked {rel} {name} for $20 in my birthday card.
+id_events.tsv	{rel} {name} gave me $100 for my future.	{rel} {name} gave me $100 for my future.
+id_events.tsv	I sent my {rel} {name} $500 after {he} lost {his} job.	I sent my {rel} {name} $500 after {he} lost {his} job.
+id_events.tsv	Your {rel} {name} slips you $20 "for being a good kid."	Your {rel} {name} slips you $20 "for being a good kid."
+id_events.tsv	Your {rel} {name} asks if {he} can borrow $40 until Friday.	Your {rel} {name} asks if {he} can borrow $40 until Friday.
+id_events.tsv	Your {rel} {name} asks to borrow $500.	Your {rel} {name} asks to borrow $500.
+id_events.tsv	I lent my {rel} {name} $500.	I lent my {rel} {name} $500.
+id_events.tsv	{1} session{2} left this year · {3}	{1} session{2} left this year · {3}
+id_events.tsv	I got a part-time job as {1} {2} at {3}{4}.	I got a part-time job as {1} {2} at {3}{4}.
+id_events.tsv	You got a part-time job as {1} {2} at {3}!{4}{5}	You got a part-time job as {1} {2} at {3}!{4}{5}
+id_events.tsv	{1} · from {2} a month	{1} · from {2} a month
+id_events.tsv	Active Conflicts · {1}	Active Conflicts · {1}
+id_events.tsv	You earned this {1} in {2}{3} in the {4}{5}{6}.	You earned this {1} in {2}{3} in the {4}{5}{6}.
+id_events.tsv	{1} · earned at age {2}	{1} · earned at age {2}
+id_events.tsv	Your {1}br/{2}ba {3}.	Your {1}br/{2}ba {3}.
+id_events.tsv	{1} · Fame {2}% · {3} followers	{1} · Fame {2}% · {3} followers
+id_events.tsv	Available Balance {1} · {2}% APY	Available Balance {1} · {2}% APY
+id_events.tsv	{1} in all · {2} last year	{1} in all · {2} last year
+id_events.tsv	My {1}, {2}, unlocked my bank account{3}.	My {1}, {2}, unlocked my bank account{3}.
+id_events.tsv	{1} paid in all · {2} last year	{1} paid in all · {2} last year
+id_events.tsv	Passbook Savings · {1}	Passbook Savings · {1}
+id_events.tsv	{1} · {2} entr{3} in the passbook	{1} · {2} entr{3} in the passbook
+id_events.tsv	Loan · {1} owed	Loan · {1} owed
+id_events.tsv	{1} due each year · {2} year{3} left	{1} due each year · {2} year{3} left
+id_events.tsv	Cash Kept at Home · {1}	Cash Kept at Home · {1}
+id_events.tsv	{1} yours · {2} from strangers	{1} yours · {2} from strangers
+id_events.tsv	{1}Open Discord in your browser	{1}Open Discord in your browser
+id_events.tsv	{1} gave my account back after I appealed{2}{3}.	{1} gave my account back after I appealed{2}{3}.
+id_events.tsv	I sold my {1} username @{2} to {3}{4} for {5}.	I sold my {1} username @{2} to {3}{4} for {5}.
+id_events.tsv	I sold my {1} username @{2} to {3} for {4}{5}.	I sold my {1} username @{2} to {3} for {4}{5}.
+id_events.tsv	Asking {1} in {2} · listed {3}	Asking {1} in {2} · listed {3}
+id_events.tsv	{1} accounts · {2} · {3} threads	{1} accounts · {2} · {3} threads
+id_events.tsv	{1} · Joined {2} · {3} posts	{1} · Joined {2} · {3} posts
+id_events.tsv	Trade Tix for Robux ({1} Tix = R$ 1)	Trade Tix for Robux ({1} Tix = R$ 1)
+id_events.tsv	You have {1} Tix. This year's rate is {2} Tix for R$ 1.	You have {1} Tix. This year's rate is {2} Tix for R$ 1.
+id_events.tsv	You need at least {1} Tix to get R$ 1.	You need at least {1} Tix to get R$ 1.
+id_events.tsv	(including the R$ 100 signing bonus)	(including the R$ 100 signing bonus)
+id_events.tsv	Your {1} membership is active again{2}.	Your {1} membership is active again{2}.
+id_events.tsv	Subscribed · {1} months	Subscribed · {1} months
+id_events.tsv	Boosting · {1} months	Boosting · {1} months
+id_events.tsv	Tap to eat · {1}	Tap to eat · {1}
+id_events.tsv	{1} · {2} · {3} yrs · health {4}%	{1} · {2} · {3} yrs · health {4}%
+id_events.tsv	Day {1} of {2} · in {3}	Day {1} of {2} · in {3}
+id_events.tsv	Wanted Posters · {1} caught · {2} hunts left this year	Wanted Posters · {1} caught · {2} hunts left this year
+id_events.tsv	Last seen near {1} · Danger {2}{3}	Last seen near {1} · Danger {2}{3}
+id_events.tsv	{1} · {2} · day {3} of {4}	{1} · {2} · day {3} of {4}
+id_events.tsv	Not licensed · {1} for this year	Not licensed · {1} for this year
+id_events.tsv	Go Out · {1}	Go Out · {1}
+id_events.tsv	{1} in your Assets · {2}	{1} in your Assets · {2}
+id_events.tsv	Ammunition · {1} cartridges · {2} shells	Ammunition · {1} cartridges · {2} shells
+id_events.tsv	You missed! The {1} is running. You have {2} more {3}{4} loaded in your {5}.	You missed! The {1} is running. You have {2} more {3}{4} loaded in your {5}.
+id_events.tsv	Sell Everything · {1}	Sell Everything · {1}
+id_events.tsv	Your Map · {1}	Your Map · {1}
+id_events.tsv	Supplies · {1} candles · {2} {3}	Supplies · {1} candles · {2} {3}
+id_events.tsv	Minerals · about {1}	Minerals · about {1}
+id_events.tsv	Last Harvest · {1}	Last Harvest · {1}
+id_events.tsv	Fields · {1} of {2} acres planted · work {3} of {4}	Fields · {1} of {2} acres planted · work {3} of {4}
+id_events.tsv	{1} · seed {2} an acre · sells for {3} a {4}	{1} · seed {2} an acre · sells for {3} a {4}
+id_events.tsv	Your {1} acres can't keep more than {2} {3}s.	Your {1} acres can't keep more than {2} {3}s.
+id_events.tsv	Hard Times · {1}	Hard Times · {1}
+id_events.tsv	{1} · owned since {2}{3}	{1} · owned since {2}{3}
+id_events.tsv	Last Year · {1}	Last Year · {1}
+id_events.tsv	Workers · {1} of {2}	Workers · {1} of {2}
+id_events.tsv	Wages · {1} Pay	Wages · {1} Pay
+id_events.tsv	Insured · {1} a year	Insured · {1} a year
+id_events.tsv	Not insured · {1} a year to be paid {2} if it burns	Not insured · {1} a year to be paid {2} if it burns
+id_events.tsv	{1} · room for {2} {3}	{1} · room for {2} {3}
+id_events.tsv	Age {1} · {2} · {3} a year	Age {1} · {2} · {3} a year
+id_events.tsv	Ideas in {1} · {2}	Ideas in {1} · {2}
+id_events.tsv	Patented {1} · expires {2} · earned {3}	Patented {1} · expires {2} · earned {3}
+id_events.tsv	Go Cutting · {1} · you can haul {2} board feet	Go Cutting · {1} · you can haul {2} board feet
+id_events.tsv	{1} an ounce · {2} this year · {3} in 5 years	{1} an ounce · {2} this year · {3} in 5 years
+id_events.tsv	Your Vault · worth {1}	Your Vault · worth {1}
+id_events.tsv	Worth {1} · {2} since you bought in {3}	Worth {1} · {2} since you bought in {3}
+id_events.tsv	{1} an ounce · {2}	{1} an ounce · {2}
+id_events.tsv	You and your {1}, {2}, are {3} about {4}.	You and your {1}, {2}, are {3} about {4}.
+id_events.tsv	You delivered {1} {2} to your {3}, {4}'s, {5}!{6}	You delivered {1} {2} to your {3}, {4}'s, {5}!{6}
+id_events.tsv	At the {1} Games in {2}, {3} won gold in {4}{5}.	At the {1} Games in {2}, {3} won gold in {4}{5}.
+id_events.tsv	{1} cooked for the family from the age of {2} and opened {3} first restaurant in {4} in {5}.	{1} cooked for the family from the age of {2} and opened {3} first restaurant in {4} in {5}.
+id_events.tsv	Like many children of the Stone Age, {1} never grew up: {2} died of {3} at just {4}{5} old.	Like many children of the Stone Age, {1} never grew up: {2} died of {3} at just {4}{5} old.
+id_events.tsv	Juggling {1}{2}{3} with school stressed me out, and my grades slipped.	Juggling {1}{2}{3} with school stressed me out, and my grades slipped.
+id_events.tsv	Universities in {1} · {2}	Universities in {1} · {2}
+id_events.tsv	In progress · {1} year{2} left	In progress · {1} year{2} left
+id_events.tsv	Ages {1}–{2}{3} · {4} years	Ages {1}–{2}{3} · {4} years
+id_events.tsv	suggests that {1}, author of a bestselling vampire romance series, is your favorite author, and you intend to grant {2} the nation's highest honor for {3} contribution to literature	suggests that {1}, author of a bestselling vampire romance series, is your favorite author, and you intend to grant {2} the nation's highest honor for {3} contribution to literature
+id_events.tsv	You sold your {1} at {2} to {3} for {4}!{5}	You sold your {1} at {2} to {3} for {4}!{5}
+id_events.tsv	Sell your {1}br/{2}ba {3} today!	Sell your {1}br/{2}ba {3} today!
+id_events.tsv	{1} Coupon · {2}-yr term	{1} Coupon · {2}-yr term
+id_events.tsv	{1} each · {2} cash left	{1} each · {2} cash left
+id_events.tsv	Day {1}/365 · {2} on the last trading day	Day {1}/365 · {2} on the last trading day
+id_events.tsv	Your Portfolio · Weeks 1-{1}	Your Portfolio · Weeks 1-{1}
+id_events.tsv	Week {1} · {2} · Day {3}/7	Week {1} · {2} · Day {3}/7
+id_events.tsv	You have chosen to marry {1} {2} at {3} {4}{5}.	You have chosen to marry {1} {2} at {3} {4}{5}.
+id_events.tsv	Your {1}, {2}, found out you cheated on {3}{4}!	Your {1}, {2}, found out you cheated on {3}{4}!
+id_events.tsv	I signed a {1}-year contract with {2} to produce {3} music {4}.	I signed a {1}-year contract with {2} to produce {3} music {4}.
+id_events.tsv	and your band, {1},	and your band, {1},
+id_events.tsv	My {mom} gave me $500.	My {mom} gave me $500.
+id_events.tsv	My {1} was arrested for {2} and sentenced to {3} year{4} in prison.	My {1} was arrested for {2} and sentenced to {3} year{4} in prison.
+id_events.tsv	{1} was sentenced to {2} year{3} in prison.	{1} was sentenced to {2} year{3} in prison.
+id_events.tsv	{1} review{2} on {3}{4}	{1} review{2} on {3}{4}
+id_events.tsv	My {1} was booked for {2} nights on {3} and earned {4}{5}.	My {1} was booked for {2} nights on {3} and earned {4}{5}.
+id_events.tsv	Hidden at home · {1}	Hidden at home · {1}
+id_events.tsv	{1} purchased lists · {2} unused targets	{1} purchased lists · {2} unused targets
+id_events.tsv	{1} · {2}% quality · {3} targets	{1} · {2}% quality · {3} targets
+id_events.tsv	{1}% quality · {2}/{3} targets left · List #{4}	{1}% quality · {2}/{3} targets left · List #{4}
+id_events.tsv	{1}% data quality · {2}/{3} unused targets. {4}	{1}% data quality · {2}/{3} unused targets. {4}
+id_events.tsv	{1} · Target used{2}	{1} · Target used{2}
+id_events.tsv	{1} · {2} security · Haul {3}–{4}	{1} · {2} security · Haul {3}–{4}
+id_events.tsv	My SIM-swap partner, {1}, ran off with all {2} of the {3} we stole from {4} and quit {5} job.	My SIM-swap partner, {1}, ran off with all {2} of the {3} we stole from {4} and quit {5} job.
+id_events.tsv	Jobs this year · {1} open	Jobs this year · {1} open
+id_events.tsv	Delivered · made {1}	Delivered · made {1}
+id_events.tsv	The lottery jackpot is huge. Buy $100 worth of tickets?	The lottery jackpot is huge. Buy $100 worth of tickets?
+id_events.tsv	An email says you won $10,000. Just pay a $300 processing fee!	An email says you won $10,000. Just pay a $300 processing fee!
+id_events.tsv	{1} · {2}-Year Price	{1} · {2}-Year Price
+id_events.tsv	Your Stocks · {1}	Your Stocks · {1}
+id_events.tsv	{1} · {2} this year	{1} · {2} this year
+id_events.tsv	The Market in {1} · {2} this year	The Market in {1} · {2} this year
+id_events.tsv	This Year {1} · Total Profit {2}	This Year {1} · Total Profit {2}
+id_events.tsv	Week {1} of {2} · {3} weeks left	Week {1} of {2} · {3} weeks left
+id_events.tsv	{1} spent {2} life as {3} and was remembered as {4} and {5}. {6} died of {7} at {8}.	{1} spent {2} life as {3} and was remembered as {4} and {5}. {6} died of {7} at {8}.
+id_events.tsv	{1} was born in {2} in {3}. {4}The family remembers {5} as {6} and {7}.	{1} was born in {2} in {3}. {4}The family remembers {5} as {6} and {7}.
+id_events.tsv	{1} passed away in {2} from {3}, aged {4}{5}.	{1} passed away in {2} from {3}, aged {4}{5}.
+id_events.tsv	Active duty · {1}, {2}	Active duty · {1}, {2}
+id_events.tsv	You are now working undercover against the {1}. You have {2} years to gather enough evidence.{3}	You are now working undercover against the {1}. You have {2} years to gather enough evidence.{3}
+id_events.tsv	- {1} {2}{3}{4}: worth {5} now, they paid {6} ({7}){8}.	- {1} {2}{3}{4}: worth {5} now, they paid {6} ({7}){8}.
+id_events.tsv	YOUR OWN HISTORY WITH THE PLAYER (from the player's life story, written by the player as "I"; "{1}" is you): {2}	YOUR OWN HISTORY WITH THE PLAYER (from the player's life story, written by the player as "I"; "{1}" is you): {2}
+id_events.tsv	{1} ({2}) wallet address: {3}	{1} ({2}) wallet address: {3}
+id_rules.tsv	^Puzzle rating (\d+) · (\d+) solved$	Puzzle rating {1} · {2} solved
+id_rules.tsv	^Rapid 5\+3 vs a real opponent · (\d+\??)$	Rapid 5+3 vs a real opponent · {1}
+id_rules.tsv	^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\. I won (.+)\.$	I played the {1} and scored {2}/{3}, finishing {4}{5}. I won {6}.
+id_rules.tsv	^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\.$	I played the {1} and scored {2}/{3}, finishing {4}{5}.
+id_rules.tsv	^(\d+)W (\d+)D (\d+)L$	{1}W {2}D {3}L
+id_rules.tsv	^(.+) · (Prospect|Soldier|Enforcer|Lieutenant|Shot Caller|Boss)$	{1} · {2}
+id_rules.tsv	^Buy · (.+)$	Buy · {1}
+id_rules.tsv	^Term (\d+)–(\d+) · Election in (\d+) years?$	Term {1}–{2} · Election in {3} years?
+id_rules.tsv	^(\d{4})–(\d{4}) · Election in (\d+) years?$	{1}–{2} · Election in {3} years?
+id_rules.tsv	^(\d{4}) · (\d+) years?$	{1} · {2} years?
+id_rules.tsv	^(.+) · ([d.,]+[kMBM]*)$	{1} · {2}
+id_rules.tsv	^([^:]+): (.+) · Power (.+)$	{1}: {2} · Power {3}
+id_rules.tsv	^(.+) · ([\d.,]+[kMBM]*)$	{1} · {2}
+id_new.tsv	{1} · skill {2}★ · loyalty {3}%	{1} · skill {2}★ · loyalty {3}%
+id_new.tsv	{1}W {2}D {3}L	{1}W {2}D {3}L
+id_new.tsv	IM {1}/3 · GM {2}/3	IM {1}/3 · GM {2}/3
+id_new.tsv	Puzzle rating {1} · {2} solved	Puzzle rating {1} · {2} solved
+id_new.tsv	Rapid 5+3 vs a real opponent · {1}{2}	Rapid 5+3 vs a real opponent · {1}{2}
+id_new.tsv	{1} per {2} · {3} this year · {4} in 5 years{5}	{1} per {2} · {3} this year · {4} in 5 years{5}
+id_new.tsv	{1} · needs {2} power · {3}	{1} · needs {2} power · {3}
+id_new.tsv	{1}: I appear behind {2}. {3}% damage.	{1}: I appear behind {2}. {3}% damage.
+id_new.tsv	{1}% health · {2} ki	{1}% health · {2} ki
+id_new.tsv	{1}/yr · Smarts {2}+	{1}/yr · Smarts {2}+
+id_new.tsv	Ruler of {1} · {2} yrs	Ruler of {1} · {2} yrs
+id_new.tsv	{1} won · {2} nominations	{1} won · {2} nominations
+id_new.tsv	{1}/{2} cast{3} · {4} crew hired	{1}/{2} cast{3} · {4} crew hired
+id_new.tsv	{1}pitch chance {2}% · {3}	{1}pitch chance {2}% · {3}
+id_new.tsv	Casting a {1} · {2}	Casting a {1} · {2}
+id_new.tsv	age {1} (b. {2}) · {3} · star {4} · talent {5} · {6}{7}{8}{9}	age {1} (b. {2}) · {3} · star {4} · talent {5} · {6}{7}{8}{9}
+id_new.tsv	{1} · RT {2}% · IMDb {3}{4}	{1} · RT {2}% · IMDb {3}{4}
+id_new.tsv	Take the bet · {1}	Take the bet · {1}
+id_new.tsv	Pit and cool it down · {1}	Pit and cool it down · {1}
+id_new.tsv	{1}/yr · {2} win{3}	{1}/yr · {2} win{3}
+id_new.tsv	{1} has been your friend for a while. Tonight {2} asks a question {3} has clearly rehearsed: "What if I tried dressing more... feminine?" {4} watches you, half-smiling, half-terrified.	{1} has been your friend for a while. Tonight {2} asks a question {3} has clearly rehearsed: "What if I tried dressing more... feminine?" {4} watches you, half-smiling, half-terrified.
+id_new.tsv	{1} · {2} · {3} {4} · {5}G {6}A · {7}	{1} · {2} · {3} {4} · {5}G {6}A · {7}
+id_new.tsv	{1} car{2} · tap to {3} the list	{1} car{2} · tap to {3} the list
+id_new.tsv	Buy it · {1}	Buy it · {1}
+id_new.tsv	{1} (Not owned · {2})	{1} (Not owned · {2})
+id_new.tsv	{1} cut · {2} · {3} audit risk	{1} cut · {2} · {3} audit risk
+id_new.tsv	{1} cut · up to {2} a year · only {3} base risk	{1} cut · up to {2} a year · only {3} base risk
+id_new.tsv	{1} on retainer · Skill {2}/100 · {3}/yr	{1} on retainer · Skill {2}/100 · {3}/yr
+id_new.tsv	{1} yr · {2}/yr	{1} yr · {2}/yr
+id_new.tsv	{1} · skill {2} · fee {3}%	{1} · skill {2} · fee {3}%
+id_new.tsv	{1} · {2} yr · {3}/yr	{1} · {2} yr · {3}/yr
+id_new.tsv	Talk to the press · {1} left this year	Talk to the press · {1} left this year
+id_new.tsv	{1} title{2} · {3} honors	{1} title{2} · {3} honors
+id_new.tsv	Hall of Famer · {1} titles	Hall of Famer · {1} titles
+id_new.tsv	{1}/{2} · {3} yds · {4} TD · {5} INT · rating {6}	{1}/{2} · {3} yds · {4} TD · {5} INT · rating {6}
+id_new.tsv	{1} car · {2} yds · {3} TD · {4} rec · {5} rec yds	{1} car · {2} yds · {3} TD · {4} rec · {5} rec yds
+id_new.tsv	{1} rec · {2} yds · {3} TD	{1} rec · {2} yds · {3} TD
+id_new.tsv	{1} starts · {2} sacks allowed · {3} penalties · grade {4}	{1} starts · {2} sacks allowed · {3} penalties · grade {4}
+id_new.tsv	{1} tkl · {2} sacks · {3} TFL · {4} FF	{1} tkl · {2} sacks · {3} TFL · {4} FF
+id_new.tsv	{1} tkl · {2} sacks · {3} INT · {4} PD	{1} tkl · {2} sacks · {3} INT · {4} PD
+id_new.tsv	{1} tkl · {2} INT · {3} PD	{1} tkl · {2} INT · {3} PD
+id_new.tsv	{1}/{2} FG · long {3} · {4} XP	{1}/{2} FG · long {3} · {4} XP
+id_new.tsv	{1} punts · {2} avg · {3} inside the 20	{1} punts · {2} avg · {3} inside the 20
+id_new.tsv	{1} yr · {2}/yr · {3}% guaranteed	{1} yr · {2}/yr · {3}% guaranteed
+id_new.tsv	{1} Super Bowl{2} · {3} honors	{1} Super Bowl{2} · {3} honors
+id_new.tsv	Tape, then the cold tub.{1}{2} You leave fresher than you came in.	Tape, then the cold tub.{1}{2} You leave fresher than you came in.
+id_new.tsv	{1} wins · {2} losses · Rep {3}	{1} wins · {2} losses · Rep {3}
+id_new.tsv	{1} · {2}/4 evidence reviewed	{1} · {2}/4 evidence reviewed
+id_new.tsv	Fame {1} · {2} sold · {3} earned	Fame {1} · {2} sold · {3} earned
+id_new.tsv	Age 25+ · Smarts {1}	Age 25+ · Smarts {1}
+id_new.tsv	State champion · {1}	State champion · {1}
+id_new.tsv	All-State · {1}	All-State · {1}
+id_new.tsv	Prep All-American · {1}	Prep All-American · {1}
+id_new.tsv	Conference champion · {1}	Conference champion · {1}
+id_new.tsv	NCAA All-American · {1}	NCAA All-American · {1}
+id_new.tsv	NCAA champion · {1}	NCAA champion · {1}
+id_new.tsv	World champion · {1}	World champion · {1}
+id_new.tsv	World Championships {1} · {2}	World Championships {1} · {2}
+id_new.tsv	Diamond League champion · {1}	Diamond League champion · {1}
+id_new.tsv	Olympic {1} · Worlds {2}	Olympic {1} · Worlds {2}
+id_new.tsv	Physio and doctors · {1} · cuts the recovery by a season	Physio and doctors · {1} · cuts the recovery by a season
+id_new.tsv	Head to head: {1} wins, {2} losses · level {3}	Head to head: {1} wins, {2} losses · level {3}
+id_new.tsv	{1} a year · {2} year{3} left	{1} a year · {2} year{3} left
+id_new.tsv	{1} gold · {2} silver · {3} bronze	{1} gold · {2} silver · {3} bronze
+id_new.tsv	{1} won · {2} costly · {3} lost	{1} won · {2} costly · {3} lost
+id_new.tsv	{1} species · {2} of {3} enclosures built	{1} species · {2} of {3} enclosures built
+id_new.tsv	{1} animals · reputation {2}%	{1} animals · reputation {2}%
+id_new.tsv	{1} · {2} big cats	{1} · {2} big cats
+id_new.tsv	Every price, salary and balance is still kept in US dollars, but it is shown in the money of the country you live in at an approximate exchange rate, so a $2 car in the Dominican Republic reads RD$118. Switching it off shows plain dollars again straight away.	Every price, salary and balance is still kept in US dollars, but it is shown in the money of the country you live in at an approximate exchange rate, so a $2 car in the Dominican Republic reads RD$118. Switching it off shows plain dollars again straight away.
+id_new.tsv	Custom source · {1}	Custom source · {1}
+id_new.tsv	{1} year{2} old · {3} · {4}	{1} year{2} old · {3} · {4}
+id_new.tsv	{1} compan{2} · your stake {3}	{1} compan{2} · your stake {3}
+id_new.tsv	{1} to open · {2}	{1} to open · {2}
+id_new.tsv	{1} · {2} location{3} · cash {4} · debt {5}{6}{7}{8}	{1} · {2} location{3} · cash {4} · debt {5}{6}{7}{8}
+id_new.tsv	Last year: revenue {1} · profit {2}	Last year: revenue {1} · profit {2}
+id_new.tsv	{1}/{2} on the shelves · hype {3}	{1}/{2} on the shelves · hype {3}
+id_new.tsv	Ops {1} · Marketing {2} · Finance {3}	Ops {1} · Marketing {2} · Finance {3}
+id_new.tsv	Open {1} location{2} ({3})	Open {1} location{2} ({3})
+id_new.tsv	{1} locations · strength {2} · buy for {3}	{1} locations · strength {2} · buy for {3}
+id_new.tsv	{1} compan{2} · stake {3}	{1} compan{2} · stake {3}
+id_new.tsv	{1} wins · {2} losses	{1} wins · {2} losses
+id_new.tsv	You gave your {1} to {2}. They loved it!{3}	You gave your {1} to {2}. They loved it!{3}
+id_new.tsv	Survival · {1} action{2} left this year	Survival · {1} action{2} left this year
+id_new.tsv	Listed at {1}/mo · vacant{2}	Listed at {1}/mo · vacant{2}
+id_new.tsv	Market {1} · {2}% of market	Market {1} · {2}% of market
+id_new.tsv	{1} · {2} · lease {3}y left	{1} · {2} · lease {3}y left
+id_new.tsv	{1} tenant{2} · {3}/mo	{1} tenant{2} · {3}/mo
+id_new.tsv	Downloading · {1}/{2} packs · {3} saved{4}	Downloading · {1}/{2} packs · {3} saved{4}
+id_new.tsv	Complete · {1} saved on this device{2}	Complete · {1} saved on this device{2}
+id_new.tsv	{1}/{2} packs · {3} of {4}{5}	{1}/{2} packs · {3} of {4}{5}
+id_new.tsv	CrazyLion7777 SillyMuffin21 SillyTiger111 FastRobot456 CoolLion1818181 SleepyPirate17 BluePenguin9000 JollyDuck2008 BlueDino111 LuckyMonkey21 FuzzyRobot4444 GreenDragon9000 PurpleMuffin12 FastWizard21 RedOtter123 SleepyPanda456 HappyFox17 TinyPuppy2008 BigSkater2008 HappyPanda9000 SleepyDino12345 SweetDuck1234 MightyPirate456 MightySkater1212 LuckyPuppy1818181 CoolTiger1818181 SillyMonkey4444 BigMuffin7777 RedDragon12345 MagicCookie111 RedWizard12345 BigPuppy2007 MightyOtter12 WildPanda1818181 HappyPirate9000 CrazyRobot4444 SleepyNinja111 FuzzyMuffin7777 FunDuck7777 MightyDuck17 SuperNinja1234 BigPirate21 PurpleBunny777 GreenNinja4444 HappyLion777 MightyLion2007 BigCookie1818181 BraveDuck1212 SuperDino111 CoolFrog12345 FuzzyShark12345 BraveCookie99 JollyPirate1212 SleepyPuppy12345 CoolWizard21 MightyNinja456 WackyPuppy9000 JollyBunny7777 SweetPanda4444 CoolSkater1234 MegaPuppy4444 SleepyPenguin123 BlueFrog1212 BravePanda12345 SillyPirate1818181 RedPirate2007 FuzzyRobot12 CrazyWizard123 PurpleShark456 BraveFox1818181 FunPanda4444 BlueNinja101 FunRobot2008 FastPirate111 MegaOtter99 JollySkater111 CoolPuppy1818181 MightyPenguin12 CoolMonkey7777 GreenWizard99 WildTiger4444 SunnySkater4444 SleepyPuppy2007 WildSkater21 SweetShark1818181 LuckyBear1212 MightyOtter9000 MagicFrog2007 BraveBunny17 BravePanda99 RedBunny4444 SweetCookie1212 CrazyTurtle101 WackyBear456 BraveShark2008 JollyLion1234 SunnyShark17 MegaKitten99 BraveMuffin1234 HappyMonkey12 BraveMonkey1212 FastFox99 SunnyDragon17 LuckyShark777 GreenTiger111 HappyLion99 MagicTurtle17 SweetBunny99 PurpleFox9000 HappyBunny9000 CrazyRobot2008 WackyLion7777 PurpleWizard456 MegaFrog17 BigCookie4444 WackyTurtle7777 GreenDuck1818181 MagicPenguin456 JollyDuck1234 WackyFox12	CrazyLion7777 SillyMuffin21 SillyTiger111 FastRobot456 CoolLion1818181 SleepyPirate17 BluePenguin9000 JollyDuck2008 BlueDino111 LuckyMonkey21 FuzzyRobot4444 GreenDragon9000 PurpleMuffin12 FastWizard21 RedOtter123 SleepyPanda456 HappyFox17 TinyPuppy2008 BigSkater2008 HappyPanda9000 SleepyDino12345 SweetDuck1234 MightyPirate456 MightySkater1212 LuckyPuppy1818181 CoolTiger1818181 SillyMonkey4444 BigMuffin7777 RedDragon12345 MagicCookie111 RedWizard12345 BigPuppy2007 MightyOtter12 WildPanda1818181 HappyPirate9000 CrazyRobot4444 SleepyNinja111 FuzzyMuffin7777 FunDuck7777 MightyDuck17 SuperNinja1234 BigPirate21 PurpleBunny777 GreenNinja4444 HappyLion777 MightyLion2007 BigCookie1818181 BraveDuck1212 SuperDino111 CoolFrog12345 FuzzyShark12345 BraveCookie99 JollyPirate1212 SleepyPuppy12345 CoolWizard21 MightyNinja456 WackyPuppy9000 JollyBunny7777 SweetPanda4444 CoolSkater1234 MegaPuppy4444 SleepyPenguin123 BlueFrog1212 BravePanda12345 SillyPirate1818181 RedPirate2007 FuzzyRobot12 CrazyWizard123 PurpleShark456 BraveFox1818181 FunPanda4444 BlueNinja101 FunRobot2008 FastPirate111 MegaOtter99 JollySkater111 CoolPuppy1818181 MightyPenguin12 CoolMonkey7777 GreenWizard99 WildTiger4444 SunnySkater4444 SleepyPuppy2007 WildSkater21 SweetShark1818181 LuckyBear1212 MightyOtter9000 MagicFrog2007 BraveBunny17 BravePanda99 RedBunny4444 SweetCookie1212 CrazyTurtle101 WackyBear456 BraveShark2008 JollyLion1234 SunnyShark17 MegaKitten99 BraveMuffin1234 HappyMonkey12 BraveMonkey1212 FastFox99 SunnyDragon17 LuckyShark777 GreenTiger111 HappyLion99 MagicTurtle17 SweetBunny99 PurpleFox9000 HappyBunny9000 CrazyRobot2008 WackyLion7777 PurpleWizard456 MegaFrog17 BigCookie4444 WackyTurtle7777 GreenDuck1818181 MagicPenguin456 JollyDuck1234 WackyFox12

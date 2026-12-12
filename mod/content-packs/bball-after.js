@@ -120,7 +120,7 @@
     const canBuy = (state.money || 0) >= cost * 0.1;
     rcard({ iconSrc: "bball/ball.png", title: "Franchise owner", lead: "Buying a franchise requires serious money. Entry cost: " + rusd(cost) + ".",
       rows: [["Your money", rusd(state.money || 0)]],
-      choices: canBuy ? [["Buy a team", () => { state.money = Math.max(0, (state.money || 0) - Math.round(cost * 0.1)); A.career = "owner"; A.owner = { team: rp(["Austin", "Seattle", "Las Vegas", "San Diego", "Kansas City"]) + " Franchise", value: cost, income: 0, seasons: 0, risk: 0 }; clearAfterJob(); rcard({ iconSrc: "bball/ball.png", title: "Owner", lead: "You bought into " + esc(A.owner.team) + ".", ok: openOwner }); }], ["Back", openAfter]] : [["Back", openAfter]] });
+      choices: canBuy ? [["Buy a team", () => { state.money = ((state.money || 0) - Math.round(cost * 0.1)); A.career = "owner"; A.owner = { team: rp(["Austin", "Seattle", "Las Vegas", "San Diego", "Kansas City"]) + " Franchise", value: cost, income: 0, seasons: 0, risk: 0 }; clearAfterJob(); rcard({ iconSrc: "bball/ball.png", title: "Owner", lead: "You bought into " + esc(A.owner.team) + ".", ok: openOwner }); }], ["Back", openAfter]] : [["Back", openAfter]] });
   }
   function openOwner() {
     const N = G(); const n = N.state(); const A = ensureAfter(n); const o = A.owner; if (!o) return openAfter();
@@ -133,7 +133,7 @@
     const profit = Math.round(o.value * (0.01 + Math.random() * 0.04 - (o.risk * 0.005)));
     o.income += profit;
     o.value = Math.max(0, Math.round(o.value * (1 + (profit / Math.max(1, o.value)) + (Math.random() * 0.02 - 0.01))));
-    state.money = Math.max(0, (state.money || 0) + Math.max(0, profit));
+    state.money = ((state.money || 0) + Math.max(0, profit));
     o.risk = rcl(o.risk + (profit < 0 ? 2 : -1), 0, 10);
     let msg = profit >= 0 ? "Your franchise made " + rusd(profit) + " this season." : "Your franchise lost " + rusd(Math.abs(profit)) + " this season.";
     if (o.risk >= 9 && rch(0.3)) { msg += " Financial pressure is high."; }

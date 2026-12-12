@@ -1020,8 +1020,24 @@
           [h.length > 1 ? "Targets" : "Target", h.map((e) => e.name).join(", ")],
           ...(r ? [["Hostage", `${r.name} (${r.title})`]] : []),
         ],
-        choices: i.c
-          .filter((e) => !e.pet || (state.pets || []).length)
+        choices: ((e) => {
+          const arm = (() => {
+            try {
+              if (window.FL_IS_ARMED && window.FL_IS_ARMED()) return true;
+              return (Array.isArray(state.guns) && state.guns.length > 0) || !!state.firearm;
+            } catch { return false; }
+          })();
+          if (arm && !e.some((x) => /pull|draw your gun|shoot/i.test((x && x.l) || "")))
+            e.push({
+              l: i.gun ? "Draw your gun and shoot first" : "Pull your gun and shoot",
+              p: 0.6,
+              h: 1,
+              d: 0.08,
+              ok: "I drew my gun and fired. The thief dropped my {item} and ran.",
+              no: "I drew and fired, but he got to me first. He still took my {item}.",
+            });
+          return e;
+        })(i.c.filter((e) => !e.pet || (state.pets || []).length))
           .map((e) => [
             u(e.l),
             () =>
@@ -1042,7 +1058,7 @@
                         ? "Gone"
                         : "Robbed"
                       : "It went wrong";
-                s && ((state.money = Math.max(0, state.money - s)), renderStats());
+                s && ((state.money = (state.money - s)), renderStats());
                 const c = !l && !o.keep;
                 r && l && a.forEach((e) => state.jewelry.push(e));
                 !r && c && a.forEach(JEWELRY.lose);

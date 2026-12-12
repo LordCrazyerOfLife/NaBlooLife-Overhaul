@@ -2008,7 +2008,7 @@
                 (state.warBonds ||= []).push({ paid: e, at: state.age, due: state.age + 10 }),
                 say(`I bought a ${"ww1" === s && i() ? "Liberty Bond" : "war bond"} for ${usd(e)}.`);
             }
-            if ((h && (state.money = cents(Math.max(0, state.money + eraCash(h)))), o)) {
+            if ((h && (state.money = cents((state.money + eraCash(h)))), o)) {
               if (chance(o))
                 return chance(0.12)
                   ? (say("I caught the Spanish flu."), setTimeout(() => die("the Spanish flu"), 300))

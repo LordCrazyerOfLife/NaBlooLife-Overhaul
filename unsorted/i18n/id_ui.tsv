@@ -5677,3 +5677,246 @@ Select a league from ${countryName}	Pilih sebuah liga dari ${countryName}
 Adds a small draggable button floating on screen. Tap it to open a panel of cheats: add money, set cash to $0, max or min all four stats, full heal, and age up on demand.	Menambahkan tombol yang dapat dilepas dengan kecil yang mengambang di layar. Tekan untuk membuka panel cheats: tambahkan uang, set cash ke $0, maksimal atau min semua statistik, pemulihan penuh, dan usia yang diminta.
 Animals, surprises and a $35 ticket	Hewan, kejutan dan tiket $35
 I can't use {f}: not enough power or full ki.	Aku tidak dapat menggunakan {f}: tidak cukup kekuatan atau penuh ki.
+## --- 2026-12-12: event card cap, quality of life, creative jobs ---
+Fewer event cards	Lebih sedikit kartu acara
+On: 3 to 5 cards a year	Aktif: 3 sampai 5 kartu per tahun
+Off: every event card shows	Nonaktif: semua kartu muncul
+Model	Model
+Indie Artist	Artis independen
+Quality of life	Kualitas hidup
+Deeper careers	Karier lebih mendalam
+What changed	Apa yang berubah
+Smoother stats	Statistik lebih halus
+Bigger touch rows	Baris sentuh lebih besar
+Skip result screens	Lewati layar hasil
+Diagnostics	Diagnostik
+Copy a report if something looks broken	Salin laporan kalau ada yang rusak
+3 to 5 cards per year; the rest goes to your life log	3 sampai 5 kartu per tahun; sisanya masuk catatan hidupmu
+Boss, raises, reviews, stress, courses and job offers in every job	Bos, kenaikan gaji, penilaian, stres, kursus, dan tawaran di setiap pekerjaan
+A small summary after Age up, tap it for the reasons	Ringkasan singkat setelah bertambah usia; ketuk untuk alasannya
+Merge stat redraws that happen in the same frame	Gabungkan gambar ulang statistik dalam frame yang sama
+Taller rows on touch screens	Baris lebih tinggi di layar sentuh
+Track and Field: go straight past result cards; the lines still go to your life log	Atletik: lewati kartu hasil; barisnya tetap masuk catatan hidupmu
+1 trophy on your shelf	1 piala di rakmu
+## --- 2026-12-12 batch 1: workplaces and jobs ---
+Small Business	Usaha kecil
+Bronze Star	Bintang Perunggu
+The Newspaper	Koran
+Record Label	Label rekaman
+Law Firm	Kantor hukum
+The Television	Televisi
+Silver Star	Bintang Perak
+Police Department	Kepolisian
+Pro Sports	Olahraga pro
+Engineering Firm	Perusahaan teknik
+Modeling Agency	Agensi model
+Fire Department	Pemadam kebakaran
+Nursing School	Sekolah perawat
+Space Agency	Badan antariksa
+Design Studio	Studio desain
+Sterling Silver	Perak murni
+The Radio	Radio
+Graphic Design	Desain grafis
+Computer Science	Ilmu komputer
+Fast Food	Makanan cepat saji
+Film Studio	Studio film
+Personal Trainer	Pelatih pribadi
+Cleaning Service	Jasa kebersihan
+Veterinary Clinic	Klinik hewan
+Information Systems	Sistem informasi
+The Store	Toko
+Postal Service	Layanan pos
+Criminal Justice	Peradilan pidana
+Medical Office	Klinik medis
+Pharmacy School	Sekolah farmasi
+Veterinary School	Sekolah hewan
+The Doctor	Dokter
+Financial Advisor	Penasihat keuangan
+Own Business	Usaha sendiri
+Car Wash	Cuci mobil
+Adult Entertainment	Hiburan dewasa
+Network TV	TV jaringan
+The Theater	Teater
+Dental School	Sekolah dokter gigi
+Factory Worker	Pekerja pabrik
+Current Holding	Kepemilikan saat ini
+Auto Shop	Bengkel mobil
+Chimney Sweep	Penyapu cerobong
+Grocery Store	Toko kelontong
+Fashion House	Rumah mode
+Software Engineer	Insinyur software
+Sell Drugs	Jual obat
+Stable Hand	Perawat kuda
+Auto Mechanic	Mekanik mobil
+Bowling Alley	Arena boling
+Collect Debts	Tagih utang
+Travel Agency	Agen travel
+Mystery Shopper	Pembeli misterius
+Animation Studio	Studio animasi
+Political Science	Ilmu politik
+Lieutenant General	Letnan jenderal
+University District	Distrik kampus
+Line Cook	Koki baris
+Cave Miner	Penambang gua
+Field Trip	Karyawisata
+Dock Worker	Buruh pelabuhan
+Fishing Trip	Trip memancing
+Dental Office	Klinik gigi
+Staff Sergeant	Sersan staf
+Logging Company	Perusahaan kayu
+Computer Programmer	Programmer
+Coal Miner	Penambang batu bara
+Dance Studio	Studio dansa
+Blood Curse	Kutukan darah
+Weak Thrall	Budak lemah
+Animal Form	Bentuk hewan
+Holy See	Takhta Suci
+Pink Diamond	Berlian merah muda
+Guinea Pig	Marmut
+Road Rage	Emosi di jalan
+spec ops	operasi khusus
+a patrol	sebuah patroli
+the fighting	pertempuran
+## --- 2026-12-12 batch 2: ranks, school and life ---
+Swimming Pool	Kolam renang
+Birth Control	Kontrol kelahiran
+Group Therapy	Terapi kelompok
+Street Hustler	Pengais jalanan
+Sergeant Major	Sersan mayor
+Vampiric Power	Kekuatan vampir
+General Manager	Manajer umum
+Magic Mushrooms	Jamur ajaib
+Catholic Church	Gereja Katolik
+Public Speaking	Berbicara di depan umum
+Sales Associate	Staf penjualan
+Security Feature	Fitur keamanan
+The Neighborhood	Lingkungan
+Light Heavyweight	Kelas berat ringan
+Professional Athlete	Atlet profesional
+Farm Hand	Buruh tani
+Tour Guide	Pemandu wisata
+Car Dealer	Dealer mobil
+Broken Toy	Mainan rusak
+Summer Job	Kerja musim panas
+Food Fight	Perang makanan
+Gym Injury	Cedera gym
+the bombing	pemboman
+Big Birthday	Ulang tahun besar
+Funeral Home	Rumah duka
+Care Package	Paket bantuan
+Business Idea	Ide bisnis
+Major General	Mayor jenderal
+Self-medicate	Mengobati sendiri
+Civil Engineer	Insinyur sipil
+Wedding Invite	Undangan pernikahan
+Barracks Party	Pesta barak
+Hostage Rescue	Penyelamatan sandera
+Master Sergeant	Sersan kepala
+Company Command	Komando kompi
+Trucking Company	Perusahaan truk
+Dance Instructor	Instruktur dansa
+Retirement Party	Pesta pensiun
+First Lieutenant	Letnan satu
+Second Lieutenant	Letnan dua
+Brigadier General	Brigadir jenderal
+Veterinary Surgeon	Dokter bedah hewan
+Lieutenant Colonel	Letnan kolonel
+Agricultural Specialist	Spesialis pertanian
+14K Gold	Emas 14 karat
+Old Stead	Peternakan tua
+Bait Shop	Toko umpan
+Still Life	Alam benda
+Cost Basis	Harga pokok
+Blood Bath	Banjir darah
+Solar Flare	Lidah api matahari
+Point Guard	Point guard
+Moving Away	Pindah rumah
+House Party	Pesta rumah
+1-Yr Return	Imbal hasil 1 tahun
+The Kitchen	Dapur
+Marked Soul	Jiwa bertanda
+Truck Driver	Sopir truk
+Vice Admiral	Laksamana madya
+Green Berets	Beret hijau
+Acting Skill	Skill akting
+Running Late	Terlambat
+Nursing Home	Panti jompo
+Science Fair	Pameran sains
+Spelling Bee	Lomba ejaan
+The Neighbor	Tetangga
+Church Social	Pertemuan gereja
+Store Manager	Manajer toko
+Pilot Trainee	Pilot magang
+Deodorant Lab	Lab deodoran
+Team Strength	Kekuatan tim
+Hand-Me-Downs	Baju warisan
+Vice President	Wakil presiden
+Clinical Nurse	Perawat klinis
+Moving Company	Jasa pindahan
+Acting Classes	Kelas akting
+Study Theology	Belajar teologi
+Midlife Crisis	Krisis paruh baya
+Musical Comedy	Komedi musikal
+Special Careers	Karier khusus
+Associate Nurse	Perawat pembantu
+Legal Secretary	Sekretaris hukum
+Apprentice Chef	Koki magang
+Investment Bank	Bank investasi
+Plastic Surgeon	Dokter bedah plastik
+Charitable Work	Kerja amal
+Flight Attendant	Pramugari
+School President	Ketua murid
+Travel Associate	Staf travel
+Insurance Agency	Agen asuransi
+Borrowed Clothes	Baju pinjaman
+Imaginary Friend	Teman imajiner
+Portfolio Report	Laporan portofolio
+Gold Cuban Chain	Rantai Kuba emas
+Massage Therapist	Terapis pijat
+Managing Director	Direktur utama
+Exhibit Associate	Asisten pameran
+Advanced Clinician	Klinisi ahli
+Department Manager	Manajer departemen
+Assistant Principal	Wakil kepala sekolah
+Assistant Superintendent	Asisten pengawas
+Strip Club	Klub striptis
+Dating App	Aplikasi kencan
+Budget Cut	Pemotongan anggaran
+Budget Cuts	Pemotongan anggaran
+Lost Tooth	Gigi tanggal
+Barn Dance	Pesta dansa kandang
+Gas Chamber	Kamar gas
+Broken Vase	Vas rusak
+Call Center	Pusat panggilan
+high fashion	mode kelas atas
+Martial Arts	Seni bela diri
+Family Visit	Kunjungan keluarga
+Power Outage	Mati listrik
+Black Diamond	Berlian hitam
+Liberal Party	Partai liberal
+Railway Worker	Pekerja kereta
+Tank Commander	Komandan tank
+Transit Authority	Otoritas transportasi
+Look the other way	Pura-pura tidak lihat
+Hold out	Bertahan
+the road	jalan
+Co-Pilot	Kopilot
+pop star	bintang pop
+miss you	aku rindu kamu
+Nap Time	Waktu tidur siang
+Zit Joke	Candaan jerawat
+Job Loss	Kehilangan kerja
+Bad Word	Kata kasar
+Hair Dye	Cat rambut
+Pop Quiz	Kuis dadakan
+Game Day	Hari pertandingan
+Law Clerk	Panitera hukum
+Sous Chef	Asisten koki
+Burn Them	Bakar mereka
+Bear Trap	Perangkap beruang
+Tech Help	Bantuan teknis
+a tornado	tornado
+## --- 2026-12-12 gun choices ---
+Draw your gun and shoot first	Tarik senjatamu dan tembak duluan
+Pull your gun and shoot	Tarik senjatamu dan tembak
+Shoot and defend myself with my firearm	Tembak dan bela diri dengan senjataku

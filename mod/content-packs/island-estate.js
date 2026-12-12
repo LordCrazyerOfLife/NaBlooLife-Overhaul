@@ -294,7 +294,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     if (state.islandHome && !owned().some((v) => v.id === state.islandHome)) state.islandHome = null;
     for (const o of owned()) {
       const y = yearly(o);
-      state.money = Math.max(0, state.money + y.income - y.upkeep);
+      state.money = (state.money + y.income - y.upkeep);
       if (state.islandHome === o.id && y.happy && typeof fx === "function") fx({ Happiness: y.happy, Health: 1 }, "");
     }
   }

@@ -35,7 +35,7 @@
   const sayIt = (s) => { try { typeof say === "function" && say(s); } catch {} };
   const render = () => { try { renderStats(); } catch {} };
   const stat = (k, d) => { if (state.stats) state.stats[k] = cl((Number(state.stats[k]) || 0) + d); };
-  const addMoney = (n) => { state.money = Math.max(0, (Number(state.money) || 0) + n); render(); };
+  const addMoney = (n) => { state.money = ((Number(state.money) || 0) + n); render(); };
   const yr = () => (Number(state.birthYear) || 2000) + (Number(state.age) || 0);
   const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const note = (title, text, cb) => notice(title, text, cb || null, true);
@@ -1635,7 +1635,7 @@
       if (!n.inj) return openTrain();
       if ((Number(state.money) || 0) < treatCost) return note("Not enough money", `Treatment costs ${money(treatCost)}.`, () => openTrain());
       if (!use()) return;
-      state.money = Math.max(0, (Number(state.money) || 0) - treatCost);
+      state.money = ((Number(state.money) || 0) - treatCost);
       n.inj.carry -= 1;
       const healed = n.inj.carry <= 0.01;
       const nm = n.inj.name;

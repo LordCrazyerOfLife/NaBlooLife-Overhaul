@@ -400,12 +400,12 @@
         }
         if (k === "weather") {
           const extra = Math.round(ri(500, 4000) * inflK());
-          state.money = Math.max(0, state.money - extra);
+          state.money = (state.money - extra);
           v.cond = Math.max(0, v.cond - 4);
           mishap = ` Bad weather forced a diversion and an extra ${usdf(extra)} in fuel.`;
         } else if (k === "customs") {
           const fine = Math.round(ri(300, 2500) * inflK());
-          state.money = Math.max(0, state.money - fine);
+          state.money = (state.money - fine);
           mishap = ` A long customs check and a ${usdf(fine)} handling fee.`;
         } else {
           v.cond = Math.max(0, v.cond - 10);

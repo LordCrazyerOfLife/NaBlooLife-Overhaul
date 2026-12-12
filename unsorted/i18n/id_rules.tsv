@@ -414,3 +414,8 @@
 ^(\d+) rounds · fee (\S+) \+ travel$	$1 putaran $2 + perjalanan
 ^(\d+) rounds · fee (\S+)$	$1 putaran $2
 ^Puzzle · rated (\d+)$	Puzzle $1
+## --- 2026-12-12: event card cap, quality of life, creative jobs ---
+^(\d+) trophies on your shelf$	$1 piala di rakmu
+## --- 2026-12-12 gun choices ---
+^I drew my gun and fired\. The thief dropped my (.+) and ran\.$	Aku menarik senjataku dan menembak. Pencuri itu menjatuhkan $1-ku dan kabur.
+^I drew and fired, but he got to me first\. He still took my (.+)\.$	Aku menarik dan menembak, tapi dia lebih dulu. Dia tetap membawa $1-ku.

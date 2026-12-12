@@ -2043,7 +2043,7 @@
         [
           "Report the sale and pay the tax",
           () => {
-            (state.money = Math.max(0, state.money - r)),
+            (state.money = (state.money - r)),
               renderStats(),
               say(`I reported my ${c} earnings and paid ${usd(r)} in taxes.`),
               ("crypto" === c && window.SIMSWAP && SIMSWAP.taxed(n.id, a, o)) || (i && i());
@@ -3260,7 +3260,7 @@
                   [
                     "Uh oh",
                     () => {
-                      (state.money = Math.max(0, state.money - t)), renderStats(), arrest("tax evasion");
+                      (state.money = (state.money - t)), renderStats(), arrest("tax evasion");
                     },
                   ],
                 ],

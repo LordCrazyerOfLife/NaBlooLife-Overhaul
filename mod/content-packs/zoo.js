@@ -50,7 +50,7 @@
     } catch {}
   };
   const addMoney = (n) => {
-    state.money = Math.max(0, (Number(state.money) || 0) + n);
+    state.money = ((Number(state.money) || 0) + n);
     render();
   };
   const era1800 = () => {

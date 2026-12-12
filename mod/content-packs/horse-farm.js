@@ -139,7 +139,7 @@
     if (!Number.isFinite(Number(h.banYear))) h.banYear = 0;
     if (!Number.isFinite(Number(h.vetRetainer))) h.vetRetainer = 0;
     if (!Number.isFinite(Number(h.trackDamage))) h.trackDamage = 0;
-    state.money = Math.max(0, Math.round(nm(state.money)));
+    state.money = Math.round(nm(state.money));
     if (!h.career) h.career = null;
     return h;
   }
@@ -154,7 +154,7 @@
   const farmLevel = () => { const h = ensure(); return h.farm ? (FARM_LEVELS[h.farm.level - 1] || FARM_LEVELS[0]) : null; };
   const capacity = () => { const f = farmLevel(); return f ? Math.max(1, f.capacity + nm(ensure().capMod)) : 0; };
   const stableCount = () => ensure().horses.filter((x) => !x.retired).length;
-  const moneyIn = (n) => { const amt = Math.round(nm(n)); const add = window.hardInc ? Math.round(window.hardInc(amt)) : amt; state.money = Math.max(0, Math.round(nm(state.money) + add)); render(); return add; };
+  const moneyIn = (n) => { const amt = Math.round(nm(n)); const add = window.hardInc ? Math.round(window.hardInc(amt)) : amt; state.money = Math.round(nm(state.money) + add); render(); return add; };
   const pay = (n) => { const amt = Math.max(0, Math.round(nm(n))); const have = Math.max(0, Math.round(nm(state.money))); if (have < amt) return false; state.money = Math.max(0, have - amt); render(); return true; };
   const fail = (msg) => { ensure().lastError = String(msg || "That did not work."); return null; };
   const truncName = (s, fallback) => {
@@ -483,7 +483,7 @@
     upkeep();
     careerYear();
     yearEvents();
-    state.money = Math.max(0, Math.round(nm(state.money)));
+    state.money = Math.round(nm(state.money));
     return true;
   }
 

@@ -50,7 +50,7 @@
   };
   const addMoney = (n) => {
     const amt = window.hardInc ? hardInc(n) : n;
-    state.money = Math.max(0, (Number(state.money) || 0) + amt);
+    state.money = ((Number(state.money) || 0) + amt);
     render();
   };
   const yr = () => (Number(state.birthYear) || 2000) + (Number(state.age) || 0);

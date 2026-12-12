@@ -272,7 +272,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const pickDice = () => (o.dice && o.dice.length ? pick(o.dice) : o.def || "");
     ev.innerHTML =
       `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${esc(o.tag)}</div><h4><span>${esc(o.title)}</span></h4><div class="lead">${esc(o.lead)}</div>` +
-      `<label class="hr-lab">Name:</label><div class="hr-sel"><input id="crName" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(o.def || pickDice())}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8c8c8;font-size:16px;box-sizing:border-box"></div>` +
+      `<label class="hr-lab">Name:</label><div class="hr-sel txt"><input id="crName" name="cr-name-${Date.now()}" maxlength="24" autocomplete="new-password" spellcheck="false" value="${esc(o.def || pickDice())}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8c8c8;font-size:16px;box-sizing:border-box"></div>` +
       (o.dice ? `<button class="jm-apply ev-btn" id="crDice">Random name</button>` : "") +
       `<button class="jm-apply ev-btn" id="crGo">${esc(o.btn || "Start")}</button><button class="jm-apply ev-btn" id="crNo">Cancel</button></div>`;
     ev.style.overflow = "visible";
@@ -297,6 +297,18 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     sList.scrollTop = 0;
   }
   const NAMEDICE = ["Kid Static", "Mirage", "Lunar Ray", "Don Ember", "Vela", "Saint Neon", "Cipher", "Nova Jade", "Rook", "Lil Compass", "Moonwalker", "Sable", "Tango Jones", "Indigo Rae", "Flux", "Velvet Ash"];
+
+  // ---------------------------------------------------------------- etiqueta del trabajo especial (linea bajo el avatar)
+  const JOB_LABELS = { model: ["emoji/1f457.png", "Model"], indie: ["emoji/1f3a4.png", "Indie Artist"], prod: ["emoji/1f3b9.png", "Music Producer"] };
+  window.FL_JOBLINE = window.FL_JOBLINE || [];
+  window.FL_JOBLINE.push(function () {
+    try {
+      const c = state.creative;
+      if (!c) return null;
+      for (const id of Object.keys(JOB_LABELS)) if (c[id] && c[id].on) return JOB_LABELS[id];
+    } catch {}
+    return null;
+  });
 
   // ---------------------------------------------------------------- hook anual
   let ticking = false;
@@ -350,6 +362,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     c[id] = Object.assign({ on: true, born: state.age, yr: { age: state.age, acts: 0, rel: 0 } }, init);
     if (id === "indie" || id === "prod") c.musicActive = id;
     sfx("sign");
+    // the line under the avatar follows the active special career instead of saying "Unemployed"
+    if (typeof window.renderJobLine === "function") try { window.renderJobLine(); } catch {}
     return c[id];
   }
   function openCareer(id) {

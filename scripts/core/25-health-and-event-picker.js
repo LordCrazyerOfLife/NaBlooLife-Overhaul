@@ -38,8 +38,15 @@
                         )),
                 ]),
               ];
-            if (window.FL_IS_ARMED && packOn("game-features-v2") && window.FL_IS_ARMED()) {
-              // [Game Features v2 pack] armed self-defense
+            const armed = (() => {
+              try {
+                if (window.FL_IS_ARMED && window.FL_IS_ARMED()) return true;
+                if (Array.isArray(state.guns) && state.guns.length) return true;
+                return !!state.firearm || !!(state.licenses && state.licenses.firearm);
+              } catch { return false; }
+            })();
+            if (armed && !a.some((x) => /shoot|firearm/i.test((x && x[0]) || ""))) {
+              // armed self-defense (works without any pack)
               a.unshift([
                 "Shoot and defend myself with my firearm",
                 () => (
@@ -670,7 +677,7 @@
                   say("I was diagnosed with depression."),
                   queuePopup(() =>
                     illnessCard("kid/face-crying.png", "Depression", "You are suffering from depression."),
-                  ))),
+                  2))),
                 state.age >= 8 &&
                   !hasIll("Anxiety") &&
                   (e < 25 || t.mh < 20 || t.ins >= 65) &&
@@ -691,7 +698,7 @@
           say("I was diagnosed with depression."),
           queuePopup(() =>
             illnessCard("kid/face-crying.png", "Depression", "You are suffering from depression."),
-          ));
+          2));
       };
       function recoverDepression(e) {
         (state.depressed = null),
@@ -1340,7 +1347,7 @@
                     "Depression",
                     `You are suffering from depression.<br><br>${r}`,
                   ),
-                ))
+                2))
               : (inheritIll(a, t.id),
                 (state.stats.Happiness = clamp(state.stats.Happiness - rint(4, 12))),
                 (state.stats.Health = clamp(state.stats.Health - rint(2, 6))),
@@ -1353,7 +1360,7 @@
                     `You are suffering from ${a.name}.<br><br>${r}`,
                     "Ailment",
                   ),
-                ));
+                2));
         }
       }
       function inheritIll(e, t) {
@@ -1970,7 +1977,7 @@
             state.age > e.since &&
             ((e.symShown = !0),
             say("Something didn't feel right down there."),
-            queuePopup(() => notice("Something's wrong", `${s.sym}<br><br>You should see a doctor.`)));
+            queuePopup(() => notice("Something's wrong", `${s.sym}<br><br>You should see a doctor.`), 2));
         }
         const a = state.age,
           o = [];

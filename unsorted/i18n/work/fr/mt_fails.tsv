@@ -1,0 +1,440 @@
+fr_events.tsv	I discussed Church unity with {1}.	I discussed Church unity with {1}.
+fr_events.tsv	I responded calmly when {1} challenged me.	I responded calmly when {1} challenged me.
+fr_events.tsv	It has been {1} years since your ordination. Your parish wants to throw a celebration.	It has been {1} years since your ordination. Your parish wants to throw a celebration.
+fr_events.tsv	I threw a big party for {1} years as a priest.	I threw a big party for {1} years as a priest.
+fr_events.tsv	A pilgrimage to Rome costs {1}.	A pilgrimage to Rome costs {1}.
+fr_events.tsv	You made a pilgrimage to Rome and saw {1} in St. Peter's Square.	You made a pilgrimage to Rome and saw {1} in St. Peter's Square.
+fr_events.tsv	I got {first} a thoughtful Secret Santa gift.	I got {first} a thoughtful Secret Santa gift.
+fr_events.tsv	Your dealer {1} {2} was arrested. {3} kept {4} mouth shut.	Your dealer {1} {2} was arrested. {3} kept {4} mouth shut.
+fr_events.tsv	Your {1} wants you to move into {2}'s house with {3}{4}.	Your {1} wants you to move into {2}'s house with {3}{4}.
+fr_events.tsv	I threw my {rel} {name} a goodbye party.	I threw my {rel} {name} a goodbye party.
+fr_events.tsv	I threw my {rel} {name} a surprise party.	I threw my {rel} {name} a surprise party.
+fr_events.tsv	I turned down {rel} {name}'s tutoring offer.	I turned down {rel} {name}'s tutoring offer.
+fr_events.tsv	I wouldn't lend my {rel} {name} money.	I wouldn't lend my {rel} {name} money.
+fr_events.tsv	I went to my {rel} {name}'s bachelor party in Vegas.	I went to my {rel} {name}'s bachelor party in Vegas.
+fr_events.tsv	I skipped my {rel} {name}'s bachelor party.	I skipped my {rel} {name}'s bachelor party.
+fr_events.tsv	I got a part-time job as {1} {2} at {3}{4}.	I got a part-time job as {1} {2} at {3}{4}.
+fr_events.tsv	You got a part-time job as {1} {2} at {3}!{4}{5}	You got a part-time job as {1} {2} at {3}!{4}{5}
+fr_events.tsv	You earned this {1} in {2}{3} in the {4}{5}{6}.	You earned this {1} in {2}{3} in the {4}{5}{6}.
+fr_events.tsv	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.
+fr_events.tsv	I retired from the {1} after {2} years of service.	I retired from the {1} after {2} years of service.
+fr_events.tsv	The bank rejected your mortgage application{1}.	The bank rejected your mortgage application{1}.
+fr_events.tsv	I bought a {1} at {2} for {3}{4}.	I bought a {1} at {2} for {3}{4}.
+fr_events.tsv	{1} locked your bank account. You can't {2} anything until you're 18.	{1} locked your bank account. You can't {2} anything until you're 18.
+fr_events.tsv	Loan · {1} owed	Loan · {1} owed
+fr_events.tsv	It's {1}. Crowds are lining up outside {2} to pull their money out, and rumors say the bank is about to fail. You have {3} in your passbook.	It's {1}. Crowds are lining up outside {2} to pull their money out, and rumors say the bank is about to fail. You have {3} in your passbook.
+fr_events.tsv	You {1} on {2}.{3}{4}	You {1} on {2}.{3}{4}
+fr_events.tsv	Someone guessed your {1} online banking password.	Someone guessed your {1} online banking password.
+fr_events.tsv	I changed my {1} username from @{2} to @{3}{4}.	I changed my {1} username from @{2} to @{3}{4}.
+fr_events.tsv	I sold my {1} username @{2} to {3}{4} for {5}.	I sold my {1} username @{2} to {3}{4} for {5}.
+fr_events.tsv	{1}{2} offered me {3} for my {4} username @{5}. I said no.	{1}{2} offered me {3} for my {4} username @{5}. I said no.
+fr_events.tsv	I sold my {1} username @{2} to {3} for {4}{5}.	I sold my {1} username @{2} to {3} for {4}{5}.
+fr_events.tsv	Verified {1} account @{2} | {3} followers	Verified {1} account @{2} | {3} followers
+fr_events.tsv	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).
+fr_events.tsv	Your {1} account is for you and the people you live with	Your {1} account is for you and the people you live with
+fr_events.tsv	Keeps {1} years	Keeps {1} years
+fr_events.tsv	I couldn't afford feed and stabling for my horse{1}.	I couldn't afford feed and stabling for my horse{1}.
+fr_events.tsv	Go Out · {1}	Go Out · {1}
+fr_events.tsv	You missed! The {1} is running. You have {2} more {3}{4} loaded in your {5}.	You missed! The {1} is running. You have {2} more {3}{4} loaded in your {5}.
+fr_events.tsv	Rebuild it ({1})	Rebuild it ({1})
+fr_events.tsv	{1} cord{2} of firewood	{1} cord{2} of firewood
+fr_events.tsv	I bought {1} lottery tickets.	I bought {1} lottery tickets.
+fr_events.tsv	The cashier asks if you want a $5 scratch-off ticket.	The cashier asks if you want a $5 scratch-off ticket.
+fr_events.tsv	Get the procedure ({1}{2})	Get the procedure ({1}{2})
+fr_events.tsv	I traded {n} my marbles for two tin soldiers.	I traded {n} my marbles for two tin soldiers.
+fr_events.tsv	At the {1} Games in {2}, {3} won gold in {4}{5}.	At the {1} Games in {2}, {3} won gold in {4}{5}.
+fr_events.tsv	Logged {1},000 hours in the air	Logged {1},000 hours in the air
+fr_events.tsv	{1} is serving {2} right now, on active duty since {3}{4}.	{1} is serving {2} right now, on active duty since {3}{4}.
+fr_events.tsv	Like many children of the Stone Age, {1} never grew up: {2} died of {3} at just {4}{5} old.	Like many children of the Stone Age, {1} never grew up: {2} died of {3} at just {4}{5} old.
+fr_events.tsv	I kept the {1} lunch money.	I kept the {1} lunch money.
+fr_events.tsv	Some friends that you {1} with are encouraging you to {2} {3}{4} with them.	Some friends that you {1} with are encouraging you to {2} {3}{4} with them.
+fr_events.tsv	Ages {1}–{2}{3} · {4} years	Ages {1}–{2}{3} · {4} years
+fr_events.tsv	You've already finished your {1} apprenticeship.	You've already finished your {1} apprenticeship.
+fr_events.tsv	The owner came by and gave you a {1} reward for your honesty!	The owner came by and gave you a {1} reward for your honesty!
+fr_events.tsv	I gave {first} the world's fastest school tour.	I gave {first} the world's fastest school tour.
+fr_events.tsv	I set off the smoke alarm making my {mom} breakfast. {Mom} loved it anyway.	I set off the smoke alarm making my {mom} breakfast. {Mom} loved it anyway.
+fr_events.tsv	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.
+fr_events.tsv	I got {first} a thoughtful Secret Santa gift.	I got {first} a thoughtful Secret Santa gift.
+fr_events.tsv	Your dealer {1} {2} was arrested. {3} kept {4} mouth shut.	Your dealer {1} {2} was arrested. {3} kept {4} mouth shut.
+fr_events.tsv	I threw my {rel} {name} a goodbye party.	I threw my {rel} {name} a goodbye party.
+fr_events.tsv	I threw my {rel} {name} a surprise party.	I threw my {rel} {name} a surprise party.
+fr_events.tsv	I turned down {rel} {name}'s tutoring offer.	I turned down {rel} {name}'s tutoring offer.
+fr_events.tsv	I wouldn't lend my {rel} {name} money.	I wouldn't lend my {rel} {name} money.
+fr_events.tsv	I went to my {rel} {name}'s bachelor party in Vegas.	I went to my {rel} {name}'s bachelor party in Vegas.
+fr_events.tsv	I skipped my {rel} {name}'s bachelor party.	I skipped my {rel} {name}'s bachelor party.
+fr_events.tsv	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.
+fr_events.tsv	I retired from the {1} after {2} years of service.	I retired from the {1} after {2} years of service.
+fr_events.tsv	The bank rejected your mortgage application{1}.	The bank rejected your mortgage application{1}.
+fr_events.tsv	{1} locked your bank account. You can't {2} anything until you're 18.	{1} locked your bank account. You can't {2} anything until you're 18.
+fr_events.tsv	It's {1}. Crowds are lining up outside {2} to pull their money out, and rumors say the bank is about to fail. You have {3} in your passbook.	It's {1}. Crowds are lining up outside {2} to pull their money out, and rumors say the bank is about to fail. You have {3} in your passbook.
+fr_events.tsv	Someone guessed your {1} online banking password.	Someone guessed your {1} online banking password.
+fr_events.tsv	Verified {1} account @{2} | {3} followers	Verified {1} account @{2} | {3} followers
+fr_events.tsv	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).
+fr_events.tsv	Your {1} account is for you and the people you live with	Your {1} account is for you and the people you live with
+fr_events.tsv	I couldn't afford feed and stabling for my horse{1}.	I couldn't afford feed and stabling for my horse{1}.
+fr_events.tsv	{1} cord{2} of firewood	{1} cord{2} of firewood
+fr_events.tsv	I bought {1} lottery tickets.	I bought {1} lottery tickets.
+fr_events.tsv	The cashier asks if you want a $5 scratch-off ticket.	The cashier asks if you want a $5 scratch-off ticket.
+fr_events.tsv	I traded {n} my marbles for two tin soldiers.	I traded {n} my marbles for two tin soldiers.
+fr_events.tsv	I kept the {1} lunch money.	I kept the {1} lunch money.
+fr_events.tsv	You've already finished your {1} apprenticeship.	You've already finished your {1} apprenticeship.
+fr_events.tsv	The owner came by and gave you a {1} reward for your honesty!	The owner came by and gave you a {1} reward for your honesty!
+fr_events.tsv	I gave {first} the world's fastest school tour.	I gave {first} the world's fastest school tour.
+fr_events.tsv	I set off the smoke alarm making my {mom} breakfast. {Mom} loved it anyway.	I set off the smoke alarm making my {mom} breakfast. {Mom} loved it anyway.
+fr_events.tsv	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.
+fr_events.tsv	I couldn't take in my {rel} {n}.	I couldn't take in my {rel} {n}.
+fr_events.tsv	Money is so tight that you and your {rel} {n} are sharing a bed with two other cousins.	Money is so tight that you and your {rel} {n} are sharing a bed with two other cousins.
+fr_events.tsv	I lent my {rel} {n} some money.	I lent my {rel} {n} some money.
+fr_events.tsv	I bandaged my {rel} {n}'s scraped knee.	I bandaged my {rel} {n}'s scraped knee.
+fr_events.tsv	I gave my {rel} {n} advice about the future.	I gave my {rel} {n} advice about the future.
+fr_events.tsv	I nursed my {rel} {n} through a fever at home.	I nursed my {rel} {n} through a fever at home.
+fr_events.tsv	I gave my {rel} {n} a big hug.	I gave my {rel} {n} a big hug.
+fr_events.tsv	At {ev}, one of {n}'s aunts kept calling you by {n}'s ex's name.	At {ev}, one of {n}'s aunts kept calling you by {n}'s ex's name.
+fr_events.tsv	I went to {1} with my {2}'s family. {3}	I went to {1} with my {2}'s family. {3}
+fr_events.tsv	The {1} found out you're an informant! They {2} and threw you out.	The {1} found out you're an informant! They {2} and threw you out.
+fr_events.tsv	Your federal handler reminded you that you have {1} years left to finish the case against the {2}. The case is {3}% complete.	Your federal handler reminded you that you have {1} years left to finish the case against the {2}. The case is {3}% complete.
+fr_events.tsv	My evidence helped convict {1} members of the {2}.	My evidence helped convict {1} members of the {2}.
+fr_events.tsv	Congratulations! The evidence you provided against the {1} has resulted in multiple arrests and convictions{2}.	Congratulations! The evidence you provided against the {1} has resulted in multiple arrests and convictions{2}.
+fr_events.tsv	"We've been engaged for {e} years," {n} said. "At this point it's not an engagement, it's a hostage situation."	"We've been engaged for {e} years," {n} said. "At this point it's not an engagement, it's a hostage situation."
+fr_events.tsv	Are you sure you want to divorce {1}?	Are you sure you want to divorce {1}?
+fr_events.tsv	You are {1}currently on birth control.	You are {1}currently on birth control.
+fr_events.tsv	Your {1}, {2}, is {3}currently on birth control.	Your {1}, {2}, is {3}currently on birth control.
+fr_events.tsv	'Nice try.' {buddy} grins. You pass the vibe check.	'Nice try.' {buddy} grins. You pass the vibe check.
+fr_events.tsv	{country}. Your squad is pinned by fire from a rooftop. Your team leader yells 'Suppress!' What will you do?	{country}. Your squad is pinned by fire from a rooftop. Your team leader yells 'Suppress!' What will you do?
+fr_events.tsv	{1} latest release was a flop! {2}	{1} latest release was a flop! {2}
+fr_events.tsv	I went on a {1}-week world tour{2} and played {3} cities in front of {4} people.	I went on a {1}-week world tour{2} and played {3} cities in front of {4} people.
+fr_events.tsv	Someone at {rel} {name}'s church heard about @{h} and wants to make you an offer.	Someone at {rel} {name}'s church heard about @{h} and wants to make you an offer.
+fr_events.tsv	{Rel} {name}'s gym buddy keeps asking whether you'll sell your {n} name.	{Rel} {name}'s gym buddy keeps asking whether you'll sell your {n} name.
+fr_events.tsv	Someone rang {rel} {name}'s doorbell asking if "the @{h} person" lives there.	Someone rang {rel} {name}'s doorbell asking if "the @{h} person" lives there.
+fr_events.tsv	Someone who lost a bidding war for @{h} is leaving angry comments on {rel} {name}'s profile.	Someone who lost a bidding war for @{h} is leaving angry comments on {rel} {name}'s profile.
+fr_events.tsv	A rumor online says you're selling @{h}, and people are messaging {rel} {name} about it.	A rumor online says you're selling @{h}, and people are messaging {rel} {name} about it.
+fr_events.tsv	A stranger asked {rel} {name} odd questions about you. {name} didn't answer.	A stranger asked {rel} {name} odd questions about you. {name} didn't answer.
+fr_events.tsv	Your {mom} offers to give you $500 to help you get started.	Your {mom} offers to give you $500 to help you get started.
+fr_events.tsv	I avoided teaching my {mom} social media.	I avoided teaching my {mom} social media.
+fr_events.tsv	You rode {petName} at a gallop across an open field. What a rush!	You rode {petName} at a gallop across an open field. What a rush!
+fr_events.tsv	I can feel my {petSpecies} {petName}'s ribs more than I used to.	I can feel my {petSpecies} {petName}'s ribs more than I used to.
+fr_events.tsv	The vet did everything {he2} could, but {petName}'s {diseaseName} hasn't improved.	The vet did everything {he2} could, but {petName}'s {diseaseName} hasn't improved.
+fr_events.tsv	You can't afford the {treatmentCost} treatment for {petName}'s {diseaseName}.	You can't afford the {treatmentCost} treatment for {petName}'s {diseaseName}.
+fr_events.tsv	My {petSpecies}, {petName}'s {diseaseName} is in remission for now.	My {petSpecies}, {petName}'s {diseaseName} is in remission for now.
+fr_events.tsv	The vet called: there's no sign of {petName}'s {diseaseName} on the latest scans.	The vet called: there's no sign of {petName}'s {diseaseName} on the latest scans.
+fr_events.tsv	Your {familyMemberName} refuses to visit while {petName} the {petBreed} lives with you.	Your {familyMemberName} refuses to visit while {petName} the {petBreed} lives with you.
+fr_events.tsv	I took in a stray {1}{2}.	I took in a stray {1}{2}.
+fr_events.tsv	My {1} was booked for {2} nights on {3} and earned {4}{5}.	My {1} was booked for {2} nights on {3} and earned {4}{5}.
+fr_events.tsv	I dared {full} to pull the fire alarm instead.	I dared {full} to pull the fire alarm instead.
+fr_events.tsv	I pranked {full} with a whoopee cushion.	I pranked {full} with a whoopee cushion.
+fr_events.tsv	You and {n} talked about serial killers for hours. {He} has no idea {he}'s sitting across from one.	You and {n} talked about serial killers for hours. {He} has no idea {he}'s sitting across from one.
+fr_events.tsv	You paid {n} more attention than anyone ever has. {He} lights up whenever you're around.	You paid {n} more attention than anyone ever has. {He} lights up whenever you're around.
+fr_events.tsv	You lent {n} the money with a warm smile. {He} invited you over for dinner to thank you.	You lent {n} the money with a warm smile. {He} invited you over for dinner to thank you.
+fr_events.tsv	{1} counts of murder	{1} counts of murder
+fr_events.tsv	I looked down while {1}'s {2} spoke in court.	I looked down while {1}'s {2} spoke in court.
+fr_events.tsv	I showed no emotion while {1}'s {2} spoke in court.	I showed no emotion while {1}'s {2} spoke in court.
+fr_events.tsv	You wrote back to {1}. {2}	You wrote back to {1}. {2}
+fr_events.tsv	You wrote {1} a long letter about {2}. {3} wrote back within a week.	You wrote {1} a long letter about {2}. {3} wrote back within a week.
+fr_events.tsv	{1}. But they caught you a few blocks away.	{1}. But they caught you a few blocks away.
+fr_events.tsv	I ruined {1}'s {2} trying to harvest it.	I ruined {1}'s {2} trying to harvest it.
+fr_events.tsv	A package I shipped with {1} {2} inside was intercepted.	A package I shipped with {1} {2} inside was intercepted.
+fr_events.tsv	A forger wants {1} for a new identity. You can't afford it.	A forger wants {1} for a new identity. You can't afford it.
+fr_events.tsv	You're out of prison, and the whole world knows your face now{1}.	You're out of prison, and the whole world knows your face now{1}.
+fr_events.tsv	Customs seized my smuggled {1} and fined me {2}.	Customs seized my smuggled {1} and fined me {2}.
+fr_events.tsv	I was caught smuggling {1}.	I was caught smuggling {1}.
+fr_events.tsv	{1} flashes a badge. The {2} you brought is evidence now.	{1} flashes a badge. The {2} you brought is evidence now.
+fr_events.tsv	A man on the street bets you $100 you can't find the ball under the cup.	A man on the street bets you $100 you can't find the ball under the cup.
+fr_events.tsv	{1}, my other head, and I disagreed. {2}	{1}, my other head, and I disagreed. {2}
+fr_events.tsv	I made {1} forget we ever met.	I made {1} forget we ever met.
+fr_events.tsv	You got away with {1} units of {2} blood from {3}.	You got away with {1} units of {2} blood from {3}.
+fr_events.tsv	Your cash drawer is $20 short at the end of the shift.	Your cash drawer is $20 short at the end of the shift.
+fr_events.tsv	My drawer was $20 short and I got written up.	My drawer was $20 short and I got written up.
+fr_events.tsv	I begged my {1} not to send me away, but {2} wouldn't change {3} mind.	I begged my {1} not to send me away, but {2} wouldn't change {3} mind.
+fr_events.tsv	{1} has worked here for {2} years.	{1} has worked here for {2} years.
+fr_events.tsv	A new therapist, {1}, introduces {2}self. {3} looks about twelve years old.	A new therapist, {1}, introduces {2}self. {3} looks about twelve years old.
+fr_events.tsv	{1} gave you {2} cookie instead. Fair trade.	{1} gave you {2} cookie instead. Fair trade.
+fr_events.tsv	{1} is telling everyone you {2}.	{1} is telling everyone you {2}.
+fr_events.tsv	I had a psychiatric evaluation at {1}. {2}	I had a psychiatric evaluation at {1}. {2}
+fr_events.tsv	A customer tipped me $50 on a delivery!	A customer tipped me $50 on a delivery!
+fr_events.tsv	I was deferred from the draft{1}.	I was deferred from the draft{1}.
+fr_events.tsv	Your {1} has orders for {2}. {3}	Your {1} has orders for {2}. {3}
+fr_events.tsv	I messed with {1}. I {2}.	I messed with {1}. I {2}.
+fr_events.tsv	You messed with {1}. You {2}.	You messed with {1}. You {2}.
+fr_events.tsv	{1} nervously agreed to pay you the full {2}.	{1} nervously agreed to pay you the full {2}.
+fr_events.tsv	{1} is impressed with the {2} you brought in this year and praised you in front of the whole Family.	{1} is impressed with the {2} you brought in this year and praised you in front of the whole Family.
+fr_events.tsv	An FBI raid took down {1} members of the {2}. Someone has been talking.	An FBI raid took down {1} members of the {2}. Someone has been talking.
+fr_events.tsv	Your sexuality: {1}. You are {2}, age {3}. The player is {4}, age {5}, and is currently {6}. {7}	Your sexuality: {1}. You are {2}, age {3}. The player is {4}, age {5}, and is currently {6}. {7}
+fr_events.tsv	The police finally acted on the email I sent {1} about {2}.	The police finally acted on the email I sent {1} about {2}.
+fr_events.tsv	i NEED @{h} its literally my name lol. {amt}??	i NEED @{h} its literally my name lol. {amt}??
+fr_events.tsv	hi im {first}!! i saw ur name @{h} on {n} and its so cool. would u sell it for {amt}?	hi im {first}!! i saw ur name @{h} on {n} and its so cool. would u sell it for {amt}?
+fr_events.tsv	Before {n} deletes @{h}, let me buy it. {amt}.	Before {n} deletes @{h}, let me buy it. {amt}.
+fr_events.tsv	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"
+fr_events.tsv	I shot {1} off {2} horse during a chase.	I shot {1} off {2} horse during a chase.
+fr_events.tsv	I begged {1} to stay with me. {2} changed {3} mind.	I begged {1} to stay with me. {2} changed {3} mind.
+fr_events.tsv	I shot my way out of {1} police officers. {2}	I shot my way out of {1} police officers. {2}
+fr_new.tsv	I was born {1} in {2}, on Planet Vegeta. The scouter read my power level at birth: 10. Low class, but a warrior's blood runs in me.	I was born {1} in {2}, on Planet Vegeta. The scouter read my power level at birth: 10. Low class, but a warrior's blood runs in me.
+fr_new.tsv	I was born {1} in {2}, on Earth. No tail, no armor, no special blood. Just a kid who is not afraid to get stronger.	I was born {1} in {2}, on Earth. No tail, no armor, no special blood. Just a kid who is not afraid to get stronger.
+fr_new.tsv	I was born {1} in {2}, on Planet Namek. Green skies, green grass and a village that drinks only water. I am small, but I heal fast.	I was born {1} in {2}, on Planet Namek. Green skies, green grass and a village that drinks only water. I am small, but I heal fast.
+fr_new.tsv	I was born {1} in {2}, on Planet Frieza No. 79. My family rules whole planets, and my body will grow through forms most beings never see.	I was born {1} in {2}, on Planet Frieza No. 79. My family rules whole planets, and my body will grow through forms most beings never see.
+fr_new.tsv	{1} ({2} ki) Lv {3}	{1} ({2} ki) Lv {3}
+fr_new.tsv	Counter-strike! {1} -{2}% health, and I took nothing.	Counter-strike! {1} -{2}% health, and I took nothing.
+fr_new.tsv	I teleported behind {1}. -{2}% health.	I teleported behind {1}. -{2}% health.
+fr_new.tsv	Beam clash! {1} -{2}% health.	Beam clash! {1} -{2}% health.
+fr_new.tsv	{1}. The sky goes dark and the ground shakes. {2} is tearing {3} apart and everyone is looking at me.	{1}. The sky goes dark and the ground shakes. {2} is tearing {3} apart and everyone is looking at me.
+fr_new.tsv	The war with {1} dragged on for {2} years.	The war with {1} dragged on for {2} years.
+fr_new.tsv	I died in office after {1} years in power. Legacy {2}/100.	I died in office after {1} years in power. Legacy {2}/100.
+fr_new.tsv	My film "{1}" was released. {2}	My film "{1}" was released. {2}
+fr_new.tsv	Draft quality {1}%. {2}	Draft quality {1}%. {2}
+fr_new.tsv	Fixes up to 2 problems. {1}	Fixes up to 2 problems. {1}
+fr_new.tsv	{1} will finance "{2}" and release it. They take the revenue, you earn a director's fee and a share of the profit. {3}	{1} will finance "{2}" and release it. They take the revenue, you earn a director's fee and a share of the profit. {3}
+fr_new.tsv	How much do you want to spend? {1}	How much do you want to spend? {1}
+fr_new.tsv	age {1} (b. {2}) · {3} · star {4} · talent {5} · {6}{7}{8}{9}	age {1} (b. {2}) · {3} · star {4} · talent {5} · {6}{7}{8}{9}
+fr_new.tsv	Age {1} (born {2}). {3}. Star power {4}, talent {5}. Asking {6} for the {7}.	Age {1} (born {2}). {3}. Star power {4}, talent {5}. Asking {6} for the {7}.
+fr_new.tsv	A recruited audience watched the film. Preview score: about {1}. {2}	A recruited audience watched the film. Preview score: about {1}. {2}
+fr_new.tsv	{1} · RT {2}% · IMDb {3}{4}	{1} · RT {2}% · IMDb {3}{4}
+fr_new.tsv	{1} flashes his hazards in respect. {2}	{1} flashes his hazards in respect. {2}
+fr_new.tsv	You are now a {1}. {2}	You are now a {1}. {2}
+fr_new.tsv	{1} level {2} installed. {3}.	{1} level {2} installed. {3}.
+fr_new.tsv	{1} is in the garage. {2}	{1} is in the garage. {2}
+fr_new.tsv	{1} signs the form. {2} stares at {3} own handwriting for a long time, then laughs.	{1} signs the form. {2} stares at {3} own handwriting for a long time, then laughs.
+fr_new.tsv	I turned down {1} {2}'s offer to be friends.	I turned down {1} {2}'s offer to be friends.
+fr_new.tsv	The State v. {client}	The State v. {client}
+fr_new.tsv	el fiscal {opp}	el fiscal {opp}
+fr_new.tsv	{client} v. {opponent}	{client} v. {opponent}
+fr_new.tsv	{client} contra el Estado	{client} contra el Estado
+fr_new.tsv	{client} contra o Estado	{client} contra o Estado
+fr_new.tsv	{1}W – {2}L	{1}W – {2}L
+fr_new.tsv	I couldn't pay {1}'s {2} retainer, so {3} dropped me as a client.	I couldn't pay {1}'s {2} retainer, so {3} dropped me as a client.
+fr_new.tsv	You are now licensed: {1}. {2}	You are now licensed: {1}. {2}
+fr_new.tsv	We cooked {1} units of {2}. The lab smells like a chemical fire, the neighbor's dog has stopped barking and the extractor fan is doing its best.	We cooked {1} units of {2}. The lab smells like a chemical fire, the neighbor's dog has stopped barking and the extractor fan is doing its best.
+fr_new.tsv	{1} with {2} skill and {3}% loyalty. {4}{5}	{1} with {2} skill and {3}% loyalty. {4}{5}
+fr_new.tsv	You were mocked top 10, and now it is pick {1}. The green room is silent.	You were mocked top 10, and now it is pick {1}. The green room is silent.
+fr_new.tsv	{1}/{2} · {3} yds · {4} TD · {5} INT · rating {6}	{1}/{2} · {3} yds · {4} TD · {5} INT · rating {6}
+fr_new.tsv	{1} rec · {2} yds · {3} TD	{1} rec · {2} yds · {3} TD
+fr_new.tsv	With the {1} pick in the NFL draft, the {2} select you. {3}	With the {1} pick in the NFL draft, the {2} select you. {3}
+fr_new.tsv	You suffer {1} in Week {2}. {3}{4}	You suffer {1} in Week {2}. {3}{4}
+fr_new.tsv	{1}. {2} You have a few minutes before the window closes.	{1}. {2} You have a few minutes before the window closes.
+fr_new.tsv	A line of cruisers cuts off the highway. {1}	A line of cruisers cuts off the highway. {1}
+fr_new.tsv	The People v. {1}	The People v. {1}
+fr_new.tsv	Investigate ({1} action{2} left)	Investigate ({1} action{2} left)
+fr_new.tsv	I took a {1} bribe from {2}.	I took a {1} bribe from {2}.
+fr_new.tsv	{1}. {2}Take your mark.	{1}. {2}Take your mark.
+fr_new.tsv	Choose your discipline. You can run up to three events and change them later, but the event you start in becomes your main one. {1}	Choose your discipline. You can run up to three events and change them later, but the event you start in becomes your main one. {1}
+fr_new.tsv	You pick up {1}. {2}	You pick up {1}. {2}
+fr_new.tsv	{1}. YOUR TEAM	{1}. YOUR TEAM
+fr_new.tsv	A car backfires in the street and you are on the ground before you know it. {1}	A car backfires in the street and you are on the ground before you know it. {1}
+fr_new.tsv	I adopted a {1}-year-old {2} from {3} named {4} {5}.	I adopted a {1}-year-old {2} from {3} named {4} {5}.
+fr_new.tsv	You own {1}. {2}	You own {1}. {2}
+fr_new.tsv	Open your first {1}. {2}	Open your first {1}. {2}
+fr_new.tsv	My companies made {1} this year{2}.	My companies made {1} this year{2}.
+fr_new.tsv	{1} hits! x{2}	{1} hits! x{2}
+fr_new.tsv	{1} hit{2}. No prize	{1} hit{2}. No prize
+fr_new.tsv	I forgot {rel} {name}'s birthday.	I forgot {rel} {name}'s birthday.
+fr_new.tsv	I sent {rel} {name} a taxi.	I sent {rel} {name} a taxi.
+fr_new.tsv	I refused {rel} {name}'s matchmaking.	I refused {rel} {name}'s matchmaking.
+fr_new.tsv	I skipped {rel} {name}'s reunion.	I skipped {rel} {name}'s reunion.
+fr_new.tsv	{1}'s Rating{2}	{1}'s Rating{2}
+fr_new.tsv	You took your {1} out with {2}. {3}	You took your {1} out with {2}. {3}
+fr_new.tsv	A short vacation in {1}, {2}. You {3} there yourself in your {4}.	A short vacation in {1}, {2}. You {3} there yourself in your {4}.
+fr_new.tsv	You {1} your {2} to {3} on vacation with {4}. {5}{6}	You {1} your {2} to {3} on vacation with {4}. {5}{6}
+fr_new.tsv	You spent the day on {1}. {2}	You spent the day on {1}. {2}
+fr_new.tsv	You took your {1} out. {2}	You took your {1} out. {2}
+fr_new.tsv	Someone gave you food {1}. You also collected {2} in change.	Someone gave you food {1}. You also collected {2} in change.
+fr_new.tsv	{1}. Some change fell out of the chaos and I grabbed {2}.	{1}. Some change fell out of the chaos and I grabbed {2}.
+fr_new.tsv	{1}. A crowd filmed it and someone yelled, "Do it again!"	{1}. A crowd filmed it and someone yelled, "Do it again!"
+fr_new.tsv	{1}. Nobody cared.	{1}. Nobody cared.
+fr_new.tsv	I trash-talked {first} online.	I trash-talked {first} online.
+fr_new.tsv	You live here{1}	You live here{1}
+fr_new.tsv	Living here means no tenant and no squatters. {1}	Living here means no tenant and no squatters. {1}
+fr_new.tsv	{1} moved out of my {2} early.	{1} moved out of my {2} early.
+fr_new.tsv	{1} skipped out on my {2} owing rent.	{1} skipped out on my {2} owing rent.
+fr_new.tsv	{1}'s lease is up. {2}	{1}'s lease is up. {2}
+fr_new.tsv	garroted {v}	garroted {v}
+fr_new.tsv	{1}.appeal-center.co	{1}.appeal-center.co
+fr_new.tsv	{1} saved on this device. {2}	{1} saved on this device. {2}
+fr_new.tsv	{city} Coliseum	{city} Coliseum
+fr_new.tsv	I harvested {1}'s {2}.	I harvested {1}'s {2}.
+fr_new.tsv	I {1} to {2}. {3}	I {1} to {2}. {3}
+fr_rules.tsv	^Negotiate for cash \((.+)\)$	Negociar por dinero ($1)
+fr_rules.tsv	^Demand a vehicle \((.+)\)$	Exigir un vehículo ($1)
+fr_rules.tsv	^Loot the bank \((.+)\)$	Saquear el banco ($1)
+fr_rules.tsv	^Split the loot \((.+)\)$	Repartir el botín ($1)
+fr_rules.tsv	^Day (\d+) — Hold the Bank$	Día $1 — Aguanta el banco
+fr_rules.tsv	^Day (\d+) — Siege at (.+)$	Día $1 — Asedio en $2
+fr_rules.tsv	^You are carrying a (.+) and (\d+) officers? (?:are|is) moving in on you\.$	Llevas un <b>$1</b> y $2 oficiales se te acercan.
+fr_rules.tsv	^You are <b>(.+)</b>\. They know exactly who you are\.$	Eres <b>$1</b>. Saben exactamente quién eres.
+fr_rules.tsv	^You put (\d+) officers on the back foot and disappeared before backup arrived\.$	Pusiste a $1 oficiales contra las cuerdas y desapareciste antes de que llegaran los refuerzos.
+fr_rules.tsv	^I shot my way out of (\d+) police officers\. (.+)$	Salí a balazos de $1 policías. $2
+fr_rules.tsv	^I tried to shoot my way out of (\d+) police officers and got shot instead\.$	Intenté salir a balazos de $1 policías y me dispararon.
+fr_rules.tsv	^I became captain of (.+)\. The manager handed me the armband\.$	Me convertí en capitán de $1. El míster me entregó el brazalete.
+fr_rules.tsv	^I became captain of (.+)\. The squad voted for me\.$	Me convertí en capitán de $1. El vestuario votó por mí.
+fr_rules.tsv	^Birthplace: (.+)$	Lugar de nacimiento: $1
+fr_rules.tsv	^Pick where you are born on (.+)!$	¡Elige dónde nacer el $1!
+fr_rules.tsv	^(.+) · ([d.,]+[kMBM]*)$	$1 · $2
+fr_rules.tsv	^Power ([\d.,]+[kMBM]*)$	Poder $1
+fr_rules.tsv	^([^:]+): (.+) · Power (.+)$	$1: $2 · Poder $3
+fr_rules.tsv	^Power (\d+)%$	Poder $1%
+fr_rules.tsv	^Ki (\d+)$	Ki $1
+fr_rules.tsv	^([^\n]+) \(active\)$	$1 (activa)
+fr_rules.tsv	^(.+) \((\d+)/(\d+)\)$	$1 ($2/$3)
+fr_rules.tsv	^(.+) · ([\d.,]+[kMBM]*)$	$1 · $2
+fr_rules.tsv	^(.+) \(([\d.,]+[kMBM]*) power\)$	$1 (poder $2)
+fr_rules.tsv	^awakened (.+)!$	¡despertaste $1!
+fr_rules.tsv	^felt (.+), but you need more power$	sentiste $1, pero necesitas más poder
+fr_rules.tsv	^free session with (.+)$	sesión gratis con $1
+fr_rules.tsv	^+([\d.,]+[kMBM]*) power$	+$1 de poder
+fr_rules.tsv	^-([\d.,]+[kMBM]*) power$	-$1 de poder
+fr_rules.tsv	^+(\d+) max ki$	+$1 de ki máximo
+fr_rules.tsv	^+(\d+) ki$	+$1 de ki
+fr_rules.tsv	^-(\d+) ki$	-$1 de ki
+fr_rules.tsv	^+(\d+)% health$	+$1% de salud
+fr_rules.tsv	^-(\d+)% health$	-$1% de salud
+fr_rules.tsv	^Charged ki \(\+(\d+)\)\.$	Ki cargado (+$1).
+fr_rules.tsv	^Ki blast: (\d+)% damage\.$	Ráfaga de ki: $1% de daño.
+fr_rules.tsv	^Punch: (\d+)% damage\.$	Puñetazo: $1% de daño.
+fr_rules.tsv	^(.+) fires back: (\d+)% damage\.$	$1 contraataca: $2% de daño.
+fr_rules.tsv	^(.+)! Power ×(\d+)\.$	$1! Poder ×$2.
+fr_rules.tsv	^I can't activate (.+): I need (.+) power and full ki \((.+)\)\.$	No puedo activar $1: necesito $2 de poder y el ki lleno ($3).
+fr_rules.tsv	^I can't use (.+): not enough power or full ki\.$	No puedo usar $1: no tengo suficiente poder o el ki no está lleno.
+fr_rules.tsv	^I finished training with (.+)\. I learned (.+) and my power reached (.+)\.$	Terminé de entrenar con $1. Aprendí $2 y mi poder llegó a $3.
+fr_rules.tsv	^I trained with (.+) \((\d+)/(\d+)\)\. Power: (.+)\.$	Entrené con $1 ($2/$3). Poder: $4.
+fr_rules.tsv	^I trained alone until I ran out of breath\. \+(.+) power\.$	Entrené solo hasta quedarme sin aire. +$1 de poder.
+fr_rules.tsv	^I beat (.+)\. My power rose to (.+)\. It dropped a dragon ball\.$	Le gané a $1. Mi poder subió a $2. Soltó una esfera del dragón.
+fr_rules.tsv	^I beat (.+)\. My power rose to (.+)\.$	Le gané a $1. Mi poder subió a $2.
+fr_rules.tsv	^I lost to (.+) and woke up in the infirmary\. Zenkai boosted me to (.+)\.$	Perdí contra $1 y me desperté en la enfermería. El Zenkai me subió a $2.
+fr_rules.tsv	^I lost to (.+) and woke up in the infirmary\. I learned from the defeat and got stronger to (.+)\.$	Perdí contra $1 y me desperté en la enfermería. Aprendí de la derrota y me hice más fuerte: $2.
+fr_rules.tsv	^You beat (.+)$	Le ganaste a $1
+fr_rules.tsv	^(.+) beat you$	$1 te ganó
+fr_rules.tsv	^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron todavía no puede darme $1: no tengo suficiente poder ($2).
+fr_rules.tsv	^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron no puede darme $1: necesito el ki lleno ($2).
+fr_rules.tsv	^Shenron! I wish for the power of (.+)\.$	¡Shenron! Deseo el poder de $1.
+fr_events.tsv	I turned down {rel} {name}'s tutoring offer.	I turned down {rel} {name}'s tutoring offer.
+fr_events.tsv	I went to my {rel} {name}'s bachelor party in Vegas.	I went to my {rel} {name}'s bachelor party in Vegas.
+fr_events.tsv	I skipped my {rel} {name}'s bachelor party.	I skipped my {rel} {name}'s bachelor party.
+fr_events.tsv	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.
+fr_events.tsv	Verified {1} account @{2} | {3} followers	Verified {1} account @{2} | {3} followers
+fr_events.tsv	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).
+fr_events.tsv	I couldn't afford feed and stabling for my horse{1}.	I couldn't afford feed and stabling for my horse{1}.
+fr_events.tsv	I gave {first} the world's fastest school tour.	I gave {first} the world's fastest school tour.
+fr_events.tsv	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.
+fr_events.tsv	At {ev}, one of {n}'s aunts kept calling you by {n}'s ex's name.	At {ev}, one of {n}'s aunts kept calling you by {n}'s ex's name.
+fr_events.tsv	The {1} found out you're an informant! They {2} and threw you out.	The {1} found out you're an informant! They {2} and threw you out.
+fr_events.tsv	My {petSpecies}, {petName}'s {diseaseName} is in remission for now.	My {petSpecies}, {petName}'s {diseaseName} is in remission for now.
+fr_events.tsv	I pranked {full} with a whoopee cushion.	I pranked {full} with a whoopee cushion.
+fr_events.tsv	You paid {n} more attention than anyone ever has. {He} lights up whenever you're around.	You paid {n} more attention than anyone ever has. {He} lights up whenever you're around.
+fr_events.tsv	I looked down while {1}'s {2} spoke in court.	I looked down while {1}'s {2} spoke in court.
+fr_events.tsv	I ruined {1}'s {2} trying to harvest it.	I ruined {1}'s {2} trying to harvest it.
+fr_events.tsv	Your cash drawer is $20 short at the end of the shift.	Your cash drawer is $20 short at the end of the shift.
+fr_events.tsv	I begged my {1} not to send me away, but {2} wouldn't change {3} mind.	I begged my {1} not to send me away, but {2} wouldn't change {3} mind.
+fr_events.tsv	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"
+fr_events.tsv	I begged {1} to stay with me. {2} changed {3} mind.	I begged {1} to stay with me. {2} changed {3} mind.
+fr_new.tsv	I was born {1} in {2}, on Planet Vegeta. The scouter read my power level at birth: 10. Low class, but a warrior's blood runs in me.	I was born {1} in {2}, on Planet Vegeta. The scouter read my power level at birth: 10. Low class, but a warrior's blood runs in me.
+fr_new.tsv	I was born {1} in {2}, on Earth. No tail, no armor, no special blood. Just a kid who is not afraid to get stronger.	I was born {1} in {2}, on Earth. No tail, no armor, no special blood. Just a kid who is not afraid to get stronger.
+fr_new.tsv	I was born {1} in {2}, on Planet Namek. Green skies, green grass and a village that drinks only water. I am small, but I heal fast.	I was born {1} in {2}, on Planet Namek. Green skies, green grass and a village that drinks only water. I am small, but I heal fast.
+fr_new.tsv	I was born {1} in {2}, on Planet Frieza No. 79. My family rules whole planets, and my body will grow through forms most beings never see.	I was born {1} in {2}, on Planet Frieza No. 79. My family rules whole planets, and my body will grow through forms most beings never see.
+fr_new.tsv	I teleported behind {1}. -{2}% health.	I teleported behind {1}. -{2}% health.
+fr_new.tsv	Age {1} (born {2}). {3}. Star power {4}, talent {5}. Asking {6} for the {7}.	Age {1} (born {2}). {3}. Star power {4}, talent {5}. Asking {6} for the {7}.
+fr_new.tsv	{1} · RT {2}% · IMDb {3}{4}	{1} · RT {2}% · IMDb {3}{4}
+fr_new.tsv	{1} signs the form. {2} stares at {3} own handwriting for a long time, then laughs.	{1} signs the form. {2} stares at {3} own handwriting for a long time, then laughs.
+fr_new.tsv	el fiscal {opp}	el fiscal {opp}
+fr_new.tsv	{1} with {2} skill and {3}% loyalty. {4}{5}	{1} with {2} skill and {3}% loyalty. {4}{5}
+fr_new.tsv	You suffer {1} in Week {2}. {3}{4}	You suffer {1} in Week {2}. {3}{4}
+fr_new.tsv	I refused {rel} {name}'s matchmaking.	I refused {rel} {name}'s matchmaking.
+fr_new.tsv	A short vacation in {1}, {2}. You {3} there yourself in your {4}.	A short vacation in {1}, {2}. You {3} there yourself in your {4}.
+fr_new.tsv	You {1} your {2} to {3} on vacation with {4}. {5}{6}	You {1} your {2} to {3} on vacation with {4}. {5}{6}
+fr_rules.tsv	^Negotiate for cash \((.+)\)$	Negociar por dinero ($1)
+fr_rules.tsv	^Demand a vehicle \((.+)\)$	Exigir un vehículo ($1)
+fr_rules.tsv	^Loot the bank \((.+)\)$	Saquear el banco ($1)
+fr_rules.tsv	^Split the loot \((.+)\)$	Repartir el botín ($1)
+fr_rules.tsv	^Day (\d+) — Hold the Bank$	Día $1 — Aguanta el banco
+fr_rules.tsv	^Day (\d+) — Siege at (.+)$	Día $1 — Asedio en $2
+fr_rules.tsv	^You are carrying a (.+) and (\d+) officers? (?:are|is) moving in on you\.$	Llevas un <b>$1</b> y $2 oficiales se te acercan.
+fr_rules.tsv	^You are <b>(.+)</b>\. They know exactly who you are\.$	Eres <b>$1</b>. Saben exactamente quién eres.
+fr_rules.tsv	^You put (\d+) officers on the back foot and disappeared before backup arrived\.$	Pusiste a $1 oficiales contra las cuerdas y desapareciste antes de que llegaran los refuerzos.
+fr_rules.tsv	^I shot my way out of (\d+) police officers\. (.+)$	Salí a balazos de $1 policías. $2
+fr_rules.tsv	^I tried to shoot my way out of (\d+) police officers and got shot instead\.$	Intenté salir a balazos de $1 policías y me dispararon.
+fr_rules.tsv	^I became captain of (.+)\. The manager handed me the armband\.$	Me convertí en capitán de $1. El míster me entregó el brazalete.
+fr_rules.tsv	^I became captain of (.+)\. The squad voted for me\.$	Me convertí en capitán de $1. El vestuario votó por mí.
+fr_rules.tsv	^Birthplace: (.+)$	Lugar de nacimiento: $1
+fr_rules.tsv	^Pick where you are born on (.+)!$	¡Elige dónde nacer el $1!
+fr_rules.tsv	^(.+) · ([d.,]+[kMBM]*)$	$1 · $2
+fr_rules.tsv	^Power ([\d.,]+[kMBM]*)$	Poder $1
+fr_rules.tsv	^([^:]+): (.+) · Power (.+)$	$1: $2 · Poder $3
+fr_rules.tsv	^Power (\d+)%$	Poder $1%
+fr_rules.tsv	^Ki (\d+)$	Ki $1
+fr_rules.tsv	^([^\n]+) \(active\)$	$1 (activa)
+fr_rules.tsv	^(.+) \((\d+)/(\d+)\)$	$1 ($2/$3)
+fr_rules.tsv	^(.+) · ([\d.,]+[kMBM]*)$	$1 · $2
+fr_rules.tsv	^(.+) \(([\d.,]+[kMBM]*) power\)$	$1 (poder $2)
+fr_rules.tsv	^awakened (.+)!$	¡despertaste $1!
+fr_rules.tsv	^felt (.+), but you need more power$	sentiste $1, pero necesitas más poder
+fr_rules.tsv	^free session with (.+)$	sesión gratis con $1
+fr_rules.tsv	^+([\d.,]+[kMBM]*) power$	+$1 de poder
+fr_rules.tsv	^-([\d.,]+[kMBM]*) power$	-$1 de poder
+fr_rules.tsv	^+(\d+) max ki$	+$1 de ki máximo
+fr_rules.tsv	^+(\d+) ki$	+$1 de ki
+fr_rules.tsv	^-(\d+) ki$	-$1 de ki
+fr_rules.tsv	^+(\d+)% health$	+$1% de salud
+fr_rules.tsv	^-(\d+)% health$	-$1% de salud
+fr_rules.tsv	^Charged ki \(\+(\d+)\)\.$	Ki cargado (+$1).
+fr_rules.tsv	^Ki blast: (\d+)% damage\.$	Ráfaga de ki: $1% de daño.
+fr_rules.tsv	^Punch: (\d+)% damage\.$	Puñetazo: $1% de daño.
+fr_rules.tsv	^(.+) fires back: (\d+)% damage\.$	$1 contraataca: $2% de daño.
+fr_rules.tsv	^(.+)! Power ×(\d+)\.$	$1! Poder ×$2.
+fr_rules.tsv	^I can't activate (.+): I need (.+) power and full ki \((.+)\)\.$	No puedo activar $1: necesito $2 de poder y el ki lleno ($3).
+fr_rules.tsv	^I can't use (.+): not enough power or full ki\.$	No puedo usar $1: no tengo suficiente poder o el ki no está lleno.
+fr_rules.tsv	^I finished training with (.+)\. I learned (.+) and my power reached (.+)\.$	Terminé de entrenar con $1. Aprendí $2 y mi poder llegó a $3.
+fr_rules.tsv	^I trained with (.+) \((\d+)/(\d+)\)\. Power: (.+)\.$	Entrené con $1 ($2/$3). Poder: $4.
+fr_rules.tsv	^I trained alone until I ran out of breath\. \+(.+) power\.$	Entrené solo hasta quedarme sin aire. +$1 de poder.
+fr_rules.tsv	^I beat (.+)\. My power rose to (.+)\. It dropped a dragon ball\.$	Le gané a $1. Mi poder subió a $2. Soltó una esfera del dragón.
+fr_rules.tsv	^I beat (.+)\. My power rose to (.+)\.$	Le gané a $1. Mi poder subió a $2.
+fr_rules.tsv	^I lost to (.+) and woke up in the infirmary\. Zenkai boosted me to (.+)\.$	Perdí contra $1 y me desperté en la enfermería. El Zenkai me subió a $2.
+fr_rules.tsv	^I lost to (.+) and woke up in the infirmary\. I learned from the defeat and got stronger to (.+)\.$	Perdí contra $1 y me desperté en la enfermería. Aprendí de la derrota y me hice más fuerte: $2.
+fr_rules.tsv	^You beat (.+)$	Le ganaste a $1
+fr_rules.tsv	^(.+) beat you$	$1 te ganó
+fr_rules.tsv	^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron todavía no puede darme $1: no tengo suficiente poder ($2).
+fr_rules.tsv	^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron no puede darme $1: necesito el ki lleno ($2).
+fr_rules.tsv	^Shenron! I wish for the power of (.+)\.$	¡Shenron! Deseo el poder de $1.
+fr_events.tsv	I turned down {rel} {name}'s tutoring offer.	I turned down {rel} {name}'s tutoring offer.
+fr_events.tsv	I went to my {rel} {name}'s bachelor party in Vegas.	I went to my {rel} {name}'s bachelor party in Vegas.
+fr_events.tsv	I skipped my {rel} {name}'s bachelor party.	I skipped my {rel} {name}'s bachelor party.
+fr_events.tsv	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.
+fr_events.tsv	Verified {1} account @{2} | {3} followers	Verified {1} account @{2} | {3} followers
+fr_events.tsv	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).	I bought {1}'s {2} account @{3} on the Username Market for {4} ({5}).
+fr_events.tsv	I couldn't afford feed and stabling for my horse{1}.	I couldn't afford feed and stabling for my horse{1}.
+fr_events.tsv	I gave {first} the world's fastest school tour.	I gave {first} the world's fastest school tour.
+fr_events.tsv	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.	You're getting your {rel} {n}'s old clothes again. The knees are patched and the sleeves are too long.
+fr_events.tsv	At {ev}, one of {n}'s aunts kept calling you by {n}'s ex's name.	At {ev}, one of {n}'s aunts kept calling you by {n}'s ex's name.
+fr_events.tsv	The {1} found out you're an informant! They {2} and threw you out.	The {1} found out you're an informant! They {2} and threw you out.
+fr_events.tsv	My {petSpecies}, {petName}'s {diseaseName} is in remission for now.	My {petSpecies}, {petName}'s {diseaseName} is in remission for now.
+fr_events.tsv	I pranked {full} with a whoopee cushion.	I pranked {full} with a whoopee cushion.
+fr_events.tsv	You paid {n} more attention than anyone ever has. {He} lights up whenever you're around.	You paid {n} more attention than anyone ever has. {He} lights up whenever you're around.
+fr_events.tsv	I looked down while {1}'s {2} spoke in court.	I looked down while {1}'s {2} spoke in court.
+fr_events.tsv	I ruined {1}'s {2} trying to harvest it.	I ruined {1}'s {2} trying to harvest it.
+fr_events.tsv	Your cash drawer is $20 short at the end of the shift.	Your cash drawer is $20 short at the end of the shift.
+fr_events.tsv	I begged my {1} not to send me away, but {2} wouldn't change {3} mind.	I begged my {1} not to send me away, but {2} wouldn't change {3} mind.
+fr_events.tsv	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"
+fr_events.tsv	I begged {1} to stay with me. {2} changed {3} mind.	I begged {1} to stay with me. {2} changed {3} mind.
+fr_rules.tsv	^+(\d+) ki$	+{1} ki
+fr_new.tsv	I was born {1} in {2}, on Planet Vegeta. The scouter read my power level at birth: 10. Low class, but a warrior's blood runs in me.	I was born {1} in {2}, on Planet Vegeta. The scouter read my power level at birth: 10. Low class, but a warrior's blood runs in me.
+fr_new.tsv	I was born {1} in {2}, on Earth. No tail, no armor, no special blood. Just a kid who is not afraid to get stronger.	I was born {1} in {2}, on Earth. No tail, no armor, no special blood. Just a kid who is not afraid to get stronger.
+fr_new.tsv	I was born {1} in {2}, on Planet Namek. Green skies, green grass and a village that drinks only water. I am small, but I heal fast.	I was born {1} in {2}, on Planet Namek. Green skies, green grass and a village that drinks only water. I am small, but I heal fast.
+fr_new.tsv	I was born {1} in {2}, on Planet Frieza No. 79. My family rules whole planets, and my body will grow through forms most beings never see.	I was born {1} in {2}, on Planet Frieza No. 79. My family rules whole planets, and my body will grow through forms most beings never see.
+fr_new.tsv	I teleported behind {1}. -{2}% health.	I teleported behind {1}. -{2}% health.
+fr_new.tsv	Age {1} (born {2}). {3}. Star power {4}, talent {5}. Asking {6} for the {7}.	Age {1} (born {2}). {3}. Star power {4}, talent {5}. Asking {6} for the {7}.
+fr_new.tsv	{1} · RT {2}% · IMDb {3}{4}	{1} · RT {2}% · IMDb {3}{4}
+fr_new.tsv	{1} signs the form. {2} stares at {3} own handwriting for a long time, then laughs.	{1} signs the form. {2} stares at {3} own handwriting for a long time, then laughs.
+fr_new.tsv	el fiscal {opp}	el fiscal {opp}
+fr_new.tsv	{1} with {2} skill and {3}% loyalty. {4}{5}	{1} with {2} skill and {3}% loyalty. {4}{5}
+fr_new.tsv	You suffer {1} in Week {2}. {3}{4}	You suffer {1} in Week {2}. {3}{4}
+fr_new.tsv	I refused {rel} {name}'s matchmaking.	I refused {rel} {name}'s matchmaking.
+fr_new.tsv	A short vacation in {1}, {2}. You {3} there yourself in your {4}.	A short vacation in {1}, {2}. You {3} there yourself in your {4}.
+fr_new.tsv	You {1} your {2} to {3} on vacation with {4}. {5}{6}	You {1} your {2} to {3} on vacation with {4}. {5}{6}
+fr_events.tsv	I went to my {rel} {name}'s bachelor party in Vegas.	I went to my {rel} {name}'s bachelor party in Vegas.
+fr_events.tsv	I skipped my {rel} {name}'s bachelor party.	I skipped my {rel} {name}'s bachelor party.
+fr_events.tsv	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.	You retired from the {1} after {2} years of service. Your retirement pay is {3} a year.
+fr_events.tsv	Verified {1} account @{2} | {3} followers	Verified {1} account @{2} | {3} followers
+fr_events.tsv	I couldn't afford feed and stabling for my horse{1}.	I couldn't afford feed and stabling for my horse{1}.
+fr_events.tsv	I gave {first} the world's fastest school tour.	I gave {first} the world's fastest school tour.
+fr_events.tsv	Your cash drawer is $20 short at the end of the shift.	Your cash drawer is $20 short at the end of the shift.
+fr_events.tsv	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"	{n} smiled at you over dinner. "So... we've been together {y} years. Have you ever thought about marriage?"
+fr_events.tsv	I begged {1} to stay with me. {2} changed {3} mind.	I begged {1} to stay with me. {2} changed {3} mind.
+fr_new.tsv	{1} · RT {2}% · IMDb {3}{4}	{1} · RT {2}% · IMDb {3}{4}
+fr_new.tsv	{1} with {2} skill and {3}% loyalty. {4}{5}	{1} with {2} skill and {3}% loyalty. {4}{5}
+fr_new.tsv	You suffer {1} in Week {2}. {3}{4}	You suffer {1} in Week {2}. {3}{4}
+fr_new.tsv	You {1} your {2} to {3} on vacation with {4}. {5}{6}	You {1} your {2} to {3} on vacation with {4}. {5}{6}

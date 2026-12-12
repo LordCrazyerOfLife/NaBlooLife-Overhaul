@@ -455,7 +455,12 @@
           play("feedbackIn"),
           phoneEl.classList.contains("flui") && /ev-bars/.test(n) && setTimeout(() => play("age"), 140),
           (s.onclick = () => {
-            play("feedbackOut"), s.remove(), a && a();
+            if (s.classList.contains("nw-closing")) return;
+            play("feedbackOut"),
+              s.classList.add("nw-closing"),
+              setTimeout(() => {
+                s.remove(), a && a();
+              }, 150);
           }),
           document.querySelector(".phone").append(s),
           setTimeout(() => {
@@ -955,8 +960,18 @@
           (e) => e && Z.observe(e, { attributes: !0, attributeFilter: ["class"] }),
         );
       }
-      function queuePopup(e) {
-        popupQueue.push(e), queueTimer || (queueTimer = setTimeout(runPopupQueue, 400));
+      // t = prioridad: true o 3 = critica (muerte, parto), 2 = necesaria (escuela, salud, arresto, ofertas),
+      // 1 = importante (ascensos, fin de servicio), 0/undefined = evento normal. Las de mas prioridad van primero.
+      function queuePopup(e, t) {
+        const p = !0 === t ? 3 : "number" == typeof t ? t : 0;
+        p ? ((e.__flPrio = p), popupQueue.splice(qIndex(p), 0, e)) : popupQueue.push(e),
+          queueTimer || (queueTimer = setTimeout(runPopupQueue, 400));
+      }
+      // primera posicion donde la tarjeta nueva puede entrar sin pasar a una de prioridad igual o mayor
+      function qIndex(p) {
+        let i = 0;
+        for (; i < popupQueue.length && (popupQueue[i].__flPrio || 0) >= p; i++);
+        return i;
       }
       const rollCounts = {};
       function queueRoll(e, t) {
@@ -1355,7 +1370,7 @@
               ],
             }),
           }),
-        );
+        2);
       }
       function gotDetention(e) {
         const t = state.school;
@@ -1429,7 +1444,7 @@
                           ["Length", `${t} hour${t > 1 ? "s" : ""} after school`],
                         ],
                       }),
-                    ),
+                    2),
                       gotDetention("skipping school");
                   },
                   !0,
@@ -1507,7 +1522,7 @@
         },
         skFx = (e) => fx(e, ""),
         skCash = (e) => {
-          (state.money = Math.max(0, state.money + e)), renderStats();
+          (state.money = (state.money + e)), renderStats();
         },
         skAttend = () => {
           const e = state.school;
@@ -1525,7 +1540,7 @@
                 ["Length", `${t} hour${t > 1 ? "s" : ""} after school`],
               ],
             }),
-          ),
+          2),
             gotDetention(e);
         },
         skOffice = (e) => schoolTrouble(1, !0, e, !0),
@@ -1622,7 +1637,7 @@
                     ["Length", `${t} hour${t > 1 ? "s" : ""} after school`],
                   ],
                 }),
-              );
+              2);
               const a = state.school;
               return (
                 (a.grades = clamp(a.grades - 1)),
@@ -3029,7 +3044,7 @@
                 ["Length", `${n} hour${n > 1 ? "s" : ""} after school`],
               ],
             }),
-          ),
+          2),
           parentArgument("detention");
       }
       function punish(e, t) {
@@ -3048,7 +3063,7 @@
                     ["Back At School", "Next year"],
                   ],
                 }),
-              ),
+              2),
               parentArgument("expel"),
               (state.expelled = { from: a.name, type: a.type, grades: clamp(a.grades - 8) }),
               (state.school = null),
@@ -3069,7 +3084,7 @@
                     ["Length", `${rint(2, 5)} days`],
                   ],
                 }),
-              ),
+              2),
               parentArgument("suspend")
             );
           say("I got detention."),
@@ -3679,7 +3694,7 @@
         say(`${e}'s parents called the cops on me.`),
           queuePopup(() =>
             notice("What a snitch", `${e}'s parents called the cops on you!`, () => arrest("assault"), !0),
-          );
+          3);
       }
       const KID_HITS = [
           "poked",
@@ -4033,7 +4048,7 @@
                     "Kicked out",
                     `You were kicked out of ${"group" === t[3] ? "" : "the "}${t[1]} because your grades are too low!`,
                   ),
-                ),
+                2),
               400,
             )
           );
@@ -4212,7 +4227,7 @@
                         ["Graduation", "Next year"],
                       ],
                     }),
-                  ))
+                  2))
                 : t &&
                   !e &&
                   (say(`I graduated from ${t.level.toLowerCase()} at ${t.name}!`),

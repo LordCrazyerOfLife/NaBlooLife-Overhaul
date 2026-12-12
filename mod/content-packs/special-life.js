@@ -331,7 +331,7 @@
           "Pull over",
           () => {
             const fine = Math.min(75000, 900 + heat * 260 + r.rank * 1800);
-            state.money = Math.max(0, state.money - fine);
+            state.money = (state.money - fine);
             r.heat = clamp(r.heat - 26, 0, 100);
             updateRacingRank(false);
             if (typeof renderStats === "function") renderStats();

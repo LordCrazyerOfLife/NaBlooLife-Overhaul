@@ -3864,7 +3864,7 @@
                 const { Respect: o, friend: n, money: i, ...s } = e || {};
                 return (
                   o && (state.respect = clamp((state.respect ?? 40) + o)),
-                  i && (state.money = cents(Math.max(0, state.money + eraCash(i)))),
+                  i && (state.money = cents((state.money + eraCash(i)))),
                   n && a && addFriend(a, rint(55, 80)),
                   fx(s, t)
                 );

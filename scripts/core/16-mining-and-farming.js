@@ -2013,7 +2013,7 @@
           (d.push(["Hands", "Your hands quit because you couldn't pay them"]), (t.hands = 0), (f = 0));
         const g = cents(u - h - f);
         return (
-          (state.money = cents(Math.max(0, state.money + g))),
+          (state.money = cents((state.money + g))),
           (t.soil = Math.max(
             10,
             Math.min(
