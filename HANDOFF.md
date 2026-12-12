@@ -12,7 +12,8 @@
 - `.github/workflows/webview-ipa.yml` (reescrito): Capacitor 7 + `@capgo/capacitor-updater@7.0.2`; `autoUpdate:false`, `statsUrl:''`, `appReadyTimeout:60000`. La web del app son `webview-ios/shell/index.html` y `boot.js` (cargador con barra, "Download the game" y "Play online instead"). Baja `https://github.com/.../releases/download/latest/www.zip`, `set({id})` y queda instalado. IPA: `NaBlooLife-offline-unsigned.ipa` en la release `latest`.
 - Sin `server.url`: el app ya no carga la web en vivo; el juego sale del zip descargado (`capacitor://localhost`).
 - El plugin exige `notifyAppReady()` en cada arranque o revierte al bundle anterior: el `index.html` del zip lo llama; el cargador tambien. Version del bundle: `2.0.<segundos>` (solo tiene que crecer).
-- NO probado: hace falta macOS para compilar y un iPhone para ver si descarga, descomprime y abre sin internet.
+- Compilado en Actions (main `9b309e0`): `Offline bundle` y `WebView IPA` en verde. Release `latest`: `NaBlooLife-offline-unsigned.ipa` 4.3 MB y `www.zip` 229.5 MB (revisado el zip: `index.html` parcheado, `capgo-updater.js` y `game.html` en la raiz).
+- NO probado en iPhone: falta ver si descarga, descomprime y abre sin internet. El IPA viejo `NaBlooLife-webview-unsigned.ipa` (0.7 MB, cargaba la web en vivo) sigue en la release; ya no se usa.
 
 ## NUEVO (2026-12-12): IPA tipo WebView (full screen)
 - `.github/workflows/webview-ipa.yml`: shell Capacitor 6 en `webview-ios/` (nuevo, no toca `mobile/`) con `server.url` a la web en vivo y plist en pantalla completa; IPA sin firmar para Sideloadly/AltStore. Push de ese archivo o `workflow_dispatch` con `url`.
