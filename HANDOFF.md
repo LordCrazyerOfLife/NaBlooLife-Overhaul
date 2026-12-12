@@ -4,6 +4,10 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## NUEVO (2026-12-12): IPA tipo WebView (full screen)
+- `.github/workflows/webview-ipa.yml`: shell Capacitor 6 en `webview-ios/` (nuevo, no toca `mobile/`) con `server.url` a la web en vivo y plist en pantalla completa; IPA sin firmar para Sideloadly/AltStore. Push de ese archivo o `workflow_dispatch` con `url`.
+- `fullscreen.js?v=4` oculta el boton FULL SCREEN dentro de la app nativa. No se pudo compilar aqui (hace falta macOS); el run de Actions es la unica prueba.
+
 ## NUEVO (2026-12-11): pantalla completa en iPhone/iPad (NADA visto en dispositivo)
 - El iPhone no tiene Fullscreen API para paginas web; Safari y Chrome iOS usan WebKit, asi que una pagina normal no puede ocultar sus barras. Solo queda instalar en pantalla de inicio (Safari > Compartir), y en Chrome iOS eso no funciona.
 - `game.html`: añadidos `apple-mobile-web-app-capable`, `status-bar-style=black-translucent` y `apple-mobile-web-app-title`; `fullscreen.js?v=3`.

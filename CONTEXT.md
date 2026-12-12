@@ -2566,3 +2566,6 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - `scripts/tools/fullscreen.js?v=3`: si no hay API y es iPhone/iPad, el boton FULL SCREEN se convierte en un icono de 32 px (clase `.fs-icon` en `style/game.css`) que abre una tarjeta con los pasos para instalar (una vez por navegador, `localStorage.fl-fs-hint`, se cierra sola a los 15 s). En Android/escritorio sigue igual; si ya corre instalada (standalone) el boton se oculta.
 - `manifest.webmanifest`: `display_override: ["fullscreen","standalone","minimal-ui"]`.
 - Texto de la tarjeta nuevo en ingles: pendiente i18n (freebuff).
+
+- **IPA WebView (2026-12-12):** `.github/workflows/webview-ipa.yml` genera un proyecto Capacitor 6 aparte (`webview-ios/`, no toca `mobile/`) con `server.url` a `https://www.nabloolife.com/game.html`, `UIStatusBarHidden`, `UIViewControllerBasedStatusBarAppearance=false`, `UIRequiresFullScreen` y exporta un IPA sin firmar (Sideloadly/AltStore). Se dispara al pushear ese archivo o a mano con `url`.
+- `fullscreen.js?v=4`: si corre dentro de la app (Capacitor) oculta el boton FULL SCREEN; `game.html` a `?v=4`.
