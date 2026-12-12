@@ -10,7 +10,7 @@ on:
       - "unsorted/_art-src/**"
       - "unsorted/dev/**"
       - ".github/workflows/webview-ipa.yml"
-      - "webview-ios/**"
+      - "webview-ios/shell/**"
       - "offline/update.json"
   workflow_dispatch:
 
