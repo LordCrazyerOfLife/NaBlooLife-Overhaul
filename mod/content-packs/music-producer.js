@@ -66,7 +66,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const d = (x) => a.left <= 0 || x;
       sList.innerHTML =
         `<div class="sec">${esc(o.name)}</div>` +
-        row("pStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Skill ${o.skill}`), piece(`Ear ${o.ear}`), piece(`${GEAR[tier(o)].t}`), piece(`Box ${money(c.cash)}`)].join(" · "), false, " ") +
+        row("pStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Skill ${o.skill}`), piece(`Ear ${o.ear}`), piece(`${GEAR[tier(o)].t}`), piece(`Bank ${money(state.money)}`)].join(" · "), false, " ") +
         `<div class="sec">This year · ${a.left}/${a.max}</div>` +
         row("pBeat", E("1f3b9"), "Make Beats", d() ? dn : o.beats.length >= 40 ? "Beat folder is full. Sell some." : "Cook 2-6 beats. Your gear sets the quality.", d(o.beats.length >= 40)) +
         row("pSell", E("1f4b0"), "Sell Beats", d() ? dn : `${o.beats.filter((b) => !b.sold).length} beats in the folder`, d(!o.beats.some((b) => !b.sold))) +
@@ -122,7 +122,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           made++;
         }
         let extra = {};
-        if (kind === "sample" && rnd() < 0.18) extra = { rep: -3, cash: -400, news: `${o.name} gets a copyright claim` };
+        if (kind === "sample" && rnd() < 0.18) extra = { rep: -3, money: -400, news: `${o.name} gets a copyright claim` };
         card(NAME, ICON, `${made} new beat${made === 1 ? "" : "s"}`, kind === "sample" && extra.rep ? "One of the samples wasn't cleared. A takedown email proves it." : "Your folder grows. Some are filler, some might pay rent.", apply(ID, { skill: 1, ear: kind === "live" ? 1 : 0, ...extra }), main);
       });
     }
@@ -141,7 +141,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         o.sold++;
         o.beats = o.beats.filter((x) => !x.sold || o.beats.indexOf(x) > o.beats.length - 15); // topes: se guardan solo las últimas ventas
         acts(ID).use();
-        scene(ID, "pro_sell", () => card(NAME, ICON, txt, rev > 0 ? "Money moved. That's a good day." : "No sale this time.", apply(ID, { cash: Math.round(rev), ...extra }), () => (checkMilestones(), main())));
+        scene(ID, "pro_sell", () => card(NAME, ICON, txt, rev > 0 ? "Money moved. That's a good day." : "No sale this time.", apply(ID, { money: Math.round(rev), ...extra }), () => (checkMilestones(), main())));
       };
       jCard({
         tag: NAME, iconSrc: E("1f4b0"), title: `Sell "${b.t}"`, lead: `Quality ${b.q}. How do you move it?`, rows: [],
@@ -171,7 +171,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           o.points.push({ npc: id, title: `${pick(X.NAMES.song)}`, q, y: state.age, pct });
           if (o.points.length > 30) o.points.shift();
           const hit = q >= 78 && rnd() < 0.4;
-          card(NAME, ICON, `Session with ${art.name}`, hit ? "The room went quiet when the playback ended. This one's a hit." : q >= 55 ? "It's good. People will like it." : "It's okay. Not your best work.", apply(ID, { cash: fee, fame: hit ? 3 : 1, rep: hit ? 4 : 1, ear: 1, news: hit ? `${art.name} and ${o.name} cook up a hit` : undefined }), () => (checkMilestones(), main()));
+          card(NAME, ICON, `Session with ${art.name}`, hit ? "The room went quiet when the playback ended. This one's a hit." : q >= 55 ? "It's good. People will like it." : "It's okay. Not your best work.", apply(ID, { money: fee, fame: hit ? 3 : 1, rep: hit ? 4 : 1, ear: 1, news: hit ? `${art.name} and ${o.name} cook up a hit` : undefined }), () => (checkMilestones(), main()));
         });
       }, main);
     }
@@ -258,7 +258,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         ["sold1", o.sold >= 1, "First beat sold", "Somebody paid for your sound.", { rep: 2 }],
         ["art1", o.points.length >= 1, "First artist", "Your drums are on someone's song.", { rep: 3, fame: 1 }],
         ["hit", o.points.some((p) => p.q >= 80), "First hit", "The streets are bumping something you made.", { fame: 4, rep: 4 }],
-        ["plat", o.points.filter((p) => p.q >= 80).length >= 3, "Platinum work", "Three hits. The plaque wall begins.", { fame: 6, cash: 15000 }],
+        ["plat", o.points.filter((p) => p.q >= 80).length >= 3, "Platinum work", "Three hits. The plaque wall begins.", { fame: 6, money: 15000 }],
         ["studio", o.tier >= 4, "Own studio", "Your name on the door.", { rep: 4 }],
       ];
       for (const [k, ok, t, l, f] of M) {
@@ -284,7 +284,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       if (o.label) for (const id of o.label.roster) inc += Math.pow(W.fameAt(W.npcs[id], W.yNow()), 2) * 7;
       // los beats que quedan se venden solos poquito
       inc += o.beats.filter((b) => !b.sold).length * 4 * (1 + tier(o));
-      c.cash += Math.round(price(inc));
+      state.money += Math.round(price(inc));
       if (inc > 500) c.idle = 0;
       c.fame = clampN(c.fame + (inc > 3000 ? 1 : 0), 0, 100);
       o.skill = clampN(o.skill + 1, 0, 100);
@@ -295,8 +295,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     function ending(o, c) {
       if (c.fame >= 85) return ["Legend", "Your catalog is in everyone's playlists. Your tag is in everyone's ears."];
       if (o.label && o.tier >= 4 && c.fame >= 50) return ["Mogul", "A label, a building and a roster. The empire part of the dream."];
-      if (c.fame < 35 && (c.cash >= 100000 || o.pub >= 6)) return ["Backstage king", "Few know your face. Everybody in the business knows your invoice."];
-      if (c.debt > 0 && c.cash <= 0) return ["Burnout", "The sessions ate everything. Time to sleep for a year."];
+      if (c.fame < 35 && (state.money >= 100000 || o.pub >= 6)) return ["Backstage king", "Few know your face. Everybody in the business knows your invoice."];
+      if (c.debt > 0 && state.money <= 0) return ["Burnout", "The sessions ate everything. Time to sleep for a year."];
       return ["Retired with a catalog", "The points keep trickling in."];
     }
     function retire() {

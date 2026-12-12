@@ -263,6 +263,34 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   const P = () => S().pl;
   const fresh = () => (S().y0 = yearNow());
 
+  // ---------------------------------------------------------------- fama del jugador desde las carreras creativas
+  // modelaje, indie y productor guardan su fama en FL_CREATIVE (0-100); sin esto, aqui segia en 0 aunque fueras Supermodel
+  const CREATIVE_IND = { model: "fashion", indie: "music", prod: "music" };
+  const MODEL_LEVEL = ["New face", "Local model", "Regional model", "National model", "International model", "Supermodel"];
+  function creativeCareer() {
+    try {
+      const FC = window.FL_CREATIVE;
+      if (!FC || typeof FC.C !== "function") return null;
+      const c = FC.C();
+      for (const id of ["model", "indie", "prod"]) {
+        const o = c[id];
+        if (!o || !o.on) continue;
+        const lv = typeof FC.levelOf === "function" ? FC.levelOf(c.fame || 0) : { i: 0 };
+        return { id: id, ind: CREATIVE_IND[id], fame: Math.round(c.fame || 0), level: lv.i || 0 };
+      }
+    } catch (e) { /* sin carreras creativas */ }
+    return null;
+  }
+  function syncCareer() {
+    const p = P(), cc = creativeCareer();
+    if (!cc) return null;
+    if (!p.ind) p.ind = cc.ind;
+    if (cc.id === "model") p.prof = MODEL_LEVEL[cc.level] || p.prof || "Model";
+    else if (!p.prof) p.prof = indOf(cc.ind).profs[0];
+    if (cc.fame > (p.fame || 0)) p.fame = cl(cc.fame, 0, 100);
+    return cc;
+  }
+
   // ---------------------------------------------------------------- nombres
   const pickCountry = () => pick(COUNTRIES);
   const pickName = (c, g) => {
@@ -1099,6 +1127,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const p = P();
     if (!p.ind) p.ind = guessIndustry();
     if (state.dead) return;
+    syncCareer();
     // la fama se enfría si no haces nada
     const active = y - (p.act.last || 0) <= 1;
     if (p.fame) {
@@ -1110,6 +1139,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       followerGrowth({ fol: p.followers }, p.fame > 40 ? rf(-3, 7) : rf(-5, 4));
       p.infl = cl(p.infl + (p.fame > 50 ? rf(0, 3) : rf(-2, 2)));
     }
+    // la carrera creativa siempre manda: si eres Supermodel, la fama no baja de ahi
+    syncCareer();
     // sueldos del equipo de prensa
     let cost = 0;
     for (const k of Object.keys(STAFF)) if (p.staff[k]) cost += STAFF[k].pay;
@@ -1545,6 +1576,15 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     try { screen.classList.add("open"); } catch (e) { /* sin shell */ }
     return sList;
   }
+  // tu cara en las pantallas: el canvas se cambia por el retrato real despues de pintar la lista
+  const myName = () => [state.first, state.last].filter(Boolean).join(" ") || "You";
+  const ME = '<canvas class="face cw-me"></canvas>';
+  function paintMe() {
+    if (typeof npcFace !== "function" || !sList) return;
+    sList.querySelectorAll("canvas.cw-me").forEach((cv) => {
+      try { cv.replaceWith(npcFace(state.look, PG(), state.age, "happy", "face")); } catch (e) { /* sin cara */ }
+    });
+  }
   const ROW = (attr, val, icon, title, sub) => `<div class="row" data-${attr}="${esc(val)}"><img src="${ICON(icon)}"><div class="t"><b>${title}</b><span>${sub}</span></div>${CHEV()}</div>`;
   const SEC = (t) => `<div class="sec">${t}</div>`;
   const EMPTY = (t, s) => `<div class="row sm dis"><div class="t"><b>${t}</b><span>${s || ""}</span></div></div>`;
@@ -1562,12 +1602,14 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const y = yearNow();
     if (!Object.keys(s.p).length) populate(y);
     const p = P();
+    syncCareer();
     if (!p.ind) p.ind = guessIndustry();
     const top = s.news.slice(0, 4);
     const paps = p.paps.filter((e) => !e.done);
     const invs = p.invites.filter((i) => !i.done);
     const html =
       SEC("Public image") +
+      `<div class="row sm">${ME}<div class="t"><b>${esc(myName())}</b><span>${p.ind ? esc(p.prof) + " · " + esc(IND_NAME[p.ind]) : "Not in the industry yet"}</span></div></div>` +
       `<div class="row sm"><img src="${ICON("1f31f")}"><div class="t"><b>Fame ${Math.round(p.fame)}</b><span>${p.fame > 80 ? "Household name" : p.fame > 55 ? "Well known" : p.fame > 30 ? "Recognisable" : p.fame > 10 ? "Local name" : "Nobody yet"}${p.ind ? " · " + esc(p.prof) : ""}</span></div></div>` +
       `<div class="row sm"><div class="t"><b>Sentiment ${Math.round(p.sent)} · Industry respect ${Math.round(p.rep)}</b><span>Fan loyalty ${Math.round(p.fan)} · Media attention ${Math.round(p.media)} · Sponsor confidence ${Math.round(p.sponsor)}</span></div></div>` +
       `<div class="row sm"><div class="t"><b>${fmt(Object.values(p.followers).reduce((a, b) => a + b, 0))} followers</b><span>${platformsNow(y).filter((x) => !["print", "broadcast"].includes(x.kind)).map((x) => x.n).join(" · ") || "No social platforms in this era"}</span></div></div>` +
@@ -1588,6 +1630,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       SEC("Front page") +
       (top.length ? top.map((a) => ROW("nw", a.id, "1f4f0", esc(a.head), `${esc(outletOf(a.out).n)} · ${a.y} · ${CAT_NAME[a.cat] || a.cat}`)).join("") : EMPTY("No news yet", "Advance a year and the industry starts moving"));
     show("CELEBRITY WORLD", () => screen.classList.remove("open"), html);
+    paintMe();
     bind("[data-nav]", (d) => nav(d.nav));
     bind("[data-pp]", (d) => papScreen(d.pp));
     bind("[data-iv]", (d) => inviteScreen(d.iv));
@@ -1829,6 +1872,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const s = S();
     const y = yearNow();
     const p = P();
+    syncCareer();
     const html =
       SEC("Awards season") +
       awardsNow(y).slice(0, 10).map((a) => {
@@ -1839,8 +1883,10 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       SEC("Recent ceremonies") +
       (s.awards.length ? s.awards.slice(0, 12).map((r) => ROW("aw", r.art, "1f3c6", `${r.y} ${esc(cap(r.n))}`, `Won by ${esc(nameOf(celeb(r.win)))} · ${esc(nameOf(celeb(r.snub)))} was the favourite`)).join("") : EMPTY("No ceremonies yet", "They start running once the industry has names")) +
       SEC("You") +
-      (p.noms.length ? p.noms.slice(0, 6).map((n) => `<div class="row sm"><div class="t"><b>${n.y} ${esc(n.n)}</b><span>${n.win ? "Winner" : "Nominated"}</span></div></div>`).join("") : EMPTY("No nominations yet", p.ind ? "Fame above 45 gets you noticed" : "Pick a career first"));
+      `<div class="row sm">${ME}<div class="t"><b>${esc(myName())}</b><span>${p.ind ? esc(p.prof) + " · fame " + Math.round(p.fame) + " · " + p.wins.length + " win" + (p.wins.length === 1 ? "" : "s") : "Pick a career first"}</span></div></div>` +
+      (p.noms.length ? p.noms.slice(0, 6).map((n) => `<div class="row sm"><img src="${ICON("1f3c6")}"><div class="t"><b>${n.y} ${esc(n.n)}</b><span>${n.win ? "Winner" : "Nominated"}</span></div></div>`).join("") : EMPTY("No nominations yet", p.ind ? "Fame above 45 gets you noticed" : "Pick a career first"));
     show("AWARDS", open, html);
+    paintMe();
     bind("[data-aw]", (d) => articleScreen(d.aw));
   }
 
@@ -1933,13 +1979,14 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   // ---------------------------------------------------------------- carrera del jugador
   function careerScreen() {
+    syncCareer();
     const p = P();
     const y = yearNow();
     const plats = platformsNow(y).filter((x) => !["print", "broadcast"].includes(x.kind));
     const html =
       (p.ind
         ? SEC("Your career") +
-          `<div class="row sm"><img src="${ICON(indOf(p.ind).icon)}"><div class="t"><b>${esc(p.prof)}</b><span>${esc(IND_NAME[p.ind])} · fame ${Math.round(p.fame)} · sentiment ${Math.round(p.sent)}</span></div></div>` +
+          `<div class="row sm">${ME}<div class="t"><b>${esc(p.prof)}</b><span>${esc(IND_NAME[p.ind])} · fame ${Math.round(p.fame)} · sentiment ${Math.round(p.sent)}</span></div></div>` +
           `<div class="row sm"><div class="t"><b>Fame by region</b><span>${REGIONS.map(([r, n]) => n.split(" ")[0] + " " + Math.round(p.reg[r] || 0)).join(" · ")}</span></div></div>` +
           `<div class="row sm"><div class="t"><b>Followers</b><span>${Object.keys(p.followers).map((k) => PLATFORM_NAME[k] + " " + fmt(p.followers[k])).join(" · ") || "No accounts yet"}</span></div></div>`
         : SEC("Get in") +
@@ -1959,6 +2006,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           (p.hist.length ? p.hist.slice(0, 5).map((h) => `<div class="row sm"><div class="t"><b>${h.y}</b><span>${esc(h.t)}</span></div></div>`).join("") : "")
         : "");
     show("MY CAREER", open, html);
+    paintMe();
     bind("[data-cj]", (d) => {
       playerAction("enter", d.cj);
       careerScreen();

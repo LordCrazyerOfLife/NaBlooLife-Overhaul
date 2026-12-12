@@ -76,7 +76,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const d = (x) => a.left <= 0 || x;
       sList.innerHTML =
         `<div class="sec">${esc(o.name)}</div>` +
-        row("mStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Looks ${looks()}`), piece(`Camera ${o.camera}`), piece(`${fmt(X.totalFol(c))} followers`), piece(`Box ${money(c.cash)}`)].join(" · "), false, " ") +
+        row("mStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Looks ${looks()}`), piece(`Camera ${o.camera}`), piece(`${fmt(X.totalFol(c))} followers`), piece(`Bank ${money(state.money)}`)].join(" · "), false, " ") +
         `<div class="sec">This year · ${a.left}/${a.max}</div>` +
         row("mCast", E("1f3ac"), "Casting", d() ? dn : "Audition for a job. The better the job, the harder the room.", d()) +
         row("mShoot", E("1f4f7"), "Shoot", d() ? dn : "A session for a brand or a magazine.", d()) +
@@ -139,7 +139,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           addPortfolio(job, brand.n, net);
           const isCover = job.id === "cover";
           if (isCover) o.covers++;
-          const rows = apply(ID, { cash: net, fame: isCover ? 4 : job.fame >= 30 ? 3 : 1, rep: 2, fol: Math.round(60 + job.fame * 30), camera: 1, news: isCover ? `${o.name} covers ${pick(MAG)}` : undefined });
+          const rows = apply(ID, { money: net, fame: isCover ? 4 : job.fame >= 30 ? 3 : 1, rep: 2, fol: Math.round(60 + job.fame * 30), camera: 1, news: isCover ? `${o.name} covers ${pick(MAG)}` : undefined });
           if (isCover) return coverCard(o.name, rows);
           card(NAME, job.ic, `Booked: ${job.t}`, `${brand.n} wanted you. You took home ${money(net)} after cuts.`, rows, () => (checkMilestones(), main()));
         });
@@ -154,7 +154,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         const net = payOut(gross);
         o.portfolio.push({ k: "shoot", t: "Shoot", b: pick(X.NAMES.brand), y: state.age, pay: net });
         if (o.portfolio.length > 40) o.portfolio.shift();
-        card(NAME, E("1f4f7"), "Shoot wrapped", q >= 70 ? "The photographer kept saying 'that's the one'." : "A normal day, a normal set of frames.", apply(ID, { cash: net, fame: q >= 70 ? 2 : 1, camera: 1, fol: 80 }), () => (checkMilestones(), main()));
+        card(NAME, E("1f4f7"), "Shoot wrapped", q >= 70 ? "The photographer kept saying 'that's the one'." : "A normal day, a normal set of frames.", apply(ID, { money: net, fame: q >= 70 ? 2 : 1, camera: 1, fol: 80 }), () => (checkMilestones(), main()));
       });
     }
     function runway() {
@@ -164,7 +164,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         const shows = ri(3, 10);
         const gross = shows * (200 + c.fame * c.fame * 4) * (1 + o.walk / 100);
         const net = payOut(gross);
-        card(NAME, E("1f457"), "Season over", `${shows} shows in a blur of flashes. You're exhausted and a little more known.`, apply(ID, { cash: net, fame: c.fame >= 40 ? 3 : 2, walk: 2, stress: 3, fol: shows * 120, rep: 1 }), () => (checkMilestones(), main()));
+        card(NAME, E("1f457"), "Season over", `${shows} shows in a blur of flashes. You're exhausted and a little more known.`, apply(ID, { money: net, fame: c.fame >= 40 ? 3 : 2, walk: 2, stress: 3, fol: shows * 120, rep: 1 }), () => (checkMilestones(), main()));
       });
     }
     function brandMenu() {
@@ -182,7 +182,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
                 const net = payOut(gross);
                 const amb = c.fame >= 45 && !o.ambassador.includes(b.n) && o.ambassador.length < 3 && rnd() < 0.3;
                 if (amb) o.ambassador.push(b.n);
-                card(NAME, ICON, `${b.n} deal`, amb ? `They offered you a long-term ambassador contract. It pays every year.` : "The campaign went live and the numbers looked good.", apply(ID, { cash: net, fame: 1, fol: 150, news: amb ? `${o.name} is the new face of ${b.n}` : undefined }), main);
+                card(NAME, ICON, `${b.n} deal`, amb ? `They offered you a long-term ambassador contract. It pays every year.` : "The campaign went live and the numbers looked good.", apply(ID, { money: net, fame: 1, fol: 150, news: amb ? `${o.name} is the new face of ${b.n}` : undefined }), main);
               });
             }, main);
           }],
@@ -265,8 +265,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const M = [
         ["job1", o.portfolio.length >= 1, "First job", "Your first paid job in front of a camera.", { rep: 2 }],
         ["cover", o.covers >= 1, "First cover", "Your face on a newsstand.", { fame: 3 }],
-        ["big", o.portfolio.some((p) => p.k === "camp"), "National campaign", "Billboards with your face.", { fame: 3, cash: 3000 }],
-        ["lux", o.portfolio.some((p) => p.k === "lux"), "Luxury campaign", "The kind of job that changes a bank account.", { fame: 4, cash: 10000 }],
+        ["big", o.portfolio.some((p) => p.k === "camp"), "National campaign", "Billboards with your face.", { fame: 3, money: 3000 }],
+        ["lux", o.portfolio.some((p) => p.k === "lux"), "Luxury campaign", "The kind of job that changes a bank account.", { fame: 4, money: 10000 }],
         ["f100k", X.totalFol(c) >= 100000, "100K followers", "A hundred thousand people follow your life.", { fame: 2 }],
       ];
       for (const [k, ok, t, l, f] of M) {
@@ -348,7 +348,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       // embajadas y agencia propia pagan cada año
       let inc = o.ambassador.length * (15000 + c.fame * 800);
       if (o.own) inc += 6000 + c.fame * 300;
-      c.cash += Math.round(price(inc));
+      state.money += Math.round(price(inc));
       if (o.agency && state.age >= o.agency.end) { news(`${o.name}'s contract with ${o.agency.n} ends`); o.agency = null; }
       // el tiempo: looks sube hasta ~25 y baja suave después
       if (state.stats && state.age > 32) state.stats.Looks = clampN((state.stats.Looks || 0) - 1, 0, 100);

@@ -91,7 +91,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const lock = (cond, why) => (cond ? why : null);
       sList.innerHTML =
         `<div class="sec">${esc(o.name)}</div>` +
-        row("iStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Skill ${o.skill}`), piece(`${fmt(X.totalFol(c))} followers`), piece(`Box ${money(c.cash)}`)].join(" · "), false, " ") +
+        row("iStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Skill ${o.skill}`), piece(`${fmt(X.totalFol(c))} followers`), piece(`Bank ${money(state.money)}`)].join(" · "), false, " ") +
         `<div class="sec">${esc("This year")} · ${a.left}/${a.max}</div>` +
         row("iWrite", E("1f4dd"), "Write & Record", songsLeft() <= 0 ? "You have recorded " + SONGS_YR + " songs this year. Rest your voice." : o.drafts.length >= DRAFTS_MAX ? "Your drafts folder is full. Release something." : `Make a new song (${songsLeft()}/${SONGS_YR} left this year). The studio you pick changes the quality.`, songsLeft() <= 0 || o.drafts.length >= DRAFTS_MAX) +
         row("iRel", E("1f3b6"), "Release", dis() ? doneTxt : `${o.drafts.length} song${o.drafts.length === 1 ? "" : "s"} ready to drop`, dis(!o.drafts.length)) +
@@ -203,7 +203,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         scene(ID, "ind_perform", () => {
           const best_ = o.catalog.filter((s) => s.out).reduce((m, s) => Math.max(m, s.q), 20);
           const pay = Math.round(v.pay * (0.5 + best_ / 100) * (0.7 + rnd() * 0.6) * (c.team.manager ? 1.1 : 1));
-          const rows = apply(ID, { cash: pay, fame: v.fame >= 15 ? 2 : 1, fol: Math.round(40 * (1 + v.fame / 6)), skill: 1, rep: 1 });
+          const rows = apply(ID, { money: pay, fame: v.fame >= 15 ? 2 : 1, fol: Math.round(40 * (1 + v.fame / 6)), skill: 1, rep: 1 });
           card(NAME, v.ic, `${v.t} done`, "The crowd knew a few words. By the end they knew more.", rows, () => (checkMilestones(), main()));
         });
       }, main);
@@ -238,7 +238,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
             scene(ID, "ind_merch", () => {
               const sales = Math.round(X.totalFol(c) * 0.01 * (0.5 + rnd()) * 12);
               o.merch += sales;
-              card(NAME, E("1f455"), "Merch money", sales > 100 ? "People actually wore it outside." : "It sold to friends and family.", apply(ID, { cash: sales }), main);
+              card(NAME, E("1f455"), "Merch money", sales > 100 ? "People actually wore it outside." : "It sold to friends and family.", apply(ID, { money: sales }), main);
             });
           }],
           ["Label & distribution offers", () => (acts(ID).use(), scene(ID, "ind_label", offers))],
@@ -277,7 +277,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     function sign(L, adv, share, note) {
       const o = O();
       o.deal = { n: L.n, share, adv, owed: adv, end: state.age + L.years, masters: L.masters, kind: L.kind };
-      const rows = apply(ID, { cash: adv, news: `${o.name} signs with ${L.n}` });
+      const rows = apply(ID, { money: adv, news: `${o.name} signs with ${L.n}` });
       card(NAME, ICON, `Signed with ${L.n}`, (note ? note + " " : "") + "The ink's dry. They'll expect results.", rows, main);
     }
     function dealScreen() {
@@ -335,7 +335,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           o.albums++;
           (o.albumList = o.albumList || []).push({ title, y: state.age, songs: pool.length, q: Math.round(avg) });
           const sales = Math.round(avg * pool.length * 18);
-          card(NAME, E("1f3b6"), `"${title}" is out`, `${pool.length} songs, one story. Critics noticed.`, apply(ID, { fame: avg >= 60 ? 5 : 3, cash: sales, fol: Math.round(avg * 40), hype: 10, news: `${o.name} releases the album "${title}"` }), () => (checkMilestones(), main()));
+          card(NAME, E("1f3b6"), `"${title}" is out`, `${pool.length} songs, one story. Critics noticed.`, apply(ID, { fame: avg >= 60 ? 5 : 3, money: sales, fol: Math.round(avg * 40), hype: 10, news: `${o.name} releases the album "${title}"` }), () => (checkMilestones(), main()));
         };
         // you name your own albums
         X.askName({ tag: NAME, title: "Name the Album", lead: `${pool.length} songs, one record. What is it called?`, def: fallback, dice: X.NAMES.song, btn: "Release album", onGo: out, onNo: () => catalog() });
@@ -359,9 +359,9 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const fol = X.totalFol(c);
       const M = [
         ["f1k", fol >= 1000, "1K followers", "A thousand strangers know your name.", { fame: 1, hype: 4 }],
-        ["f10k", fol >= 10000, "10K followers", "Brands start sliding into your DMs.", { fame: 2, cash: 500 }],
-        ["f100k", fol >= 100000, "100K followers", "You can fill a small room on name alone.", { fame: 3, cash: 3000 }],
-        ["f1m", fol >= 1000000, "1M followers", "A million people. Your mom told the whole family.", { fame: 5, cash: 20000 }],
+        ["f10k", fol >= 10000, "10K followers", "Brands start sliding into your DMs.", { fame: 2, money: 500 }],
+        ["f100k", fol >= 100000, "100K followers", "You can fill a small room on name alone.", { fame: 3, money: 3000 }],
+        ["f1m", fol >= 1000000, "1M followers", "A million people. Your mom told the whole family.", { fame: 5, money: 20000 }],
         ["s100k", best(o) >= 100000, "100K streams on a song", "One song, 100,000 plays.", { fame: 2, rep: 2 }],
         ["alb", o.albums >= 1, "First album", "Your name on a full-length record.", { rep: 3 }],
         ["tour", o.tours >= 1, "First tour", "Cities you'd only seen on maps.", { rep: 3, fame: 2 }],
@@ -395,12 +395,12 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         if (o.deal.owed > 0) { const pay = Math.min(artistRev, o.deal.owed); o.deal.owed -= pay; artistRev -= pay; }
         if (state.age >= o.deal.end) { news(`${o.name}'s deal with ${o.deal.n} ends`); o.deal = null; }
       }
-      c.cash += Math.round(price(artistRev * 1));
+      state.money += Math.round(price(artistRev * 1));
       // sello propio
       if (o.imprint) {
         let inc = 0;
         for (const id of o.imprint.roster) inc += Math.pow(W.fameAt(W.npcs[id], W.yNow()), 2) * 12;
-        c.cash += price(Math.round(inc * 0.4));
+        state.money += price(Math.round(inc * 0.4));
       }
       if (streams > 0) { c.fame = clampN(c.fame + Math.round(Math.log10(1 + streams / 5000)), 0, 100); c.idle = 0; }
       // seguidores orgánicos y hype se enfría
@@ -419,7 +419,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       if (o.deal && o.deal.masters && c.fame >= 40) return ["Sellout", "You signed away the masters. The checks were big, the control was not."];
       if (b / tot > 0.7 && c.fame < 55 && o.catalog.length >= 2) return ["One-hit wonder", "One song everyone knows. Nothing after it."];
       if (c.fame < 30 && c.rep.music >= 55) return ["Underground legend", "Few people know you. Those who do never forget you."];
-      if (c.debt > 0 && c.cash <= 0) return ["Broke", "The music was real. The money wasn't."];
+      if (c.debt > 0 && state.money <= 0) return ["Broke", "The music was real. The money wasn't."];
       return ["Retired with royalties", "The songs keep earning while you sleep."];
     }
     function retire() {
