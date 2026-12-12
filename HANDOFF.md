@@ -1,5 +1,7 @@
 # HANDOFF: dónde quedamos (2026-11-30, cierre de sesión DBZ)
 
+> **Push SIEMPRE a `main`** (no a `release-1209` ni a otras ramas).
+>
 > **Rama de trabajo: `main`** (ya no `test`). La mayoría de lo marcado "sin commit" / "solo en la rama `test`" más abajo YA fue commiteado, así que esas notas son viejas y no hace falta tenerlas en cuenta.
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
