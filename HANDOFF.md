@@ -451,3 +451,7 @@ Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a 
 - Informe completo en `UI_RESPONSIVE_AUDIT_REPORT.md`. Nada visto en navegador: sin Chrome, Edge ni Playwright en la maquina.
 
 - `mobile/prepare-www.mjs` deja fuera `desktop/`: sin ese skip el zip de la app copiaba la carpeta del build de escritorio.
+
+- La app de escritorio ahora es un lanzador: abre `https://www.nabloolife.com/game.html`, y 8 s despues baja el `www.zip` nuevo a `userData/game` (helper `desktop/offline.js`, dependencia `extract-zip`). Sin internet abre esa copia; si no hay copia, la que viene dentro del instalador. Menu "Game": online (Ctrl+1), copia offline (Ctrl+2), "Download the newest copy now".
+- Probado con Node: marker real (2.0.4), descarga del zip real (229.7 MB) y descompresion -> `game.html`, `style/game.css` y `scripts/core` presentes; tambien el caso de zip envuelto en una carpeta. La ventana Electron no se abrio.
+- Ojo: lo guardado jugando online (origen `www.nabloolife.com`) y lo guardado offline (`127.0.0.1`) son almacenes distintos.

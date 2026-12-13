@@ -2647,3 +2647,6 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 
 ## 2026-12-13: workflow unico de builds
 - `.github/workflows/build-all.yml` reemplaza a `www-zip.yml`, `build-ipa.yml` y `desktop.yml`: job `web` (www.zip + update.json), job `ios` (IPA sin firmar) y job `desktop` en matriz (Windows, Linux, macOS). Todos suben sus archivos a la release `latest`. Validado con PyYAML y `bash -n`; nunca ejecutado en Actions.
+
+## 2026-12-13: la app de escritorio es un lanzador
+- `desktop/main.js` carga la web y `desktop/offline.js` baja/descomprime el bundle nuevo en segundo plano; si falla la web, sirve la copia local. Detalle en `HANDOFF.md`.
