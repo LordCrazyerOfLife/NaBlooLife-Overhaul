@@ -52,7 +52,7 @@ global.CHARGES = {};
 global.mischief = () => {};
 global.chaChing = () => {};
 
-require(path.join(root, "bank-heist.js"));
+require(path.join(root, "mod", "content-packs", "bank-heist.js"));
 const T = window.BANK_HEIST.__test;
 ok(T, "BANK_HEIST.__test is exposed");
 

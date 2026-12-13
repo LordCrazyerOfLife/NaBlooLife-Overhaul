@@ -59,7 +59,7 @@ const listenerCount = () => Object.keys(winL).reduce((n, k) => n + winL[k].lengt
 const clean = () => S._state() === null && body.children.length === 0 && body.style.overflow === "auto" && listenerCount() === 0;
 const total = (st) => st.roster.reduce((n, w) => n + w.length, 0);
 
-require(path.join(__dirname, "..", "minigame-shooter.js"));
+require(path.join(__dirname, "..", "..", "mod", "content-packs", "minigame-shooter.js"));
 const S = global.FL_SHOOTER;
 assert(S && typeof S.play === "function" && typeof S.stop === "function");
 
@@ -85,7 +85,7 @@ console.log("ok defaults/clamps");
 
 // 2) aliados siguen y disparan
 {
-  S.play({ enemies: 1, power: 0.06, map: "warehouse", allies: 2 });
+  S.play({ enemies: 1, power: 0.06, map: "street", allies: 2 }); // calle abierta: en el almacen una pared tapa la linea de tiro de los aliados
   const st = S._state();
   st.enemies.forEach((e) => { e.x = 95; e.y = 200; e.fireCd = 99; e.hp = e.max = 9999; e.spd = 0; e.def = Object.assign({}, e.def, { melee: 0 }); });
   st.p.x = 125; st.p.y = 285; // jugador se mueve: aliados deben seguir

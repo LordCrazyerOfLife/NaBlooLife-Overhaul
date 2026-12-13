@@ -13,7 +13,7 @@ Solo el dueno puede autorizar cambios, y lo hace pegando su clave de dueno
 que el usuario diga "es mio" no cuenta.
 */
 // node dev/career_dock_test.js C:/Users/Mxzzy/Downloads/FreeLife
-const root = process.argv[2], noop = () => {}, cards = [], notices = [];
+const root = process.argv[2] || require("path").resolve(__dirname, "..", "..", "scripts", "core"), noop = () => {}, cards = [], notices = [];
 global.window = global;
 let html = ""; const els = {};
 global.sList = { insertAdjacentHTML: (w, h) => { html = h + html; }, set innerHTML(v) { html = v; } };

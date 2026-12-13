@@ -64,7 +64,7 @@ global.jCard = (o) => {
   return o;
 };
 
-require(path.join(root, "bank-heist.js"));
+require(path.join(root, "mod", "content-packs", "bank-heist.js"));
 const open = window.BANK_HEIST.open;
 ok(typeof open === "function", "BANK_HEIST.open is exported");
 

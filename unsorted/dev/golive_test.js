@@ -41,7 +41,7 @@ Object.assign(global, {
   requestAnimationFrame: () => ++rafs, cancelAnimationFrame: () => { canceled++; },
   matchMedia: () => ({ matches: false })
 });
-require(path.join(__dirname, "..", "golive.js"));
+require(path.join(__dirname, "..", "..", "mod", "content-packs", "golive.js"));
 const L = global.FL_LIVE;
 assert(L && typeof L.start === "function" && typeof L.stop === "function" && Array.isArray(L.platforms) && L.platforms.length === 2);
 L.platforms.forEach((p) => ["id", "name", "accent", "bg", "giftName", "giftIcon", "viewerMult", "toxicity", "likeLabel"].forEach((k) => assert(k in p, "plataforma sin " + k)));

@@ -153,7 +153,10 @@
               }
           }
         };
-        n(state), Number.isFinite(state.money) || (state.money = 0), (SURNAME = t.surname || SURNAME);
+        n(state),
+          Number.isFinite(state.money) ||
+            (console.warn("[load] saved money was not a number:", state.money, "-> set to 0"), (state.money = 0)),
+          (SURNAME = t.surname || SURNAME);
         for (const e of Object.keys(mods)) mods[e] = !1;
         if ((Object.assign(mods, t.mods || {}), (t.modsV || 0) < 2))
           for (const e of ["showMoney", "hairPack", "gangTats", "pardinosTats", "bloodelTats"]) mods[e] = !0;

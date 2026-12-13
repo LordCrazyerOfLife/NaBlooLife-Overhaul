@@ -6,6 +6,16 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## REVISION DE BUGS (2026-12-12) — arreglado en la misma sesion
+- **Red de seguridad del dinero: ya existia, era duplicada.** `nan-guard.js` (siempre cargado) ya protege `state.money`/`cash`; su comentario dice que reemplaza al viejo pack "Money Guard". Se borraron `mod/content-packs/money-guard.js` y `dev/money_guard_test.js` (peso muerto). `nan_guard_test.js` pasa. `27-family-tree-data.js` ahora imprime `console.warn` cuando el dinero guardado llega NaN (`?v=6`).
+- **Offroad NO era bug:** el saldo negativo es deuda a proposito (ver CONTEXT, "Saldo negativo / deudas"). El que estaba mal era el test: `offroad_test.js` pedia `money >= 0`, ahora pide `Number.isFinite`. Pasa entero.
+- **`?v=` faltante:** puestos en `core/09`, `10`, `11`, `15` e `install-app.js` (`?v=1`).
+- **i18n:** `Music Producer` en `fr_ui.tsv`/`id_ui.tsv`; las 13 reglas que le faltaban a `id_rules.tsv` (es=id=fr=429 reglas); borradas 4 filas duplicadas de `ui.tsv` (primera gana, el build ya no avisa) y el typo indonesio `Puzzles -> Teka-teki`. `?v=4` de los 4 `i18n/*.js`. Queda traduccion pendiente de packs (ver CONTEXT).
+- **Tests:** arregladas las rutas viejas (bank-heist x4, golive, shooter, career-dock, musician), `skill <= 99` a `<= 100` (track, NFL), y `luxury_extras_test` ya no fija `?v=`. `jsdom` instalado en `node_modules` (gitignored) para los 16 tests que lo piden. `shooter_test` probaba aliados en un punto del mapa `warehouse` donde una pared tapa la linea de tiro: ahora usa `street`. Borrado `musician_indie_test.js` (probaba `MUSICIAN.indie`, feature que ya no existe).
+- **Nombre artistico invisible (reporte del jugador):** el `input` de `askName` (`creative-core.js ?v=8`) no tenia `color` y heredaba el claro del tema oscuro sobre fondo blanco; ahora es `#fff`/`#111` con `-webkit-text-fill-color`. Traducidos los textos de esa pantalla (ui/fr_ui/id_ui, `i18n ?v=5`, content-packs `?v=89`). No visto en navegador.
+- **Higiene:** borrados de la raiz `nul`, `nb.js`, los dos `C:Users…fr_head.js`, `www/`, `translate_*.js`, `nw_004_translating.js`, las 11 copias de wallpapers (son iguales a `unsorted/wallpapers/`), `and/`, `cd/`; y `unsorted/_art-src/_nfl_parts/` (fragmento truncado con bytes NUL), `unsorted/i18n/work/logs` y `unsorted/i18n/work/scripts/unsorted`. Quedan 3 `.txt` de notas de gangs y los png de `_art-src` (material, no basura).
+- **Herramientas nuevas:** `unsorted/dev/_sweep_syntax.js`, `unsorted/dev/_sweep_tests.py`, `unsorted/dev/i18n_fix_2026_12_12.py`.
+
 ## NUEVO (2026-12-12): arma al ser robado, parto, mas traducciones
 - **Arma en robos:** `25` da la opcion de disparar a cualquiera con arma (antes solo con el pack `game-features-v2`); `jewel-robbery.js` agrega la opcion en cada robo de joya. No duplican la del pack `arms-events`. `?v=`: 25 a 4, jewel-robbery a 3. No visto en navegador.
 - **Parto:** `queuePopup` (`29`) acepta prioridad; `babyCard`/`miscarriageCard` (`22`) van al frente de la cola para que el bebe no espere anios detras de otras tarjetas. `?v=`: 22 a 3, 29 a 6. No visto en navegador.

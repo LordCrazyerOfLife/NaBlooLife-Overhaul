@@ -526,7 +526,7 @@
       id: "creative-core",
       name: "Creative Careers Core",
       icon: "special/musician.png",
-      src: "../mod/content-packs/creative-core.js?v=7",
+      src: "../mod/content-packs/creative-core.js?v=8",
       deps: [
         "../mod/content-packs/creative-sc-common.js?v=1",
         "../mod/content-packs/creative-sc-indie-a.js?v=1",
@@ -545,7 +545,7 @@
       name: "Indie Artist",
       icon: "special/musician.png",
       src: "../mod/content-packs/indie-music.js?v=5",
-      deps: ["../mod/content-packs/creative-core.js?v=7", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=8", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Be your own label. Write, record and release songs, perform, promote, tour, take label offers or start your own label. Streams pay royalties every year. Find it in Occupation, Special Careers.",
     },
     {
@@ -553,7 +553,7 @@
       name: "Music Producer",
       icon: "special/producer.png",
       src: "../mod/content-packs/music-producer.js?v=4",
-      deps: ["../mod/content-packs/creative-core.js?v=7", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=8", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Make beats, sell them, work with artists for a fee and points, upgrade your studio and build a label. Find it in Occupation, Special Careers.",
     },
     {
@@ -561,7 +561,7 @@
       name: "Model",
       icon: "special/model.png",
       src: "../mod/content-packs/modeling.js?v=6",
-      deps: ["../mod/content-packs/creative-core.js?v=7", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
+      deps: ["../mod/content-packs/creative-core.js?v=8", "../mod/content-packs/creative-sc-real.js?v=1", "../mod/content-packs/creative-real-music.js?v=1", "../mod/content-packs/creative-real-prod.js?v=1", "../mod/content-packs/creative-real-models.js?v=1", "../mod/content-packs/creative-real.js?v=2"],
       desc: "Castings, shoots, runway seasons, covers, brand deals and agencies. From 14 with a guardian. Find it in Occupation, Special Careers.",
     },
     {

@@ -272,7 +272,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const pickDice = () => (o.dice && o.dice.length ? pick(o.dice) : o.def || "");
     ev.innerHTML =
       `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${esc(o.tag)}</div><h4><span>${esc(o.title)}</span></h4><div class="lead">${esc(o.lead)}</div>` +
-      `<label class="hr-lab">Name:</label><div class="hr-sel txt"><input id="crName" name="cr-name-${Date.now()}" maxlength="24" autocomplete="new-password" spellcheck="false" value="${esc(o.def || pickDice())}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8c8c8;font-size:16px;box-sizing:border-box"></div>` +
+      `<label class="hr-lab">Name:</label><div class="hr-sel txt"><input id="crName" name="cr-name-${Date.now()}" maxlength="24" autocomplete="new-password" spellcheck="false" value="${esc(o.def || pickDice())}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8c8c8;font-size:16px;box-sizing:border-box;background:#fff;color:#111;caret-color:#111;-webkit-text-fill-color:#111"></div>` +
       (o.dice ? `<button class="jm-apply ev-btn" id="crDice">Random name</button>` : "") +
       `<button class="jm-apply ev-btn" id="crGo">${esc(o.btn || "Start")}</button><button class="jm-apply ev-btn" id="crNo">Cancel</button></div>`;
     ev.style.overflow = "visible";

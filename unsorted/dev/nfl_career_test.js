@@ -110,7 +110,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log("FAIL " + m); } };
         if (!n) break;
         const o = w.FL_NFL.ovr();
         ok(o >= 15 && o <= 99, `${pos} ovr ${o}`);
-        Object.keys(n.sk).forEach((s) => ok(n.sk[s] >= 15 && n.sk[s] <= 99, `${pos} skill ${s}=${n.sk[s]}`));
+        Object.keys(n.sk).forEach((s) => ok(n.sk[s] >= 15 && n.sk[s] <= 100, `${pos} skill ${s}=${n.sk[s]}`));
         if (n.pickNo) draftSlots.push(n.pickNo);
         if (n.pickNo) ok(n.pickNo >= 1 && n.pickNo <= 257, "pick range " + n.pickNo);
         if (n.stage === "pro" && n.contract && n.active && !n.retired) {

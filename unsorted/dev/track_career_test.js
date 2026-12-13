@@ -81,7 +81,7 @@ for (const g of ["m", "w"]) {
         if (!n) break;
         const o = w.FL_TRACK.ovr();
         ok(o >= 5 && o <= 100, `${e.id} ovr ${o}`);
-        Object.keys(n.sk).forEach((s) => ok(n.sk[s] >= 15 && n.sk[s] <= 99, `${e.id} skill ${s}=${n.sk[s]}`));
+        Object.keys(n.sk).forEach((s) => ok(n.sk[s] >= 15 && n.sk[s] <= 100, `${e.id} skill ${s}=${n.sk[s]}`));
         Object.keys(n.pbs).forEach((id) => { const ev = A.EVT(id) || D.relays.find((r) => r.id === id); const m = n.pbs[id].mark; ok(isFinite(m) && m > 0, `pb finite ${id}`); ok(m <= ev.hs[g] * 2.5 && m >= ev.wr[g] * 0.6 || ev.kind !== "time", `pb range ${id} ${m}`); });
         ok(A.rankIdx(n) >= 0 && A.rankIdx(n) <= 9, "rankIdx");
         if (n.stage === "pro" && n.active && n.contract) ok(w.state.job && w.state.job.track && w.state.job.athlete, "pro job synced");

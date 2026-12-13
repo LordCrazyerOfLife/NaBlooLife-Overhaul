@@ -375,10 +375,10 @@ ok(bare.seen.notes.includes("No cars"), "without a car the screen explains what 
 
 // ---------------------------------------------------------------- registered in the pack and the hub
 const packs = fs.readFileSync(path.join(__dirname, "..", "..", "scripts", "tools", "content-packs.js"), "utf8");
-ok(/luxury-extras\.js\?v=3/.test(packs), "content-packs.js loads luxury-extras.js");
-ok(/luxury\.js\?v=3/.test(packs), "the luxury entry was bumped");
+ok(/luxury-extras\.js\?v=\d+/.test(packs), "content-packs.js loads luxury-extras.js");
+ok(/luxury\.js\?v=\d+/.test(packs), "the luxury entry is registered");
 const html = fs.readFileSync(path.join(__dirname, "..", "..", "game.html"), "utf8");
-ok(/content-packs\.js\?v=52/.test(html), "game.html loads the new content-packs.js");
+ok(/content-packs\.js\?v=\d+/.test(html), "game.html loads the new content-packs.js");
 
 console.log(fails ? "FALLAS " + fails : "TODO OK");
 process.exit(fails ? 1 : 0);

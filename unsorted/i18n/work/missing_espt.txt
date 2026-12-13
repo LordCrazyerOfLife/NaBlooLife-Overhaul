@@ -2091,7 +2091,6 @@ Borrow from a bank against the future
 I borrowed from a bank and kept every agent at arm's length.
 The Holdout
 I am the best player on a bad team and my contract is three years old. Training camp starts Monday and my agent says stay home.
-Hold out
 I held out and they paid me.
 I held out, they fined me, and I reported in week three.
 Report and play it out
@@ -4495,7 +4494,6 @@ Earn {1}/hour
 Rapid 5+3 vs a real opponent · {1}{2}
 {1} per year
 Available from age 6
-Light Heavyweight
 Women's Atomweight
 Women's Strawweight
 Women's Flyweight
@@ -5000,8 +4998,6 @@ Lil Compass
 Tango Jones
 Indigo Rae
 Velvet Ash
-Indie Artist
-Music Producer
 {1} and {2} shoot a music video
 Music video
 Your look and your sound in one place. The numbers show it.
@@ -8402,7 +8398,6 @@ The Hoop of Ki
 I ducked under the glowing arc.
 The ring of ki burned my shoulder.
 I blocked, but the ki bit into my arms.
-Solar Flare
 My flare beat his ring and blinded him cold.
 His ring punched through my flare.
 I stood inside the ring of ki and got burned.
@@ -17368,7 +17363,6 @@ He ran and took more.
 Make him work it off
 He pays you back in double.
 He quit.
-Look the other way
 You ignored it. It cost a little.
 A Rival Wants In
 {foe} is offering to "partner" on your {biz}.
@@ -20365,7 +20359,6 @@ selling stolen art
 cartel business
 unexplained cash
 I put {1} of dirty money from {2} aside. It has to be laundered (Crime, Money Laundering) before I can spend it.
-Car Wash
 Cash business, lots of soap, very few actual customers.
 Coin machines and no receipts. The classic for a reason.
 Neighborhood Bar
@@ -21273,7 +21266,6 @@ Public House
 A pint, a pipe and the local gossip
 I broke my temperance pledge at the public house. People talked.
 I spent an evening at the public house.
-Church Social
 Tea, hymns and the parish notices
 I went to the church social.
 Fair or Festival
@@ -22211,7 +22203,6 @@ Charity gala dinner
 round tables, a silent auction and rich people being photographed being generous
 the table by the stage
 Round tables, a silent auction and a room full of rich people being photographed being generous.
-pop star
 F1 driver
 EXCLUSIVE PARTIES
 Do you want to be friends?
@@ -22442,7 +22433,6 @@ Local model
 Regional model
 National model
 International model
-high fashion
 parts model
 Catalog day
 Editorial shoot
@@ -22480,7 +22470,6 @@ Lena Soto
 Kai Moreau
 Dani Reyes
 Start modeling
-Modeling Agency
 {1} is scouted as a new face
 Your guardian comes to every shoot. Rules are rules, and good ones.
 Polaroids, a borrowed portfolio and a lot of nerves.
@@ -23845,7 +23834,6 @@ Charles Barkley
 Dwyane Wade
 Larry Bird
 Gary Payton
-Point Guard
 Shooting Guard
 Small Forward
 Power Forward
@@ -26387,8 +26375,6 @@ The north track was marked on the maps and kept for supply runs.
 I was read into {1}.
 The operation moves on
 {1}: a clean success after three years.
-Silver Star
-Bronze Star
 Campaign complete
 {1}: it worked, at a cost.
 Purple Heart
@@ -26397,7 +26383,6 @@ I was killed during {1}.
 {1}: three years of work ended in failure.
 Campaign failed
 Shayetet 13 (naval commandos)
-spec ops
 Israeli naval commandos. Selection is a weeks-long sea-and-sand test with almost no sleep, and the cut is made by who keeps the team together, not who is fastest.
 Naval Gibbush
 Boat carrying, swim-and-run and sleepless nights, all in teams. The staff watch who holds the team together at 4 a.m.
@@ -28513,7 +28498,6 @@ Half Marathon
 High School Athlete
 College Athlete
 Collegiate Champion
-Professional Athlete
 Olympic Athlete
 Olympic Medalist
 World Record Holder
@@ -30581,7 +30565,6 @@ Crestwave Asset Management
 Dorian Vale
 Runs actively managed funds and advisory desks for wealthy families.
 Bancora Holdings
-Old Stead
 Nadia Pell
 A regional savings bank focused on mortgages and farm lending.
 Axiom Trade Group
@@ -32144,7 +32127,6 @@ Someone else takes the ward.
 The dead drop
 A message must be left under a bench in the park, and you must not be seen.
 I left the message under the bench and walked away.
-a patrol
 Nobody follows you home.
 Wait and watch first
 I waited an hour to see who was watching the bench.
@@ -32358,10 +32340,8 @@ The refugee column
 A column of people is moving west ahead of the fighting. They are pushing carts and carrying bundles.
 Join the column
 I joined the column and walked west with the others.
-the road
 The road is long and the nights are cold.
 I stayed and waited for whatever came next.
-the fighting
 The front passes through your street.
 Help the stragglers
 I carried bundles for the people falling behind.
@@ -32492,7 +32472,6 @@ Air raid in an occupied city
 The sirens start again. This time the bombs are falling close to your street.
 Go down to the cellar
 I went down to the cellar and waited.
-the bombing
 The house above shakes but holds.
 Help the neighbors out
 I helped the neighbors out of a damaged house.
@@ -34052,17 +34031,6 @@ Source Added
 Add your own mods from a file on this device
 A bad value tried to wipe your cash, so it was ignored and your money was kept. Please tell the developers what you were doing.
 No bad values were blocked.
-Fewer event cards
-3 to 5 cards per year; the rest goes to your life log
-Deeper careers
-Boss, raises, reviews, stress, courses and job offers in every job
-What changed
-A small summary after Age up, tap it for the reasons
-Smoother stats
-Merge stat redraws that happen in the same frame
-Bigger touch rows
-Taller rows on touch screens
-Skip result screens
 NaBlooLife diagnostics
 bad values blocked:
 packs that did not load:
@@ -34356,9 +34324,6 @@ Emma Rockstone
 Brad Pitts
 Jennifer Lawrenz
 Will Smithers
-Film Studio
-Acting Classes
-Acting Skill
 Talent Agent
 Agent Reputation
 Practice Lines
@@ -34376,7 +34341,6 @@ Lifetime Achievement
 Critical Reception
 Sell Award
 Disney Channel
-Network TV
 Contest Winner
 Camp Kid
 Little Cousin
@@ -34408,7 +34372,6 @@ Invisible Dog
 DreamWorks Pictures
 Fantasy Sitcom
 Superhero Sitcom
-Musical Comedy
 Sketch Comedy
 The {1}s
 TV Shows
@@ -34441,7 +34404,6 @@ Talent Show
 Group Project
 Fake Friend
 Online Post
-Field Trip
 Hallway Poster
 Fan Club
 Career Advice
@@ -34452,12 +34414,10 @@ School Newspaper
 Fake Cousin
 Bus Ride
 Pencil Thief
-Spelling Bee
 Video Request
 Broken Arm
 Read Lines
 Picture Day
-Science Fair
 Ignored Fan
 Lunch Lady
 School Play
@@ -34759,7 +34719,6 @@ Weird Al Yankovic
 The Lonely Island
 Bo Burnham
 Crazy Frog
-Still Life
 Emilia Vale
 Hugo Marchetti
 Ines Doubrava
@@ -34866,8 +34825,6 @@ I was drafted in the {1} of the pro basketball draft by the {2}. I shook the com
 Contract Value
 Contract Years
 Old Salary
-Team Strength
-Pro Sports
 I signed a {1}-year, {2} contract with the {3}. My mother framed the pen, which is the most expensive thing in her house now.
 I became a famous athlete. People started recognizing me in places where I used to be anonymous and happy.
 I'm no longer famous. The autographs stopped first, then the invitations, then the friends who only came with the invitations.
@@ -34923,7 +34880,6 @@ sales staff
 Tees, hoodies, jerseys and streetwear.
 Sneaker Store
 Jordans, Dunks and Yeezys. Hype sells.
-Fast Food
 cooks and cashiers
 Burgers, tacos, pizza and fries. Volume is everything.
 Cheap to open, great summers, dead winters.
@@ -35220,7 +35176,6 @@ PUSH-UP!
 Morning Run
 High-step
 Obstacle Course
-Gas Chamber
 Hits: {1} · Rounds: {2}
 Rifle Range
 Left, FACE!
@@ -35362,28 +35317,15 @@ Total years worked
 Best fields
 Past jobs
 Business School
-Dental School
-Pharmacy School
-Veterinary School
-Nursing School
-Financial Advisor
 Financial Analyst
 Internal Auditor
-Information Systems
 Business Analyst
 Operations Analyst
 Policy Analyst
-Political Science
-Criminal Justice
 Communications Director
 PR Assistant
-Vice President
-Managing Director
-Computer Programmer
-Computer Science
 Database Administrator
 IT Support
-Graphic Design
 Chemical Engineer
 Mechanical Engineer
 Engineer I
@@ -35394,34 +35336,19 @@ Marine Biologist
 History Teacher
 Private Investigator
 School Teacher
-Assistant Principal
-Assistant Superintendent
-School President
 School Psychologist
 Marriage Counselor
 School Administrator
 College Dean
 Interior Designer
 Museum Worker
-Exhibit Associate
 Music Composer
-Dance Instructor
 Set Designer
-Pilot Trainee
 Apprentice Midwife
 Brain Surgeon
 Family Physician
-Plastic Surgeon
 Physical Therapist
 Dental Hygienist
-Associate Nurse
-Clinical Nurse
-Advanced Clinician
-Legal Secretary
-Massage Therapist
-Line Cook
-Apprentice Chef
-Travel Associate
 370Z Roadster
 Alfa Romeo
 Aston Martin
@@ -35729,7 +35656,6 @@ La Reina
 La Flaca
 La Chata
 La Patrona
-Magic Mushrooms
 Ecstasy Pills
 Crystal Meth
 Beat-Up Pickup
@@ -35738,7 +35664,6 @@ Private Plane
 canvas.ev-av
 I {1} for {2}.
 Supply Network
-Collect Debts
 Territory Control
 Secret Meetings
 Law Enforcement
@@ -35764,7 +35689,6 @@ made {n} disappear
 Permission Granted
 Permission Denied
 Taco Stand
-Auto Shop
 Pawn Shop
 Business Owner
 Still No
@@ -35835,16 +35759,11 @@ Sacred Heart
 Holy Trinity
 Immaculate Conception
 Parish Priest
-Holy See
-Catholic Church
 College Seminary
 Pre-Theology
 Your Degree
 Already Applied
-Study Theology
-Public Speaking
 Study Latin
-Charitable Work
 Request Ordination
 Celebrate Mass
 Hear Confessions
@@ -36158,7 +36077,6 @@ Inkjet Ink
 Laser Toner
 Press Ink
 Starch-Free Coating
-Security Feature
 UV-Reactive Ink
 Watermark Molds
 Basement Mint
@@ -36317,7 +36235,6 @@ Raise Rumor
 Congratulate {him}
 I congratulated {first} on {his} raise.
 Lunch Thief
-Tech Help
 Teach {him}
 Do it for {him}
 Laugh at {him}
@@ -36334,13 +36251,11 @@ Prank {him} back
 Vacation Swap
 Family Emergency
 Cover {his} work
-Wedding Invite
 I skipped {first}'s wedding.
 Know-It-All
 Thank {him} sarcastically
 Snap at {him}
 Thank {him} back
-Running Late
 Matching Outfits
 Long Meeting
 Shush {him}
@@ -36386,7 +36301,6 @@ Potluck Disaster
 Tell {him} kindly
 Speaking Up
 Art Project
-Fishing Trip
 Couch Crash
 Big Secret
 Lottery Win
@@ -36517,7 +36431,6 @@ Loan sharks beat me up over my gambling debt.
 The shark's men
 You owe {1}. They break two of your ribs to make the point.
 Federal agents trace the loot back to you. They are at your door at dawn.
-Family Visit
 designer bag
 designer wardrobe
 vacation house
@@ -36537,7 +36450,6 @@ Snake Bite
 Allergic Reaction
 Thin Ice
 Tornado Warning
-a tornado
 Dog Attack
 Debugging menu
 Set age to:
@@ -36634,7 +36546,6 @@ Old Teacher
 New Supplier
 Lost Shipment
 Broken Equipment
-Power Outage
 College Kid
 Car Break-In
 Cartel Offer
@@ -36643,7 +36554,6 @@ Guard Shootout
 your worker
 {1}'s relationship
 Drug Business
-Sell Drugs
 BOATS & YACHTS
 Northstar Marine
 Speedboats, yachts and superyachts
@@ -37157,7 +37067,6 @@ this meme is literally you
 are you coming for the holidays or what
 i got the job!!! drinks on me
 did you hear what happened at grandma's? call me
-miss you
 ok this is weird but i miss hanging out
 have you watched the new season yet? no spoilers
 road trip this summer? just us like old times
@@ -37322,7 +37231,6 @@ Thanks for signing up, {name}.
 Gym Membership
 Membership confirmation
 {name}, welcome to the gym!
-Dating App
 Your dating profile is live
 {name}, someone liked your profile!
 Store Rewards
@@ -37802,11 +37710,7 @@ Don't miss out. Complete your order now.
 Area Manager
 Forklift Operator
 Warehouse Associate
-Store Manager
-Department Manager
-Sales Associate
 Cart Attendant
-Software Engineer
 Product Designer
 Data Scientist
 Community Manager
@@ -37814,7 +37718,6 @@ Real history
 This life takes place in the 20th century. Expect wars, repression and persecution, told with care.
 Neighborhood Kid
 Guard Dog
-Road Rage
 Soup Spill
 Parking Ticket
 Gas Prices
@@ -37861,10 +37764,8 @@ Let {him} in
 {He} said {he}'d "see."
 A Letter
 Go see {him}
-Moving Away
 Wish {him} well
 Break something of {his}
-Borrowed Clothes
 Chase {him}
 Ignore {him}
 Unplug {his} stuff
@@ -37893,7 +37794,6 @@ Garden Helper
 Cheek Pinch
 Give {him} a hug
 I hugged {rel} {name}.
-Nap Time
 Tickle {his} feet
 Secret Candy
 Big Puzzle
@@ -37916,7 +37816,6 @@ Graduation Gift
 Old Music
 Sunday Service
 Go with {him}
-Nursing Home
 Call More
 50th Anniversary
 Great-Grandkids
@@ -37928,12 +37827,9 @@ Digitize Photos
 Family Heirloom
 Take {him} ($600)
 Send {him} a postcard
-Big Birthday
 Remote War
-Broken Toy
 Break one of {his}
 Pillow Fight
-Broken Vase
 Blame {him}
 Blanket Fort
 Copy {him} back
@@ -37943,7 +37839,6 @@ Help {him} learn
 Stand up for {him}
 Stolen Dessert
 Board Game
-Imaginary Friend
 Let {him} sleep
 Wrestling Match
 Make {him} a card
@@ -37953,21 +37848,17 @@ Diary Snoop
 Help {him} out
 Tease {him} relentlessly
 Car Sharing
-House Party
 School Ride
 Garage Band
-Zit Joke
 Breakup Support
 College Letter
 Celebrate with {him}
 Loan Request
 Sibling Wedding
-Business Idea
 Hosting Holidays
 Let {him} host
 Divorce Support
 Favorite Child
-Job Loss
 Surprise Party
 Inheritance Fight
 Health Scare
@@ -37992,7 +37883,6 @@ Craft Day
 Candy Smuggler
 Bad Jokes
 Petting Zoo
-Summer Job
 Grade Grilling
 Cool Car
 Shopping Spree
@@ -38013,19 +37903,16 @@ Reunion BBQ
 I skipped {rel} {name}'s reunion.
 Job Reference
 I declined {rel} {name}'s reference.
-Midlife Crisis
 Cheer {him} on
 Wedding Toast
 Get {him} water
 Fishing Weekend
 Take {him} in
-Retirement Party
 Reunion Tag
 Bragging Cousin
 Cousin Sleepover
 Stolen Toy
 Pool Push
-Bad Word
 Gift Exchange
 Bossy Cousin
 Stand up to {him}
@@ -38037,7 +37924,6 @@ Get mad at {him}
 Double Dare
 Dare {him} back
 Family Camping
-Hair Dye
 Vape Offer
 Crush Drama
 College Visit
@@ -38047,7 +37933,6 @@ Post one of {him}
 Concert Together
 Prom Date
 Sneaking Out
-Hand-Me-Downs
 Summer Visit
 Avoid {him}
 Phone Bragging
@@ -38707,19 +38592,15 @@ Best Year
 Worst Year
 Years Invested
 Penny Stock
-Portfolio Report
 Opening Value
 Market Gain
 Advisor Fees
 Closing Value
 Best Holding
 Worst Holding
-1-Yr Return
 Holding Value
-Cost Basis
 Confirm Purchase
 Cash Left
-Current Holding
 Live Chart
 Small-time investor
 no-reply@{1}.com
@@ -38781,14 +38662,10 @@ Party Crashers
 Kidnapped Abroad
 I took off my {1}.
 I put on my {1}.
-Pink Diamond
 Purple Diamond
-Black Diamond
 Yellow Diamond
 Paraiba Tourmaline
 Fire Opal
-14K Gold
-Sterling Silver
 Luxury Gems
 Crimson Empress
 Verdant Throne
@@ -38922,7 +38799,6 @@ Smiley Tooth Cap
 Diamond Grid Tooth Cap
 Gold Crown Tooth Cap
 Big Diamond Tooth Cap
-Gold Cuban Chain
 Box Clasp Cuban Chain
 Diamond Solitaire Ring
 Emerald Pendant Necklace
@@ -39057,7 +38933,6 @@ I paid a flat fee to a player at {emp}.
 The player said my flat fee was unfair at {emp}.
 Refuse and keep the house
 I refused a traveling player and kept the house at {emp}.
-Coal Miner
 Firedamp Warning
 Down in {emp} the candle flame flickers blue; the old hands say firedamp is building.
 Call a halt and warn the gang
@@ -39883,7 +39758,6 @@ Work day and night with family
 My family worked day and night at harvest near {emp}.
 Let some field go uncut
 I left some grain uncut at harvest near {emp}.
-Railway Worker
 Loose Rail Bolt
 You spot a loose bolt on the line near {emp} before the next passenger train.
 Fix it at once
@@ -40037,7 +39911,6 @@ Delay and warn them to flee
 I warned a quarry’s family before leaving near {emp}.
 Negotiate a surrender for less
 I negotiated a surrender for reduced pay near {emp}.
-Cave Miner
 Tunnel Flood
 Water pours into a tunnel at {emp} after heavy rain; pumps cannot keep up.
 Dig a drain channel
@@ -40192,7 +40065,6 @@ I slipped in the back of the chapel at {emp} and listened to the other man preac
 Propose a shared service on feast days
 I proposed a shared service with the chapel at {emp}.
 I proposed a shared service at {emp} and both congregations took offence.
-Civil Engineer
 A Bridge That Will Not Hold
 The first test train is due over your iron bridge at {emp} in a week, and the contractor has rolled a lighter section than the drawings call for.
 Condemn the span and order it rebuilt
@@ -40475,7 +40347,6 @@ Give the hours but charge for the drugs
 I gave my time at {emp} to the poor but would not give away the stock.
 Decline and say the infirmary should do it
 I declined the free dispensary at {emp} and told the chapel to petition the infirmary.
-Veterinary Surgeon
 The Horse That Will Not Stand
 A carter's horse has gone down in the shafts at {emp} and cannot rise. The carter wants it up and working; you suspect the spine.
 Tell the truth and put the horse down
@@ -40665,7 +40536,6 @@ Throw the burning bench out of the window
 I tipped a burning bench out of the window at {emp} and lost the apparatus with it.
 Save the alcohol store before anything else
 I carried the alcohol store out of the fire at {emp} before I did anything else.
-Agricultural Specialist
 The Wheat Goes Rusty
 The wheat at {emp} has come up with orange stripes along the stems, and the men are already talking about the price of bread.
 Burn the affected rows and plough them in
@@ -41645,7 +41515,6 @@ The head porter at {emp} found my tips in my shoe and put me on the worst floor.
 Get the other boys to say no together
 I got the other boys at {emp} to refuse the head porter's cut together.
 The boys at {emp} would not hold together about the head porter's cut.
-Auto Mechanic
 The Crank Kicks Back
 Wrap it and finish the car
 I wrapped my kicked wrist and finished the car at {emp}.
@@ -42077,7 +41946,6 @@ I flew gently on a doubtful motor for {emp} and delivered.
 The doubtful motor at {emp} forced a rough landing short of the field.
 Swap planes with another pilot
 I swapped planes at {emp} after the mechanic raised a flag.
-Truck Driver
 Blown Tire on a Dirt Road
 A tire blows on a dirt haul for {emp}, and the load is due before dark.
 Change it yourself and roll on
@@ -42342,7 +42210,6 @@ Keep it friendly and keep the access
 I kept a politician interview soft at {emp} to keep the access.
 Mix one hard one into a soft set
 I slipped one hard question into a friendly interview at {emp}.
-Flight Attendant
 Nervous Flyer in Turbulence
 A passenger grips the armrest white-knuckled during turbulence on a {emp} flight.
 Kneel down and talk them through it
@@ -42661,7 +42528,6 @@ I delivered damp laundry from {emp} and took the blame.
 Wait for the sun and risk the scolding
 I waited out the freeze at {emp}.
 I waited out the freeze and the mistress docked my pay at {emp}.
-Chimney Sweep
 Stuck in the Flue
 A narrow flue at {emp} pinches tight around your shoulders while soot rains down.
 Wriggle through slowly
@@ -42755,7 +42621,6 @@ I was given an extra blanket at {emp}.
 Sleep near the kitchen hearth
 I slept near the kitchen hearth at {emp}.
 I was caught sleeping by the kitchen hearth at {emp}.
-Farm Hand
 Broken Plough
 The plough snaps on a stone in the field at {emp} in the middle of planting.
 Mend it with wire and grit
@@ -42807,7 +42672,6 @@ Take care not to nick the sheep
 I sheared carefully at {emp}.
 Hire a lad to help
 I hired a lad to help with shearing at {emp}.
-Stable Hand
 Lame Horse
 A prized carriage horse at {emp} comes up lame the morning a client is due.
 Poultice the hoof yourself
@@ -42911,7 +42775,6 @@ Scrub the stain on the spot
 I scrubbed a stain out of my livery at {emp}.
 Take the scolding in silence
 I took a scolding over my livery at {emp}.
-Dock Worker
 Crate on the Foot
 A crate swings loose and slams down near your feet on the docks at {emp}.
 Jump clear and keep hauling
@@ -43005,7 +42868,6 @@ The gift smoothed over the guild inspection at {emp}.
 Argue for fairer dues
 I argued for fairer dues at a guild inspection at {emp}.
 The guild master took my complaint badly at {emp}.
-Factory Worker
 Loom Caught
 A belt snags near your sleeve at the machines in {emp} with no guard in place.
 Kill the belt and clear it
@@ -43065,44 +42927,15 @@ Work it from the bank with a pike
 I worked a log jam loose from the bank at {emp}.
 Wait for higher water
 I waited out a log jam at {emp} and lost time.
-Investment Bank
-Insurance Agency
-Call Center
-Postal Service
 Architecture Firm
 Architectural Firm
-Engineering Firm
-Medical Office
-Dental Office
-Veterinary Clinic
-Deodorant Lab
-Law Firm
-Police Department
-Fire Department
-University District
 Coffee Shop
 Donut Shop
 Sandwich Shop
-Grocery Store
-Car Dealer
 Flower Shop
-Small Business
-Bait Shop
-Logging Company
-Trucking Company
-Moving Company
-Cleaning Service
-Swimming Pool
-Record Label
-Design Studio
-Animation Studio
-Fashion House
 Amusement Park
 Water Park
-Bowling Alley
 Horse Track
-Dance Studio
-Transit Authority
 Your manager at {emp} schedules your yearly performance review.
 Prepare a list of your wins
 I went into my review at {emp} with a list of my wins.
@@ -43456,7 +43289,6 @@ Give honest, balanced advice
 I gave a star student honest advice.
 Say you are too busy
 I told a star student I was too busy to help.
-Budget Cuts
 {emp} announces budget cuts. Supplies are going to be tight.
 Pay for supplies yourself
 I bought supplies out of my own pocket at {emp}.
@@ -44064,7 +43896,6 @@ Call in a colleague
 I called a colleague for three births at {emp}.
 Prioritize the riskiest
 I prioritized the riskiest birth in a busy night.
-Law Clerk
 Junior Partner
 Plea Deal
 The prosecutor offers a plea deal to {first}, your client. It is not great, but a trial is a gamble.
@@ -44367,7 +44198,6 @@ My new cocktail was a flop.
 Twist a classic
 I put a twist on a classic cocktail.
 Ask customers to vote
-Co-Pilot
 Chief Pilot
 A storm shakes the plane hard and the cabin goes quiet.
 Calm the passengers on the speaker
@@ -44827,7 +44657,6 @@ I listened to gossip at {emp}.
 I stayed out of the gossip at {emp}.
 Spread it later
 I spread some gossip I heard at {emp}.
-Personal Trainer
 January Rush
 It is January and {first} wants a huge transformation in two weeks.
 Set a realistic plan
@@ -45030,7 +44859,6 @@ A gambler I lent money to paid me back with interest.
 I lent money to a gambler and never saw it again.
 Agency Operator
 Travel Agent
-Tour Guide
 Missed Connection
 A family at {emp} misses their connection because the first flight left late, and {first} is in tears at the counter.
 Rebook them on the next flight at agency cost
@@ -45440,7 +45268,6 @@ Put them at the same table and hope
 I seated two feuding families together at {emp}.
 Two feuding families nearly fought at a wedding I planned.
 Let the bride decide
-Budget Cut
 Two weeks before the wedding, {first} wants to cut the budget by a third after the deposits are already paid.
 Cut the flowers and band
 I cut flowers and the band from a wedding budget at {emp}.
@@ -47140,7 +46967,6 @@ Submit the sections that are done
 I submitted the finished sections of an audit report at {emp}.
 Ask for a two week extension
 I asked for an extension on an audit report at {emp}.
-General Manager
 Regional Manager
 Board Wants Cuts
 The board tells you to cut ten percent from {emp} before the next earnings call.
@@ -48362,7 +48188,6 @@ Finish the point you were making
 I finished a long sermon at {emp}.
 Cut to the closing blessing
 I cut a long sermon to the closing blessing at {emp}.
-Sous Chef
 Restaurant Worker
 Ticket Printer Won't Stop
 The printer at {emp} keeps spitting tickets and the rail is now three feet deep.
@@ -49705,7 +49530,6 @@ I asked a guest to check in for a class at {emp}.
 Let it slide this time
 Sell them a drop-in pass
 I sold a drop-in pass to a walk-in at {emp}.
-Mystery Shopper
 Report Must Be Brutal
 The store you shopped at {emp} had a terrible visit, and the employee who failed was clearly new.
 Write exactly what happened
@@ -50794,24 +50618,18 @@ I asked for overdue freelance payment in writing at {emp}.
 Stop work until they pay
 I stopped freelance work until payment arrived at {emp}.
 I kept working while a client delayed payment at {emp}.
-Travel Agency
-Adult Entertainment
 Exotic Dancer
-Strip Club
-Funeral Home
 Male Stripper
 Pornography Historian
 Voice Actor
 Movie Actor
 Television Actor
-Space Agency
 Astronaut Cadet
 Astronaut Captain
 Astronaut Major
 Astronaut General
 Solo Artist
 Band Member
-Own Business
 CEO (Business)
 Prime Minister
 Mafia Associate
@@ -50826,20 +50644,10 @@ Cartel Manufacturer
 Cartel Lieutenant
 Cartel Kingpin
 Cartel Queenpin
-Street Hustler
 Scam Artist
 Street Performer
 Army Enlisted
-Staff Sergeant
-Master Sergeant
-Sergeant Major
 Army Officer
-Second Lieutenant
-First Lieutenant
-Lieutenant Colonel
-Brigadier General
-Major General
-Lieutenant General
 Airman Basic
 Senior Airman
 Technical Sergeant
@@ -50849,7 +50657,6 @@ Seaman Apprentice
 Navy Officer
 Lieutenant Commander
 Rear Admiral
-Vice Admiral
 Marines Enlisted
 Lance Corporal
 Gunnery Sergeant
@@ -50880,14 +50687,12 @@ Juice Spill
 Push {him}
 Cookie Jar
 Tooth Fairy
-Lost Tooth
 Lemonade Stand
 Finger Painting
 Class Hamster
 Duck Pond
 Cartoon Marathon
 Training Wheels
-Pop Quiz
 Recess Soccer
 I declined {first}'s race.
 Lunch Trade
@@ -50908,7 +50713,6 @@ I kept {first}'s secret.
 Pillow Fort
 School Bus
 Sit with {him}
-Food Fight
 Home Haircut
 Giant Tree
 Windy Day
@@ -50934,7 +50738,6 @@ Old Guitar
 Chemistry Set
 Giant Puzzle
 Reading Challenge
-Martial Arts
 Karate Lessons
 First Phone
 Coding Tutorial
@@ -51762,7 +51565,6 @@ Creek Frogs
 Apple Orchard
 Say you'll beat {him}
 Swimming Hole
-Barn Dance
 Tell {his} father
 Copying Lessons
 Going West
@@ -51845,10 +51647,8 @@ I left {1}.
 Horseless Carriage
 The Telephone
 Party Line
-The Newspaper
 President Shot
 Flying Machine
-The Neighborhood
 Mill Work
 The Dealer
 Teddy Bear
@@ -51866,10 +51666,8 @@ I wore {n}'s hand-me-downs.
 Molasses Flood
 First Vote
 Bathtub Gin
-The Radio
 Stock Tip
 Lindbergh Flies
-The Theater
 Talking Pictures
 The Stadium
 Babe Ruth
@@ -51882,7 +51680,6 @@ The Mission
 Soup Kitchen
 The Riverbank
 Hop the train with {him}
-The Kitchen
 Depression Cooking
 Eviction Notice
 Turn {him} away
@@ -51917,14 +51714,12 @@ The School
 The Salesman
 Fallout Shelter
 Polio Summer
-The Doctor
 Drive-In Movie
 The Diner
 Sock Hop
 Hula Hoop
 Diner Date
 TV Dinner
-The Television
 Kennedy Shot
 The Beatles
 Antiwar March
@@ -51938,7 +51733,6 @@ Gas Lines
 Odd-Even Rationing
 Nixon Resigns
 Star Wars
-The Store
 The Internet
 Bedtime Story
 Sibling Prank
@@ -51958,7 +51752,6 @@ The Milkman
 Burned Supper
 The Mail
 Sears Catalog
-The Neighbor
 Borrowed Ladder
 The Union
 The Yard
@@ -52179,7 +51972,6 @@ Hotel Ballroom
 Sahara Desert
 Cancún, Mexico
 Wedding Planning
-Birth Control
 Make Love
 Dream Home
 Fennec Fox
@@ -52237,7 +52029,6 @@ First Paycheck
 Volunteer {buddy} instead
 Barracks Inspection
 MRE Trading
-Barracks Party
 DUI Temptation
 Tattoo Regret
 Pay for laser removal
@@ -52277,7 +52068,6 @@ Deployment Notice
 Reenlistment Talk
 Lost Lieutenant
 OER Season
-Company Command
 Command Inspection
 Supply Loss
 Saluting Gauntlet
@@ -52317,7 +52107,6 @@ Veterans Day
 Election Politics
 Comms Down
 Uniform Shopping
-Green Berets
 Quit (VW)
 Call {buddy} out
 Peer Evaluations
@@ -52353,7 +52142,6 @@ HALO Infil
 Dive Infil
 Cartel Bribe
 Spouse Ultimatum
-Self-medicate
 E-7 Board
 War Trophy
 Casualty Carry
@@ -52371,7 +52159,6 @@ Warlord Ally
 Strike Approval
 Emergency Funds
 Execution Request
-Hostage Rescue
 Agency Partners
 Country Team
 Paid Source
@@ -52391,8 +52178,6 @@ Abandon Partners
 unauthorized disclosure
 Pentagon Tour
 Team Dog
-Care Package
-Gym Injury
 MRE Roulette
 Give it to {buddy}
 Buddy Breathing
@@ -53038,7 +52823,6 @@ Clothes Shopping
 Cooking Lesson
 Crush Questions
 Vape Found
-Game Day
 Watch with {him}
 Diary Snooping
 Test Prep
@@ -53089,7 +52873,6 @@ National Fascist Party (PNF)
 Christian Democracy (DC)
 Italian Liberal Party (PLI)
 Italian Social Movement (MSI)
-Liberal Party
 Conservative Party
 Spanish Socialist Workers' Party (PSOE)
 National Confederation of Labour (CNT)
@@ -53620,7 +53403,6 @@ I survived. {1} was behind me, but not gone.
 Your {familyMemberName} is fed up: "We have {petCount} animals! This house is a zoo!"
 Arabian Horse
 Quarter Horse
-Guinea Pig
 Betta Fish
 Great Dane
 Saint Bernard
@@ -53991,10 +53773,8 @@ The Poisoner
 The Bludgeoner
 The Drowner
 The Torch
-Burn Them
 The Driver
 The Trapper
-Bear Trap
 The Electrician
 Electrocute Them
 electrocuted {v}
@@ -54215,7 +53995,6 @@ Self-eliminate
 Pool Phase
 Open Water
 EMT Training
-SPECIAL CAREERS
 New Sneakers
 Game Console
 First Car
@@ -54299,8 +54078,6 @@ Test Mod Loaded
 "Avenir Next","Mulish","Nunito",system-ui,sans-serif
 Feeble Blood
 Cold-Blooded
-Marked Soul
-Weak Thrall
 Shadow Pact
 Dark Karma
 Blessing Bliss
@@ -54323,10 +54100,7 @@ A hospital
 A cemetery
 straight people
 gay people
-Blood Curse
-Vampiric Power
 Power Effect
-Animal Form
 Vampire Lord
 Blood Bank
 Vampire Council
@@ -54346,7 +54120,6 @@ use hypnotism
 High Inquisitor
 Former Occupation
 years ago
-Blood Bath
 Crimson Audit
 Vampire Code
 sunlight exposure
@@ -54546,7 +54319,6 @@ Checkpoint Car
 Last Patrol
 barely speaks
 Your Mind
-Group Therapy
 Art Therapy
 Request Evaluation
 Facility Quality
@@ -54711,7 +54483,6 @@ Dogfight Overhead
 Armistice Morning
 Paratrooper Jump
 Monte Cassino
-Tank Commander
 Wolf Pack
 Convoy Duty
 Trench Raid

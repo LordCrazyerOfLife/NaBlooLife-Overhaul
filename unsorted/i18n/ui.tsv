@@ -645,8 +645,6 @@ Bisexual	Bisexual	Bissexual
 ## --- found while testing ---
 Your new life has begun!	¡Tu nueva vida ha comenzado!	Sua nova vida começou!
 Insanity	Locura	Insanidade
-Premium Activities	Actividades premium	Atividades premium
-Go to the movies	Ve al cine	Vá ao cinema
 Bank Balance:	Saldo bancario:	Saldo bancário:
 Two age-ups per year	Dos cumpleaños por año	Dois aniversários por ano
 ## --- chess mod (chess.js) ---
@@ -728,7 +726,6 @@ Hire a Coach	Contratar entrenador	Contratar treinador
 A good coach makes you improve much faster. Paid every year.	Un buen entrenador te hace mejorar mucho más rápido. Se paga cada año.	Um bom treinador faz você melhorar muito mais rápido. É pago todo ano.
 I stopped working with my chess coach.	Dejé de trabajar con mi entrenador de ajedrez.	Parei de trabalhar com meu treinador de xadrez.
 I couldn't afford my chess coach anymore.	Ya no me alcanzaba para pagar a mi entrenador de ajedrez.	Não consegui mais pagar meu treinador de xadrez.
-Not yet	Todavía no	Ainda não
 You need at least an 1800 rating to give chess lessons.	Necesitas al menos 1800 de rating para dar clases de ajedrez.	Você precisa de pelo menos 1800 de rating para dar aulas de xadrez.
 Booked	Agenda llena	Agenda cheia
 You already have your students for this year.	Ya tienes tus alumnos para este año.	Você já tem seus alunos para este ano.
@@ -793,7 +790,6 @@ Games played	Partidas jugadas	Partidas jogadas
 Simulate this game	Simular esta partida	Simular esta partida
 Simulate the rest	Simular el resto	Simular o resto
 You have the white pieces.	Tienes las piezas blancas.	Você tem as peças brancas.
-You have the black pieces.	Tienes las piezas negras.	Você tem as peças pretas.
 My chess league team released me.	Mi equipo de la liga de ajedrez me dejó ir.	Meu time da liga de xadrez me dispensou.
 english	español	português
 Rating	Rating	Rating
@@ -5946,3 +5942,10 @@ a tornado	un tornado	um tornado
 Draw your gun and shoot first	Saca tu arma y dispara primero	Saque sua arma e atire primeiro
 Pull your gun and shoot	Saca tu arma y dispara	Saque sua arma e atire
 Shoot and defend myself with my firearm	Disparar y defenderme con mi arma	Atirar e me defender com minha arma
+Artist Name	Nombre artistico	Nome artistico
+Random name	Nombre al azar	Nome aleatorio
+Start recording	Empezar a grabar	Comecar a gravar
+Your stage name goes on every song. Pick something that sticks.	Tu nombre artistico sale en cada cancion. Elige uno que pegue.	Seu nome artistico aparece em cada musica. Escolha um que cole.
+Pick Your Genre	Elige tu genero	Escolha seu genero
+Genre:	Genero:	Genero:
+Next: pick a name	Siguiente: elige un nombre	Proximo: escolha um nome

@@ -4242,7 +4242,6 @@ Lil Compass
 Tango Jones
 Indigo Rae
 Velvet Ash
-Indie Artist
 {1} and {2} shoot a music video
 Music video
 Your look and your sound in one place. The numbers show it.
@@ -11224,7 +11223,6 @@ Local model
 Regional model
 National model
 International model
-high fashion
 parts model
 Catalog day
 Editorial shoot
@@ -12296,7 +12294,6 @@ Crestwave Asset Management
 Dorian Vale
 Runs actively managed funds and advisory desks for wealthy families.
 Bancora Holdings
-Old Stead
 Nadia Pell
 A regional savings bank focused on mortgages and farm lending.
 Axiom Trade Group
@@ -13696,17 +13693,6 @@ A web page cannot hide the browser bars there. Add the game to the Home Screen a
 Edit career and job stats, change success and acceptance odds, skip hiring checks, and search or edit anything in your saved life. Extra tabs: cheat switches (can't die, no arrests, locked stats), money, life and age, job, a search-and-trigger list of every event, people, crime and Dexter tools, and game switches with save download.
 A bad value tried to wipe your cash, so it was ignored and your money was kept. Please tell the developers what you were doing.
 No bad values were blocked.
-Fewer event cards
-3 to 5 cards per year; the rest goes to your life log
-Deeper careers
-Boss, raises, reviews, stress, courses and job offers in every job
-What changed
-A small summary after Age up, tap it for the reasons
-Smoother stats
-Merge stat redraws that happen in the same frame
-Bigger touch rows
-Taller rows on touch screens
-Skip result screens
 NaBlooLife diagnostics
 bad values blocked:
 packs that did not load:
@@ -14147,7 +14133,6 @@ I paid a flat fee to a player at {emp}.
 The player said my flat fee was unfair at {emp}.
 Refuse and keep the house
 I refused a traveling player and kept the house at {emp}.
-Coal Miner
 Firedamp Warning
 Down in {emp} the candle flame flickers blue; the old hands say firedamp is building.
 Call a halt and warn the gang
@@ -14973,7 +14958,6 @@ Work day and night with family
 My family worked day and night at harvest near {emp}.
 Let some field go uncut
 I left some grain uncut at harvest near {emp}.
-Railway Worker
 Loose Rail Bolt
 You spot a loose bolt on the line near {emp} before the next passenger train.
 Fix it at once
@@ -15127,7 +15111,6 @@ Delay and warn them to flee
 I warned a quarry’s family before leaving near {emp}.
 Negotiate a surrender for less
 I negotiated a surrender for reduced pay near {emp}.
-Cave Miner
 Tunnel Flood
 Water pours into a tunnel at {emp} after heavy rain; pumps cannot keep up.
 Dig a drain channel
@@ -15282,7 +15265,6 @@ I slipped in the back of the chapel at {emp} and listened to the other man preac
 Propose a shared service on feast days
 I proposed a shared service with the chapel at {emp}.
 I proposed a shared service at {emp} and both congregations took offence.
-Civil Engineer
 A Bridge That Will Not Hold
 The first test train is due over your iron bridge at {emp} in a week, and the contractor has rolled a lighter section than the drawings call for.
 Condemn the span and order it rebuilt
@@ -15565,7 +15547,6 @@ Give the hours but charge for the drugs
 I gave my time at {emp} to the poor but would not give away the stock.
 Decline and say the infirmary should do it
 I declined the free dispensary at {emp} and told the chapel to petition the infirmary.
-Veterinary Surgeon
 The Horse That Will Not Stand
 A carter's horse has gone down in the shafts at {emp} and cannot rise. The carter wants it up and working; you suspect the spine.
 Tell the truth and put the horse down
@@ -15755,7 +15736,6 @@ Throw the burning bench out of the window
 I tipped a burning bench out of the window at {emp} and lost the apparatus with it.
 Save the alcohol store before anything else
 I carried the alcohol store out of the fire at {emp} before I did anything else.
-Agricultural Specialist
 The Wheat Goes Rusty
 The wheat at {emp} has come up with orange stripes along the stems, and the men are already talking about the price of bread.
 Burn the affected rows and plough them in
@@ -17892,7 +17872,6 @@ Take care not to nick the sheep
 I sheared carefully at {emp}.
 Hire a lad to help
 I hired a lad to help with shearing at {emp}.
-Stable Hand
 Lame Horse
 A prized carriage horse at {emp} comes up lame the morning a client is due.
 Poultice the hoof yourself

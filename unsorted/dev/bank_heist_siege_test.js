@@ -141,7 +141,7 @@ global.jCard = (o) => {
   return o;
 };
 
-require(path.join(root, "bank-heist.js"));
+require(path.join(root, "mod", "content-packs", "bank-heist.js"));
 const T = window.BANK_HEIST.__test;
 const labels = () => (card.choices || []).map((c) => c[0]);
 const pick = (re) => {

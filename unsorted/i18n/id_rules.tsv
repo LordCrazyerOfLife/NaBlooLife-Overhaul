@@ -419,3 +419,16 @@
 ## --- 2026-12-12 gun choices ---
 ^I drew my gun and fired\. The thief dropped my (.+) and ran\.$	Aku menarik senjataku dan menembak. Pencuri itu menjatuhkan $1-ku dan kabur.
 ^I drew and fired, but he got to me first\. He still took my (.+)\.$	Aku menarik dan menembak, tapi dia lebih dulu. Dia tetap membawa $1-ku.
+^Puzzle rating (\d+) · (\d+) solved$	Rating puzzle $1 · $2 selesai
+^Rapid 5\+3 vs a real opponent · (\d+\??)$	Rapid 5+3 lawan pemain sungguhan · $1
+^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\. I won (.+)\.$	Saya ikut $1, meraih $2/$3, dan finis ke-$4. Saya menang $5.
+^I played the (.+) and scored ([\d.]+)/(\d+), finishing (\d+)(?:st|nd|rd|th)\.$	Saya ikut $1, meraih $2/$3, dan finis ke-$4.
+^(\d+)W (\d+)D (\d+)L$	$1M $2S $3K
+^(.+) · (Prospect|Soldier|Enforcer|Lieutenant|Shot Caller|Boss)$	$1 · $2
+^Buy · (.+)$	Beli · $1
+^Term (\d+)–(\d+) · Election in (\d+) years?$	Masa jabatan $1–$2 · Pemilu dalam $3 tahun
+^(\d{4})–(\d{4}) · Election in (\d+) years?$	$1–$2 · Pemilu dalam $3 tahun
+^(\d{4}) · (\d+) years?$	$1 · $2 tahun
+^(.+) · ([d.,]+[kMBM]*)$	$1 · $2
+^([^:]+): (.+) · Power (.+)$	$1: $2 · Kekuatan $3
+^(.+) · ([\d.,]+[kMBM]*)$	$1 · $2

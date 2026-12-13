@@ -83,12 +83,12 @@ for (const s of S) {
     ok(Math.abs(Number((c[1] || {}).$) || 0) <= 2000, "money swing is modest on " + s.id);
     ok(Number((c[1] || {}).dmg) || 0 <= 30, "damage <= 30 on " + s.id);
 
-    // apply to a throwaway life: stats stay in range, money never negative, condition never negative
+    // apply to a throwaway life: stats stay in range, money stays a real number (puede quedar en deuda), condition never negative
     const fake = { money: 500, stats: { Happiness: 50, Health: 50, Smarts: 50, Looks: 50 } };
     const veh = { cond: 100 };
     F.applyEffects(veh, c[1], fake);
     for (const st in fake.stats) ok(fake.stats[st] >= 0 && fake.stats[st] <= 100, "stat in range after " + s.id + " / " + c[0]);
-    ok(fake.money >= 0, "money never negative after " + s.id + " / " + c[0]);
+    ok(Number.isFinite(fake.money), "money is a real number after " + s.id + " / " + c[0]);
     ok(veh.cond >= 0 && veh.cond <= 100, "condition in range after " + s.id + " / " + c[0]);
   }
 }
