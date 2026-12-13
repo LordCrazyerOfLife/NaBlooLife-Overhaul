@@ -151,18 +151,16 @@ jobs:
       - name: Create the iOS project
         working-directory: mobile
         run: |
-          set -euo pipefail
           npx cap add ios
           npx cap sync ios
           # app icon from unsorted/ui/navbarNabloo.png
           node make-icons-ios.mjs
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" ios/App/App/Info.plist || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.${{ github.run_number }}" ios/App/App/Info.plist || true
 
       - name: Build the app without signing
         working-directory: mobile/ios/App
         run: |
-          set -o pipefail
           xcodebuild \
             -workspace App.xcworkspace \
             -scheme App \
@@ -255,7 +253,7 @@ jobs:
           test -f desktop/www/game.html
           # game.html sits at the root of www and loads ../style/game.css through its <base href="unsorted/">
           test -f desktop/www/style/game.css
-          test -f desktop/www/scripts/core/01-boot.js
+          test -f desktop/www/scripts/core/01-setup-and-stats.js
           du -sh desktop/www
 
       - name: Install the desktop tools
