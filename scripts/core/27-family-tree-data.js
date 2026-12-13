@@ -131,6 +131,10 @@
           a.bankOpen || (a.bankOpen = "custodial");
         for (const e of Object.keys(state)) delete state[e];
         Object.assign(state, a);
+        // [fix] old or damaged saves can miss collections that later systems assume exist
+        // (Age Up threw on props.reduce, and a non-array value broke .length/.filter)
+        for (const k of ["props", "cars", "heirlooms", "bankAccts", "bankTx", "family", "friends", "lovers"])
+          if (!Array.isArray(state[k])) state[k] = [];
         const n = (e) => {
           if (e && "object" == typeof e && !o.has(e)) {
             if ((o.add(e), e instanceof Set)) {

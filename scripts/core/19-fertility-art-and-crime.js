@@ -1219,7 +1219,15 @@
           const _w = document.getElementById("evWrap"),
             _ev = window.event,
             _chain = _ev && _ev.target && _w && _w.contains(_ev.target);
-          if (_w && _w.classList.contains("open") && !_chain) {
+          // one card per 400 ms: a burst of events after Age Up was showing several cards at once (fast flashing)
+          if (!_chain && Date.now() - (jCard.last || 0) < 400) {
+            const _b = arguments[0];
+            return void setTimeout(() => jCard(_b), 400);
+          }
+          jCard.last = Date.now();
+          // the new card replaces the old one: drop the fade-out classes so the card does not blink
+          _w && (_w.classList.remove("ev-closing"), _w.querySelectorAll(".jcw-out").forEach((c) => c.classList.remove("jcw-out")));
+          if ((_w && _w.classList.contains("open") || (typeof jmWrap !== "undefined" && jmWrap.classList.contains("open")) || document.querySelector(".notice-wrap")) && !_chain) {
             const _a = arguments[0],
               _t0 = Date.now(),
               _try = () =>

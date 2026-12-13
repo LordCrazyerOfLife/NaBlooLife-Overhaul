@@ -398,11 +398,11 @@
 ^awakened (.+)!$	éveillé $1 !
 ^felt (.+), but you need more power$	J'ai senti $1, mais tu as besoin de plus de puissance
 ^free session with (.+)$	session gratuite avec $1
-^+([\d.,]+[kMBM]*) power$	Puissance de +$1
+^\+([\d.,]+[kMBM]*) power$	Puissance de +$1
 ^-([\d.,]+[kMBM]*) power$	-$1 puissance
-^+(\d+) max ki$	+$1 max ki
+^\+(\d+) max ki$	+$1 max ki
 ^-(\d+) ki$	- $1 ki
-^+(\d+)% health$	+$1% santé
+^\+(\d+)% health$	+$1% santé
 ^-(\d+)% health$	-$1% santé
 ^Charged ki \(\+(\d+)\)\.$	Charged ki (+$1).
 ^Ki blast: (\d+)% damage\.$	Ki blast: $1% de dommages.
@@ -423,7 +423,7 @@
 ^Shenron can't give me (.+) yet: not enough power \((.+)\)\.$	Shenron ne peut pas encore me donner $1 : pas assez de puissance ($2).
 ^Shenron can't give me (.+): need full ki \((.+)\)\.$	Shenron ne peut pas me donner $1: besoin de ki complet ($2).
 ^Shenron! I wish for the power of (.+)\.$	- C'est pas vrai. Je souhaite le pouvoir de $1.
-^+(\d+) ki$	+$1 ki
+^\+(\d+) ki$	+$1 ki
 ## --- 2026-12-12: event card cap, quality of life, creative jobs ---
 ^(\d+) trophies on your shelf$	$1 trophées sur ton étagère
 ## --- 2026-12-12 gun choices ---

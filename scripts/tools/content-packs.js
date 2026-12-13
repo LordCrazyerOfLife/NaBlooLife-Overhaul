@@ -156,14 +156,14 @@
       id: "celebrity-world",
       name: "Celebrity World",
       icon: "emoji/1f31f.png",
-      src: "../mod/content-packs/celebrity-world.js?v=2",
+      src: "../mod/content-packs/celebrity-world.js?v=3",
       desc: "A living entertainment industry from 1800 to today. More than a hundred simulated celebrities in music, film, fashion, sport, creators, business, comedy, journalism and food: they age, release projects, win awards, date, marry, break up, feud, retire and come back. Paparazzi, photo agencies and press outlets (fictional, with real founding eras) chase them; rumours carry a status that moves between unverified, disputed, substantiated and debunked; controversies bring sponsorships, apologies and slow recovery; social platforms arrive with their era; awards seasons, red carpets, diss tracks, leaks, viral moments, private parties and fanbase wars run on their own. Read the news archive, meet famous people, attend galas, hire a press office (publicist, manager, crisis consultant, lawyer), issue statements, sue over privacy, or go into show business yourself and build fame across regions.",
     },
     {
       id: "combat-sports",
       name: "Combat Sports",
       icon: "emoji/1f94a.png",
-      src: "../mod/content-packs/combat-sports.js?v=4",
+      src: "../mod/content-packs/combat-sports.js?v=5",
       deps: ["../mod/content-packs/combat-data.js?v=2"],
       desc: "A fighting life outside boxing and MMA (those stay in the Fighter career): kickboxing, Muay Thai, pro wrestling, amateur wrestling, judo, karate, taekwondo, BJJ, sambo and fencing, in men's and women's divisions with separate rankings and champions. Pick a sport, join a gym (ten kinds, from a local boxing gym to a high-performance center), train nine attributes, hire an NPC manager who negotiates bigger purses for a cut, sign with a promotion, fight cards with rounds and judges (decisions, stoppages, submissions, DQs, no contests), climb rankings, win regional, national and world belts, take sponsors, media and a pay-per-view share, sell your own merchandise line, then retire into coaching, management, promotion ownership, a media career or business. Gyms, promotions and merch earn money every year, NPC fighters live their own careers, families keep the name through generations of fighters, and every sport, promotion, venue and medium only exists from its real start year (1800s bare-knuckle world to 2026 streaming).",
     },
@@ -571,6 +571,13 @@
       src: "../mod/content-packs/wall-street.js?v=2",
       deps: ["../mod/content-packs/ws-news.js?v=1", "../mod/content-packs/ws-assets.js?v=1", "../mod/content-packs/ws-corporate.js?v=3"],
       desc: "A deeper stock market with made-up companies: profiles, financial statements, news, inflation, interest rates, crashes and recoveries. Short selling, margin, stop-loss, loans against your stocks, fees and taxes, plus commodities, REITs, entertainment deals, IPOs, pre-IPO and startups. Build a stake, win a board seat, vote, run activist campaigns, launch hostile takeovers and run a holding company. Find it in Occupation, Special Careers.",
+    },
+    {
+      id: "land-development",
+      name: "Land & Development",
+      icon: "emoji/1f3d7-fe0f.png",
+      src: "../mod/content-packs/land-development.js?v=8",
+      desc: "Buy undeveloped land, get permits, plan and build houses, offices, malls, hotels, farms, stadiums and more, then rent or sell them. Hire contractors or found your own construction company, take land and construction loans, start a holding company and compete with NPC developers while the city grows from 1970 to 2026. Find it in Occupation > Special Careers.",
     },
   ];
 

@@ -6,6 +6,37 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## 2026-12-13: auditoria del codigo (solo Node, nada visto en navegador)
+- Nuevo `CODEBASE_AUDIT_REPORT.md` (raiz).
+- Arreglado: `27-family-tree-data.js` valida `props/cars/heirlooms/bankAccts/bankTx/family/friends/lovers` como arrays al restaurar una vida (un guardado viejo rompia el Age Up); `07` `netWorth()` a prueba de arrays/datos faltantes; `index.html` movido el script de itch.io dentro del body; `?v=` de `07` a 3 y `27` a 7.
+- Herramientas: `dev/_sweep_tests.py` ahora corre desde `unsorted/` y decide por codigo de salida; `dev/_sweep_syntax.js` excluye `i18n/work/` (snippets de consola). 20 tests con ruta corregida a `../../game.html`; varios siguen obsoletos (esperan el monolito/mods en linea).
+- Sintaxis: 485 archivos OK. Barrida completa: 73/104 tests con codigo 0; el resto pide argumento, apunta al monolito viejo o tarda mas de 120 s. Sin navegador: UI, guardar/cargar y responsive sin verificar.
+
+## 2026-12-13: documento del flujo de dinero
+- Nuevo `FLUJO-DINERO.md` (raiz): estado del dinero, capas de precio/moneda, inflacion (`inflFx` 3%, `FL_SPORT_IDX`, `eraLvl`, `wageIdx`), ingresos (sueldos, deportes, negocios, bolsa, crimen/lavado, apuestas, mineria, herencia, intereses), gastos (impuestos, casas/autos/lifestyle), deuda, orden del ano economico, `hardInc` 0.65 y lista de inconsistencias (netWorth parcial, casas sin inflacion, sin costo de vida base, sin credito moderno).
+- Solo lectura de codigo; no se toco ningun `.js` ni test.
+
+## 2026-12-13: fila de Land & Development sin dinero
+- La fila del menu ya no muestra ", net": queda `Buy land, build, rent, sell`. Pack `?v=8`, `content-packs.js` `?v=96`. Test pasa. No visto en navegador.
+
+## 2026-12-13: Land & Development no cargaba (CAUSA ENCONTRADA)
+- El pack salia de su IIFE al instante porque `unsorted/landlord.js` (otro mod, carga antes) ya define `window.FL_LAND`, y el pack usaba ese nombre como guarda: `if (window.FL_LAND) return;`. No imprimia nada y no enganchaba el menu.
+- Ahora el pack usa `window.FL_LANDDEV` como guarda y global de debug. Solo rellena `FL_LAND` si esta libre (landlord lo conserva). Pack `?v=7`, `content-packs.js` `?v=95`.
+- Ademas: la guarda de `boot()` ya no exige `jCard`/`openActivities` (retrasaba el arranque sin motivo), y `injectOccupation()` busca el titulo por texto, no por clase `.sec`. `keepRow()` cada 1,2 s repone la fila si otro mod rehace la lista.
+- Test `dev/land_development_test.js` pasa ("TODO OK"). Falta verlo en el juego: Ctrl+F5, Occupation > Special Careers.
+
+## 2026-12-13: pack Land & Development (no visto en navegador)
+- Pack nuevo `mod/content-packs/land-development.js` + entrada `land-development` en `scripts/tools/content-packs.js` (`?v=94`). Fila en Occupation > Special Careers; Combat Sports y Celebrity World movidos ahi desde Activities.
+- La fila no se veia porque el navegador guardaba la copia vieja del pack con la misma URL: ahora el pack va con `?v=6` y `content-packs.js` con `?v=94`. Ademas la fila se repone sola (MutationObserver sobre `sList`) si otro mod reescribe la lista o si la fusion de Occupation la borra.
+- Mercado de tierra por año, permisos con aprobacion/rechazo al subir de edad, obra de 10 etapas, contratistas NPC y empresa propia, alquiler/reforma/venta, granjas, holding, ejecutivos, NPC developers y pantalla de ciudad. Todo en `state.ld` (viaja con el guardado).
+- Detalle en la ultima seccion de `CONTEXT.md`. Test: `cd unsorted && node dev/land_development_test.js` ("TODO OK").
+- Falta verlo en el juego: recargar con Ctrl+F5, Activities > Land & Development.
+
+## 2026-12-13: parpadeo y tarjetas encimadas al subir de edad (no visto en navegador)
+- `jCard` (`scripts/core/19-fertility-art-and-crime.js`): una tarjeta cada 400 ms como maximo, espera tambien a `jmWrap` y a `.notice-wrap` (antes solo a `#evWrap`), y quita `ev-closing`/`jcw-out` al pintar la siguiente. Antes un golpe de eventos escribia varias tarjetas seguidas: parpadeo y resultados perdidos.
+- `.log` usa `scroll-behavior: smooth` (`style/game.css`, se apaga con `prefers-reduced-motion`).
+- `?v=`: `19` a 7, `game.css` a 3. `popup_priority_test` y `event_budget_test` pasan. Falta verlo en el juego.
+
 ## REVISION DE BUGS (2026-12-12) — arreglado en la misma sesion
 - **Red de seguridad del dinero: ya existia, era duplicada.** `nan-guard.js` (siempre cargado) ya protege `state.money`/`cash`; su comentario dice que reemplaza al viejo pack "Money Guard". Se borraron `mod/content-packs/money-guard.js` y `dev/money_guard_test.js` (peso muerto). `nan_guard_test.js` pasa. `27-family-tree-data.js` ahora imprime `console.warn` cuando el dinero guardado llega NaN (`?v=6`).
 - **Offroad NO era bug:** el saldo negativo es deuda a proposito (ver CONTEXT, "Saldo negativo / deudas"). El que estaba mal era el test: `offroad_test.js` pedia `money >= 0`, ahora pide `Number.isFinite`. Pasa entero.
@@ -405,3 +436,10 @@ Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a 
 ## Prision plus (2026-12-09)
 - Hecho: ver CONTEXT.md ("Prision: QoL + logic update"). `20-prison.js ?v=2`, test `prison_plus_test.js` OK en Node, no visto en navegador, sin commit.
 - Pendiente: i18n (freebuff); mirar en navegador la cabecera, los contadores, que el menu se reabra tras cada accion y las filas Parole Hearing / Visitors / Yearly Routine / Prison Log; no lei escape, riot, gangs, yard, regalos ni momentos (solo les puse `prBack`).
+
+## 2026-12-13: builds de escritorio + auditoria UI
+- Nuevo `desktop/` (Electron 45.7.0 + electron-builder 26.18.0): `main.js` sirve `www/` en 127.0.0.1 y abre `game.html`. `www` sale de `mobile/prepare-www.mjs`, igual que el APK.
+- Nuevo `.github/workflows/desktop.yml`: matriz Windows (nsis + portable), Linux (AppImage + deb), macOS (dmg + zip, arm64 y x64), sin firma. Probado en local solo la parte Windows: `npm run dist -- --win` genero `NaBlooLife-1.0.0-Setup-x64.exe` (116 MB) y `-Portable-x64.exe` (106 MB). La app no se abrio nunca.
+- UI: capa responsive al final de `style/game.css` (overlays con scroll, grid del nav y de stats fluidos, texto largo, pantallas bajas). `game.css?v=4`.
+- i18n: 12 reglas con `+` sin escapar en `rules.tsv`/`fr_rules.tsv`/`id_rules.tsv` tiraban SyntaxError al cargar es/pt/fr/id y se perdian TODAS las reglas y plantillas de ese idioma. Arreglado y regenerado; `i18n/*.js?v=6`.
+- Informe completo en `UI_RESPONSIVE_AUDIT_REPORT.md`. Nada visto en navegador: sin Chrome, Edge ni Playwright en la maquina.

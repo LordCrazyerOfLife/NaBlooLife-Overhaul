@@ -2125,6 +2125,12 @@
         overflow-y: auto;
         padding: 16px 10.5px 70px;
         scrollbar-width: none;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .log {
+          scroll-behavior: auto;
+        }
       }
       .log::-webkit-scrollbar {
         display: none;
@@ -11003,4 +11009,172 @@
         background: #d9a826;
         border-radius: 18px;
         color: #fff;
+      }
+
+      /* =====================================================================
+         Responsive layer (desktop / tablet / phone)
+         1) overlays scroll when the card is taller than the screen, instead of
+            cutting the text and the buttons at the bottom
+         2) grid tracks that were fixed in px shrink instead of overflowing
+         3) smaller paddings and type on narrow screens
+         ===================================================================== */
+
+      /* 1) every full-screen overlay can scroll. align-items/justify-content move
+         to flex-start and the card uses auto margins: centered while it fits,
+         pushed to the top (never above it) once it is taller than the screen. */
+      .jm-wrap,
+      .ev-wrap,
+      .death-wrap,
+      .tm-wrap,
+      .ft-pop {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-block: 12px;
+      }
+      .jm-wrap,
+      .ev-wrap,
+      .ft-pop {
+        align-items: flex-start;
+      }
+      .jm-wrap > *,
+      .ev-wrap > *,
+      .ft-pop > * {
+        margin-block: auto;
+      }
+      .death-wrap,
+      .tm-wrap {
+        justify-content: flex-start;
+      }
+      .death-wrap > *,
+      .tm-wrap > * {
+        margin-block: auto;
+      }
+      .death-wrap > *,
+      .tm-wrap > *,
+      .ft-pop > * {
+        max-width: 100%;
+      }
+
+      /* 2) fixed grid tracks: on a 320-360 px screen 76+76+76+76 px left nothing
+         for the middle tab, and the stats label column pushed the bars out. */
+      .nav {
+        grid-template-columns:
+          minmax(0, 76px) minmax(0, 76px) minmax(0, 1fr) minmax(0, 76px)
+          minmax(0, 76px);
+      }
+      .stats {
+        grid-template-columns: minmax(88px, 142px) minmax(0, 1fr);
+      }
+      .stat-l {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tab {
+        min-width: 0;
+        overflow: hidden;
+      }
+      .tab > span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* long user text (names, emails, account numbers) wraps instead of
+         pushing the row wider than the screen */
+      .row .t b,
+      .row .t span,
+      .jm h4 span,
+      .jm .lead,
+      .jm td,
+      .toast p,
+      .s-sub {
+        overflow-wrap: anywhere;
+      }
+
+      /* 3) narrow phones */
+      @media (max-width: 430px) {
+        .jm-wrap,
+        .ev-wrap,
+        .death-wrap,
+        .tm-wrap {
+          padding-inline: 14px;
+        }
+        .stats {
+          padding: 22px 18px 12px 0;
+        }
+        .stat-l {
+          font-size: 10.6px;
+          gap: 5px;
+        }
+        .s-head h2 {
+          font-size: 19px;
+        }
+        .toast {
+          width: min(80%, 340px);
+        }
+        .tab {
+          font-size: 9.8px;
+        }
+        .money {
+          gap: 8px;
+        }
+        .money .amt {
+          font-size: 17px;
+        }
+        .name {
+          font-size: 16.5px;
+        }
+      }
+      @media (max-width: 360px) {
+        .stats {
+          grid-template-columns: minmax(76px, 104px) minmax(0, 1fr);
+          padding-right: 12px;
+        }
+        .stat-l {
+          font-size: 9.9px;
+          gap: 4px;
+        }
+        .stat-l .e,
+        .stat-l .e img {
+          width: 15px !important;
+          font-size: 12px;
+        }
+        .topbar {
+          gap: 6px;
+          padding-inline: 7px;
+        }
+        .tab {
+          font-size: 9.2px;
+          line-height: 12px;
+        }
+        .money {
+          gap: 6px;
+        }
+        .money .amt {
+          font-size: 15.5px;
+        }
+        .money .lbl {
+          font-size: 10.5px;
+        }
+        .name {
+          font-size: 15px;
+        }
+        .jm {
+          padding: 18px 14px 14px;
+        }
+      }
+
+      /* short landscape windows (phone turned sideways, small laptop): the log
+         and the nav must not eat the whole height */
+      @media (max-height: 480px) and (orientation: landscape) {
+        .nav {
+          height: 66px;
+        }
+        .tab {
+          padding-top: 14px;
+        }
+        .stats {
+          padding-top: 12px;
+        }
       }

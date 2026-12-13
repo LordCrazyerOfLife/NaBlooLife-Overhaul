@@ -3,7 +3,7 @@
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { JSDOM, VirtualConsole } = require("jsdom");
-const file = path.resolve(__dirname, "..", "game.html");
+const file = path.resolve(__dirname, "..", "..", "game.html");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let fails = 0;
 const ok = (c, m) => { if (!c) fails++; console.log((c ? "  ok   " : "  FAIL ") + m); };

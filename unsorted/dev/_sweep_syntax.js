@@ -3,7 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const ROOT = path.resolve(__dirname, "../..");
-const SKIP = /(_original|_rea-export|node_modules|\.min\.|offline\/|webview-ios\/|mobile\/)/;
+// i18n/work/scripts = snippets pasted into the browser console (top-level await), not game files
+const SKIP = /(_original|_rea-export|node_modules|\.min\.|offline\/|webview-ios\/|mobile\/|i18n\/work\/)/;
 const bad = [];
 let n = 0;
 function walk(dir) {

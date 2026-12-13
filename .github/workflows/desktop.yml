@@ -1,0 +1,101 @@
+name: Desktop builds (Windows, Linux, macOS)
+
+# Builds the Electron app for the three desktop OSes and uploads one artifact per OS.
+# The game itself is the same web build that the mobile jobs use (mobile/prepare-www.mjs).
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "unsorted/_art-src/**"
+      - "unsorted/dev/**"
+      - "webview-ios/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            target: --win
+            artifact: nabloolife-windows
+          - name: Linux
+            os: ubuntu-latest
+            target: --linux
+            artifact: nabloolife-linux
+          - name: macOS
+            os: macos-latest
+            target: --mac
+            artifact: nabloolife-macos
+    defaults:
+      run:
+        shell: bash
+    env:
+      # the builds are unsigned: do not look for a signing certificate
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      # same step as www-zip.yml: the whole repo goes into mobile/www (--webp keeps the .png names)
+      - name: Build the game into mobile/www
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          node prepare-www.mjs --webp
+
+      - name: Copy the game into the desktop app
+        run: |
+          set -euo pipefail
+          # prepare-www copies every top-level folder: drop its own copy of this app
+          rm -rf mobile/www/desktop
+          rm -rf desktop/www
+          cp -r mobile/www desktop/www
+          mkdir -p desktop/build
+          cp icons/icon-512.png desktop/build/icon.png
+          test -f desktop/www/game.html
+          test -f desktop/www/game.html
+          test -f desktop/www/unsorted/style/game.css
+          test -f desktop/www/scripts/core/01-boot.js || ls desktop/www/scripts/core | head
+          du -sh desktop/www
+
+      - name: Install the desktop tools
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build the app (${{ matrix.name }})
+        working-directory: desktop
+        run: npm run dist -- ${{ matrix.target }} --publish never
+
+      - name: List the output
+        run: ls -lh desktop/dist || true
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

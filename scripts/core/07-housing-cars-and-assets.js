@@ -2034,10 +2034,10 @@
         );
       }
       const netWorth = () =>
-        state.money +
-        state.props.reduce((e, t) => e + Math.round(t.price * (0.8 + t.cond / 250)), 0) +
-        state.cars.reduce((e, t) => e + (t.price || 0), 0) +
-        (state.heirlooms || []).reduce((e, t) => e + t.value, 0);
+        (Number(state.money) || 0) +
+        (state.props || []).reduce((e, t) => e + Math.round((t.price || 0) * (0.8 + (t.cond || 0) / 250)), 0) +
+        (state.cars || []).reduce((e, t) => e + (t.price || 0), 0) +
+        (state.heirlooms || []).reduce((e, t) => e + (t.value || 0), 0);
       function willCard() {
         if (state.age < 18) return notice("Will & Testament", "You're too young to write a will.", null, !0);
         const children = (state.family || []).filter((e) => "child" === e.kind && !e.dead),

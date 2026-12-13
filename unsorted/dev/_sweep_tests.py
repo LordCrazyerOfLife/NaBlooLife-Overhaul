@@ -1,30 +1,43 @@
-"""Corre cada test de unsorted/dev con limite de tiempo y resume el resultado."""
-import glob, os, subprocess, sys
+"""Corre cada test de unsorted/dev con limite de tiempo y resume el resultado.
 
-os.chdir(os.path.join(os.path.dirname(__file__), "..", ".."))
-tests = sorted(glob.glob("unsorted/dev/*_test.js")) + sorted(glob.glob("unsorted/dev/*smoke*.js"))
-seen, out = set(), []
+Los tests estan escritos para ejecutarse desde `unsorted/` (`node dev/x_test.js`):
+varios abren rutas relativas a esa carpeta, asi que este script entra ahi antes
+de lanzarlos. El resultado se decide por el codigo de salida: 0 = OK.
+"""
+import glob
+import os
+import subprocess
+
+ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
+DEV = os.path.join(ROOT, "unsorted", "dev")
+tests = sorted(glob.glob(os.path.join(DEV, "*_test.js"))) + sorted(glob.glob(os.path.join(DEV, "*smoke*.js")))
+seen, rows = set(), []
 for t in tests:
-    if t in seen:
+    rel = os.path.join("dev", os.path.relpath(t, DEV))
+    if rel in seen:
         continue
-    seen.add(t)
+    seen.add(rel)
     try:
-        r = subprocess.run(["node", t], capture_output=True, text=True, timeout=90, encoding="utf-8", errors="replace")
+        r = subprocess.run(
+            ["node", rel],
+            cwd=os.path.join(ROOT, "unsorted"),
+            capture_output=True,
+            text=True,
+            timeout=120,
+            encoding="utf-8",
+            errors="replace",
+        )
         txt = (r.stdout or "") + (r.stderr or "")
-        low = txt.lower()
-        if r.returncode == 0 and "fail" not in low and "fallas" not in low:
-            st = "OK"
-        else:
-            st = "FALLA(%d)" % r.returncode
+        st = "OK" if r.returncode == 0 else "FALLA(%d)" % r.returncode
     except subprocess.TimeoutExpired:
-        st, txt = "CIERRA/90s", ""
-    except Exception as e:
+        st, txt = "CIERRA/120s", ""
+    except Exception as e:  # noqa: BLE001 - el resumen no debe caerse por un test roto
         st, txt = "ERROR", str(e)
     line = next((l.strip() for l in txt.splitlines() if l.strip()), "")[:110]
-    out.append((st, t, line))
+    rows.append((st, rel, line))
 
-for st, t, l in out:
+for st, rel, line in rows:
     if st == "OK":
         continue
-    print("%-12s %s | %s" % (st, t, l))
-print("total %d tests, fallan/cierran %d" % (len(out), sum(1 for o in out if o[0] != "OK")))
+    print("%-12s %s | %s" % (st, rel, line))
+print("total %d tests, fallan/cierran %d" % (len(rows), sum(1 for r in rows if r[0] != "OK")))

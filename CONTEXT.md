@@ -2604,3 +2604,43 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - **i18n cerrada (2026-12-12):** `Music Producer` en `fr_ui.tsv`/`id_ui.tsv`, las 13 reglas que le faltaban a `id_rules.tsv` (es=id=fr=429), 4 filas duplicadas fuera de `ui.tsv` y typo `Puzzles -> Teka-teki` en indonesio. `?v=4` de los 4 `i18n/*.js`.
 - **Tests y higiene (2026-12-12):** rutas viejas corregidas (bank-heist, golive, shooter, career-dock, musician), `skill <= 100`, `luxury_extras_test` sin `?v=` fijo, `jsdom` instalado en `node_modules` (gitignored), `shooter_test` usa `street` para la prueba de aliados. Borrados: `musician_indie_test.js` (feature inexistente), `nul`, `nb.js`, los dos `C:Users…fr_head.js`, `www/`, `translate_*.js`, `nw_004_translating.js`, wallpapers duplicados de la raiz, `and/`, `cd/`, `_art-src/_nfl_parts/` e i18n `work/logs`.
 - **Nombre artistico invisible (2026-12-12, no visto en navegador):** el campo de `askName` (`mod/content-packs/creative-core.js`) heredaba el color claro del tema oscuro sobre fondo blanco, asi que el texto escrito no se veia. Ahora el input trae `background:#fff;color:#111;-webkit-text-fill-color:#111` en el `style` (`?v=8`, content-packs `?v=89`). Ademas se tradujeron los textos de esa pantalla ("Artist Name", "Random name", "Start recording", "Pick Your Genre"...), `i18n/*.js ?v=5`.
+
+## 2026-12-13: tarjetas de año demasiado rapido y log que salta (solo Node, nada visto en navegador)
+- Reporte del jugador: al subir de edad el log salta muy rapido, la pantalla parpadea y algunas tarjetas empiezan antes de que termine la anterior.
+- `jCard` (`19`): ahora hay un limite de una tarjeta cada 400 ms (`jCard.last`); las que llegan en el mismo golpe esperan 400 ms en vez de escribir todas en `#ev`. Ademas espera a que se cierre `jmWrap` o una `.notice-wrap` (antes solo miraba `#evWrap`). Al pintar una tarjeta nueva quita `ev-closing`/`jcw-out` de la anterior: ya no se ve el fade-out y después el fade-in (el parpadeo).
+- `style/game.css`: `.log` tiene `scroll-behavior: smooth` (respeta `prefers-reduced-motion`): el salto al final ya no es instantaneo.
+- `?v=`: `19` a 7, `game.css` a 3.
+- `popup_priority_test` y `event_budget_test` pasan.
+
+## 2026-12-13: por que Land & Development no cargaba
+- Causa raiz: `unsorted/landlord.js` (mod viejo de alquiler, se carga antes) define `window.FL_LAND`. El pack nuevo usaba ese mismo nombre como guarda de arranque (`if (window.FL_LAND) return;`), asi que el archivo se cargaba, salia sin imprimir nada y nunca enganchaba el menu. De ahi que en consola apareciera "loaded land-development.js?v=6" sin ningun log del pack.
+- Arreglo: guarda y global de debug propios, `window.FL_LANDDEV`. `FL_LAND` solo se rellena si esta libre para no romper el debug del landlord.
+- Extra: `boot()` ya no espera a `jCard`/`openActivities`; `injectOccupation()` reconoce el cabecero por texto (`Special Careers`), no por la clase `.sec`; `keepRow()` corre cada 1,2 s y repone la fila si otro mod rehace `sList`.
+- `?v=`: pack 7, `content-packs.js` 95. Test `dev/land_development_test.js` = TODO OK.
+- Nota aparte vista en la misma consola: `i18n.js:32` lanza `SyntaxError: Invalid regular expression: /^+([\d.,]+[kMBM]*) power$/i` (un `+` sin escapar delante del grupo). Es de i18n: lo arregla freebuff.
+
+## 2026-12-13: pack Land & Development (tierra, permisos, obra, alquiler) — solo Node, nada visto en navegador
+- Pack nuevo `mod/content-packs/land-development.js` (dentro de `state.ld`, se guarda con la vida). Entrada `land-development` en `scripts/tools/content-packs.js` (`content-packs.js` pasa a `?v=92`); fila en Occupation > Special Careers (con fallback si occupation-merge la mueve).
+- Mercado de tierra: 12 parcelas nuevas cada año en 8 distritos de la ciudad; cada una tiene id, ciudad, distrito, medidas, m², precio, precio/m², zona, servicios, estado y año. 10 categorias (residencial, comercial, industrial, agricola, hosteleria, ocio, costa, mixto, rural, lujo). Compra al contado (25% de señal en obra) o con hipoteca al 20% + 15 años.
+- Permisos: coste y 1-2 años segun el año (mas estricto desde 2000); revision ambiental y licencia comercial para ocio/hosteleria; se aprueba o se rechaza al subir de edad (`permitChance`).
+- Obra: 48 tipos de edificio en 7 grupos, con año de disponibilidad (condominio 1980, penthouse 1995, casino 1978, smart building 2010...). Plan: tipo, pisos, huella, estilo (12), calidad y extras (parking, piscina, ascensor, seguridad, smart, sostenible). 10 etapas con coste por etapa, contratista, retrasos, sobrecostes, inspeccion y pausa si no hay dinero. Prestamo de obra hasta el 75%.
+- Alquiler: ocupacion por politica de renta (baja/media/alta), manager, reforma, venta, impuestos (1% del valor), mantenimiento; granjas con ciclo de cosecha. Empresas: contratistas NPC (reputacion/precio/velocidad/capacidad), empresa propia de construccion (-15% y mas rapida), holding (25% menos impuesto), ejecutivos (8 edificios cada uno). NPC developers compran y construyen cada año y suben el indice de suelo del distrito.
+- Pantallas: Land Marketplace, My Land, Construction Projects, Contractors, Building Permits, Property Portfolio, Rental Management, Agricultural Properties, Real Estate Companies, Development History, Financial Performance, City Development.
+- `unsorted/dev/land_development_test.js` pasa ("TODO OK"): compra, permiso, plan, contratista, 10 etapas, alquiler, reforma, venta, embargo, empresa, holding, ejecutivos, distritos y topes 1970/2026.
+- Equipo de obra: arquitecto (3 niveles: coste/valor), ingenieros (2 niveles: mas opciones de pasar la inspeccion) y jefe de proyecto (+1 etapa al año). Inversor: fondo que paga 40% del presupuesto y se queda el 35% de la renta de ese edificio. En City Development se puede **comprar un developer NPC** y su cartera pasa a darte renta cada año.
+- Movidos a **Occupation > Special Careers** (antes en Activities): Combat Sports (`combat-sports.js ?v=5`, se quito la fila `cbAct` de Activities y queda solo `spCombat`) y Celebrity World (`celebrity-world.js ?v=3`, fila `spCeleb`). Land & Development inserta su fila en Special Careers y tambien dentro de Occupation si `occupation-merge` la mueve. `content-packs.js ?v=94`.
+- La fila de Land & Development no se veia porque el pack se sirvio con la misma URL (`?v=4`) mientras cambiaba su codigo: el navegador seguia usando la copia vieja (sin el fallback). Ahora `land-development.js ?v=6`. Ademas `injectAnywhere()` + un `MutationObserver` sobre `sList` reponen la fila tras cualquier repintado de la lista (mirando el titulo OCCUPATION / SPECIAL CAREERS); si no hay `.sec` "Special Careers" la pone antes de la primera fila `sp-pack`. Probado en Node con jsdom: la fila aparece en la lista fusionada y vuelve despues de que otro mod reescribe `sList`.
+
+## 2026-12-13: resumen del flujo de dinero, inflacion y ganancia (solo lectura)
+- Nuevo `FLUJO-DINERO.md` en la raiz: campos del dinero, capas precio pais / FX / era, inflacion (3% anual, `FL_SPORT_IDX`, `eraLvl`, `wageIdx`), ingresos por sistema, impuestos por pais, deuda, orden del ano economico, `hardInc` 0.65 y lista de inconsistencias (netWorth sin ahorros/bolsa/negocios, casas modernas sin inflacion, sin costo de vida base, sin credito moderno, `FL_PRICES` sin cargar).
+- No se toco codigo. Detalle en el .md.
+
+## 2026-12-13: auditoria del codigo (solo Node, nada visto en navegador)
+- Nuevo `CODEBASE_AUDIT_REPORT.md`. Arreglado: validacion de colecciones al restaurar en `27`, `netWorth()` null-safe en `07`, script de itch.io dentro del body en `index.html`, `?v=` de `07` y `27`. Herramientas: sweep de tests con cwd correcto y por exit code; sweep de sintaxis sin `i18n/work`; 20 tests con ruta al `game.html` de la raiz.
+- 485 archivos con sintaxis OK. 73/104 tests con codigo 0; el resto pide argumento, espera el monolito retirado o tarda mas de 120 s. Sin navegador: UI, guardado y responsive sin verificar.
+
+## 2026-12-13: builds de escritorio y auditoria UI
+- `desktop/` (Electron) + `.github/workflows/desktop.yml`: Windows, Linux y macOS. La app reutiliza el bundle web de `mobile/prepare-www.mjs`; el workflow copia `mobile/www` a `desktop/www` antes de empaquetar.
+- `style/game.css`: capa responsive final (scroll en overlays, nav y stats con `minmax`, texto largo, ventanas bajas). `game.css?v=4`.
+- i18n: 12 reglas con `+` sin escapar rompian la carga completa de es/pt/fr/id; corregidas en los `.tsv` y regeneradas. `i18n/*.js?v=6`.
+- Informe: `UI_RESPONSIVE_AUDIT_REPORT.md`.

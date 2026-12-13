@@ -1035,20 +1035,6 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       } catch (e) { warn("menu", e); }
       return out;
     };
-    const origAct = window.openActivities;
-    window.openActivities = function () {
-      const out = origAct.apply(this, arguments);
-      try {
-        if (!document.getElementById("cbAct")) {
-          const n = N();
-          const sub = n.active && !n.retired ? `${S(n).n} · ${recTxt(n.rec)} · ${n.offer ? "fight offer ready" : "rank #" + (rankIn(n) || "—")}` : "Start a fighting career";
-          const html = `<div class="row" id="cbAct"><img src="${ICON}" alt="" style="object-fit:contain"><div class="t"><b>Combat Sports</b><span>${esc(sub)}</span></div>${chev()}</div>`;
-          sList.insertAdjacentHTML("beforeend", html);
-          document.getElementById("cbAct").onclick = () => (snd("choice"), openCombat());
-        }
-      } catch (e) { warn("activities", e); }
-      return out;
-    };
     document.getElementById("ageBtn").addEventListener("click", () => setTimeout(() => { try { tick(); } catch (e) { warn("age", e); } }, 700));
     console.log("[combat] loaded");
   }

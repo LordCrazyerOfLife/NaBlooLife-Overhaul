@@ -404,12 +404,12 @@
 ^awakened (.+)!$	¡despertaste $1!	despertou $1!
 ^felt (.+), but you need more power$	sentiste $1, pero necesitas más poder	sentiu $1, mas você precisa de mais poder
 ^free session with (.+)$	sesión gratis con $1	sessão grátis com $1
-^+([\d.,]+[kMBM]*) power$	+$1 de poder	+$1 de poder
+^\+([\d.,]+[kMBM]*) power$	+$1 de poder	+$1 de poder
 ^-([\d.,]+[kMBM]*) power$	-$1 de poder	-$1 de poder
-^+(\d+) max ki$	+$1 de ki máximo	+$1 de ki máximo
-^+(\d+) ki$	+$1 de ki	+$1 de ki
+^\+(\d+) max ki$	+$1 de ki máximo	+$1 de ki máximo
+^\+(\d+) ki$	+$1 de ki	+$1 de ki
 ^-(\d+) ki$	-$1 de ki	-$1 de ki
-^+(\d+)% health$	+$1% de salud	+$1% de vida
+^\+(\d+)% health$	+$1% de salud	+$1% de vida
 ^-(\d+)% health$	-$1% de salud	-$1% de vida
 ^Charged ki \(\+(\d+)\)\.$	Ki cargado (+$1).	Ki carregado (+$1).
 ^Ki blast: (\d+)% damage\.$	Ráfaga de ki: $1% de daño.	Rajada de ki: $1% de dano.

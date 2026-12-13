@@ -2311,16 +2311,16 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         : head
           ? `${esc(outletOf(head.out).n)}: ${esc(head.head).slice(0, 60)}`
           : "Celebrities, paparazzi, rumours, awards and the press";
-    return `<div class="row" id="actCeleb"><img src="${ICON("1f31f")}"><div class="t"><b>Celebrity World</b><span>${sub}</span></div>${CHEV()}</div>`;
+    return `<div class="row sp-pack" id="spCeleb"><img src="${ICON("1f31f")}"><div class="t"><b>Celebrity World</b><span>${sub}</span></div>${CHEV()}</div>`;
   }
+  // the row lives in Occupation > Special Careers
   function addRow() {
     try {
-      if (!sList || typeof sTitle === "undefined" || sTitle.textContent !== "ACTIVITIES") return;
-      if (document.getElementById("actCeleb")) return;
-      const sur = document.getElementById("actSurrender");
-      if (sur) sur.insertAdjacentHTML("beforebegin", celebRow());
+      if (!sList || document.getElementById("spCeleb")) return;
+      const first = sList.querySelector(".sp-pack");
+      if (first) first.insertAdjacentHTML("beforebegin", celebRow());
       else sList.insertAdjacentHTML("beforeend", celebRow());
-      const row = document.getElementById("actCeleb");
+      const row = document.getElementById("spCeleb");
       if (row) row.onclick = open;
     } catch (e) { /* otra pantalla */ }
   }
@@ -2329,12 +2329,13 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (typeof state === "undefined" || typeof openActivities !== "function" || typeof sList === "undefined" || !document.getElementById("ageBtn")) {
       return setTimeout(boot, 150);
     }
-    const orig = window.openActivities;
-    window.openActivities = function () {
-      const r = orig.apply(this, arguments);
-      setTimeout(addRow, 0);
-      return r;
-    };
+    const orig = window.openSpecialCareers;
+    if (typeof orig === "function")
+      window.openSpecialCareers = function () {
+        const r = orig.apply(this, arguments);
+        setTimeout(addRow, 0);
+        return r;
+      };
     document.getElementById("ageBtn").addEventListener("click", () =>
       setTimeout(() => {
         try { tick(); } catch (e) { console.warn("[celeb] tick", e); }

@@ -385,12 +385,12 @@
 ^awakened (.+)!$	Bangun $1!
 ^felt (.+), but you need more power$	merasa $1, tetapi kamu membutuhkan kekuatan lebih
 ^free session with (.+)$	sesi bebas dengan $1
-^+([\d.,]+[kMBM]*) power$	+ $1 daya
+^\+([\d.,]+[kMBM]*) power$	+ $1 daya
 ^-([\d.,]+[kMBM]*) power$	-$1 daya
-^+(\d+) max ki$	+ $1 max ki
-^+(\d+) ki$	+ $1 ki
+^\+(\d+) max ki$	+ $1 max ki
+^\+(\d+) ki$	+ $1 ki
 ^-(\d+) ki$	-$1 ki
-^+(\d+)% health$	+ $1% health
+^\+(\d+)% health$	+ $1% health
 ^-(\d+)% health$	-$1% kesehatan
 ^Charged ki \(\+(\d+)\)\.$	Isi ki (+ $1).
 ^Ki blast: (\d+)% damage\.$	Ki ledakan: $1% kerusakan.
