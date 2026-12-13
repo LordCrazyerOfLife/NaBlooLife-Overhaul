@@ -443,3 +443,5 @@ Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a 
 - UI: capa responsive al final de `style/game.css` (overlays con scroll, grid del nav y de stats fluidos, texto largo, pantallas bajas). `game.css?v=4`.
 - i18n: 12 reglas con `+` sin escapar en `rules.tsv`/`fr_rules.tsv`/`id_rules.tsv` tiraban SyntaxError al cargar es/pt/fr/id y se perdian TODAS las reglas y plantillas de ese idioma. Arreglado y regenerado; `i18n/*.js?v=6`.
 - Informe completo en `UI_RESPONSIVE_AUDIT_REPORT.md`. Nada visto en navegador: sin Chrome, Edge ni Playwright en la maquina.
+
+- `mobile/prepare-www.mjs` deja fuera `desktop/`: sin ese skip el zip de la app copiaba la carpeta del build de escritorio.
