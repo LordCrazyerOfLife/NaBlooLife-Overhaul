@@ -1,0 +1,298 @@
+name: Build all platforms
+
+# One workflow for every deliverable: the web bundle (www.zip), the iOS IPA and the
+# desktop installers (Windows .exe, Linux .AppImage/.deb, macOS .dmg/.zip).
+# Every job publishes its files to the public "latest" release, so the download links
+# releases/download/latest/<file> always point at the newest build of main.
+# All installers are UNSIGNED: the IPA needs Sideloadly/AltStore, the desktop apps show
+# the usual "unknown developer" warning.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "unsorted/_art-src/**"
+      - "unsorted/dev/**"
+      - "offline/**"
+      - "webview-ios/shell/**"
+      - ".github/workflows/webview-ipa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-all-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web bundle (www.zip)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install the tools
+        run: |
+          set -euo pipefail
+          command -v zip >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq zip; }
+          (cd mobile && npm install --no-audit --no-fund)
+          # outside the repo: prepare-www copies the whole repo into mobile/www
+          mkdir -p "$RUNNER_TEMP/updater"
+          (cd "$RUNNER_TEMP/updater" && npm init -y >/dev/null && npm install --no-audit --no-fund --legacy-peer-deps @capgo/capacitor-updater@7.0.2)
+
+      # --webp is fine on iOS 14+. Do NOT pass --ogg: iOS WKWebView can't play Ogg Vorbis
+      - name: Build the game into mobile/www
+        working-directory: mobile
+        run: node prepare-www.mjs --webp
+
+      - name: Add the offline updater to the bundle
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/updater/node_modules/@capgo/capacitor-updater/dist/plugin.js" mobile/www/capgo-updater.js
+          cp webview-ios/bundle/updater-auto.js mobile/www/updater-auto.js
+          # silent auto-update inside the game page (the site build keeps game.html untouched)
+          cat > "$RUNNER_TEMP/inject.mjs" <<'EOF'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const f = "mobile/www/game.html";
+          let t = readFileSync(f, "utf8");
+          if (!t.includes("updater-auto.js")) {
+            t = t.replace(/<\/body>/i, '<script src="/updater-auto.js" defer></script></body>');
+            writeFileSync(f, t);
+          }
+          if (!readFileSync(f, "utf8").includes("updater-auto.js")) {
+            console.error("inject failed: no </body> in game.html");
+            process.exit(1);
+          }
+          console.log("updater-auto.js injected");
+          EOF
+          node "$RUNNER_TEMP/inject.mjs"
+          # the app calls notifyAppReady on every launch, otherwise the updater rolls back
+          cat > mobile/www/index.html <<'EOF'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;height:100%;background:#1d3a6b}</style></head><body>
+          <script src="capgo-updater.js"></script>
+          <script>try{Capacitor.Plugins.CapacitorUpdater.notifyAppReady()}catch(e){try{capacitorCapacitorUpdater.CapacitorUpdater.notifyAppReady()}catch(e2){}}</script>
+          <script>location.replace("game.html")</script>
+          </body></html>
+          EOF
+
+      - name: Zip the bundle
+        run: |
+          set -euo pipefail
+          rm -f mobile/www.zip
+          (cd mobile/www && zip -qr -1 ../www.zip . -x '.*' -x '*/.*')
+          ls -lh mobile/www.zip
+          node -e 'console.log("bundle size: " + (require("fs").statSync("mobile/www.zip").size / 1e6).toFixed(1) + " MB")'
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nabloolife-www
+          path: mobile/www.zip
+          retention-days: 14
+          compression-level: 0
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest mobile/www.zip --clobber
+
+      # the app reads this file on the site to know if its downloaded game is old
+      - name: Publish the version marker on the site
+        run: |
+          set -euo pipefail
+          mkdir -p offline
+          printf '{"version":"2.0.%s","url":"https://github.com/%s/releases/download/latest/www.zip"}\n' \
+            "${{ github.run_number }}" "$GITHUB_REPOSITORY" > offline/update.json
+          cat offline/update.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add offline/update.json
+          if git diff --cached --quiet; then
+            echo "version unchanged"
+            exit 0
+          fi
+          git commit -q -m "Offline bundle version 2.0.${{ github.run_number }}"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+
+  ios:
+    name: iOS IPA (unsigned)
+    runs-on: macos-15
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install Capacitor
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      # --webp is fine on iOS 14+. Do NOT pass --ogg: iOS WKWebView can't play Ogg Vorbis, so sounds stay .wav
+      - name: Copy the game into mobile/www
+        working-directory: mobile
+        run: node prepare-www.mjs --webp
+
+      - name: Create the iOS project
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          npx cap add ios
+          npx cap sync ios
+          # app icon from unsorted/ui/navbarNabloo.png
+          node make-icons-ios.mjs
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.${{ github.run_number }}" ios/App/App/Info.plist || true
+
+      - name: Build the app without signing
+        working-directory: mobile/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+
+      - name: Pack the IPA
+        run: |
+          set -euo pipefail
+          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" | head -1)
+          test -n "$APP" || { echo "::error::No .app was built"; exit 1; }
+          echo "app: $APP"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          (cd dist && zip -qry NaBlooLife-unsigned.ipa Payload && rm -rf Payload)
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NaBlooLife-ios-unsigned
+          path: dist/NaBlooLife-unsigned.ipa
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest dist/NaBlooLife-unsigned.ipa --clobber
+
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows (.exe)
+            os: windows-latest
+            target: --win
+            artifact: nabloolife-windows
+          - name: Linux (.AppImage, .deb)
+            os: ubuntu-latest
+            target: --linux
+            artifact: nabloolife-linux
+          - name: macOS (.dmg, .zip)
+            os: macos-latest
+            target: --mac
+            artifact: nabloolife-macos
+    defaults:
+      run:
+        shell: bash
+    env:
+      # the builds are unsigned: do not look for a signing certificate
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      # same step as the web job: the whole repo goes into mobile/www (--webp keeps the .png names)
+      - name: Build the game into mobile/www
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          node prepare-www.mjs --webp
+
+      - name: Copy the game into the desktop app
+        run: |
+          set -euo pipefail
+          # prepare-www copies every top-level folder: drop its own copy of this app
+          rm -rf mobile/www/desktop
+          rm -rf desktop/www
+          cp -r mobile/www desktop/www
+          mkdir -p desktop/build
+          cp icons/icon-512.png desktop/build/icon.png
+          test -f desktop/www/game.html
+          test -f desktop/www/unsorted/style/game.css
+          du -sh desktop/www
+
+      - name: Install the desktop tools
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build the app (${{ matrix.name }})
+        working-directory: desktop
+        run: npm run dist -- ${{ matrix.target }} --publish never
+
+      - name: List the output
+        run: ls -lh desktop/dist || true
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      # each OS only has its own files: upload whatever this job built
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(desktop/dist/*.exe desktop/dist/*.AppImage desktop/dist/*.deb desktop/dist/*.dmg desktop/dist/*.zip)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::no installer was built"
+            exit 1
+          fi
+          printf '%s\n' "${files[@]}"
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest "${files[@]}" --clobber

@@ -6,6 +6,12 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## 2026-12-13: un solo workflow para todo (no ejecutado todavia)
+- `.github/workflows/build-all.yml` (nuevo) junta lo que antes eran `www-zip.yml`, `build-ipa.yml` y `desktop.yml` (esos tres ya no existen). Jobs: `web` (www.zip + `offline/update.json`), `ios` (IPA sin firmar) y `desktop` (matriz Windows `.exe`, Linux `.AppImage`/`.deb`, macOS `.dmg`/`.zip`).
+- Los tres jobs publican a la release `latest` con `gh release upload --clobber`, asi que `releases/download/latest/<archivo>` siempre da la ultima build. El de desktop sube lo que haya en `desktop/dist` de su propio sistema.
+- `webview-ipa.yml` sigue aparte (solo a mano, otra cosa).
+- Nunca se ejecuto: solo se valido el YAML con PyYAML y `bash -n` sobre los 18 bloques `run`.
+
 ## 2026-12-13: auditoria del codigo (solo Node, nada visto en navegador)
 - Nuevo `CODEBASE_AUDIT_REPORT.md` (raiz).
 - Arreglado: `27-family-tree-data.js` valida `props/cars/heirlooms/bankAccts/bankTx/family/friends/lovers` como arrays al restaurar una vida (un guardado viejo rompia el Age Up); `07` `netWorth()` a prueba de arrays/datos faltantes; `index.html` movido el script de itch.io dentro del body; `?v=` de `07` a 3 y `27` a 7.

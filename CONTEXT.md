@@ -2644,3 +2644,6 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - `style/game.css`: capa responsive final (scroll en overlays, nav y stats con `minmax`, texto largo, ventanas bajas). `game.css?v=4`.
 - i18n: 12 reglas con `+` sin escapar rompian la carga completa de es/pt/fr/id; corregidas en los `.tsv` y regeneradas. `i18n/*.js?v=6`.
 - Informe: `UI_RESPONSIVE_AUDIT_REPORT.md`.
+
+## 2026-12-13: workflow unico de builds
+- `.github/workflows/build-all.yml` reemplaza a `www-zip.yml`, `build-ipa.yml` y `desktop.yml`: job `web` (www.zip + update.json), job `ios` (IPA sin firmar) y job `desktop` en matriz (Windows, Linux, macOS). Todos suben sus archivos a la release `latest`. Validado con PyYAML y `bash -n`; nunca ejecutado en Actions.
