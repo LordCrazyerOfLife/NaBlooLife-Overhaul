@@ -151,7 +151,8 @@ jobs:
       - name: Create the iOS project
         working-directory: mobile
         run: |
-          npx cap add ios
+          # CocoaPods first; if it fails (pod repo flakiness), build the project with Swift Package Manager
+          npx cap add ios || { echo "::warning::cap add ios failed, retrying with SPM"; rm -rf ios; npx cap add ios --packagemanager SPM; }
           npx cap sync ios
           # app icon from unsorted/ui/navbarNabloo.png
           node make-icons-ios.mjs

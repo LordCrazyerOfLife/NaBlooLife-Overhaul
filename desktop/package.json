@@ -3,7 +3,11 @@
   "productName": "NaBlooLife",
   "version": "1.0.0",
   "private": true,
-  "description": "Electron wrapper that packs NaBlooLife into a Windows, Linux and macOS app (built by .github/workflows/desktop.yml)",
+  "description": "Electron wrapper that packs NaBlooLife into a Windows, Linux and macOS app (built by .github/workflows/build-all.yml)",
+  "author": {
+    "name": "NaBlooLife",
+    "email": "nabloolife@users.noreply.github.com"
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -62,6 +66,8 @@
       "icon": "build/icon.png",
       "category": "Game",
       "synopsis": "Life simulation game",
+      "maintainer": "NaBlooLife <nabloolife@users.noreply.github.com>",
+      "executableName": "nabloolife",
       "artifactName": "NaBlooLife-${version}-${arch}.${ext}"
     },
     "mac": {
