@@ -34,6 +34,7 @@ Siguen siendo globales. Busca con `grep -n "function X" scripts/core/*.js | cut 
 | Actividades | `function openActivities` | `18-timber-metals-and-activities.js` |
 | Tarjetas | `function jCard` | `19-fertility-art-and-crime.js` |
 | Historias de nacimiento, familia | `BIRTH_STORIES = [` | `24-life-and-family-events.js` (el más grande, ~330 KB) |
+| Enfermedades (tablas: `ILLS`, `STDS`, `MED`, `COMMON_ILLS`, `SYMPTOMS`) | `const ILLS = {` | `25-diseases-data.js` (se carga antes que `25-health-and-event-picker.js`) |
 | New Life, guardar, nueva vida, árbol | `openNewLifeMenu`, `saveLife`, `startNewLife`, `ftSetup` | `26-menus-and-saves.js` |
 
 Convención igual que antes: los mods envuelven globales (`const prev = openX; openX = function(){...}`). No renombrar `openActivities`, `jCard`, `say`, `state`, `sList`, `renderStats`.

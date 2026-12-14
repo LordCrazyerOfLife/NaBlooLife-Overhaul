@@ -6,6 +6,39 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## 2026-12-14: CPS y foster care (pack nuevo, no visto en navegador)
+- `mod/content-packs/cps-foster.js`: informes, investigaciones, apoyo familiar, monitoreo, cuidado con parientes, familias de acogida, centros residenciales, hermanos juntos o separados, reunificacion, adopcion y salida del sistema a los 18. Se enciende en el menu de mods; `content-packs.js` a `?v=99` en `game.html`.
+- La pantalla esta en Family > **Home & Case File**. El chequeo corre al subir de ano.
+- Verificado en Node: huerfano -> abuelos, padres presos -> acogida, adopcion, reunificacion y aging out. Falta Ctrl+F5 y jugar una ninez con padres ausentes.
+
+##
+
+## 2026-12-14: visor del cuerpo masculino (herramienta de arte, no es del juego)
+- `NO TOCAR - ASSETS/preview/body-preview.html` (doble clic): muestra el body del nino de 13 anos con piel, ojos, las 11 gafas, las 4 barbas, los 7 pelos y anillo/collar de prueba, con marcadores de cuello, ojos, boca, hombros y manos.
+- Las mascaras ya estan en PNG con alfa en `NO TOCAR - ASSETS/preview/body/`; se regeneran con `python -I "NO TOCAR - ASSETS/preview/body-prep.py"`.
+- Falta: revisarlo en el navegador y decidir si el cuerpo entra al juego (habria que cortar cuerpo, pelo, ropa y calzado por etapas).
+
+## 2026-12-14: trofeos de escuela con arte (no visto en navegador)
+- El sheet `_art-src/Premios de escuela.png` (15 trofeos) ya esta partido en `unsorted/school/awards/sa-01..sa-15.png` por `_art-src/split_premios_escuela.py`.
+- `school-life.js`: `AWARDS` tiene 15 filas con su trofeo y su minimo, y cada premio guarda su `art`. La pantalla "Your Awards" es ahora una **Trophy Case** con imagenes. `?v=3` en `content-packs.js` (que sube a `?v=98` en `game.html`).
+- Verificado en Node: 9 anos de ceremonia, 30 premios, 9 trofeos distintos, todos los `art` existen como archivo. Falta Ctrl+F5 y ver la Trophy Case y la ceremonia en el juego.
+
+## 2026-12-13: pngs de caras separados en carpetas (no visto en navegador)
+- `unsorted/faces/` quedo en 52 carpetas `"<parte>, stage N"` (`eyebrows, stage 0`, `hair, stage 2`, etc.) con los mismos nombres de archivo. Manifiestos en la raiz de `faces/`.
+- `02-avatar-and-faces.js`: `FACE_FEATURES` + `faceFolder()` arman la ruta nueva; `loadLayer` ya no usa `faces/<nombre>.png` directo. `?v=5`.
+- Verificado en Node: los 1382 pngs resuelven a la carpeta donde estan. Sin navegador: revisar un avatar con Ctrl+F5.
+
+## 2026-12-13: enfermedades en un solo js + pack School Life (no visto en navegador)
+- Enfermedades: las tablas salieron de `25-health-and-event-picker.js` a `scripts/core/25-diseases-data.js` (`ILLS`, `STDS`, `MED`, `COMMON_ILLS`, `ILL_INFO`, `SYMPTOMS`). Se carga antes que `25`; `25` a `?v=6`, nuevo archivo `?v=1`.
+- Escuela: pack nuevo `school-life` (`mod/content-packs/school-life.js`) con premios anuales, consejo estudiantil, clubes, competiciones, rankings, honor roll/Hall of Fame por colegio y reputacion escolar. Los NPC compiten. `content-packs.js` a `?v=97`. Se enciende/apaga en el menu de mods.
+- Verificado: `node --check` y un smoke test en Node con stubs (ceremonia, awards, no repite el mismo ano). Falta verlo en el juego: School > School Life, y subir un ano en high school.
+
+## 2026-12-14: sin seguidores y sin dinero de monetizacion (no visto en navegador)
+- **Causa probable:** el bucle anual de `state.social` (`13`, dentro del listener de `#ageBtn`) hacia `const [, a] = socOf(e);` sin comprobar. Una cuenta en una plataforma que esta build no conoce (p. ej. de un mod ya apagado) devuelve `undefined` y el bucle lanza `TypeError`. Ahi se pierde **todo** el ano social: crecimiento de seguidores, dinero de monetizacion y `fameSocialYear()` (que va despues). Reproducido en Node con un estado falso.
+- **Arreglo:** `13` salta y borra las entradas nulas o de plataforma desconocida. Tambien se pusieron guardas de objeto en `12` (filtro de `fameSocialYear`) y en `27` (seguidores de familia famosa).
+- `?v=`: `12` a 2, `13` a 4, `27` a 8. `node --check` OK en los tres; bucle simulado en Node paga dinero y seguidores y descarta la cuenta rara.
+- Falta verlo en el juego: Ctrl+F5 y subir un ano con una cuenta monetizada.
+
 ## 2026-12-13: un solo workflow para todo (no ejecutado todavia)
 - `.github/workflows/build-all.yml` (nuevo) junta lo que antes eran `www-zip.yml`, `build-ipa.yml` y `desktop.yml` (esos tres ya no existen). Jobs: `web` (www.zip + `offline/update.json`), `ios` (IPA sin firmar) y `desktop` (matriz Windows `.exe`, Linux `.AppImage`/`.deb`, macOS `.dmg`/`.zip`).
 - Los tres jobs publican a la release `latest` con `gh release upload --clobber`, asi que `releases/download/latest/<archivo>` siempre da la ultima build. El de desktop sube lo que haya en `desktop/dist` de su propio sistema.
@@ -455,3 +488,7 @@ Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a 
 - La app de escritorio ahora es un lanzador: abre `https://www.nabloolife.com/game.html`, y 8 s despues baja el `www.zip` nuevo a `userData/game` (helper `desktop/offline.js`, dependencia `extract-zip`). Sin internet abre esa copia; si no hay copia, la que viene dentro del instalador. Menu "Game": online (Ctrl+1), copia offline (Ctrl+2), "Download the newest copy now".
 - Probado con Node: marker real (2.0.4), descarga del zip real (229.7 MB) y descompresion -> `game.html`, `style/game.css` y `scripts/core` presentes; tambien el caso de zip envuelto en una carpeta. La ventana Electron no se abrio.
 - Ojo: lo guardado jugando online (origen `www.nabloolife.com`) y lo guardado offline (`127.0.0.1`) son almacenes distintos.
+
+## School Life ampliado (2026-12-14)
+- Hecho: ver CONTEXT.md ("School Life ampliado"). `mod/content-packs/school-life.js` ?v=2, `content-packs.js` con la entrada nueva. Test Node con stubs OK, sin navegador, sin commit.
+- Pendiente: i18n (freebuff) de los textos nuevos; mirar en el juego las filas School Calendar / Prefects & Duties / Social Life / School Paper / School Rankings y la eleccion de Class Representative.

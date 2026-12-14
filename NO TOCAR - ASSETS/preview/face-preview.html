@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8" />
+<title>Cara completa: piel blanca + pelo negro</title>
+<style>
+  body { margin: 0; background: #eceff3; font: 14px system-ui, sans-serif; color: #222; display: grid; place-items: center; min-height: 100vh; }
+  .box { background: #fff; padding: 18px; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.12); text-align: center; }
+  canvas { width: 480px; height: 480px; background: #fff; border-radius: 10px; }
+  label { display: inline-flex; gap: 6px; align-items: center; margin: 10px 8px 0; }
+  input[type=color] { width: 42px; height: 26px; border: 1px solid #ccc; border-radius: 6px; padding: 0; background: none; }
+</style>
+<div class="box">
+  <canvas id="face" width="250" height="250"></canvas>
+  <div>
+    <label>Piel <input type="color" id="skin" value="#ffffff" /></label>
+    <label>Pelo <input type="color" id="hair" value="#111111" /></label>
+    <label>Ojos <input type="color" id="eye" value="#4a6b8a" /></label>
+  </div>
+</div>
+<script>
+  const STAGE = 2, SEX = "f";
+  const KEY = (SEX === "f" ? "f-" : "") + "stage" + STAGE;
+  const F = "../unsorted/faces/";
+  const LAYERS = [
+    ["base, stage 2/" + KEY + "-base.png", "skin"],
+    ["eye base, stage 2/" + KEY + "-eye-base.png", null],
+    ["iris, stage 2/" + KEY + "-iris-base.png", "eye"],
+    ["iris, stage 2/" + KEY + "-iris-lighting.png", null],
+    ["lighting, stage 2/" + KEY + "-lighting-happy.png", null],
+    ["eyebrows, stage 2/" + KEY + "-eyebrows-happy1.png", "brow"],
+  ];
+  const HAIR = { src: "hair-mask.png", scale: 1.9, dy: -52 };
+  const cv = document.getElementById("face"), g = cv.getContext("2d");
+  const imgs = {};
+
+  function load(src) {
+    return new Promise((ok) => {
+      if (imgs[src]) return ok(imgs[src]);
+      const i = new Image();
+      i.onload = () => ok((imgs[src] = i));
+      i.onerror = () => ok(null);
+      i.src = encodeURI(src);
+    });
+  }
+
+  function tinted(src, color) {
+    return load(src).then((img) => {
+      if (!img) return null;
+      const t = document.createElement("canvas");
+      t.width = img.width;
+      t.height = img.height;
+      const c = t.getContext("2d");
+      c.drawImage(img, 0, 0);
+      if (color) {
+        c.globalCompositeOperation = "source-in";
+        c.fillStyle = color;
+        c.fillRect(0, 0, t.width, t.height);
+      }
+      return t;
+    });
+  }
+
+  const shade = (hex, k) => {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.round(((n >> 16) & 255) * k), gg = Math.round(((n >> 8) & 255) * k), b = Math.round((n & 255) * k);
+    return "rgb(" + r + "," + gg + "," + b + ")";
+  };
+
+  async function draw() {
+    const skin = skinEl.value, hair = hairEl.value, eye = eyeEl.value;
+    const colors = { skin, eye, brow: shade(hair, 0.8) };
+    g.clearRect(0, 0, 250, 250);
+    for (const [src, col] of LAYERS) {
+      const c = await tinted(F + src, col ? colors[col] : null);
+      if (c) g.drawImage(c, 0, 0, 250, 250);
+    }
+    const h = await tinted(HAIR.src, hair);
+    if (h) {
+      const n = 250 * HAIR.scale, off = (250 - n) / 2;
+      g.drawImage(h, off, off + HAIR.dy, n, n);
+    }
+  }
+
+  const skinEl = document.getElementById("skin");
+  const hairEl = document.getElementById("hair");
+  const eyeEl = document.getElementById("eye");
+  [skinEl, hairEl, eyeEl].forEach((e) => e.addEventListener("input", draw));
+  draw();
+</script>
+</html>

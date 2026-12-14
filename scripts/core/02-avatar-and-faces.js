@@ -200,6 +200,26 @@ function zodiacSign() {
         stageName = (e) =>
           e < 3 ? "Baby" : e < 13 ? "Child" : e < 18 ? "Teen" : e < 60 ? "Adult" : "Retired",
         layerImgs = {},
+        // face pngs are grouped in folders like "faces/eyebrows, stage 0/"
+        FACE_FEATURES = [
+          ["hair-accessory", "hair accessory"],
+          ["mouth-accessory", "mouth accessory"],
+          ["facial-hair", "facial hair"],
+          ["eye-base", "eye base"],
+          ["eyebrows", "eyebrows"],
+          ["lighting", "lighting"],
+          ["headgear", "headgear"],
+          ["glasses", "glasses"],
+          ["hair", "hair"],
+          ["iris", "iris"],
+          ["base", "base"],
+        ],
+        faceFolder = (e) => {
+          const t = /^(?:[fm]-)?stage(\d+)-(.+?)\d*$/.exec(e);
+          if (!t) return null;
+          const a = FACE_FEATURES.find(([a]) => t[2] === a || t[2].startsWith(a + "-"));
+          return a ? `faces/${a[1]}, stage ${t[1]}` : null;
+        },
         loadLayer = (e) =>
           (layerImgs[e] ||= new Promise((t) => {
             const a = new Image();
@@ -210,8 +230,8 @@ function zodiacSign() {
                 : /^hair\/west/.test(e)
                   ? `${e}.png?v=9`
                   : /^(hair|tattoo)\//.test(e)
-                    ? `${e}.png?v=10`
-                    : `faces/${e}.png`);
+                    ? `${e}.png?v=12`
+                    : `${faceFolder(e) || "faces"}/${e}.png?v=3`);
           })),
         HAIR_PACK = [
           ...[1, 2, 3, 4, 5].map((e) => [`hhc${e}`, `Hip-Hop Hair ${e}`]),
@@ -256,9 +276,13 @@ function zodiacSign() {
           ["nh22", "Long Straight Blonde", !0],
           ["nh23", "Short Black Spikes", !0],
           ["nh24", "Layered Brown", !0],
+          ...Array.from({ length: 6 }, (e, t) => [`nwg0${t + 1}`, `New Hair ${t + 1}`]),
         ],
         freeHair = (e) => /^west\d+$/.test(e || ""),
-        hairPackList = () => (hairPackOn() ? HAIR_PACK : HAIR_PACK.filter((e) => freeHair(e[0]))),
+        // dbz hair layers stay for the DBZ transformations but are not offered as a hairstyle
+        isDbzHair = (e) => /^dbz/.test(e || ""),
+        hairPackList = () =>
+          (hairPackOn() ? HAIR_PACK : HAIR_PACK.filter((e) => freeHair(e[0]))).filter((e) => !isDbzHair(e[0])),
         modFlag = (e) => {
           try {
             return !!mods[e];

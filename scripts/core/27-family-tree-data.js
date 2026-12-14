@@ -931,7 +931,7 @@
           let t = 0;
           for (const e in state.social) {
             const a = state.social[e];
-            if (a.banned || notSocial(e)) continue;
+            if (!a || typeof a !== "object" || a.banned || notSocial(e)) continue;
             const o = ftNepoFollowers();
             (a.subs += o), (t += o);
           }

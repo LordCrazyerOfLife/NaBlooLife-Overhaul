@@ -1228,7 +1228,7 @@
           ...("m" === e && t >= 13 && Math.random() < ("1800s" === state.era ? 0.5 : 0.15)
             ? { xHair: `west${1 + Math.floor(10 * Math.random())}` }
             : "1800s" !== state.era && t >= 8 && Math.random() < 0.3 && typeof HAIR_PACK !== "undefined"
-              ? { xHair: pickR(HAIR_PACK)[0] }
+              ? { xHair: pickR(HAIR_PACK.filter((e) => !/^dbz/.test(e[0])))[0] }
               : {}),
         }),
         BIRTH_TRAITS = [

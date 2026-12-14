@@ -2650,3 +2650,54 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 
 ## 2026-12-13: la app de escritorio es un lanzador
 - `desktop/main.js` carga la web y `desktop/offline.js` baja/descomprime el bundle nuevo en segundo plano; si falla la web, sirve la copia local. Detalle en `HANDOFF.md`.
+
+## 2026-12-13: enfermedades en un solo archivo y pack School Life
+- `scripts/core/25-diseases-data.js` (nuevo) reúne las tablas de enfermedades que estaban dentro de `25-health-and-event-picker.js`: `ILLS`, `STDS`, `MED` (y el bucle que mete los STDS en MED), `COMMON_ILLS`, `ILL_INFO` y `SYMPTOMS`. La logica (eventos, tratamiento, tarjetas) sigue en `25`; ambos son scripts clasicos, asi que los `const` del archivo nuevo los ve `25`. Se carga justo antes (`?v=1`) y `25` sube a `?v=6`.
+- `mod/content-packs/school-life.js` (nuevo pack `school-life`): fila "School Life" dentro de School con rankings de popularidad, consejo estudiantil con elecciones, clubes (incluye Computer Club desde 1990), competiciones academicas (la Virtual Science Challenge desde 2020), premios anuales competitivos contra los companeros, cuadro de honor y Hall of Fame por colegio en `localStorage["bitlifepp-schools"]`, y reputacion escolar en 6 dimensiones. Los NPC de `state.school.classmates` suben/bajan notas y compiten por los mismos premios. `content-packs.js` `?v=97`.
+- Probado en Node con stubs (ceremonia anual, awards solo del jugador, misma-anio no repite) y `node --check`. No visto en navegador.
+
+## 2026-12-13: pngs de caras agrupados por parte y etapa
+- `unsorted/faces/` tenia 1382 pngs sueltos (`[f-]stageN-parte[variante].png`). Ahora estan en 52 carpetas `"<parte>, stage N"` (por ejemplo `eyebrows, stage 0` con angry/happy/sad 1-4 y las de chico). Los nombre de archivo no cambiaron.
+- `scripts/core/02-avatar-and-faces.js` arma la ruta: `FACE_FEATURES` + `faceFolder(nombre)` devuelven `faces/<parte>, stage N`; `loadLayer` la usa en vez de `faces/<nombre>.png`. `?v=5`. Los manifiestos (`faces/manifest*.js`) siguen en la raiz de `faces/`.
+- Verificado en Node: los 1382 nombres caen en su carpeta (0 fallos). No visto en navegador: falta Ctrl+F5 y ver la cara en el juego.
+
+## 2026-12-14: School Life ampliado (calendario, prefectos, vida social, periodico, ranking de escuelas)
+- `mod/content-packs/school-life.js` crece con cinco filas nuevas en la pantalla School Life (seccion "Campus life"):
+  - **School Calendar**: eventos del ano (Opening Ceremony, Awards Ceremony, Science & Arts Exhibition, School Sports Day, Homecoming desde 1980, Inter-School Championship, Annual School Rankings). Cada evento se marca en `state.schoolLife.cal[ano]` y no se repite ese ano.
+  - **Prefects & Duties**: solicitud con High School + 55 Academic + 55 Discipline; si entra, cuatro deberes por ano que suben Leadership/Discipline y dan premio.
+  - **Social Life**: School Dance, School Trip, House Party (desde 1990), Online School Festival (desde 2020); suben popularidad, cuestan dinero y pueden crear rivales. Muestra tu circulo social calculado con las 6 reputaciones.
+  - **School Paper**: articulos, entrevistas, editor-in-chief (2 articulos) y anuario; el texto cambia por epoca (impreso, escritorio, digital, online).
+  - **School Rankings**: tabla de colegios por reputacion media, guardada en `localStorage["bitlifepp-schools"]`.
+- Elecciones: los alumnos de primaria/secundaria (9+) ahora pueden ser **Class Representative**; el consejo estudiantil sigue siendo solo de High School.
+- `scripts/tools/content-packs.js`: `school-life.js?v=2` y descripcion nueva.
+- Probado en Node con stubs (`_tmp_sl_test.js`, borrado): 11 pantallas/acciones sin excepciones, `cal` y `council` se guardan. No visto en navegador.
+
+## 2026-12-14: trofeos de escuela con arte (sin commit, solo Node)
+- `_art-src/Premios de escuela.png` (1536x1024, 5x3 = 15 trofeos sobre negro) partido a `unsorted/school/awards/sa-01..sa-15.png` con `_art-src/split_premios_escuela.py` (busca el borde real de cada trofeo, lo escala a 184 px con su forma y lo centra en un tile 200x200 negro).
+- `mod/content-packs/school-life.js`: `AWARDS` pasa de 7 a 15 filas `[nombre, arte, metrica, minimo, gate]`, una por trofeo; nuevos galardones Honor Roll, Academic Medal, Best Classmate, Best Reader, Best Performance, Inspirational Student, Sportsmanship Award, Science Fair Winner y Graduation Awards (solo ultimo ano de high school). `artFor()` resuelve el arte de los premios con nombre dinamico (Best Project, Sports Day Champion, Graduated..., materias) y de los guardados viejos que no traen `art`. `giveAward` guarda `art` en cada premio.
+- `openAwards` ya no es un popCard de texto: es una **Trophy Case** con la imagen de cada trofeo, el ano y el colegio, de lo mas nuevo a lo mas viejo (mismo patron que `openClubs`).
+- `scripts/tools/content-packs.js`: `school-life.js?v=3`; `game.html`: `content-packs.js?v=98`.
+- Probado en Node con stubs (`_tmp_awards_test.js`, borrado): 9 anos de ceremonia sin excepciones, 30 premios con 9 trofeos distintos, todos los `art` con archivo existente y la Trophy Case pinta las imagenes. No visto en navegador.
+
+## 2026-12-14: CPS, foster care y bienestar infantil (pack nuevo, sin commit, solo Node)
+- Pack nuevo `mod/content-packs/cps-foster.js` (`id: cps-foster`, `?v=1`). Se enciende en el menu de mods.
+- Estado: `state.cps` (`home`: bio/kin/foster/group/adopted/alone, `guardian`, `case`, `placements`, `visits`, `records`, `schools`, `bio`, `sibs`). Las familias de acogida viven en `localStorage["bitlifepp-foster"]`, compartidas entre vidas.
+- Riesgo real: se calcula con `state.parents` (muertos, `jail.until`, `cpsAddict`, `rel` baja), `state.money`, `state.homeless` y el guardian actual. Un 12% de las vidas un progenitor arranca con `cpsAddict` (campo propio del pack, no toca `addict` del avatar).
+- Informe -> investigacion (`jCard` con fuentes por edad/epoca: maestro, vecino, medico, orientador, policia) -> salidas: no action / family support (dinero y rel) / monitoring (se revisa al ano siguiente) / temp / removal.
+- Colocacion: parentela de `state.family` (`grandparent`, `auntuncle`, `sibling` adulto, `cousin`) con puntaje por rel/edad; si no, familia de acogida del pool (calidad, hijos, espacio, ingresos, calidez, firmeza) o centro residencial. Guarda `placements`, cambia `state.school.name` en el 55% de los casos y guarda el colegio viejo en `schools` (notas intactas).
+- Hermanos: `kind === "sibling"` menores viajan juntos (75%) o quedan en otro hogar con visitas y mudanza posterior.
+- Cada ano en cuidado: calidad del hogar (Happiness/Smarts/Health), visita a los padres, visita a hermanos, intento de reunificacion (carcel, rehab, casa estable, rel), oferta de adopcion a los 2+ anos con calidad >= 55, y a los 18 `ageOut()` con dinero/programas por epoca.
+- Adopcion: reemplaza `state.parents` por los adoptivos (`adoptive: true`), guarda a los biologicos en `state.cps.bio`.
+- NPC: cada ano un companero puede entrar en cuidado, volver, ser adoptado o irse; sale por `say()`.
+- UI: fila **Home & Case File** en Family (hook a `openRelationships`), pantalla con hogar, guardian, caso, hermanos, colocaciones, familia biologica, registro y colegios.
+- `scripts/tools/content-packs.js`: entrada nueva; `game.html`: `content-packs.js?v=99`.
+- Probado en Node con stubs (2 tests temporales, borrados): huerfano -> parentela (Ethel), padres presos -> acogida, 6 anos de cuidado, adopcion, reunificacion tras carcel+rehab, centro residencial sin espacio, aging out a los 18. Sin navegador.
+
+## 2026-12-14: visor del cuerpo masculino (NO TOCAR - ASSETS, fuera del juego)
+- `NO TOCAR - ASSETS/CUERPO BOY 13 YEARS OLD.webp` (864x1152) es una mascara blanca sobre negro con los ojos calados. Las de `gafas/` (11), `facial hair/` (4) y `pelo - girl/` (7) tambien son mascaras.
+- `NO TOCAR - ASSETS/preview/body-prep.py` convierte cada mascara a PNG con alfa real, recorta el accesorio a su contenido y mide los puntos del cuerpo. Salida en `preview/body/` (`body.png`, `g-*.png`, `b-*.png`, `h-*.png`).
+- Puntos medidos (px del body): cabeza top 59, centro x 431.5, ancho 151, alto 166; cuello y 225 (x 407-456); ojos y 145.4, cx 399.6 y 463.4, hueco 34x20; nariz 178.8; boca 201.1; barbilla 225; hombros y 261 (ancho 214); manos centro L 261.6 / R 602.7, y 552-614; cintura/entrepierna 615.
+- `NO TOCAR - ASSETS/preview/body-preview.html`: visor basico (doble clic, sin servidor) con piel, ojos dibujados en el hueco, gafas, barba, pelo, anillo y collar de prueba, marcadores de los puntos y arrastre/rueda/flechas. Guarda en `localStorage["nnb-body-preview-v1"]`.
+- Colocacion por defecto fijada a mano: gafas ancho 154 en y 145.4; barba ancho 109 en y 202; pelo con ancho y centro propios por archivo (tabla `FIT` del HTML).
+- No toca el juego ni `unsorted/`: es solo una herramienta de arte.
+- Las piezas del visor son las del juego: `body-faces.py` recorre `unsorted/faces` (pelo 6 etapas, gafas 5, barba 3, gorros, accesorios de pelo y de boca) y escribe `preview/body-faces.js` (739 pelos, 200 gafas, 39 barbas). Marco de la cara: 250x250 con los ojos en (124,146) de 132 de ancho, escalado a los ojos del body (431.5,145.4) => escala 0.735 y origen 340.4, 38.1. Todas las piezas son mascaras blancas y se tiñen con `source-in`.

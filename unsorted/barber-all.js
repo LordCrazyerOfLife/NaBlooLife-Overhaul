@@ -16,7 +16,7 @@
 
   const TAG = {};
   ["hhc1", "hhc2", "hhc3", "hhc4", "hhc5", "short1", "short2", "short3", "short4", "short5", "buzz", "nh01", "nh04", "nh07", "nh09", "nh10", "nh19", "nh23"].forEach((id) => (TAG[id] = "m"));
-  ["nh14", "nh16", "nh17", "nh18", "nh21", "nh22", "nh24", "rainbow-long"].forEach((id) => (TAG[id] = "f"));
+  ["nh14", "nh16", "nh17", "nh18", "nh21", "nh22", "nh24", "rainbow-long", "nwg01", "nwg02", "nwg03", "nwg04", "nwg05", "nwg06"].forEach((id) => (TAG[id] = "f"));
   const suits = (id, g) => {
     const t = TAG[id] || "u";
     return t === "u" || t === g;

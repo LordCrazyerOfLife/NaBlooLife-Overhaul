@@ -579,6 +579,20 @@
       src: "../mod/content-packs/land-development.js?v=8",
       desc: "Buy undeveloped land, get permits, plan and build houses, offices, malls, hotels, farms, stadiums and more, then rent or sell them. Hire contractors or found your own construction company, take land and construction loans, start a holding company and compete with NPC developers while the city grows from 1970 to 2026. Find it in Occupation > Special Careers.",
     },
+    {
+      id: "school-life",
+      name: "School Life",
+      icon: "emoji/1f3eb.png",
+      src: "../mod/content-packs/school-life.js?v=3",
+      desc: "Awards, student council elections, clubs, academic competitions, popularity rankings and an honour roll that keeps past students. Adds a School Life row to School. Also the school calendar (opening ceremony, awards, exhibitions, sports day, homecoming, inter-school championships, yearly rankings), prefects and their duties, social life with circles and rivals, the school paper and yearbook, and a ranking of schools by reputation. NPC students compete with you.",
+    },
+    {
+      id: "cps-foster",
+      name: "Child Welfare & Foster Care",
+      icon: "emoji/1f46a.png",
+      src: "../mod/content-packs/cps-foster.js?v=1",
+      desc: "Child protective services, foster families and the care system. Reports from teachers, neighbours and doctors, investigations, family support, monitoring, kinship care with relatives, foster homes, children's homes, sibling placement and visits, reunification with your parents, adoption and aging out at 18. Your home and school can change because of how your parents are doing. Name of the agency, placements and programmes change with the country and the year. Adds a Home & Case File row to Family.",
+    },
   ];
 
   // ---------------------------------------------------------------- on/off por mod

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8" />
+<title>Cuerpo masculino 13 años · piezas de unsorted/faces</title>
+<style>
+  :root { --bg: #0f1115; --pnl: #171b22; --line: #2a313c; --txt: #e8edf4; --dim: #93a0b4; --acc: #ffcc4d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt); font: 13px/1.4 system-ui, sans-serif; display: flex; min-height: 100vh; }
+  .stage { flex: 0 0 auto; padding: 18px; display: grid; place-items: center; align-items: start; }
+  canvas { background: repeating-conic-gradient(#20242c 0 25%, #181c23 0 50%) 0 0/22px 22px; border-radius: 12px; cursor: grab; }
+  canvas.drag { cursor: grabbing; }
+  .panel { flex: 1 1 auto; min-width: 340px; max-width: 430px; background: var(--pnl); border-left: 1px solid var(--line); padding: 14px 16px 40px; overflow-y: auto; max-height: 100vh; }
+  h1 { font-size: 14px; margin: 0 0 2px; }
+  .sub { color: var(--dim); font-size: 11px; margin-bottom: 12px; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; padding: 8px 10px 10px; }
+  legend { color: var(--acc); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 0 4px; }
+  label { display: flex; align-items: center; gap: 6px; margin: 5px 0; }
+  label > span { flex: 0 0 74px; color: var(--dim); font-size: 12px; }
+  select { flex: 1 1 auto; min-width: 0; background: #0d1015; color: var(--txt); border: 1px solid var(--line); border-radius: 6px; padding: 3px 4px; font-size: 12px; }
+  input[type=range] { width: 96px; }
+  input[type=color] { width: 34px; height: 22px; border: 1px solid var(--line); border-radius: 5px; padding: 0; background: none; }
+  input[type=number] { width: 54px; background: #0d1015; color: var(--txt); border: 1px solid var(--line); border-radius: 5px; font-size: 11px; padding: 2px 3px; }
+  button { background: #232a34; color: var(--txt); border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+  button:hover { background: #2c3542; }
+  .row { display: flex; gap: 6px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .out { font: 11px/1.5 ui-monospace, monospace; color: var(--dim); white-space: pre-wrap; background: #0d1015; border: 1px solid var(--line); border-radius: 8px; padding: 7px; }
+  .tip { color: var(--dim); font-size: 11px; margin-top: 8px; }
+</style>
+
+<div class="stage">
+  <canvas id="cv" width="1080" height="1440" style="width:540px;height:720px"></canvas>
+  <div id="status" style="width:540px;font:11px ui-monospace,monospace;color:#93a0b4;margin-top:8px">cargando...</div>
+</div>
+
+<div class="panel">
+  <h1>Cuerpo boy 13 + piezas de <code>unsorted/faces</code></h1>
+  <div class="sub">Arrastra para mover la capa activa, rueda para escalarla, flechas 1 px (shift 5).</div>
+
+  <fieldset><legend>Cuerpo</legend>
+    <label><span>Piel</span><input type="color" id="skin" value="#f0c9a6"></label>
+    <label><span>Ojos</span><input type="checkbox" id="eyesOn" checked></label>
+    <label><span>Color ojo</span><input type="color" id="eye" value="#4a6b8a"></label>
+    <label><span>Marcadores</span><input type="checkbox" id="marks" checked></label>
+  </fieldset>
+
+  <div id="layers"></div>
+
+  <fieldset><legend>Joyería (prueba)</legend>
+    <label><span>Anillo</span><input type="checkbox" id="ringOn"></label>
+    <label><span>Color</span><input type="color" id="ringCol" value="#e8bd4a"></label>
+    <label><span>Collar</span><input type="checkbox" id="necOn"></label>
+    <label><span>Color</span><input type="color" id="necCol" value="#e8bd4a"></label>
+  </fieldset>
+
+  <fieldset><legend>Lectura (px del body)</legend>
+    <div class="out" id="out"></div>
+    <div class="row"><button id="reset">Reset todo</button></div>
+    <div class="tip">El pelo, gafas, barba, gorros y accesorios son los PNG de `unsorted/faces` (250x250, alineados a la cara del juego). Se ubican con el marco de la cabeza: escala 0.735 y origen 340.4, 38.1.</div>
+  </fieldset>
+</div>
+
+<script src="body-faces.js?v=3"></script>
+<script>
+/* ---------- puntos de conexion medidos del body (864x1152) ---------- */
+const LM = {
+  img: [864, 1152],
+  head: { top: 59, bottom: 225, cx: 431.5, w: 151, h: 166 },
+  neck: { y: 225, x0: 407, x1: 456, w: 50 },
+  eyes: [{ cx: 399.6, cy: 145.4, x0: 383, y0: 135, x1: 417, y1: 155 },
+         { cx: 463.4, cy: 145.4, x0: 446, y0: 135, x1: 480, y1: 155 }],
+  eyeY: 145.4, eyeW: 34, eyeH: 20, noseY: 178.8, mouthY: 201.1, chinY: 225,
+  shoulders: { y: 261, w: 214 }, crotch: 615,
+  handL: { cx: 261.6, cy: 587, top: 552, bottom: 614, w: 82 },
+  handR: { cx: 602.7, cy: 587, top: 552, bottom: 614, w: 61 }
+};
+const BW = LM.img[0], BH = LM.img[1];
+
+/* marco de la cara del juego (250x250): los ojos del juego estan en (124,146)
+   y miden 132 de ancho; en el body estan en (431.5,145.4) y miden 97. */
+const FR = { k: 97 / 132, ox: 431.5 - 124 * (97 / 132), oy: 145.4 - 146 * (97 / 132), size: 250 };
+
+/* ---------- capas ---------- */
+const LAYERS = [
+  { id: "hair", label: "Pelo", color: "#2a1c14", def: 0, k0: 1.28 },
+  { id: "hairAcc", label: "Acc. de pelo", color: "#e8bd4a", def: -1, k0: 1.28 },
+  { id: "beard", label: "Barba", color: "#2a1c14", def: -1, k0: 1.0 },
+  { id: "glasses", label: "Gafas", color: "#15181d", def: -1, k0: 1.0 },
+  { id: "headgear", label: "Gorro / casco", color: "#b23b3b", def: -1, k0: 1.2 },
+  { id: "mouthAcc", label: "Acc. de boca", color: "#e8bd4a", def: -1, k0: 1.0 }
+];
+const DEFAULTS = {
+  skin: "#f0c9a6", eyesOn: true, eye: "#4a6b8a", marks: true,
+  ring: { on: false, color: "#e8bd4a" },
+  nec: { on: false, color: "#e8bd4a" },
+  L: {}
+};
+for (const L of LAYERS) DEFAULTS.L[L.id] = { i: L.def, color: L.color, dx: 0, dy: 0, k: L.k0 || 1 };
+// arranca con un pelo de adolescente (etapa 4), no con uno de bebe
+const HAIRLIST = (window.BODY_FACES || {}).hair || [];
+let teenHair = HAIRLIST.findIndex((x) => x[0].indexOf("hair, stage 4") >= 0 && x[0].indexOf("/f-") < 0);
+if (teenHair < 0) teenHair = HAIRLIST.findIndex((x) => x[0].indexOf("hair, stage 4") >= 0);
+if (teenHair >= 0) DEFAULTS.L.hair.i = teenHair;
+
+const KEY = "nnb-body-preview-v4";
+let S = load();
+function load() {
+  const base = JSON.parse(JSON.stringify(DEFAULTS));
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      Object.assign(base, s);
+      base.L = Object.assign(JSON.parse(JSON.stringify(DEFAULTS.L)), s.L || {});
+    }
+  } catch (e) {}
+  // descarta indices que no existen en las listas (estado viejo o corrupto)
+  for (const L of LAYERS) {
+    const st = base.L[L.id] || (base.L[L.id] = JSON.parse(JSON.stringify(DEFAULTS.L[L.id])));
+    const n = ((window.BODY_FACES || {})[L.id] || []).length;
+    const i = parseInt(st.i, 10);
+    st.i = i === -1 || (i >= 0 && i < n) ? i : L.def;
+    st.dx = +st.dx || 0; st.dy = +st.dy || 0; st.k = +st.k || L.k0 || 1;
+    if (!st.color) st.color = L.color;
+  }
+  // si todo estaba en "ninguna", vuelve a poner el pelo por defecto
+  if (!LAYERS.some((L) => base.L[L.id].i >= 0)) base.L.hair.i = DEFAULTS.L.hair.i;
+  if (!("active" in base)) base.active = "hair";
+  return base;
+}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- canvas ---------- */
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const DPR = 2, W = 540, H = 720;
+ctx.scale(DPR, DPR);
+const s = W / BW;
+
+const imgs = {}, tinted = {}, fails = [];
+function img(src) {
+  if (!imgs[src]) {
+    const i = new Image();
+    i.addEventListener("load", draw);
+    i.addEventListener("error", () => { fails.push(src); draw(); });
+    i.src = encodeURI(src);
+    imgs[src] = i;
+  }
+  return imgs[src];
+}
+function status(msg) {
+  const b = img("body/body.png");
+  const okBody = b.complete && b.naturalWidth > 0;
+  const parts = [];
+  for (const L of LAYERS) {
+    const it = ((window.BODY_FACES || {})[L.id] || [])[S.L[L.id].i];
+    if (!it) continue;
+    const im = img(it[0]);
+    parts.push(L.id + " " + (im.complete && im.naturalWidth ? "ok" : "cargando"));
+  }
+  const el = $("status");
+  if (!el) return;
+  const any = LAYERS.some((L) => S.L[L.id].i >= 0);
+  el.textContent = (any ? "" : "Ninguna pieza puesta: elige una en los desplegables.  ") +
+    "body " + (okBody ? "ok" : "cargando") +
+    (parts.length ? " | " + parts.join(" | ") : "") +
+    (fails.length ? "  ERROR al cargar: " + fails.slice(0, 2).join(" ") : "") +
+    (msg ? "  " + msg : "");
+  el.style.color = fails.length || /error/i.test(msg || "") ? "#ff6b6b" : "#93a0b4";
+}
+function tint(src, color) {
+  const im = img(src);
+  if (!im.complete || !im.naturalWidth) return null;
+  if (!color) return im;
+  const key = src + "|" + color;
+  if (tinted[key]) return tinted[key];
+  const c = document.createElement("canvas");
+  c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const g = c.getContext("2d");
+  g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = "source-in";
+  g.fillStyle = color;
+  g.fillRect(0, 0, c.width, c.height);
+  return (tinted[key] = c);
+}
+const shade = (hex, f) => {
+  const n = parseInt(hex.slice(1), 16), c = (v) => Math.max(0, Math.min(255, Math.round(v * f)));
+  return "rgb(" + c((n >> 16) & 255) + "," + c((n >> 8) & 255) + "," + c(n & 255) + ")";
+};
+
+/* ---------- cajas ---------- */
+function box(id, L) {
+  const list = (window.BODY_FACES || {})[id] || [];
+  const it = list[L.i];
+  if (!it) return null;
+  const size = FR.size * FR.k * L.k;
+  return {
+    src: it[0],
+    x: (FR.ox + (FR.size / 2) * (1 - L.k) + L.dx) * s,
+    y: (FR.oy + (FR.size / 2) * (1 - L.k) + L.dy) * s,
+    w: size * s,
+    h: size * s
+  };
+}
+
+/* ---------- dibujo ---------- */
+function mark(x, y, txt, col) {
+  ctx.save();
+  ctx.strokeStyle = col; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x - 5, y); ctx.lineTo(x + 5, y); ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5); ctx.stroke();
+  if (txt) { ctx.font = "9px ui-monospace, monospace"; ctx.fillStyle = col; ctx.fillText(txt, x + 7, y - 4); }
+  ctx.restore();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  const body = tint("body/body.png", S.skin);
+  if (body) ctx.drawImage(body, 0, 0, BW * s, BH * s);
+  else { ctx.fillStyle = "#556"; ctx.font = "12px system-ui"; ctx.fillText("cargando body...", 18, 26); }
+
+  if (S.eyesOn) {
+    for (const e of LM.eyes) {
+      const cx = e.cx * s, cy = e.cy * s;
+      const rx = (e.x1 - e.x0) / 2 * s, ry = (e.y1 - e.y0) / 2 * s;
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = "#f7f7f5"; ctx.fill(); ctx.clip();
+      const gr = ctx.createRadialGradient(cx, cy, 1, cx, cy, Math.min(rx, ry));
+      gr.addColorStop(0, shade(S.eye, .55)); gr.addColorStop(.7, S.eye); gr.addColorStop(1, shade(S.eye, .7));
+      ctx.beginPath(); ctx.arc(cx, cy, Math.min(rx, ry) * .98, 0, Math.PI * 2); ctx.fillStyle = gr; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, Math.min(rx, ry) * .45, 0, Math.PI * 2); ctx.fillStyle = "#0a0a0a"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx - rx * .18, cy - ry * .22, Math.min(rx, ry) * .17, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  if (S.nec.on) {
+    const cx = (LM.neck.x0 + LM.neck.x1) / 2 * s, y = (LM.neck.y + 8) * s;
+    ctx.save();
+    ctx.strokeStyle = S.nec.color; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(cx, y - 7 * s, 26 * s, Math.PI * .12, Math.PI * .88); ctx.stroke();
+    ctx.restore();
+  }
+
+  // piezas del juego, en orden
+  for (const L of LAYERS) {
+    const st = S.L[L.id], b = box(L.id, st);
+    if (!b) continue;
+    const t = tint(b.src, st.color);
+    if (t) ctx.drawImage(t, b.x, b.y, b.w, b.h);
+  }
+
+  if (S.ring.on) {
+    for (const hd of [LM.handL, LM.handR]) {
+      const fx = hd.cx * s, fy = (hd.bottom - (hd.bottom - hd.top) * .16) * s;
+      ctx.save();
+      ctx.strokeStyle = S.ring.color; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(fx, fy, 4.6 * s, 3.2 * s, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  if (S.marks) {
+    const M = (p, t, c) => mark(p[0] * s, p[1] * s, t, c);
+    M([LM.head.cx, LM.head.top], "cabeza", "#ff9f43");
+    M([LM.head.cx, LM.neck.y], "cuello", "#ff5c5c");
+    M([LM.head.cx, LM.noseY], "nariz", "#c86bff");
+    M([LM.head.cx, LM.mouthY], "boca", "#ff6bff");
+    M([LM.head.cx, LM.chinY], "barbilla", "#ffe066");
+    M([LM.head.cx, LM.shoulders.y], "hombros", "#3ad6ff");
+    M([LM.head.cx, LM.crotch], "cintura", "#9dff6b");
+    for (const e of LM.eyes) M([e.cx, e.cy], "ojo", "#4fe08a");
+    for (const hd of [LM.handL, LM.handR]) {
+      M([hd.cx, (hd.top + hd.bottom) / 2], "mano", "#ffe066");
+      M([hd.cx, hd.bottom - (hd.bottom - hd.top) * .16], "dedos", "#ffb03a");
+    }
+  }
+
+  readout();
+}
+
+/* ---------- panel generado ---------- */
+const $ = (id) => document.getElementById(id);
+const host = $("layers");
+for (const L of LAYERS) {
+  const list = (window.BODY_FACES || {})[L.id] || [];
+  const fs = document.createElement("fieldset");
+  fs.innerHTML =
+    "<legend>" + L.label + " <b style='color:var(--dim);font-weight:400'>(" + list.length + ")</b></legend>" +
+    "<label><span>Pieza</span><select data-k='" + L.id + "' data-f='sel'></select></label>" +
+    "<label><span>Color</span><input type='color' data-k='" + L.id + "' data-f='color'></label>" +
+    "<label><span>X</span><input type='number' step='1' data-k='" + L.id + "' data-f='dx'></label>" +
+    "<label><span>Y</span><input type='number' step='1' data-k='" + L.id + "' data-f='dy'></label>" +
+    "<label><span>Escala</span><input type='number' step='0.01' data-k='" + L.id + "' data-f='k'></label>" +
+    "<div class='row'><button data-auto='" + L.id + "'>Auto</button></div>";
+  host.appendChild(fs);
+  const sel = fs.querySelector("select");
+  sel.innerHTML = "<option value='-1'>— ninguna —</option>" +
+    list.map((o, i) => "<option value='" + i + "'>" + o[1] + "</option>").join("");
+}
+
+function syncInputs() {
+  $("skin").value = S.skin; $("eye").value = S.eye;
+  $("eyesOn").checked = S.eyesOn; $("marks").checked = S.marks;
+  $("ringOn").checked = S.ring.on; $("ringCol").value = S.ring.color;
+  $("necOn").checked = S.nec.on; $("necCol").value = S.nec.color;
+  document.querySelectorAll("[data-f]").forEach((el) => {
+    const st = S.L[el.dataset.k];
+    if (!st) return;
+    if (el.dataset.f === "sel") el.value = st.i;
+    else el.value = st[el.dataset.f];
+  });
+}
+
+function onLayerEdit(e) {
+  const el = e.target, k = el.dataset.k, f = el.dataset.f;
+  if (!k || !f) return;
+  const st = S.L[k];
+  if (f === "sel") st.i = parseInt(el.value, 10);
+  else if (f === "color") st.color = el.value;
+  else st[f] = parseFloat(el.value) || 0;
+  if (f === "k" && !st.k) st.k = 1;
+  S.active = k;
+  save(); draw();
+}
+const layersHost = document.getElementById("layers");
+layersHost.addEventListener("input", onLayerEdit);
+layersHost.addEventListener("change", onLayerEdit);
+
+$("skin").oninput = (e) => { S.skin = e.target.value; save(); draw(); };
+$("eye").oninput = (e) => { S.eye = e.target.value; save(); draw(); };
+$("eyesOn").onchange = (e) => { S.eyesOn = e.target.checked; save(); draw(); };
+$("marks").onchange = (e) => { S.marks = e.target.checked; save(); draw(); };
+$("ringOn").onchange = (e) => { S.ring.on = e.target.checked; save(); draw(); };
+$("ringCol").oninput = (e) => { S.ring.color = e.target.value; save(); draw(); };
+$("necOn").onchange = (e) => { S.nec.on = e.target.checked; save(); draw(); };
+$("necCol").oninput = (e) => { S.nec.color = e.target.value; save(); draw(); };
+document.querySelectorAll("[data-auto]").forEach((b) => {
+  b.onclick = () => {
+    const L = LAYERS.find((x) => x.id === b.dataset.auto);
+    const st = S.L[b.dataset.auto];
+    st.dx = 0; st.dy = 0; st.k = (L && L.k0) || 1;
+    save(); syncInputs(); draw();
+  };
+});
+$("reset").onclick = () => {
+  localStorage.removeItem(KEY);
+  S = JSON.parse(JSON.stringify(DEFAULTS));
+  S.L = {};
+  for (const L of LAYERS) S.L[L.id] = { i: L.def, color: L.color, dx: 0, dy: 0, k: L.k0 || 1 };
+  syncInputs(); draw();
+};
+
+/* ---------- arrastrar y rueda ---------- */
+let drag = null;
+function pt(e) {
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * BW, (e.clientY - r.top) / r.height * BH];
+}
+cv.addEventListener("pointerdown", (e) => {
+  const [x, y] = pt(e);
+  let hit = null;
+  for (const L of LAYERS.slice().reverse()) {
+    const b = box(L.id, S.L[L.id]);
+    if (!b) continue;
+    const bx = b.x / s, by = b.y / s, bw = b.w / s;
+    if (x >= bx && x <= bx + bw && y >= by && y <= by + bw) { hit = L.id; break; }
+  }
+  S.active = hit || S.active || "hair";
+  const st = S.L[S.active];
+  drag = { k: S.active, x, y, ox: st.dx, oy: st.dy };
+  cv.classList.add("drag");
+  if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const [x, y] = pt(e);
+  const st = S[drag.k];
+  st.dx = Math.round(drag.ox + (x - drag.x));
+  st.dy = Math.round(drag.oy + (y - drag.y));
+  S.active = drag.k;
+  save(); syncInputs(); draw();
+});
+cv.addEventListener("pointerup", () => { drag = null; cv.classList.remove("drag"); });
+cv.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const st = S[S.active || "hair"];
+  st.k = Math.max(.3, Math.min(2.5, +(st.k * (e.deltaY > 0 ? .96 : 1.04)).toFixed(3)));
+  save(); syncInputs(); draw();
+}, { passive: false });
+window.addEventListener("keydown", (e) => {
+  const inc = e.shiftKey ? 5 : 1;
+  const d = { ArrowLeft: [-inc, 0], ArrowRight: [inc, 0], ArrowUp: [0, -inc], ArrowDown: [0, inc] }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  const st = S[S.active || "hair"];
+  st.dx += d[0]; st.dy += d[1];
+  save(); syncInputs(); draw();
+});
+
+/* ---------- lectura ---------- */
+function readout() {
+  let t = "";
+  for (const L of LAYERS) {
+    const st = S.L[L.id], it = ((window.BODY_FACES || {})[L.id] || [])[st.i];
+    t += L.id.padEnd(9) + (it ? " " + it[1].padEnd(16) + " dx=" + st.dx + " dy=" + st.dy + " k=" + st.k : " —");
+    t += "\n";
+  }
+  t += "\nactivo: " + (S.active || "ninguno") + "  (flechas 1px / shift 5px)\n";
+  t += "cuello y=" + LM.neck.y + "  ojos y=" + LM.eyeY + " (" + LM.eyes[0].cx + "/" + LM.eyes[1].cx + ")\n";
+  t += "boca y=" + LM.mouthY + "  barbilla y=" + LM.chinY + "  hombros y=" + LM.shoulders.y + "\n";
+  t += "manos L " + Math.round(LM.handL.cx) + " R " + Math.round(LM.handR.cx) + " y " + LM.handL.top + "-" + LM.handL.bottom;
+  $("out").textContent = t;
+  status();
+}
+
+window.addEventListener("error", (e) => {
+  const el = $("status");
+  if (el) { el.textContent = "ERROR DE SCRIPT: " + (e.message || e.type); el.style.color = "#ff6b6b"; }
+});
+
+/* ?hair=20&glasses=7 sirve para abrir con una pieza puesta */
+try {
+  const q = new URLSearchParams(location.search);
+  for (const L of LAYERS) {
+    const v = q.get(L.id);
+    if (v === null) continue;
+    const n = parseInt(v, 10);
+    if (!isNaN(n) && ((window.BODY_FACES || {})[L.id] || [])[n]) S.L[L.id].i = n;
+  }
+} catch (e) {}
+
+syncInputs();
+draw();
+</script>
+</html>

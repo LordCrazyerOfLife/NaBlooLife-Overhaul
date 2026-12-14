@@ -1965,7 +1965,7 @@
         const a = nameHandles(),
           o = Object.keys(state.social).filter((e) => {
             const t = state.social[e];
-            return !t.banned && !t.stranger && socOf(e) && !notSocial(e) && !socEnded(e);
+            return !!t && typeof t === "object" && !t.banned && !t.stranger && socOf(e) && !notSocial(e) && !socEnded(e);
           });
         for (const e of o) {
           const o = state.social[e],

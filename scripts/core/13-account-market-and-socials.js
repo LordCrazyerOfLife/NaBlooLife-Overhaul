@@ -2189,8 +2189,15 @@
               window.loveLifeYear && loveLifeYear(),
               window.lifeStagesYear && lifeStagesYear();
             for (const e in state.social) {
-              const t = state.social[e],
-                [, a] = socOf(e);
+              const t = state.social[e];
+              // An account on a platform this build does not know (for example, one added by a mod that is now
+              // off) used to make the destructuring below throw. That killed the whole year: no follower growth,
+              // no monetisation money and no fame followers. Drop the stray entry and keep going.
+              if (!t || typeof t !== "object" || !socOf(e)) {
+                delete state.social[e];
+                continue;
+              }
+              const a = socOf(e)[1];
               if (socEnded(e)) {
                 t.endNoted ||
                   ((t.endNoted = !0),
