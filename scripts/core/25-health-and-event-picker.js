@@ -45,7 +45,7 @@
                 return !!state.firearm || !!(state.licenses && state.licenses.firearm);
               } catch { return false; }
             })();
-            if (armed && !a.some((x) => /shoot|firearm/i.test((x && x[0]) || ""))) {
+            if (armed && !e.safe && !a.some((x) => /shoot|firearm/i.test((x && x[0]) || ""))) {
               // armed self-defense (works without any pack)
               a.unshift([
                 "Shoot and defend myself with my firearm",

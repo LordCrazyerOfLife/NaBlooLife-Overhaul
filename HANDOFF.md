@@ -6,6 +6,11 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## 2026-12-14: nombres de colegios por pais (no visto en navegador)
+- `unsorted/school-names.js` (nuevo, cargado tras `countries.js`): genera nombres de colegios con palabras, lugares y apellidos de cada pais (28 estilos: `es`, `pt`, `fr`, `de`, `ru`, `ar`, `cn`, `jp`, `vn`...). Los 199 paises tienen minimo 105 nombres distintos.
+- `29-death-and-school.js` (`?v=8`) usa `pickSchoolName(state.country, nivel)`; `30-school-and-college.js` (`?v=2`) usa `pickUniName(state.country)` para universidad y college. Los dos caen al generador americano viejo si el helper no esta.
+- Test: `node unsorted/dev/school_names_test.js` = TODO OK. `offline-manifest.json` regenerado. Falta Ctrl+F5 y mirar colegios en 3-4 paises.
+
 ## 2026-12-14: CPS y foster care (pack nuevo, no visto en navegador)
 - `mod/content-packs/cps-foster.js`: informes, investigaciones, apoyo familiar, monitoreo, cuidado con parientes, familias de acogida, centros residenciales, hermanos juntos o separados, reunificacion, adopcion y salida del sistema a los 18. Se enciende en el menu de mods; `content-packs.js` a `?v=99` en `game.html`.
 - La pantalla esta en Family > **Home & Case File**. El chequeo corre al subir de ano.
@@ -492,3 +497,7 @@ Ver sección en `CONTEXT.md`. Pendiente: i18n, datos de otros países, legado a 
 ## School Life ampliado (2026-12-14)
 - Hecho: ver CONTEXT.md ("School Life ampliado"). `mod/content-packs/school-life.js` ?v=2, `content-packs.js` con la entrada nueva. Test Node con stubs OK, sin navegador, sin commit.
 - Pendiente: i18n (freebuff) de los textos nuevos; mirar en el juego las filas School Calendar / Prefects & Duties / Social Life / School Paper / School Rankings y la eleccion de Class Representative.
+
+## 40 eventos de peligro nuevos (2026-12-14)
+- Hecho: `unsorted/danger-events.js` pasa de 20 a 60 eventos (los 40 accidentes y accidentes de transporte que pidio el usuario). Detalle en CONTEXT.md. `?v=r2` y `25` a `?v=7`; manifiesto offline regenerado.
+- Pendiente: i18n (freebuff) de los textos nuevos; verlo en el juego con Ctrl+F5 y subir anos con un adulto hasta que salga una tarjeta nueva.

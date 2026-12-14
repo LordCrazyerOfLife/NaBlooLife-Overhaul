@@ -201,6 +201,8 @@
             ? a
             : e || (chance(0.2) ? (chance(0.5) ? a : "Private") : "Public");
         const o = chance(0.5) ? any(SCHOOL_WORDS) : any(LAST),
+          sName =
+            (window.pickSchoolName && window.pickSchoolName(state.country, t.name)) || `${o} ${t.name}`,
           n = (e, t) => `${"m" === e ? "Mr." : chance(0.5) ? "Mrs." : "Ms."} ${t}`,
           s = (e, t = Math.random() < 0.5 ? "m" : "f") => {
             const a = schoolPerson(rint(26, 64), t);
@@ -212,7 +214,7 @@
             };
           },
           r = {
-            name: `${o} ${t.name}`,
+            name: sName,
             type: e,
             level: t.name,
             ico: t.ico,

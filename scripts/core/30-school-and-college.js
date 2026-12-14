@@ -128,7 +128,9 @@
         return uniCard();
       }
       function applyUniversityOld() {
-        const e = `${chance(0.5) ? any(SCHOOL_WORDS) : any(LAST)} ${any(UNI_WORDS)}`,
+        const e =
+            (window.pickUniName && window.pickUniName(state.country)) ||
+            `${chance(0.5) ? any(SCHOOL_WORDS) : any(LAST)} ${any(UNI_WORDS)}`,
           t = any(MAJORS),
           a = Math.max(0.15, Math.min(0.97, (state.stats.Smarts + (state.goldenDiploma ? 60 : 0)) / 110));
         if ((say(`I applied to ${e}.`), !chance(a)))
@@ -392,6 +394,7 @@
             major: t || null,
             name:
               a ||
+              (window.pickUniName && window.pickUniName(state.country)) ||
               ("cc" === e
                 ? `${n} Community College`
                 : "uni" === e

@@ -2701,3 +2701,16 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - Colocacion por defecto fijada a mano: gafas ancho 154 en y 145.4; barba ancho 109 en y 202; pelo con ancho y centro propios por archivo (tabla `FIT` del HTML).
 - No toca el juego ni `unsorted/`: es solo una herramienta de arte.
 - Las piezas del visor son las del juego: `body-faces.py` recorre `unsorted/faces` (pelo 6 etapas, gafas 5, barba 3, gorros, accesorios de pelo y de boca) y escribe `preview/body-faces.js` (739 pelos, 200 gafas, 39 barbas). Marco de la cara: 250x250 con los ojos en (124,146) de 132 de ancho, escalado a los ojos del body (431.5,145.4) => escala 0.735 y origen 340.4, 38.1. Todas las piezas son mascaras blancas y se tiñen con `source-in`.
+
+## 2026-12-14: 40 eventos de peligro nuevos (muertes accidentales, sin navegador)
+- `unsorted/danger-events.js`: de 20 a 60 eventos. Entran los 40 pedidos: 20 de casa/dia a dia (hielo, escalera, escalera de mano, electrocucon, fuego, monoxido, ahogo, piso podrido, objeto que cae, puerta de garaje, mueble que vuelca, bolsa de plastico, alergia grave, veneno, sierra sin guarda, baranda de balcon, ascensor, derrumbe, rayo, calor extremo) y 20 de transporte (choque multiple, de frente, vuelco, moto, bicicleta, peaton, bus, tren, avion, avion privado, helicoptero, bote, ferry, crucero, lancha, auto en llamas, auto bajo el agua, montacargas, telesilla, globo).
+- Cada evento: una salida buena (vida baja) y dos malas; las malas matan con la probabilidad que ya tenia el sistema (25%, 40% si la salud esta bajo 30) y usan `die(causa)`, asi que salen en la lapida y el log.
+- Los 40 llevan `safe: !0` y `25-health-and-event-picker.js` no ofrece la opcion de pistola cuando `e.safe` (no tiene sentido dispararle a una banqueta helada).
+- `?v=` en `game.html`: `danger-events.js` r1 -> r2, `25` 6 -> 7. `offline-manifest.json` regenerado con `node scripts/tools/gen-offline-manifest.js`.
+- Verificado en Node: parsea, 60 eventos, titulos sin repetir (la clave `danger:<titulo>` es unica), los 120 desenlaces malos leen bien en "I died from X", y todo icono existe en `unsorted/emoji/`. Falta Ctrl+F5 y jugar para ver una tarjeta de peligro nueva.
+
+## 2026-12-14: nombres de colegios por pais (no visto en navegador)
+- `unsorted/school-names.js` (nuevo, cargado despues de `countries.js`): `SCHOOL_NAMES_FOR(country, level)`, `pickSchoolName`, `UNI_NAMES_FOR`, `pickUniName`. Arma los nombres con las palabras, lugares y apellidos del propio pais (estilo `es`, `pt`, `fr`, `de`, `ru`, `ar`, `cn`, `jp`, `vn`...; 28 estilos). Cada uno de los 199 paises tiene **105 nombres distintos como minimo** (de todos los niveles) y al menos 30 por nivel.
+- `29-death-and-school.js` (`?v=8`) usa `pickSchoolName(state.country, t.name)` para el nombre del colegio; si el helper falta, cae al viejo `SCHOOL_WORDS`/`LAST`.
+- `30-school-and-college.js` (`?v=2`) usa `pickUniName(state.country)` para universidad y college, con el mismo fallback.
+- Test: `node unsorted/dev/school_names_test.js` ("TODO OK"; 199 paises, minimo 105). `offline-manifest.json` regenerado. Falta Ctrl+F5 y mirar colegios en 3-4 paises distintos.
