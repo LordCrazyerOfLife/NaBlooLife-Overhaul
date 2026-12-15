@@ -727,7 +727,8 @@
               love: e.rel,
               parent: !0,
               kill: () => {
-                (e.dead = !0), (e.diedAt = state.age);
+                // [fix] parents need diedAge too, or the family tree shows no death year
+                (e.dead = !0), (e.diedAt = state.age), (e.diedAge = e.ageAtBirth + state.age);
               },
             })),
           ...state.family

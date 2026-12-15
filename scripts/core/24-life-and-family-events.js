@@ -673,7 +673,7 @@
         }),
         document.getElementById("ageBtn").addEventListener("click", () => {
           if (state.dead || !state.friends || !state.friends.length) return;
-          const e = state.friends.find((e) => friendAge(e) >= 40 && chance(relDeathChance(friendAge(e))));
+          const e = state.friends.find((e) => friendAge(e) >= 40 && famDeathRoll(relDeathChance(friendAge(e))));
           if (!e) return;
           const t = friendAge(e);
           frEnd(e),
@@ -1134,6 +1134,10 @@
                   : e < 105
                     ? 0.4
                     : 1,
+        // [fix] natural deaths never go through the odds hook (Mod Menu > Odds).
+        // With "Boost" or "Always pass" on, a 0.4% death chance became 100% and the
+        // whole family died in the same year. Deaths are the one roll luck must not touch.
+        famDeathRoll = (p) => Math.random() < p,
         newBaby = (e, t) => {
           const a = (window.FL_PERKS && FL_PERKS.owns("pacifier") && FL_PERKS.babySex()) || (Math.random() < 0.5 ? "m" : "f"), // [Perks pack]
             o = {
@@ -1434,7 +1438,7 @@
         state.parents.forEach((e) => {
           const a = e.ageAtBirth + state.age;
           !e.dead &&
-            chance(relDeathChance(a)) &&
+            famDeathRoll(relDeathChance(a)) &&
             t(e, `${e.first} ${SURNAME}`, e.role, a, e.look, e.gender, !0);
         }),
           state.family.forEach((e) => {
@@ -1442,7 +1446,7 @@
             !e.dead &&
               a >= 1 &&
               famOn(e) &&
-              chance(relDeathChance(a)) &&
+              famDeathRoll(relDeathChance(a)) &&
               t(e, `${e.first} ${e.last}`, relTitle(e), a, e.look, e.g, !1);
           }),
           deathQueue.length && setTimeout(showDeaths, 420);

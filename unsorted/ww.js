@@ -1916,11 +1916,13 @@
       ),
       s = state.spouse && !state.spouse.dead && "m" === state.spouse.g ? [state.spouse] : [];
     for (const e of [...n, ...s]) {
-      if (!chance(0.02)) continue;
+      // [fix] a war death must not be forced by the Mod Menu odds hook (Math.random, not chance)
+      if (Math.random() >= 0.02) continue;
       const a = e === state.spouse ? "husband" : relTitle(e).toLowerCase();
       e === state.spouse
         ? ((e.dead = !0), (e.diedAt = state.age))
         : ((e.dead = !0), (e.diedAt = state.age), (e.diedAge = relAge(e)));
+      if (e.diedAge == null) e.diedAge = Math.max(0, state.age + (e.ageOffset || 0));
       const o = state.country,
         n = pickR(
           "ww1" === t

@@ -6,6 +6,11 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## 2026-12-14: familia entera muriendo el mismo ano (arreglado, falta confirmar)
+- El sospechoso: `chance()` de 23 pasa por `window.rollHook` (Mod Menu > Odds). Con "Boost"/"Always pass" y alcance "all", el `relDeathChance` de cada pariente se volvia 100% y moria toda la familia en un ano.
+- Muertes naturales (padres, familia, amigos) y bajas de guerra ahora usan `Math.random()` directo (`famDeathRoll` en 24). `?v=`: 24 -> 6, 19 -> 8, `ww.js` -> 13.
+- Test: `node unsorted/dev/family_death_roll_test.js` = TODO OK. Falta que el usuario confirme si tenia Mod Menu > Odds activo; si no, pedirle edad del jugador y una captura del arbol.
+
 ## 2026-12-14: carrera de futbol, rendimiento elite y plantillas reales (no visto en navegador)
 - `mod/content-packs/futbol-squads.js` (nuevo): 28 plantillas reales 2026/27 (471 jugadores). `content-packs.js` lo carga como dep y sube `futbol.js` a `?v=35`.
 - `futbol.js`: rendimiento por tasas de 90 min (habilidad, equipo, minutos, forma, fitness, edad), tabla unica de premios con rivales reales y sin castigo por repetir, y mundo vivo en `state.futbolWorld` que envejece, retira y transfiere jugadores cada verano.

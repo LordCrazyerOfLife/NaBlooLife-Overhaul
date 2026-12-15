@@ -2725,3 +2725,10 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - **Test**: `node unsorted/dev/futbol_elite_test.js` = TODO OK (carga el mod en vm con stubs, mide rendimiento, premios, rachas y plantillas).
 - **Update log**: entrada `2026-12-14-football-career-overhaul` en `scripts/tools/update-log.js` (`?v=12` en `game.html`) y bloque nuevo al inicio de `UPDATE-LOG.md`.
 - **Pendiente del pedido grande**: ligas de Asia/Africa (no hay logos en `unsorted/sports/`), fama/comerciales, carrera post-retiro y rivalidades como sistema propio.
+
+## 2026-12-14: familia entera muriendo el mismo ano (hallazgo + arreglo)
+- Causa mas probable: `chance()` en 23 pasa por `window.rollHook` (Mod Menu > Odds). Con "Boost" o "Always pass" y alcance "all", el `relDeathChance` de cada pariente (0.1%-40%) se volvia 100% y la familia entera moria en un solo ano.
+- Ahora las muertes naturales de `24-life-and-family-events.js` usan `famDeathRoll = (p) => Math.random() < p`: padres, familia y amigos. Las bajas de guerra en `unsorted/ww.js` tambien (`Math.random() >= 0.02`). La suerte ya no puede matar a nadie.
+- Simulacion en Node (3000 familias, 70 anos): con las tiradas reales hay 0.12 muertes/ano; 4+ muertes en un ano sale 1 de 213.000 anos. O sea, sin el hook era practicamente imposible que murieran todos juntos.
+- Arreglo extra: los padres asesinados en `19-fertility-art-and-crime.js` y las bajas de guerra no guardaban `diedAge`, y el arbol familiar mostraba mal el ano. Ahora si.
+- Test: `node unsorted/dev/family_death_roll_test.js` = TODO OK. `?v=`: 19 -> 8, 24 -> 6, `ww.js` -> 13. Falta Ctrl+F5 y confirmar con el usuario si tenia el Mod Menu en Odds.
