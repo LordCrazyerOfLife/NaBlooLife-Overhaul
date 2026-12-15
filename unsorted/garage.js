@@ -92,7 +92,7 @@
   };
   const condRow = (cond) => `<div class="rel">Condition <i><u style="width:${Math.max(2, cond)}%;background:${barColor(cond)}"></u></i></div>`;
   const carRow = (e, i) =>
-    `<div class="row" data-car="${i}"><img src="${typeof carImg === "function" ? carImg(e) : ""}"><div class="t"><b>${esc(e.make)} ${esc(e.model)} <em>(${esc((window.CAR_TYPE_NAME || {})[e.type] || "Car")})</em></b>${condRow(e.cond)}</div>${chev()}</div>`;
+    `<div class="row" data-car="${i}"><img src="${typeof carImg === "function" ? carImg(e) : ""}"><div class="t"><b>${esc(e.make)} ${esc(e.model)}${e.rentalId ? ' <em style="color:#f5a623">(RENTED)</em>' : ""} <em>(${esc((window.CAR_TYPE_NAME || {})[e.type] || "Car")})</em></b>${condRow(e.cond)}</div>${chev()}</div>`;
   const vehRow = (v, i) =>
     `<div class="row" data-veh="${i}"><img src="${v.img}" style="object-fit:contain"><div class="t"><b>${esc(v.name)} <em>(${esc((KIND[v.kind] || {}).short || "Vehicle")})</em></b>${condRow(Math.round(v.cond))}</div>${chev()}</div>`;
   const emptyRow = (icon, t, s) => `<div class="row" style="cursor:default"><img src="${icon}" style="object-fit:contain"><div class="t"><b>${t}</b><span>${s}</span></div></div>`;

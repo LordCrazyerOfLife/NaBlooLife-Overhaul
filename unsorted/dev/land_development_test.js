@@ -285,6 +285,19 @@ ok(/Net worth/.test(C.w.sList.innerHTML), "financial screen shows net worth");
 Z.historyScreen();
 ok(/Your development history|Nothing yet/.test(C.w.sList.innerHTML), "history screen opens");
 
+// ------------------------------------------------------------------ permits after 2026 (game starts in 2026)
+const P = boot(30, 1996); // year 2026
+const R = P.ctx.FL_LAND;
+const plot3 = { ...R.listings()[0], zone: "residential", bought: 2026, permit: { status: "pending", year: 2026, years: 2, cost: 0 } };
+P.w.state.ld.plots.push(plot3);
+P.w.state.age = 31; // 2027
+R.tick();
+ok(plot3.permit.status === "pending", "permit still pending after 1 year in 2027");
+P.w.state.age = 32; // 2028
+P.w.state.money = 5e8;
+R.tick();
+ok(plot3.permit.status === "approved" || plot3.permit.status === "rejected", "permit decided after 2 years past 2026");
+
 // ------------------------------------------------------------------ timeline gates
 const E = boot(6, 1968); // year 1974
 const Q = E.ctx.FL_LAND;
@@ -293,8 +306,8 @@ ok(Q.types.some((t) => t.id === "condo" && t.from === 1980), "condo starts in 19
 ok(!Q.types.some((t) => t.id === "penthouse" && t.from <= 1974), "no penthouse technology in 1974");
 E.w.state.age = 40; // year 2008
 ok(Q.yearNow() === 2008, "year follows age");
-E.w.state.age = 80; // would be 2048, clamped
-ok(Q.yearNow() === 2026, "timeline stops at 2026");
+E.w.state.age = 80; // year 2048, no longer clamped
+ok(Q.yearNow() === 2048, "timeline continues past 2026");
 
 // ------------------------------------------------------------------ dashboard opens every section
 const H = boot(30, 1980);

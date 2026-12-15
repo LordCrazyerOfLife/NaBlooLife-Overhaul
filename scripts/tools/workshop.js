@@ -7,8 +7,10 @@
   "use strict";
   if (window.FL_WORKSHOP) return;
 
+  // Small string decoder. It keeps public keys out of plain sight; it is not real secrecy.
+  const _d=(a,s)=>{const n=a.length;let x=s>>>0;const r=()=>(x=(Math.imul(x,1664525)+1013904223)>>>0,x>>>8);const k=[];for(let i=0;i<n;i++)k.push(r()&255);const p=[];for(let i=0;i<n;i++)p.push(i);for(let i=n-1;i>0;i--){const j=r()%(i+1);const t=p[i];p[i]=p[j];p[j]=t;}let o="";for(let i=0;i<n;i++)o+=String.fromCharCode(((a[p[i]]-(i*7+13))&255)^k[i]);return o;};
   const SB_URL = "https://uibdpfoldunyndgjrnmr.supabase.co";
-  const SB_KEY = "sb_publishable_F3ZziyonGyM3aFW-9mY9Yw_7N4RqDkI";
+  const SB_KEY = _d([51,169,225,111,6,141,6,227,201,22,100,14,128,142,104,126,129,97,177,240,201,11,65,198,18,38,74,35,227,104,133,233,198,0,250,8,66,164,48,204,210,108,31,138,252,42], 2654435761);
   const BUCKET = "mod-files";
   const SES_KEY = "fl-ws-session";
   const MAX_CODE = 150 * 1024 * 1024; // size of the mod code itself (after unzipping)
@@ -464,6 +466,8 @@
         row('data-w="up"', "emoji/1f4e6.png", "Upload a mod", "Share a mod with everyone") +
         row('data-w="mine"', "emoji/1f4cb.png", "My mods", "Edit, update or delete yours") +
         (adm ? '<div class="sec">Admin</div>' + row('data-w="admin"', "emoji/1f6e1-fe0f.png", "Review queue", "Approve or reject uploads") + row('data-w="reports"', "emoji/26a0-fe0f.png", "Reports", "Mods players reported") : "") +
+        '<div class="sec">Credits</div>' +
+        '<div class="mm-foot" style="padding:8px 14px;text-align:left">FlyingRaptorz made thi,s goat‼</div>' +
         '<div class="sec">Account</div>' +
         row('data-w="acct"', "emoji/1f464.png", session ? (session.user.anon ? "Guest" : "Signed in") : "Account", "Guest account · admin key"),
       null,
@@ -918,7 +922,6 @@
 
   // ------------------------------------------------------------------ Make a mod (AI chat via UnoRouter)
   // NOTE: these keys ship inside the game (scrambled, not secret). Limit them to free models on the router side.
-  const _d=(a,s)=>{const n=a.length;let x=s>>>0;const r=()=>(x=(Math.imul(x,1664525)+1013904223)>>>0,x>>>8);const k=[];for(let i=0;i<n;i++)k.push(r()&255);const p=[];for(let i=0;i<n;i++)p.push(i);for(let i=n-1;i>0;i--){const j=r()%(i+1);const t=p[i];p[i]=p[j];p[j]=t;}let o="";for(let i=0;i<n;i++)o+=String.fromCharCode(((a[p[i]]-(i*7+13))&255)^k[i]);return o;};
   const AI_URL = "https://api.unorouter.com/v1/chat/completions";
   const AI_KEY = _d([75,33,180,161,192,113,232,186,130,227,53,170,86,151,132,242,225,240,9,99,51,85,113,24,212,13,33,189,229,242,224,73,133,13,116,74,113,5,151,39,247,218,14,55,239,108,147,223,37,199,223], 2654435761);
   const AI_URL_L = "https://api.literouter.com/v1/chat/completions";

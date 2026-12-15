@@ -211,16 +211,38 @@
           .then((e) => {
             "new" !== e && document.querySelector(".phone").classList.remove("picking");
           })),
-        document.getElementById("ageBtn").addEventListener("click", () => setTimeout(saveLife, 900)),
-        setInterval(() => {
-          document.hidden || saveLife();
-        }, 2e4),
-        document.addEventListener("visibilitychange", () => {
-          document.hidden && saveLife();
-        }),
-        window.addEventListener("pagehide", () => {
-          saveLife();
-        });
+        window.FL_SAVES && Object.assign(window.FL_SAVES, { restoreLife, switchLife });
+      // [settings-hub] autosave can be switched off and its interval changed from the Save & System screen
+      (() => {
+        const autoOn = () => {
+            try {
+              return localStorage.getItem("fl_save_auto") !== "0";
+            } catch {
+              return !0;
+            }
+          },
+          autoMs = () => {
+            try {
+              const v = +localStorage.getItem("fl_save_freq") || 20;
+              return 1e3 * Math.max(5, Math.min(3600, v));
+            } catch {
+              return 2e4;
+            }
+          },
+          tick = () =>
+            setTimeout(() => {
+              autoOn() && !document.hidden && saveLife(), tick();
+            }, autoMs());
+        tick(),
+          document.addEventListener("visibilitychange", () => {
+            document.hidden && autoOn() && saveLife();
+          }),
+          window.addEventListener("pagehide", () => {
+            autoOn() && saveLife();
+          }),
+          (window.FL_AUTOSAVE = { on: autoOn, ms: autoMs });
+      })();
+      document.getElementById("ageBtn").addEventListener("click", () => setTimeout(saveLife, 900));
       let slideDone = null;
       function slideList(e, t) {
         slideDone?.();
@@ -271,7 +293,7 @@
           n = t.filter((e) => e.id !== a),
           s = `<img class="pl-trash" src="menu/${document.querySelector(".phone").classList.contains("dark") ? "trash-dm" : "trash"}.png" alt="Delete">`,
           r = (e, t, a) =>
-            `<div class="row pl-row" data-${t}><i class="pl-face"></i><div class="t"><b>${e.first} ${e.last}</b><span>${((e) => `Last played ${new Date(e.savedAt || Date.now()).toLocaleDateString("en-US", { month: "long", day: "numeric" })}`)(e)}</span></div>${a}</div>`;
+            `<div class="row pl-row" data-${t}><i class="pl-face"></i><div class="t"><b>${e.alias || `${e.first} ${e.last}`}</b><span>${((e) => `Last played ${(window.FL_FMT_DATE ? window.FL_FMT_DATE(e.savedAt || Date.now(), !0) : new Date(e.savedAt || Date.now()).toLocaleDateString("en-US", { month: "long", day: "numeric" }))}`)(e)}</span></div>${a}</div>`;
         sList.innerHTML =
           `<div class="sec">Start New Life</div><div class="row" data-new><img src="menu/bang.png"><div class="t"><b>New Life</b><span>Save this life and start a new one</span></div>${DOTS}</div>` +
           (o ? '<div class="sec">Current Life</div>' + r(o, "cur", DOTS) : "") +
@@ -324,8 +346,9 @@
           (sList.scrollTop = 0);
       }
       function pastLifeCard(e, t) {
-        const [a] = COUNTRIES[e.country] || ["Unknown"];
-        (ev.innerHTML = `<div class="jm-x" id="plX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="ev-tag" style="margin-top:12px"><i class="pl-av"></i><span class="who">${e.first} ${e.last}</span><span class="kind">${e.dead ? "Past Life" : "Saved Life"}</span></div>\n      <h4><img src="menu/users.png" alt=""><span>${e.first} ${e.last}</span></h4>\n      <table><tbody><tr><td style="text-align:center;padding-left:0"><b>Age:</b> ${e.age}${e.dead ? " (deceased)" : ""}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Gender:</b> ${"f" === e.g ? "Female" : "Male"}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Born:</b> ${e.born} in ${a}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Bank Balance:</b> ${usd(e.money || 0)}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Last Played:</b> ${new Date(e.savedAt).toLocaleDateString()}</td></tr></tbody></table>\n      ${e.dead || t ? "" : '<button class="jm-apply ev-btn" id="plGo">Switch to this life</button>'}\n      ${t ? "" : '<button class="jm-apply ev-btn" id="plDel" style="background:#c62828;border-bottom-color:#8e1b1b;margin-top:10px">Delete this life</button>'}`),
+        const [a] = COUNTRIES[e.country] || ["Unknown"],
+          nm = e.alias || `${e.first} ${e.last}`;
+        (ev.innerHTML = `<div class="jm-x" id="plX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="ev-tag" style="margin-top:12px"><i class="pl-av"></i><span class="who">${nm}</span><span class="kind">${e.dead ? "Past Life" : "Saved Life"}</span></div>\n      <h4><img src="menu/users.png" alt=""><span>${nm}</span></h4>\n      <table><tbody><tr><td style="text-align:center;padding-left:0"><b>Age:</b> ${e.age}${e.dead ? " (deceased)" : ""}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Gender:</b> ${"f" === e.g ? "Female" : "Male"}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Born:</b> ${e.born} in ${a}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Bank Balance:</b> ${usd(e.money || 0)}</td></tr>\n        <tr><td style="text-align:center;padding-left:0"><b>Last Played:</b> ${window.FL_FMT_DATE ? window.FL_FMT_DATE(e.savedAt) : new Date(e.savedAt).toLocaleDateString()}</td></tr></tbody></table>\n      ${e.dead || t ? "" : '<button class="jm-apply ev-btn" id="plGo">Switch to this life</button>'}\n      ${t ? "" : '<button class="jm-apply ev-btn" id="plDel" style="background:#c62828;border-bottom-color:#8e1b1b;margin-top:10px">Delete this life</button>'}`),
           ev
             .querySelector(".pl-av")
             .replaceWith(
@@ -341,7 +364,7 @@
           (n.onclick = () =>
             iosConfirm(
               "Switch Lives",
-              `Leave this life and continue as ${e.first} ${e.last}? This life is saved first.`,
+              `Leave this life and continue as ${nm}? This life is saved first.`,
               () => {
                 o(), switchLife(e.id);
               },
@@ -351,7 +374,7 @@
           (s.onclick = () =>
             iosConfirm(
               "Delete Life",
-              `Are you sure you want to delete ${e.first} ${e.last}? This can't be undone.`,
+              `Are you sure you want to delete ${nm}? This can't be undone.`,
               () => {
                 o(),
                   dbDo("readwrite", (t) => t.delete(e.id)).catch(() => {}),

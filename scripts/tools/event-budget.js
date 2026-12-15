@@ -10,12 +10,12 @@
  *   - over budget: an info card (one button) goes to the life log and its button is pressed for you (its callback still
  *     runs, so pack chains keep going); a card with choices is dropped (that random event just doesn't happen),
  *     unless it is essential (death, arrest, offers, drafts, births...), which always shows.
- * Off with localStorage.fl_qol_evcap = "0" (Settings > Quality of life > Fewer event cards).
+ * On by default. Off with localStorage.fl_qol_evcap2 = "0" (Settings > Quality of life > Fewer event cards).
  */
 (function () {
   "use strict";
   const LS = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
-  const on = () => LS("fl_qol_evcap") !== "0";
+  const on = () => LS("fl_qol_evcap2") !== "0";
   const ESSENTIAL = /\b(death|died|dies|dead|funeral|murder|arrest|police|sentenc|verdict|trial|court|lawsuit|sued|jail|prison|parole|born|birth|pregnan|baby|propos|wedding|divorce|inherit|will reading|lottery|draft|drafted|offer|scholarship|recruit|contract|tryout|signed|promot|fired|laid off|layoff|retire|hall of fame|world record|olympic|championship|final|injur|diagnos|cancer|hospital|emergency|overdose|kidnap|war|deploy|conscript|expel|graduat|accepted|rejected|admission|schooling decision|inheritance|family estate|family business|family debts|election|elected|impeach|coup)\b/i;
   const S = { cur: undefined, win: false, chainAt: 0, shown: [], dropped: [], logged: [] };
 

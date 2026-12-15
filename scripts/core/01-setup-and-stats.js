@@ -1124,9 +1124,10 @@
           t = (e) => {
             const r = fxRate();
             r !== 1 && (e = Math.round((Number(e) || 0) * r * 100) / 100);
+            const fmt = (v, o) => (window.FL_FMT_NUM ? window.FL_FMT_NUM(v, o) : v.toLocaleString("en-US", o));
             return "1800s" === state.era && Math.abs(e) < 1e3 && e % 1
-              ? e.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-              : Math.round(e).toLocaleString("en-US");
+              ? fmt(e, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              : fmt(Math.round(e));
           };
         // [debt] a negative balance shows as -$500, not $-500
         (e.textContent = signOf(bankTotal()) + cur() + t(Math.abs(bankTotal()))), e.classList.toggle("zero", !bankTotal());

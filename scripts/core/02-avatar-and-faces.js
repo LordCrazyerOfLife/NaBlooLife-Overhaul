@@ -673,6 +673,10 @@ function zodiacSign() {
             )
             .join(""),
         faceCache = {};
+      // [settings-hub] Memory Optimization calls this to drop the decoded avatar cache
+      window.FL_CLEAR_FACE_CACHE = () => {
+        for (const k of Object.keys(faceCache)) delete faceCache[k];
+      };
       async function composeFace(e, t, a = state.look, o = "m", n = null, s = {}) {
         noAccLife() && (n = eraAcc(n));
         const r = ("f" === o ? FACE_LAYERS_F : FACE_LAYERS)[e],
@@ -2181,8 +2185,9 @@ function zodiacSign() {
           old: { title: "1800s JOBS", secs: [{ items: OLD_JOBS }] },
         },
         hrLabel = (e) => {
-          const t = wageHr(e);
-          return cur() + (t % 1 ? t.toFixed(2) : t.toLocaleString("en-US"));
+          const t = wageHr(e),
+            fmt = (v, o) => (window.FL_FMT_NUM ? window.FL_FMT_NUM(v, o) : v.toLocaleString("en-US", o));
+          return cur() + (t % 1 ? t.toFixed(2) : fmt(t));
         },
         payLabel = (e, t) =>
           e.old
@@ -2226,12 +2231,13 @@ function zodiacSign() {
           r !== 1 && (e = Math.round((Number(e) || 0) * r * 100) / 100);
           // [debt] keep the minus in front of the currency symbol
           e = Number(e) || 0;
+          const fmt = (v, o) => (window.FL_FMT_NUM ? window.FL_FMT_NUM(v, o) : v.toLocaleString("en-US", o));
           return (
             (e < 0 ? "-" : "") +
             cur() +
             (Math.abs(e) % 1
-              ? Math.abs(e).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-              : Math.abs(e).toLocaleString("en-US"))
+              ? fmt(Math.abs(e), { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              : fmt(Math.abs(e)))
           );
         };
       function syncProfile() {

@@ -345,7 +345,7 @@
                           state.cars
                             .map(
                               (e, t) =>
-                                `<div class="row" data-car="${t}"><img src="${carImg(e)}"><div class="t"><b>${e.make} ${e.model}</b><span>${e.color} ${CAR_TYPE_NAME[e.type]}</span></div>${CHEV}</div>`,
+                                `<div class="row" data-car="${t}"><img src="${carImg(e)}"><div class="t"><b>${e.make} ${e.model}${e.rentalId ? ' <em style="color:#f5a623">(RENTED)</em>' : ""}</b><span>${e.color} ${CAR_TYPE_NAME[e.type]}</span></div>${CHEV}</div>`,
                             )
                             .join("")
                         : "") +
@@ -414,7 +414,7 @@
           a = (isOldEra() && state.birthYear + state.age < 1901 ? [] : state.cars)
             .map(
               (e, t) =>
-                `<div class="row" data-car="${t}"><img src="${carImg(e)}"><div class="t"><b>${e.make} ${e.model} <em>(${CAR_TYPE_NAME[e.type]})</em></b><div class="rel">Condition <i><u style="width:${Math.max(2, e.cond)}%;background:${barCol(e.cond)}"></u></i></div></div>${CHEV}</div>`,
+                `<div class="row" data-car="${t}"><img src="${carImg(e)}"><div class="t"><b>${e.make} ${e.model}${e.rentalId ? ' <em style="color:#f5a623">(RENTED)</em>' : ""} <em>(${CAR_TYPE_NAME[e.type]})</em></b><div class="rel">Condition <i><u style="width:${Math.max(2, e.cond)}%;background:${barCol(e.cond)}"></u></i></div></div>${CHEV}</div>`,
             )
             .join(""),
           o = !(!window.SETTINGS_UI || !SETTINGS_UI.settings.bitlifeMode);
@@ -1372,8 +1372,9 @@
         const t = (e, t, a, o, n = DOTS, s) =>
           `<div class="row${s ? " dis locked" : ""}" data-ca="${o}"><img src="${e}"><div class="t"><b>${t}</b><span>${a}</span></div>${s ? "" : n}</div>`;
         (sList.innerHTML =
-          `<div class="row" data-ca="view"><img src="${carImg(e)}"><div class="t"><b>${carName(e)}</b><span>View your ${0 === e.age ? "brand new" : `${e.age}-year old`} ${CAR_TYPE_NAME[e.type].toLowerCase()}</span></div>${DOTS}</div><div class="sec">Activities</div>` +
-          t("cars/ui-sign-litter.png", "Abandon", "Leave it somewhere", "abandon") +
+          `<div class="row" data-ca="view"><img src="${carImg(e)}"><div class="t"><b>${carName(e)}${e.rentalId ? ' <em style="color:#f5a623">(RENTED)</em>' : ""}</b><span>View your ${0 === e.age ? "brand new" : `${e.age}-year old`} ${CAR_TYPE_NAME[e.type].toLowerCase()}</span></div>${DOTS}</div><div class="sec">Activities</div>` +
+          (e.rentalId ? t("cars/ui-license-car.png", "Rental details", `${e.rentalCompany || "Rental company"} · return it on time`, "rentalinfo") + t("cars/ui-hand-waving.png", "Return rental", "Return it to the company", "returnrent") + t("emoji/26fd.png", "Refuel", "Fill the tank before return", "refuel") : "") +
+          t("cars/ui-sign-litter.png", "Abandon", "Leave it somewhere", "abandon", DOTS, !!e.rentalId) +
           t("cars/ui-drive-car.png", "Drive", "Take it out for a spin", "drive") +
           t(
             "cars/ui-tire.png",
@@ -1382,12 +1383,12 @@
             "garage",
             '<img class="seal" src="cars/ui-tableRacingSeal.png" alt="">',
           ) +
-          t("cars/ui-gift.png", "Gift", "Give it to someone", "gift") +
+          t("cars/ui-gift.png", "Gift", "Give it to someone", "gift", DOTS, !!e.rentalId) +
           t("cars/ui-mechanic.png", "Maintenance", "Schedule maintenance", "fix") +
-          t("cars/ui-money-bag.png", "Pay Off", "Pay off your loan", "payoff", DOTS, !e.loanYears) +
+          t("cars/ui-money-bag.png", "Pay Off", "Pay off your loan", "payoff", DOTS, !e.loanYears || !!e.rentalId) +
           t("cars/ui-tools.png", "Repair", "Repair it", "repair") +
-          t("cars/ui-hand-waving.png", "Sell", "Sell it", "sell") +
-          t("cars/ui-magnet.png", "Scrap", "Scrap it", "scrap")),
+          t("cars/ui-hand-waving.png", "Sell", "Sell it", "sell", DOTS, !!e.rentalId) +
+          t("cars/ui-magnet.png", "Scrap", "Scrap it", "scrap", DOTS, !!e.rentalId)),
           (sList.scrollTop = 0);
         const a = (e, t, a) => {
           a && say(a), screen.classList.remove("open"), renderStats(), notice(e, t);
@@ -1398,6 +1399,12 @@
               const o = t.dataset.ca;
               if (!t.classList.contains("dis")) {
                 if ("view" === o) return carCard(e, !0);
+                if ("rentalinfo" === o) return window.FL_CAR_RENTAL && FL_CAR_RENTAL.openRental(e.rentalId);
+                if ("returnrent" === o) return window.FL_CAR_RENTAL && FL_CAR_RENTAL.returnCar(e);
+                if ("refuel" === o) {
+                  const r = window.FL_CAR_RENTAL && FL_CAR_RENTAL.activeRentals().find((x) => x.id === e.rentalId);
+                  return r ? FL_CAR_RENTAL.refuel(r) : notice("Rental", "This car is not an active rental.", null, !0);
+                }
                 if ("sell" === o) return sellCarCard(e);
                 if ("abandon" === o)
                   return (
@@ -1416,11 +1423,14 @@
                         (e.cond = Math.max(0, e.cond - rint(0, 2))),
                         (state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 7))),
                         honk(),
-                        a(
-                          "Drive",
-                          `You took your ${carName(e)} out for a spin. ${pickR(["The open road felt amazing.", "You blasted your favorite songs the whole way.", "You cruised around town with the windows down."])}`,
-                          `I took my ${carName(e)} for a drive.`,
-                        ))
+                        (() => {
+                          const extra = e.rentalId && window.FL_CAR_RENTAL ? FL_CAR_RENTAL.drive(e) : 0;
+                          a(
+                            "Drive",
+                            `You took your ${carName(e)} out for a spin. ${pickR(["The open road felt amazing.", "You blasted your favorite songs the whole way.", "You cruised around town with the windows down."])}${extra ? ` You added ${extra} miles to the rental.` : ""}`,
+                            `I took my ${carName(e)} for a drive.`,
+                          );
+                        })())
                     : drivingLicenseCard();
                 if ("garage" === o) return comingSoon();
                 if ("gift" === o) {

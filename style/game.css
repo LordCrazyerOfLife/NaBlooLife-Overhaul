@@ -53,6 +53,7 @@
         max-width: none;
         box-shadow: none;
         zoom: var(--pcz, 1);
+        width: calc(100vw / var(--pcz, 1));
         height: calc(100vh / var(--pcz, 1));
       }
       html.pc .phone {
@@ -10942,7 +10943,7 @@
       }
       /* top safe-area bar: a fixed black bar matching the device's notch / status-bar height so it
          never rides along with sliding screens (menus, the family tree) and isn't affected by any
-         zoom/scale mods applied to .phone. Hidden on desktop (html.pc), where there's no notch. */
+         zoom/scale mods applied to .phone. env() is 0 on desktop, so the bar has no height there. */
       #topSafeBar {
         position: fixed;
         top: 0;
@@ -10952,9 +10953,6 @@
         background: #000;
         z-index: 2147483647;
         pointer-events: none;
-      }
-      html.pc #topSafeBar {
-        display: none;
       }
 
       /* safe-area offset: move the whole game below the notch / status bar. Menus pinned inside .phone
@@ -10970,6 +10968,16 @@
       @supports (height: 100dvh) {
         html:not(.pc) body > .phone {
           height: calc((100dvh - var(--safe-top)) / var(--ui-scale, 1)) !important;
+        }
+      }
+      /* same safe-area offset in PC mode(when zoomed by --pcz); env() is 0 on desktop so nothing moves there */
+      html.pc body > .phone {
+        margin-top: calc(var(--safe-top) / var(--ui-scale, 1) / var(--pcz, 1)) !important;
+        height: calc((100vh - var(--safe-top)) / var(--ui-scale, 1) / var(--pcz, 1)) !important;
+      }
+      @supports (height: 100dvh) {
+        html.pc body > .phone {
+          height: calc((100dvh - var(--safe-top)) / var(--ui-scale, 1) / var(--pcz, 1)) !important;
         }
       }
       /* the UI-scale mod adds its own spacer bars inside the game: they would double the gap */

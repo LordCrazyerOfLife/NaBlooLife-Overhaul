@@ -41,9 +41,9 @@
           e("settings", t("gear"), "Settings", "", CHEV, "") +
           e(
             "evcap",
-            t((() => { try { return localStorage.getItem("fl_qol_evcap") === "0" ? "CheckboxUnchecked" : "CheckboxChecked"; } catch { return "CheckboxChecked"; } })()),
+            t((() => { try { return localStorage.getItem("fl_qol_evcap2") === "0" ? "CheckboxUnchecked" : "CheckboxChecked"; } catch { return "CheckboxChecked"; } })()),
             "Fewer event cards",
-            (() => { try { return localStorage.getItem("fl_qol_evcap") === "0" ? "Off: every event card shows" : "On: 3 to 5 cards a year"; } catch { return "On: 3 to 5 cards a year"; } })(),
+            (() => { try { return localStorage.getItem("fl_qol_evcap2") === "0" ? "Off: every event card shows" : "On: 3 to 5 cards a year"; } catch { return "On: 3 to 5 cards a year"; } })(),
             DOTS,
           ) +
           e("themes", t("moon-crescent"), "Themes", "") +
@@ -95,7 +95,7 @@
           },
           evcap: () => {
             try {
-              localStorage.setItem("fl_qol_evcap", localStorage.getItem("fl_qol_evcap") === "0" ? "1" : "0");
+              localStorage.setItem("fl_qol_evcap2", localStorage.getItem("fl_qol_evcap2") === "0" ? "1" : "0");
             } catch {}
             play("choice"), openMainMenu();
           },
@@ -1864,7 +1864,19 @@
         blReload();
         return !0;
       }
-      (window.blSaveLife = saveLife),
+      (window.FL_SAVES = {
+        save: saveLife,
+        dbDo,
+        livesIndex,
+        setLivesIndex,
+        lifeSummary,
+        lifeCopy,
+        ACTIVE_KEY,
+        LIVES_INDEX,
+        applyTheme: (e) => applyTheme(e || liveTheme()),
+        liveTheme,
+      }),
+        (window.blSaveLife = saveLife),
         (window.blLifeStats = () => {
           if (!lifeLive || !state.lifeId || !COUNTRIES[state.country]) return null;
           const [e, t] = COUNTRIES[state.country];

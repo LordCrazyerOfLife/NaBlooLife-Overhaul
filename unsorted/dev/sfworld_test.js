@@ -44,6 +44,7 @@ const tags = new Set(["stealth", "assault", "recon", "maritime", "negotiate", "i
 for (const u of W.UNITS) {
   ok(fs.existsSync(path.join(root, "unsorted/mil", u.icon + ".png")), u.id + ": falta el icono " + u.icon);
   ok(u.phases.length >= 3 && u.missions.length >= 2, u.id + ": pocas fases/misiones");
+  ok(u.missions.some((ms) => ms.years[1] >= 2030), u.id + ": sin misiones disponibles despues de 2026");
   for (const p of u.phases) { ok(!!W.METRICS[p.score], u.id + ": metrica " + p.score); ok(p.c.length >= 2, u.id + ": fase sin opciones"); }
   for (const ms of u.missions) { ok(ms.years[0] < ms.years[1], u.id + ": años " + ms.t); for (const c of ms.c) ok(tags.has(c[1]), u.id + ": tag " + c[1]); }
   ok(u.branches.length && u.entry.age, u.id + ": entry/branches");

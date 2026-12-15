@@ -16,7 +16,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
  *   devs       NPC developers building the city
  *   district   land growth per district
  *   history    development log
- * Timeline: 1970-2026 only. Before 1970 the pack does nothing.
+ * Timeline: starts in 1970 and keeps going past 2026. Before 1970 the pack does nothing.
  * Debug: FL_LANDDEV.open(), FL_LANDDEV.listings(), FL_LANDDEV.data(), FL_LANDDEV.tick().
  */
 (() => {
@@ -59,7 +59,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
   };
   const yearNow = () => {
     const y = (Number(state && state.birthYear) || 1970) + (Number(state && state.age) || 0);
-    return clamp(y, 1970, 2026);
+    return Math.max(1970, y);
   };
   const priceLevel = () => {
     try {

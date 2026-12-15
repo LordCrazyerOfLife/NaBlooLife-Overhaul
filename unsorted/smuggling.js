@@ -630,6 +630,7 @@
                                       () =>
                                         (function (t, r, n, i, c) {
                                           a();
+                                          try { evWrap.classList.remove("open"); } catch {}
                                           const l = t.n * r.buy;
                                           if ((C(rint(1, 3)), s("heartbeat.mp3", 0.6), !chance(T(n, r))))
                                             return (

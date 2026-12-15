@@ -6,7 +6,7 @@ const store = {}, calls = [];
 let adminAnswer = true, anonOn = true, noRatings = false;
 const fakeFetch = async (url, o = {}) => {
   calls.push({ url, method: o.method || "GET", headers: o.headers || {}, body: o.body });
-  const R = (j, status = 200) => ({ ok: status < 300, status, json: async () => j, text: async () => (j == null ? "" : typeof j === "string" ? j : JSON.stringify(j)) });
+  const R = (j, status = 200) => ({ ok: status < 300, status, json: async () => j, text: async () => (j == null ? "" : typeof j === "string" ? j : JSON.stringify(j)), arrayBuffer: async () => new TextEncoder().encode(j == null ? "" : typeof j === "string" ? j : JSON.stringify(j)).buffer });
   if (url.includes("/auth/v1/signup")) return R(anonOn ? { access_token: "anon1", refresh_token: "r", expires_in: 3600, user: { id: "33333333-3333-3333-3333-333333333333", is_anonymous: true } } : { id: "x" });
   if (url.includes("/auth/v1/otp")) return R({});
   if (url.includes("/auth/v1/verify")) return R({ access_token: "tok1", refresh_token: "ref1", expires_in: 3600, user: { id: "11111111-1111-1111-1111-111111111111", email: "a@b.c" } });
@@ -21,7 +21,7 @@ const fakeFetch = async (url, o = {}) => {
   if (url.includes("&id=in.(")) return R([{ id: "m1", name: "A", cur: { version: "1.2.0", changelog: "c" } }]);
   return R(null);
 };
-const ctx = { console, setTimeout, fetch: fakeFetch, Blob, crypto: require("crypto").webcrypto,
+const ctx = { console, setTimeout, fetch: fakeFetch, Blob, TextDecoder, TextEncoder, crypto: require("crypto").webcrypto,
   localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => (store[k] = String(v)), removeItem: (k) => delete store[k] } };
 store["fl-ws-ai-own"] = JSON.stringify({ prov: "custom", url: "https://api.example.com/v1/chat/completions", key: "sk-test-123456789", model: "gpt-4o-mini" });
 ctx.window = ctx; vm.createContext(ctx); vm.runInContext(src, ctx);
