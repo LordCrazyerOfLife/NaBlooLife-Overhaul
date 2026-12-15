@@ -9,3 +9,9 @@ mobile/android/
 mobile/package-lock.json
 dist/
 node_modules/
+
+# Local notes and data: keep them on this device only
+*.md
+!UPDATE-LOG.md
+*.sql
+*.txt
