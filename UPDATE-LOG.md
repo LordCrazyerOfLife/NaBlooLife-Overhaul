@@ -1,5 +1,22 @@
 Update log
 YOURLIFE — UPDATE LOG
+NaBlooLife · December 14, 2026 (3)
+
+Football that finally feels elite.
+
++ NEW: Real squads for 28 big clubs (471 players): Real Madrid, Barcelona, Atlético, Manchester City, Liverpool, Arsenal, Chelsea, Manchester United, Tottenham, Bayern, Dortmund, Leverkusen, Leipzig, PSG, Inter, Milan, Juventus, Napoli, Benfica, Sporting, Porto, Ajax, Galatasaray, Flamengo, Palmeiras, River Plate, Boca Juniors, Inter Miami and Club América. The squad screen shows every player's age and marks the real ones.
++ NEW: A living football world. Every summer the squads age, the oldest players retire, young players come in and the elite clubs trade with each other. Vinícius can leave Real Madrid and Wirtz can arrive there; the moves of that summer appear in the season review.
++ CHANGE: Elite performance. Goals and assists now come from per-90 rates by position, scaled by skill, team quality, minutes, form, fitness and age. A 99 striker at an elite club averages about 50 goals and 20 assists. 100 goal contributions in a season is possible but very rare. A 70 striker at the same club scores a handful.
++ CHANGE: Minutes matter. A starter who is good enough plays about 33 to 36 games, not half a season on the bench, and a weak club no longer gives better numbers than an elite one.
++ CHANGE: Age curve. Teenagers score less than players in their prime, and the decline after 32 now reaches the numbers, not only the skill rating.
++ NEW: Individual awards are decided by one season ranking: goals, assists, rating, trophies and the level of the league. The season review shows your place in the Ballon d'Or race and the three names above you, all real players from your world.
++ FIX: Winning the Ballon d'Or twice in a row is possible again. There is no repeat-winner penalty, so four in a row works, like Messi from 2009 to 2012.
++ NEW: More awards: Ballon d'Or, The Best FIFA Men's Player, UEFA Men's Player of the Year, the continental Player of the Season, European Golden Shoe, league Golden Boot, Assist Leader, league Player of the Season, Kopa Trophy, Yashin Trophy, Golden Glove, Team of the Season and the Puskás Award. Defenders and goalkeepers are scored on their own terms.
++ CHANGE: Football career now loads futbol-squads.js. Turn the pack off and the old 22-word squad generator comes back.
+
+
+Update log
+YOURLIFE — UPDATE LOG
 NaBlooLife · December 14, 2026
 
 New hair, a bigger school life and a few fixes.

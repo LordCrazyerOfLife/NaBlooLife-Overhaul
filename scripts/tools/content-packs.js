@@ -96,9 +96,9 @@
       id: "football-career",
       name: "Football Career",
       icon: "emoji/26bd.png",
-      src: "../mod/content-packs/futbol.js?v=34",
-      deps: ["../mod/content-packs/futbol-data.js?v=1", "../mod/content-packs/futbol-events.js?v=2", "../mod/content-packs/futbol-events-life.js?v=2"],
-      desc: "A full BitLife-style football life: high-school team, academy, first team, league/cup/continental/national-team competitions, key match decisions, transfers, loans, contracts and a permanent trophy cabinet. Find it in Occupation, Special Careers.",
+      src: "../mod/content-packs/futbol.js?v=35",
+      deps: ["../mod/content-packs/futbol-data.js?v=1", "../mod/content-packs/futbol-events.js?v=2", "../mod/content-packs/futbol-events-life.js?v=2", "../mod/content-packs/futbol-squads.js?v=1"],
+      desc: "A full BitLife-style football life: high-school team, academy, first team, league/cup/continental/national-team competitions, key match decisions, transfers, loans, contracts and a permanent trophy cabinet. Find it in Occupation, Special Careers. Real 2026/27 squads for the big clubs age and transfer between seasons, elite ratings produce elite numbers, and one season ranking decides the individual awards.",
     },
     {
       id: "auction-house",

@@ -76,17 +76,36 @@
   const dots = () => (typeof DOTS !== "undefined" ? DOTS : "");
 
   // ------------------------------------------------------------------ positions
+  // g90/a90: goals and assists per 90 minutes for a world-class player of that
+  // position. The season model scales them by skill, team, form, fitness and age.
   const POSITIONS = [
-    { id: "ST", n: T("Striker"), goal: 1.55, assist: 0.75, def: 0.15, gk: false },
-    { id: "LW", n: T("Left Winger"), goal: 1.05, assist: 1.25, def: 0.35, gk: false },
-    { id: "RW", n: T("Right Winger"), goal: 1.0, assist: 1.2, def: 0.35, gk: false },
-    { id: "CAM", n: T("Attacking Midfielder"), goal: 0.9, assist: 1.45, def: 0.4, gk: false },
-    { id: "CM", n: T("Central Midfielder"), goal: 0.55, assist: 1.0, def: 0.85, gk: false },
-    { id: "CDM", n: T("Defensive Midfielder"), goal: 0.25, assist: 0.5, def: 1.35, gk: false },
-    { id: "FB", n: T("Full Back"), goal: 0.22, assist: 0.95, def: 1.25, gk: false },
-    { id: "CB", n: T("Center Back"), goal: 0.24, assist: 0.25, def: 1.55, gk: false },
-    { id: "GK", n: T("Goalkeeper"), goal: 0.02, assist: 0.05, def: 1.8, gk: true },
+    { id: "ST", n: T("Striker"), goal: 1.55, assist: 0.75, def: 0.15, gk: false, g90: 0.85, a90: 0.34 },
+    { id: "LW", n: T("Left Winger"), goal: 1.05, assist: 1.25, def: 0.35, gk: false, g90: 0.62, a90: 0.4 },
+    { id: "RW", n: T("Right Winger"), goal: 1.0, assist: 1.2, def: 0.35, gk: false, g90: 0.6, a90: 0.4 },
+    { id: "CAM", n: T("Attacking Midfielder"), goal: 0.9, assist: 1.45, def: 0.4, gk: false, g90: 0.45, a90: 0.48 },
+    { id: "CM", n: T("Central Midfielder"), goal: 0.55, assist: 1.0, def: 0.85, gk: false, g90: 0.26, a90: 0.32 },
+    { id: "CDM", n: T("Defensive Midfielder"), goal: 0.25, assist: 0.5, def: 1.35, gk: false, g90: 0.1, a90: 0.15 },
+    { id: "FB", n: T("Full Back"), goal: 0.22, assist: 0.95, def: 1.25, gk: false, g90: 0.08, a90: 0.26 },
+    { id: "CB", n: T("Center Back"), goal: 0.24, assist: 0.25, def: 1.55, gk: false, g90: 0.1, a90: 0.08 },
+    { id: "GK", n: T("Goalkeeper"), goal: 0.02, assist: 0.05, def: 1.8, gk: true, g90: 0, a90: 0.02 },
   ];
+
+  // [mod] performance curve: the gap between a good player and a great one is
+  // real now. skillCurve(99) = 1, skillCurve(80) = 0.34, skillCurve(70) = 0.16.
+  function skillCurve(skill) {
+    return Math.pow(clampN((skill - 50) / 49, 0, 1), 2.1);
+  }
+  function ageCurve(age) {
+    const a = Number(age) || 25;
+    if (a <= 19) return 0.72 + Math.max(0, a - 15) * 0.045;
+    if (a <= 23) return 0.88 + (a - 20) * 0.033;
+    if (a <= 29) return 1;
+    if (a <= 32) return 1 - (a - 29) * 0.032;
+    return Math.max(0.55, 0.9 - (a - 32) * 0.05);
+  }
+  function teamCurve(rep) {
+    return clampN(0.66 + ((rep - 55) / 45) * 0.55, 0.5, 1.24);
+  }
 
   // ------------------------------------------------------------------ attributes
   const ATTRS = [
@@ -2505,35 +2524,264 @@
     };
   }
 
-  function squadFor(f) {
-    const club = f.club || { id: "free", name: T("Free agent"), rep: 55 };
+  // ------------------------------------------------------------------ living world
+  // [mod] Real squads for the big clubs, kept in state.futbolWorld so they age,
+  // retire and move. A squad is never frozen: Real Madrid can sell Vinícius and
+  // sign Wirtz, and the rest of the elite keeps trading around you.
+  const REAL_SQUADS = window.FL_FUTBOL_SQUADS && typeof window.FL_FUTBOL_SQUADS === "object" ? window.FL_FUTBOL_SQUADS : {};
+  const WORLD_V = 1;
+  const REAL_IDS = Object.keys(REAL_SQUADS);
+
+  function clubById(id) {
+    for (const l of LEAGUES) {
+      const c = (l.clubs || []).find((x) => String(x.id) === String(id));
+      if (c) return c;
+    }
+    return null;
+  }
+
+  function worldState() {
+    if (!state.futbolWorld || typeof state.futbolWorld !== "object" || state.futbolWorld.v !== WORLD_V) {
+      state.futbolWorld = { v: WORLD_V, year: year(), squads: {}, news: [], moves: [] };
+    }
+    const w = state.futbolWorld;
+    // a new life starts before this world: reset it instead of living in the past
+    if (Number.isFinite(w.year) && w.year > year() + 1) {
+      state.futbolWorld = { v: WORLD_V, year: year(), squads: {}, news: [], moves: [] };
+      return state.futbolWorld;
+    }
+    if (!w.squads || typeof w.squads !== "object") w.squads = {};
+    if (!Array.isArray(w.news)) w.news = [];
+    if (!Array.isArray(w.moves)) w.moves = [];
+    if (!Number.isFinite(w.year)) w.year = year();
+    return w;
+  }
+
+  function mkSquad(id) {
+    const w = worldState();
+    if (w.squads[id]) return w.squads[id];
+    const src = REAL_SQUADS[id] || [];
+    const club = clubById(id) || { id, name: id, rep: 70 };
+    const seed = String(id).split("").reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const rng = seededRandom(seed);
+    const out = src.map(([n, p, r, age]) => ({ n, pos: p, r, age: Number(age) || ri(20, 32) }));
+    let guard = 0;
+    while (out.length < 18 && guard++ < 200) {
+      const name = `${SQUAD_FIRST[Math.floor(rng() * SQUAD_FIRST.length)]} ${SQUAD_LAST[Math.floor(rng() * SQUAD_LAST.length)]}`;
+      if (out.some((p) => p.n === name)) continue;
+      out.push({
+        n: name,
+        pos: SQUAD_POS[Math.floor(rng() * SQUAD_POS.length)],
+        r: clampN(Math.round((club.rep || 60) - 10 + rng() * 24), 45, 92),
+        age: ri(18, 30),
+        gen: true,
+      });
+    }
+    out.sort((a, b) => b.r - a.r || a.age - b.age);
+    w.squads[id] = out;
+    return out;
+  }
+
+  function genSquadFor(club) {
     const key = String(club.id || club.name);
     const seed = key.split("").reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
     const rng = seededRandom(seed);
     const out = [];
-    const stars = STARS[club.id] || [];
-    stars.forEach(([n, p, r]) => out.push({ name: n, pos: p, rating: r }));
+    (STARS[club.id] || []).forEach(([n, p, r]) => out.push({ n, pos: p, r, age: ri(22, 30) }));
     let guard = 0;
     while (out.length < 20 && guard++ < 100) {
       const name = `${SQUAD_FIRST[Math.floor(rng() * SQUAD_FIRST.length)]} ${SQUAD_LAST[Math.floor(rng() * SQUAD_LAST.length)]}`;
-      if (out.some((p) => p.name === name)) continue;
-      const pos = SQUAD_POS[Math.floor(rng() * SQUAD_POS.length)];
-      const rating = clampN(Math.round((club.rep || 60) - 8 + rng() * 22), 45, 92);
-      out.push({ name, pos, rating, generated: true });
+      if (out.some((p) => p.n === name)) continue;
+      out.push({
+        n: name,
+        pos: SQUAD_POS[Math.floor(rng() * SQUAD_POS.length)],
+        r: clampN(Math.round((club.rep || 60) - 8 + rng() * 22), 45, 92),
+        age: ri(19, 32),
+        gen: true,
+      });
     }
+    out.sort((a, b) => b.r - a.r);
+    return out;
+  }
+
+  // The player's squad: the live real squad when the club has one, generated otherwise.
+  function liveSquad(club) {
+    const id = String(club.id || club.name);
+    if (REAL_SQUADS[id]) return mkSquad(id);
+    const w = worldState();
+    if (w.squads[id]) return w.squads[id];
+    return genSquadFor(club);
+  }
+
+  function clubShort(id) {
+    const c = clubById(id);
+    return c ? c.name : id;
+  }
+
+  // One summer: age everyone, retire the old, sign replacements and trade.
+  function worldYear() {
+    const w = worldState();
+    if (w.year >= year()) return [];
+    const news = [];
+    while (w.year < year()) {
+      w.year += 1;
+      const y = w.year;
+      REAL_IDS.forEach((id) => {
+        const sq = mkSquad(id);
+        sq.forEach((p) => (p.age += 1));
+        for (let i = sq.length - 1; i >= 0; i--) {
+          const p = sq[i];
+          const pRet = p.age >= 40 ? 0.95 : p.age >= 37 ? 0.5 : p.age >= 35 ? 0.18 : 0;
+          if (rnd() < pRet) {
+            news.push([T("Retired"), `${p.n} (${p.age}) · ${clubShort(id)}`]);
+            sq.splice(i, 1);
+          }
+        }
+        // young intake keeps the squad alive
+        while (sq.length < 18) {
+          sq.push({
+            n: `${pick(SQUAD_FIRST)} ${pick(SQUAD_LAST)}`,
+            pos: pick(SQUAD_POS),
+            r: clampN(ri(64, 78), 45, 92),
+            age: ri(17, 19),
+            gen: true,
+          });
+        }
+        sq.sort((a, b) => b.r - a.r);
+      });
+      // transfer window: stars move between the elite clubs
+      const moves = 2 + ri(0, 3);
+      for (let m = 0; m < moves; m++) {
+        const from = pick(REAL_IDS);
+        const to = pick(REAL_IDS.filter((x) => x !== from));
+        const src = w.squads[from];
+        const dst = w.squads[to];
+        if (!src || !dst || src.length < 16) continue;
+        const cand = src.filter((p) => p.r >= 78 && p.age <= 32);
+        if (!cand.length) continue;
+        // better players and older squads move more often
+        const p = pick(cand.slice(0, 8));
+        if (rnd() < 0.55) continue;
+        src.splice(src.indexOf(p), 1);
+        dst.push({ ...p, r: clampN(p.r + ri(-2, 2), 45, 95), age: p.age, gen: p.gen });
+        dst.sort((a, b) => b.r - a.r);
+        const fee = Math.round(Math.pow(Math.max(1, p.r - 55), 1.9) * 0.6 + ri(0, 20));
+        const line = `${clubShort(from)} → ${clubShort(to)} · ${p.n} (€${fee}M)`;
+        news.push([T("Transfer"), line]);
+        w.moves.push({ y, from, to, n: p.n, fee, r: p.r });
+      }
+    }
+    if (w.moves.length > 200) w.moves = w.moves.slice(-200);
+    w.news = w.news.concat(news);
+    if (w.news.length > 120) w.news = w.news.slice(-120);
+    return news;
+  }
+
+  function squadFor(f) {
+    const club = f.club || { id: "free", name: T("Free agent"), rep: 55 };
+    worldYear();
+    const out = liveSquad(club).map((p) => ({
+      name: p.n,
+      pos: p.pos,
+      rating: p.r,
+      age: p.age,
+      generated: !!p.gen,
+    }));
     out.sort((a, b) => b.rating - a.rating);
     const meName = `${state.first || ""} ${state.last || ""}`.trim() || T("You");
-    out.unshift({ name: meName, pos: posName(f), rating: Math.round(f.skill), me: true });
+    out.unshift({ name: meName, pos: posName(f), rating: Math.round(f.skill), age: state.age, me: true });
     return out;
+  }
+
+  // ------------------------------------------------------------------ awards engine
+  // One table decides the individual prizes. It counts goals, assists, rating,
+  // trophies and the level of the league, and it never punishes a past winner:
+  // winning the Ballon d'Or four years in a row is possible (Messi, 2009-2012).
+  function elitePool(minRep) {
+    const out = [];
+    (LEAGUES || []).forEach((l) =>
+      (l.clubs || []).forEach((c) => {
+        if ((c.rep || 0) >= (minRep || 86)) out.push({ club: c, league: l });
+      }),
+    );
+    return out;
+  }
+
+  function rivalSeason(p, club, league, rng) {
+    const posEntry = POSITIONS.find((x) => x.id === p.pos) || POSITIONS.find((x) => x.id === "ST");
+    const sc = skillCurve(p.r);
+    const teamC = teamCurve((club.rep || 70) * 0.78 + (league.rep || 70) * 0.22);
+    const apps = Math.round(29 + rng() * 9);
+    // rivals get hot seasons too, otherwise the player would win every year
+    const streak = (1.05 + rng() * 0.38) * (p.r >= 90 && rng() < 0.3 ? 1.15 + rng() * 0.22 : 1);
+    const breakout = rng() < 0.12 ? 1.14 + rng() * 0.14 : 1; // someone always has the season of his life
+    const goals = Math.max(0, Math.round(apps * (posEntry.g90 || 0) * (0.3 + 1.12 * sc) * teamC * streak * breakout));
+    const assists = Math.max(0, Math.round(apps * (posEntry.a90 || 0) * (0.32 + 1.1 * sc) * teamC * streak * breakout));
+    const rating = clampN(6.4 + sc * 2.3 + rng() * 0.5, 5, 9.6);
+    return {
+      name: p.n,
+      club: club.name,
+      league: league.name,
+      leagueRep: league.rep || 70,
+      pos: p.pos,
+      age: p.age,
+      goals,
+      assists,
+      rating,
+      apps,
+      cupWon: rng() < 0.14,
+      leagueWon: rng() < clampN(((club.rep || 70) - 70) / 60, 0.05, 0.6),
+      contWon: rng() < clampN(((club.rep || 70) - 82) / 60, 0, 0.22),
+      gk: !!posEntry.gk,
+      cleanSheets: posEntry.gk ? Math.round(apps * (0.15 + rng() * 0.2)) : 0,
+    };
+  }
+
+  function seasonScore(s) {
+    const base = (s.goals || 0) * 2 + (s.assists || 0) * 1.4 + Math.max(0, (s.rating || 0) - 6.4) * 16;
+    const bonus = (s.contWon ? 25 : 0) + (s.leagueWon ? 28 : 0) + (s.cupWon ? 10 : 0);
+    const level = (s.leagueRep || 70) * 0.2;
+    const gkPart = s.gk ? (s.cleanSheets || 0) * 1.6 : 0;
+    const minutes = clampN((s.apps || 0) / 34, 0.55, 1.05);
+    return (base + bonus + level + gkPart) * minutes;
+  }
+
+  function awardRanking(f, s) {
+    const meName = `${state.first || ""} ${state.last || ""}`.trim() || T("You");
+    const rows = [
+      { ...s, name: meName, club: f.club ? f.club.name : T("Free agent"), league: s.league.name, leagueRep: s.league.rep || 70, age: state.age, me: true },
+    ];
+    const pool = elitePool(82);
+    const same = (s.league.clubs || []).map((c) => ({ club: c, league: s.league }));
+    const rng = seededRandom((year() * 7919 + ((f.club ? String(f.club.id).length : 3) + 3) * 131 + Math.floor(state.age * 17) + (Number(f.seasonNo) || 0) * 37) >>> 0);
+    const seen = new Set([meName]);
+    let tries = 0;
+    while (rows.length < 10 && tries++ < 160) {
+      const src = rng() < 0.35 && same.length ? same[Math.floor(rng() * same.length)] : pool[Math.floor(rng() * pool.length)];
+      if (!src) break;
+      const sq = liveSquad(src.club);
+      const useGk = rng() < 0.12;
+      const list = sq.filter((p) => !seen.has(p.n) && (useGk ? p.pos === "GK" : p.pos === "ST" || p.pos === "LW" || p.pos === "RW" || p.pos === "CAM"));
+      if (!list.length) continue;
+      const p = list[Math.floor(rng() * Math.min(list.length, 4))];
+      seen.add(p.n);
+      rows.push({ ...rivalSeason(p, src.club, src.league, rng), me: false });
+    }
+    rows.forEach((r) => (r.score = seasonScore(r)));
+    rows.sort((a, b) => b.score - a.score);
+    return rows;
   }
 
   // ------------------------------------------------------------------ pro season
   function simulatePro(f) {
+    const worldNews = worldYear();
     const league = findLeagueOfClub(f.club) || LEAGUES[0];
     const P = posOf(f);
     const games = 38;
     const out = [];
-    let playRate = clampN(0.22 + (f.skill - (f.club ? f.club.rep : 60) + 14) / 52 + (f.coachRel - 50) / 260, 0.1, 1); // [mod] the coach picks his players
+    // [mod] a starter who is good enough plays almost every week: 99 at a top
+    // club is ~33-36 appearances, not half a season on the bench
+    let playRate = clampN(0.45 + (f.skill - (f.club ? f.club.rep : 60) + 12) / 38 + (f.coachRel - 50) / 200, 0.08, 1); // the coach picks his players
     if (f.coachRel < 20) playRate *= 0.65; // frozen out
     if (f.loan) playRate = clampN(playRate + 0.3, 0.25, 1);
     if (f.injury) playRate *= 0.3;
@@ -2576,18 +2824,34 @@
       table.rows.forEach((r) => (r.me = f.club && r.name === f.club.name));
     }
 
+    // [mod] elite maths: per-90 rates x skill curve x team quality x form x
+    // fitness x age. A 99 striker at an elite club lands near 40-60 goals.
+    const teamRep = f.club ? f.club.rep * 0.78 + (league.rep || 70) * 0.22 : 60;
+    const teamC = teamCurve(teamRep);
+    const sc = skillCurve(f.skill);
+    const formC = 0.8 + (f.form / 100) * 0.4;
+    const fitC = 0.82 + (f.fit / 99) * 0.22;
+    const ageC = ageCurve(state.age);
+    // an exceptional season is rare but real, and it is what makes 100 goal
+    // contributions possible once in a career
+    const legendChance = f.skill >= 97 && state.age >= 23 && state.age <= 31 && f.form >= 70 ? 0.1 + (f.skill - 97) * 0.05 : 0;
+    const hot = rnd() < legendChance ? 1.18 + rnd() * 0.27 : 1;
+    const cold = rnd() < 0.1 ? 0.72 + rnd() * 0.12 : 1;
+    const gRate = (P.g90 || 0) * (0.3 + 1.12 * sc) * teamC * formC * fitC * ageC * hot * cold;
+    const aRate = (P.a90 || 0) * (0.32 + 1.1 * sc) * teamC * formC * fitC * ageC * (hot > 1 ? 1 + (hot - 1) * 0.7 : hot) * cold;
     let goals = 0;
     let assists = 0;
     let cleanSheets = 0;
     if (P.gk) {
-      cleanSheets = Math.round(apps * clampN(0.14 + ((f.club ? f.club.rep : 60) - 55) / 180, 0.08, 0.5));
-      assists = Math.round(rnd() * 2);
+      cleanSheets = Math.round(apps * clampN(0.14 + ((f.club ? f.club.rep : 60) - 55) / 180, 0.08, 0.5) * fitC);
+      assists = Math.max(0, Math.round(apps * (P.a90 || 0.02) * (0.5 + sc)));
     } else {
-      goals = Math.max(0, Math.round(apps * (0.1 + f.skill / 300) * P.goal * (0.85 + f.form / 250) + ri(-2, 4) + (f.mods.atk || 0) * 0.3));
-      assists = Math.max(0, Math.round(apps * (0.06 + f.skill / 400) * P.assist * (0.9 + f.form / 300) + ri(-2, 3) + (f.mods.def || 0) * 0.2));
+      goals = Math.max(0, Math.min(80, Math.round(apps * gRate + ri(-1, 2) + (f.mods.atk || 0) * 0.3)));
+      assists = Math.max(0, Math.min(45, Math.round(apps * aRate + ri(-1, 2) + (f.mods.def || 0) * 0.15)));
     }
+    const involvement = apps > 0 ? (goals + assists) / apps : 0;
     const rating = Math.round(
-      clampN(6.1 + (f.skill - 60) / 38 + (f.form - 50) / 190 + ((f.mods.atk || 0) + (f.mods.def || 0)) * 0.03 + rnd() * 0.5, 4.2, 10) * 10,
+      clampN(5.95 + (f.skill - 55) / 40 + (f.form - 50) / 220 + involvement * 0.85 + ((f.mods.atk || 0) + (f.mods.def || 0)) * 0.02 + rnd() * 0.35, 4.2, 10) * 10,
     ) / 10;
 
     // Domestic cup
@@ -2636,49 +2900,65 @@
       addTrophy(f, f.club.continental, "continental", f.club.logo, f.club.name);
       awards.push(f.club.continental);
     }
-    if (!P.gk && goals >= 17 + ri(0, 8) && position <= 6 && rnd() < 0.62) {
-      addTrophy(f, T("Golden Boot"), "individual", E("1f3c5"), league.name);
-      awards.push(T("Golden Boot"));
-    }
-    if (P.gk && cleanSheets >= 13 && rnd() < 0.55) {
-      addTrophy(f, T("Golden Glove"), "individual", E("1f9e4"), league.name);
-      awards.push(T("Golden Glove"));
-    }
-    if (rating >= 8.25 && (leagueWon || cupWon || contWon) && rnd() < 0.45) {
-      addTrophy(f, T("Player of the Season"), "individual", E("1f3c6"), league.name);
-      awards.push(T("Player of the Season"));
-    }
-    if (state.age <= 21 && rating >= 7.5 && rnd() < 0.5) {
-      addTrophy(f, T("Young Player of the Season"), "individual", E("1f31f"), league.name);
-      awards.push(T("Young Player of the Season"));
-    }
-    if (state.age <= 21 && rating >= 8.0 && (leagueWon || contWon) && rnd() < 0.3) {
-      addTrophy(f, T("Kopa Trophy"), "individual", E("1f3c6"), T("World football"));
-      awards.push(T("Kopa Trophy"));
-    }
-    if (P.gk && rating >= 8.1 && cleanSheets >= 14 && rnd() < 0.3) {
-      addTrophy(f, T("Yashin Trophy"), "individual", E("1f9e4"), T("World football"));
-      awards.push(T("Yashin Trophy"));
-    }
-    if (rating >= 7.8 && rnd() < 0.4) {
-      addTrophy(f, T("Team of the Season"), "individual", E("1f4dc"), league.name);
-      awards.push(T("Team of the Season"));
-    }
-    const ballon =
-      rating >= 8.55 &&
-      goals + assists >= 30 &&
-      (contWon || leagueWon) &&
-      f.fame >= 76 &&
-      state.age >= 20 &&
-      state.age <= 34 &&
-      rnd() < 0.32;
-    if (ballon) {
-      addTrophy(f, T("Ballon d'Or"), "individual", E("1f3c6"), T("World football"));
-      awards.push(T("Ballon d'Or"));
+    // [mod] individual awards: a single season ranking decides them. There is no
+    // repeat-winner penalty, so back-to-back and four-in-a-row Ballon d'Ors work.
+    const ranking = awardRanking(f, {
+      goals,
+      assists,
+      rating,
+      apps,
+      position,
+      league,
+      cupWon,
+      contWon,
+      leagueWon,
+      cleanSheets,
+      gk: !!P.gk,
+      pos: P.id,
+    });
+    const myRow = ranking.find((r) => r.me) || ranking[0];
+    const rankNo = ranking.indexOf(myRow) + 1;
+    const sameLeague = ranking.filter((r) => r.league === (league && league.name)).sort((a, b) => b.score - a.score);
+    const leagueRank = Math.max(1, sameLeague.findIndex((r) => r.me) + 1);
+    const bestGoals = ranking.slice().sort((a, b) => b.goals - a.goals)[0];
+    const bestAssists = ranking.slice().sort((a, b) => b.assists - a.assists)[0];
+    const bestGk = ranking.filter((r) => r.gk).sort((a, b) => b.cleanSheets - a.cleanSheets)[0];
+    const young = ranking.filter((r) => r.age <= 21).sort((a, b) => b.score - a.score)[0];
+    const award = (label, icon, sub) => {
+      addTrophy(f, label, "individual", E(icon), sub || T("World football"));
+      awards.push(label);
+    };
+
+    if (rankNo === 1) {
+      award(T("Ballon d'Or"), "1f3c6");
+      award(T("The Best FIFA Men's Player"), "1f3c6");
+      f.ballons = (Number(f.ballons) || 0) + 1;
       f.fame = clampN(f.fame + 14, 0, 100);
       sayIt("I won the Ballon d'Or.");
       playSnd("achievement");
+    } else if (rankNo <= 3) {
+      f.fame = clampN(f.fame + 6, 0, 100);
     }
+    if (contWon && (rankNo <= 2 || myRow.score >= ranking[0].score * 0.92)) award(`${f.club.continental} ${T("Player of the Season")}`, "1f3c6", f.club.continental);
+    if (rankNo <= 2 && contWon) award(T("UEFA Men's Player of the Year"), "1f3c6", T("Europe"));
+    if (bestGoals && bestGoals.me && !P.gk) award(T("European Golden Shoe"), "1f3c5");
+    if (bestGoals && bestGoals.me && P.gk === false && bestGoals.goals >= 20) award(`${league.name} ${T("Golden Boot")}`, "1f3c5", league.name);
+    if (bestAssists && bestAssists.me && bestAssists.assists >= 12) award(`${league.name} ${T("Assist Leader")}`, "1f91d", league.name);
+    if (leagueRank === 1 && myRow.score >= 55) award(`${league.name} ${T("Player of the Season")}`, "1f3c6", league.name);
+    if (young && young.me) award(state.age <= 21 ? T("Kopa Trophy") : T("Tournament Young Player Award"), "1f31f");
+    if (bestGk && bestGk.me && P.gk) award(T("Yashin Trophy"), "1f9e4");
+    if (P.gk && cleanSheets >= 13) award(T("Golden Glove"), "1f9e4", league.name);
+    if (rating >= 7.8) award(T("Team of the Season"), "1f4dc", league.name);
+    if (rating >= 7.6 && goals >= 3 && rnd() < 0.04) award(T("Puskás Award"), "1f3af");
+    const ballon = rankNo === 1;
+    const awardTable = ranking.slice(0, 6).map((r) => ({
+      name: r.name,
+      club: r.club,
+      goals: r.goals,
+      assists: r.assists,
+      score: Math.round(r.score),
+      me: !!r.me,
+    }));
 
     // Money
     const bonuses = goals * 3000 + assists * 1500 + apps * 900 + (leagueWon ? 150000 : 0) + (cupWon ? 90000 : 0) + (contWon ? 220000 : 0);
@@ -2749,6 +3029,9 @@
       salary: net,
       expired: !f.contract || f.contract.years <= 0,
       ballon,
+      ballonRank: rankNo,
+      awardTable,
+      worldNews: worldNews.slice(-3),
     };
     f.lastSeason = summary;
     f.history.push({
@@ -3702,6 +3985,13 @@
       rows.push([T("Continental"), summary.contResult]);
       if (summary.natOut && summary.natOut.length) rows.push(...summary.natOut);
       if (summary.awards.length) rows.push([T("Awards"), summary.awards.join(", ")]);
+      if (summary.awardTable && summary.awardTable.length) {
+        rows.push([T("Ballon d'Or race"), `#${summary.ballonRank} ${T("of")} ${summary.awardTable.length}`]);
+        rows.push([T("Top of the ranking"), summary.awardTable.slice(0, 3).map((r) => `${r.name} (${r.goals + r.assists})`).join(" · ")]);
+      }
+      if (summary.worldNews && summary.worldNews.length) {
+        summary.worldNews.forEach(([k, v]) => rows.push([k, v]));
+      }
       rows.push([T("Season earnings"), money(summary.salary)]);
       rows.push([T("Contract"), summary.expired ? T("Expired") : `${f.contract.years} ${T("years")}`]);
       card({
@@ -4386,7 +4676,7 @@ tap("fbCountryLeague", () => {
       squad
         .map(
           (p) =>
-            `<div class="row${p.me ? " dis" : ""}"><img src="${E("1f464")}" alt=""><div class="t"><b>${esc(p.name)}${p.me ? ` (${T("You")})` : ""}</b><span>${esc(p.pos)} · ${p.rating} OVR${p.generated ? "" : ` · ${T("Real player")}`}</span></div></div>`,
+            `<div class="row${p.me ? " dis" : ""}"><img src="${E("1f464")}" alt=""><div class="t"><b>${esc(p.name)}${p.me ? ` (${T("You")})` : ""}</b><span>${esc(p.pos)} · ${p.rating} OVR${p.age ? ` · ${p.age} ${T("years")}` : ""}${p.generated ? "" : ` · ${T("Real player")}`}</span></div></div>`,
         )
         .join("");
     sList.scrollTop = 0;
@@ -4648,6 +4938,13 @@ tap("fbCountryLeague", () => {
     start: startCareer,
     state: () => state.futbol,
     career: CAREER,
+    world: () => worldState(),
+    season: () => simulatePro(F()),
+    ranking: (f) => awardRanking(f, { goals: 0, assists: 0, rating: 7, apps: 30, position: 1, league: LEAGUES[0], cupWon: false, contWon: false, leagueWon: false, cleanSheets: 0, gk: false, pos: "ST" }),
+    squads: (id) => {
+      worldYear();
+      return liveSquad(clubById(id) || { id, name: id, rep: 80 });
+    },
     cont: { make: makeContinental, play: contMatchStep, fixture: contFixture, blocking: contBlocking, MOMENTS: CONT_MOMENTS },
   };
 

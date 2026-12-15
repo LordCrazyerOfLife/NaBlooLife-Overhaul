@@ -10,6 +10,19 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-14-football-career-overhaul", date: "2026-12-14", title: "Football Career: elite seasons and real squads", icon: "emoji/26bd.png",
+      items: [
+        "NEW: Real squads for 28 big clubs (471 players), including Real Madrid, Barcelona, Manchester City, Liverpool, Bayern, PSG, Inter, Milan, Flamengo and Inter Miami. The squad screen shows each player's age and marks the real players.",
+        "NEW: A living football world. Every summer the squads age, the oldest players retire, young players come in and the elite clubs trade with each other, so Vinicius may leave Real Madrid and Wirtz may arrive there. The news of that summer appears in the season review.",
+        "CHANGE: Elite performance. Goals and assists now come from per-90 rates by position, scaled by skill, team quality, minutes, form, fitness and age. A 99 striker at an elite club averages about 50 goals and 20 assists; 100 goal contributions in one season is possible but very rare. A 70 striker at the same club scores a handful.",
+        "CHANGE: Minutes matter. A starter who is good enough plays about 33-36 games, not half a season on the bench, and a weak club no longer gives better numbers than an elite one.",
+        "CHANGE: Age curve. Teenagers score less than players in their prime, and the decline after 32 now reaches the numbers, not only the skill rating.",
+        "NEW: Individual awards are decided by one season ranking: goals, assists, rating, trophies and the level of the league. The season review shows your place in the Ballon d'Or race and the three names above you, all real players from your world.",
+        "FIX: Winning the Ballon d'Or twice in a row is possible again. There is no repeat-winner penalty, so four in a row works, like Messi from 2009 to 2012.",
+        "NEW: More awards: Ballon d'Or, The Best FIFA Men's Player, UEFA Men's Player of the Year, the continental Player of the Season, European Golden Shoe, league Golden Boot, Assist Leader, league Player of the Season, Kopa Trophy, Yashin Trophy, Golden Glove, Team of the Season and the Puskas Award. Defenders and goalkeepers are scored on their own terms.",
+      ],
+    },
+    {
       id: "2026-12-12-celebrity-world", date: "2026-12-12", title: "Celebrity World", icon: "emoji/1f31f.png",
       items: [
         "NEW: Celebrity World (content pack). A living entertainment industry from 1800 to today. Over 160 simulated celebrities in music, film and TV, fashion, sport, creators, business, comedy, journalism and food. They age, release projects, win awards, date, marry, split up, feud, retire and come back on their own, and new stars appear every year.",

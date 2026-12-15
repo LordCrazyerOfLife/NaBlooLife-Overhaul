@@ -6,6 +6,12 @@
 >
 > Lee `MAP.md` primero, luego esto. Detalle completo en las últimas 6 secciones de `CONTEXT.md` (`grep -n "^## " CONTEXT.md | tail -8`).
 
+## 2026-12-14: carrera de futbol, rendimiento elite y plantillas reales (no visto en navegador)
+- `mod/content-packs/futbol-squads.js` (nuevo): 28 plantillas reales 2026/27 (471 jugadores). `content-packs.js` lo carga como dep y sube `futbol.js` a `?v=35`.
+- `futbol.js`: rendimiento por tasas de 90 min (habilidad, equipo, minutos, forma, fitness, edad), tabla unica de premios con rivales reales y sin castigo por repetir, y mundo vivo en `state.futbolWorld` que envejece, retira y transfiere jugadores cada verano.
+- Test: `node unsorted/dev/futbol_elite_test.js` = TODO OK (99 en Real Madrid = 53 goles, 21 asistencias; 100 contribuciones 2/120). Update log escrito en `UPDATE-LOG.md` y en `scripts/tools/update-log.js` (`?v=12`).
+- Falta Ctrl+F5: jugar 2-3 temporadas con un 99 y mirar el resumen (puesto en el ranking, noticias de fichajes) y la pantalla de plantilla.
+
 ## 2026-12-14: nombres de colegios por pais (no visto en navegador)
 - `unsorted/school-names.js` (nuevo, cargado tras `countries.js`): genera nombres de colegios con palabras, lugares y apellidos de cada pais (28 estilos: `es`, `pt`, `fr`, `de`, `ru`, `ar`, `cn`, `jp`, `vn`...). Los 199 paises tienen minimo 105 nombres distintos.
 - `29-death-and-school.js` (`?v=8`) usa `pickSchoolName(state.country, nivel)`; `30-school-and-college.js` (`?v=2`) usa `pickUniName(state.country)` para universidad y college. Los dos caen al generador americano viejo si el helper no esta.

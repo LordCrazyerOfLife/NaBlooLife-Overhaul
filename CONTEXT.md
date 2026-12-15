@@ -2714,3 +2714,14 @@ Reporte: no se podia escribir ni adjuntar en Make a mod. Causa no vista en naveg
 - `29-death-and-school.js` (`?v=8`) usa `pickSchoolName(state.country, t.name)` para el nombre del colegio; si el helper falta, cae al viejo `SCHOOL_WORDS`/`LAST`.
 - `30-school-and-college.js` (`?v=2`) usa `pickUniName(state.country)` para universidad y college, con el mismo fallback.
 - Test: `node unsorted/dev/school_names_test.js` ("TODO OK"; 199 paises, minimo 105). `offline-manifest.json` regenerado. Falta Ctrl+F5 y mirar colegios en 3-4 paises distintos.
+
+## 2026-12-14: carrera de futbol, rendimiento elite y plantillas reales (no visto en navegador)
+- **Rendimiento elite** (`mod/content-packs/futbol.js`, `simulatePro`): goles y asistencias salen de tasas por 90 minutos por posicion (`g90`/`a90` en `POSITIONS`) multiplicadas por curva de habilidad (`skillCurve`: 99 = 1, 80 = 0.34, 70 = 0.16), calidad de equipo y liga (`teamCurve`), forma, fitness y edad (`ageCurve`). Hay temporada "leyenda" rara (habilidad >= 97, 10%+) que sube el techo. `playRate` ahora da 33-36 partidos a un titular bueno.
+- **Numeros medidos en Node**: delantero 99 en Real Madrid = 53 goles / 21 asistencias de media (36-75 goles), 100 contribuciones ~2 de cada 120 temporadas. Delantero 70 en Real Madrid = 2.5 goles. Extremo/mediocentro ofensivo 99 = 29 goles + 30 asistencias. Central 99 = 7 goles.
+- **Premios**: una unica tabla de temporada (`awardRanking`, `seasonScore`) con 10 candidatos (el jugador + rivales reales sacados de las plantillas vivas) decide Ballon d'Or, The Best, UEFA POTY, Player of the Season continental, Bota de Oro europea, Pichichi, asistente, POTY de liga, Kopa, Yashin, Guante de Oro, Team of the Season y Puskas. Sin penalizacion por ganar antes (4 seguidas posibles). El resumen muestra `#puesto` y los 3 de arriba.
+- **Plantillas reales 2026/27**: `mod/content-packs/futbol-squads.js` (nuevo, `FL_FUTBOL_SQUADS`, 28 clubes, 471 jugadores). Se carga como dep en `scripts/tools/content-packs.js` (`futbol.js?v=35`).
+- **Mundo vivo**: `state.futbolWorld` (v1) guarda copias de esas plantillas; `worldYear()` envejece, retira (35+), mete juveniles y mueve estrellas entre clubes elite cada verano. Los movimientos salen en el resumen de temporada (`worldNews`). Si la vida nueva empieza antes de `w.year`, el mundo se resetea.
+- **UI**: `squadScreen` muestra edad y "Real player"; el resumen anade "Ballon d'Or race" y "Top of the ranking".
+- **Test**: `node unsorted/dev/futbol_elite_test.js` = TODO OK (carga el mod en vm con stubs, mide rendimiento, premios, rachas y plantillas).
+- **Update log**: entrada `2026-12-14-football-career-overhaul` en `scripts/tools/update-log.js` (`?v=12` en `game.html`) y bloque nuevo al inicio de `UPDATE-LOG.md`.
+- **Pendiente del pedido grande**: ligas de Asia/Africa (no hay logos en `unsorted/sports/`), fama/comerciales, carrera post-retiro y rivalidades como sistema propio.
