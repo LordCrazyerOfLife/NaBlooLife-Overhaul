@@ -1,0 +1,145 @@
+name: WebView APK + IPA (light shells)
+
+# Two tiny apps (< 20 MB each): they only hold a WebView and open
+# https://www.nabloolife.com/index.html?app=1. The game's own Offline Mode (service worker) then
+# downloads its packs in the background, most important files first (game code, then translated
+# event text, then images, then sounds) and Offline Mode shows how much is saved on the device.
+#
+# - APK: signed with the sideload key in webview-app/android/nabloolife.jks (installable directly).
+# - IPA: unsigned; install it with Sideloadly, AltStore or TrollStore, which sign it with your Apple ID.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/webview-app.yml"
+      - "webview-app/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webview-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: WebView APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build the APK
+        run: |
+          set -euo pipefail
+          gradle -p webview-app/android assembleRelease --no-daemon
+          mkdir -p dist
+          cp webview-app/android/app/build/outputs/apk/release/app-release.apk dist/NaBlooLife-webview.apk
+          ls -l dist/NaBlooLife-webview.apk
+          SIZE=$(stat -c%s dist/NaBlooLife-webview.apk)
+          echo "APK size: $((SIZE / 1024)) KB"
+          test "$SIZE" -lt $((20 * 1024 * 1024)) || { echo "::error::APK is 20 MB or more"; exit 1; }
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nabloolife-webview-android
+          path: dist/NaBlooLife-webview.apk
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest dist/NaBlooLife-webview.apk --clobber
+
+  ios:
+    name: WebView IPA (unsigned)
+    runs-on: macos-15
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Make the app icon (1024)
+        run: |
+          set -euo pipefail
+          DIR=webview-app/ios/App/Assets.xcassets/AppIcon.appiconset
+          mkdir -p "$DIR"
+          cp icons/icon-512.png "$DIR/icon-src.png"
+          sips -z 1024 1024 "$DIR/icon-src.png" --out "$DIR/icon-1024.png" >/dev/null
+          rm "$DIR/icon-src.png"
+          cat > "$DIR/Contents.json" <<'EOF'
+          {
+            "images": [
+              { "filename": "icon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024" }
+            ],
+            "info": { "author": "xcode", "version": 1 }
+          }
+          EOF
+
+      - name: Generate the Xcode project
+        working-directory: webview-app/ios
+        run: xcodegen generate
+
+      - name: Build the app without signing
+        working-directory: webview-app/ios
+        run: |
+          xcodebuild \
+            -project NaBlooLife.xcodeproj \
+            -scheme NaBlooLife \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+
+      - name: Pack the IPA
+        run: |
+          set -euo pipefail
+          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" | head -1)
+          test -n "$APP" || { echo "::error::No .app was built"; exit 1; }
+          echo "app: $APP"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          (cd dist && zip -qry NaBlooLife-webview-unsigned.ipa Payload && rm -rf Payload)
+          ls -lh dist
+          SIZE=$(stat -f%z dist/NaBlooLife-webview-unsigned.ipa)
+          echo "IPA size: $((SIZE / 1024)) KB"
+          test "$SIZE" -lt $((20 * 1024 * 1024)) || { echo "::error::IPA is 20 MB or more"; exit 1; }
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nabloolife-webview-ios
+          path: dist/NaBlooLife-webview-unsigned.ipa
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest dist/NaBlooLife-webview-unsigned.ipa --clobber

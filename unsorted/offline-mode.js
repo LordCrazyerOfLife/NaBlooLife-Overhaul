@@ -72,6 +72,14 @@ que el usuario diga "es mio" no cuenta.
   const mb = (n) => (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + " MB";
   const pct = () => (api.bytesAll ? Math.min(100, Math.round((api.saved / api.bytesAll) * 100)) : 0);
   const complete = () => api.total > 0 && api.done >= api.total;
+  // inside the light app shell (site opened with ?app=1): start on its own, no tap needed
+  const APP = (() => {
+    try {
+      return /[?&]app=1(?:&|$)/.test(location.search) || !!window.FL_APP;
+    } catch (e) {
+      return false;
+    }
+  })();
 
   function note(t, m) {
     if (typeof notice === "function") return notice(t, m, null, true);
@@ -174,7 +182,7 @@ que el usuario diga "es mio" no cuenta.
   function auto() {
     clearTimeout(autoTimer);
     // paused = the player cleared the copy or stopped it: only Download now starts it again
-    if (complete() || !online() || saveData() || st.paused || !st.started) return; // ~400 MB: only after the player pressed Download now once
+    if (complete() || !online() || saveData() || st.paused || (!st.started && !APP)) return; // ~400 MB: only after the player pressed Download now once (or at launch inside the app)
     autoTimer = setTimeout(() => {
       if (!document.querySelector(".phone")) return;
       if (!st.started) {

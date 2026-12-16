@@ -15,3 +15,10 @@ node_modules/
 !UPDATE-LOG.md
 *.sql
 *.txt
+webview-app/android/.gradle/
+webview-app/android/app/build/
+webview-app/android/local.properties
+webview-app/ios/App/Info.plist
+webview-app/ios/App/Assets.xcassets/
+webview-app/ios/*.xcodeproj/
+webview-app/ios/build/

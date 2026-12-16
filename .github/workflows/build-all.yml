@@ -15,7 +15,9 @@ on:
       - "unsorted/dev/**"
       - "offline/**"
       - "webview-ios/shell/**"
+      - "webview-app/**"
       - ".github/workflows/webview-ipa.yml"
+      - ".github/workflows/webview-app.yml"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nabloolife.webview'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.nabloolife.webview"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.1"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../nabloolife.jks")
+            storePassword "nabloolife"
+            keyAlias "nabloolife"
+            keyPassword "nabloolife"
+        }
+    }
+
+    buildTypes {
+        release {
+            // the light shell is ~1 MB: no shrinking needed (and no extra dependency)
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

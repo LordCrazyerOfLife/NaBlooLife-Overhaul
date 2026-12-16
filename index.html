@@ -43,7 +43,8 @@
           location.href +
           '" target="_blank" rel="noopener">Open the game in a new tab</a>';
       };
-      const go = () => location.replace("game.html");
+      // keep the query string so the app shell flag (?app=1) reaches the game
+      const go = () => location.replace("game.html" + location.search);
       // [fix] the service worker only speeds things up: never leave the player waiting on it
       const framed = (() => {
         try {

@@ -21,6 +21,19 @@ const files = [];
     }
   }
 })(ROOT, true);
+// priority order: the game code first, then the translated event text, then images, then sounds.
+// Offline Mode downloads the packs in order, so a new phone becomes playable after the first few packs.
+const EXT = (u) => ((u.match(/\.([a-z0-9]+)$/i) || [])[1] || "").toLowerCase();
+const tier = (u) => {
+  const ext = EXT(u);
+  if (u === "game.html" || u === "index.html" || u === "manifest.webmanifest" || /^style\//.test(u)) return 0;
+  if (/^scripts\//.test(u) || /^mod\//.test(u) || /^unsorted\/[^/]+\.js$/.test(u)) return 0;
+  if (["js", "mjs", "css", "html", "webmanifest", "json"].includes(ext)) return 1;
+  if (["png", "jpg", "jpeg", "webp", "gif", "svg", "ico"].includes(ext)) return 2;
+  if (["mp3", "wav", "ogg", "opus", "m4a", "mp4", "webm"].includes(ext)) return 3;
+  return 1;
+};
+files.sort((a, b) => tier(a.u) - tier(b.u) || (a.u < b.u ? -1 : a.u > b.u ? 1 : 0));
 // pack = consecutive files up to PACK_MB
 let packs = [], cur = [], size = 0;
 files.forEach((f, i) => {
