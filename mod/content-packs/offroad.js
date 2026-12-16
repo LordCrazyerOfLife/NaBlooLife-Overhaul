@@ -31,6 +31,14 @@ reutilizacion total o parcial sin permiso escrito del autor.
   const back = () => (typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;");
 
   const garage = () => (Array.isArray(state.offroadGarage) ? state.offroadGarage : (state.offroadGarage = []));
+  const oldEra = () => typeof isOldEra === "function" && isOldEra();
+  const hasCarLicense = () => !!state.license || (window.FL_LICENSES && typeof FL_LICENSES.has === "function" && FL_LICENSES.has("car"));
+  function blockNoLicense() {
+    if (oldEra() || hasCarLicense()) return false;
+    if (typeof drivingLicenseCard === "function") { drivingLicenseCard(); return true; }
+    if (typeof notice === "function") notice("License needed", "You need a driving license to buy and drive an off-road vehicle.", null, true);
+    return true;
+  }
   const def = (id) => D.VEHICLES.find((v) => v.id === id);
   const value = (v) => Math.max(0, Math.round((Number(v.price) || 0) * (0.55 + (Number(v.cond) || 100) / 300)));
   const repairCost = (v) => Math.max(60, Math.round(v.price * 0.08 * ((100 - (Number(v.cond) || 100)) / 100) * 4) + 60);
@@ -135,6 +143,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
           `Buy it — ${money(cost)}`,
           () => {
             if (state.age < 16) return notice("Too young", "You must be at least 16 to buy and drive an off-road vehicle.", null, true);
+            if (blockNoLicense()) return;
             if (state.money < cost)
               return notice("Not enough", `You need ${money(cost)} to buy the ${esc(v.name)}.`, null, false);
             state.money -= cost;
@@ -171,6 +180,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
           () => {
             if (avoid) return notice("Already out", `You already took the ${esc(v.name)} off-road this year.`, null, true);
             if (state.age < 16) return notice("Too young", "You must be at least 16 to drive off-road.", null, true);
+            if (blockNoLicense()) return;
             chooseCompanion(v);
           },
         ],

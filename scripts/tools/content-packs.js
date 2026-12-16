@@ -96,7 +96,7 @@
       id: "football-career",
       name: "Football Career",
       icon: "emoji/26bd.png",
-      src: "../mod/content-packs/futbol.js?v=35",
+      src: "../mod/content-packs/futbol.js?v=36",
       deps: ["../mod/content-packs/futbol-data.js?v=1", "../mod/content-packs/futbol-events.js?v=2", "../mod/content-packs/futbol-events-life.js?v=2", "../mod/content-packs/futbol-squads.js?v=1"],
       desc: "A full BitLife-style football life: high-school team, academy, first team, league/cup/continental/national-team competitions, key match decisions, transfers, loans, contracts and a permanent trophy cabinet. Find it in Occupation, Special Careers. Real 2026/27 squads for the big clubs age and transfer between seasons, elite ratings produce elite numbers, and one season ranking decides the individual awards.",
     },
@@ -111,7 +111,7 @@
       id: "licenses",
       name: "Licenses",
       icon: "cars/ui-license.png",
-      src: "../mod/content-packs/licenses.js?v=2",
+      src: "../mod/content-packs/licenses.js?v=3",
       desc: "License Office in Activities: car, motorcycle, commercial (CDL), boat, private pilot, helicopter and firearm licenses, each with a written exam and a practical test. They unlock sport bikes, boats, planes, helicopters, legal guns and driver jobs.",
     },
     {
@@ -149,7 +149,7 @@
       id: "social-life",
       name: "Social Life",
       icon: "emoji/1f465.png",
-      src: "../mod/content-packs/social-life.js?v=2",
+      src: "../mod/content-packs/social-life.js?v=5",
       desc: "A relationship engine on top of Family, Friends and Love. Every person gets a personality (20 traits, interests, hobbies, ambitions, budget style), ten separate values (affection, trust, respect, familiarity, loyalty, compatibility, communication, reliability, tension, influence), their own memories and a friendship stage that takes years to climb. Talk, visit, write letters, telegrams, call, text or video call depending on the year, give gifts that matter or fall flat, help them out, clear the air after a conflict, start social groups, keep rivals, get introduced to their friends, and read the news when their lives move on their own. Dating apps and social networks arrive with the era (personal ads, dance halls, video dating, online profiles, swipes, timelines and followers), a full wedding planner covers guests, attire, food, rings, music, photographs, flowers and transport, a professional network adds mentors, referrals and introductions tied to your career, and the NPC-NPC world runs on its own: friendships, romances, breakups, rivalries, gossip and invitations.",
     },
     {
@@ -334,7 +334,7 @@
       src: "../mod/content-packs/luxury.js?v=3",
       deps: [
         "../mod/content-packs/offroad-data.js?v=1",
-        "../mod/content-packs/offroad.js?v=2",
+        "../mod/content-packs/offroad.js?v=3",
         "../mod/content-packs/island-estate.js?v=3",
         "../mod/content-packs/luxury-extras.js?v=4",
       ],
@@ -365,7 +365,7 @@
       id: "game-features-v2",
       name: "Game Features v2",
       icon: "emoji/1f91d.png",
-      src: "../mod/content-packs/game-features-v2.js?v=3",
+      src: "../mod/content-packs/game-features-v2.js?v=4",
       desc: "Nine life additions in one pack. Exes: call, gift or have a booty call, with consequences (your partner can find out, and there is a pregnancy risk), and rekindle old relationships. Make Friends at school and after work. Email your family and get contextual replies. Celebrity Life in Activities: write a book (from age 10), TV interviews, commercials and photoshoots, with pay that follows your fame. Currency Exchange in Activities. Visit a Country in Activities: travel abroad for a while without moving, with time off depending on your job. A 2020-2022 pandemic with lockdowns, virtual classes, remote work and closed venues. Armed self-defense when you carry a firearm and get attacked. Country-based skin, eye and hair looks (better with Demographics on).",
     },
     {
@@ -494,7 +494,7 @@
       id: "luxury-properties",
       name: "Luxury Properties",
       icon: "islands/island-01-modern-villa.png",
-      src: "../mod/content-packs/luxury-properties.js?v=4",
+      src: "../mod/content-packs/luxury-properties.js?v=5",
       desc: "Activities > Luxury Properties: 11 luxury categories with their own sellers, random yearly listings (max 10 per category), included amenities, renovations and multi-property ownership plans.",
     },
     {

@@ -156,8 +156,17 @@ jobs:
           npx cap sync ios
           # app icon from unsorted/ui/navbarNabloo.png
           node make-icons-ios.mjs
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" ios/App/App/Info.plist || true
-          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.${{ github.run_number }}" ios/App/App/Info.plist || true
+          # no status bar over the game top bar (time, wifi and battery stay hidden)
+          PLIST=ios/App/App/Info.plist
+          set_plist() {
+            /usr/libexec/PlistBuddy -c "Set :$1 $2" "$PLIST" 2>/dev/null \
+              || /usr/libexec/PlistBuddy -c "Add :$1 $2" "$PLIST"
+          }
+          set_plist UIStatusBarHidden bool true
+          set_plist UIViewControllerBasedStatusBarAppearance bool false
+          set_plist UIRequiresFullScreen bool true
+          set_plist CFBundleVersion "${{ github.run_number }}"
+          set_plist CFBundleShortVersionString "1.0.${{ github.run_number }}"
 
       - name: Build the app without signing
         working-directory: mobile/ios/App

@@ -1,5 +1,14 @@
 Update log
 YOURLIFE — UPDATE LOG
+NaBlooLife · December 15, 2026 (Luxury Property Fixes)
+
+Small fixes for luxury properties.
+
++ FIX: Amenities no longer count their value twice on old saves.
++ FIX: Selling the luxury home clears the home flag.
++ FIX: Old or empty amenity data loads safely.
++ FIX: Construction dates always show a valid year.
+
 NaBlooLife · December 15, 2026 (Luxury Property Options)
 
 Luxury houses now work more like normal houses.

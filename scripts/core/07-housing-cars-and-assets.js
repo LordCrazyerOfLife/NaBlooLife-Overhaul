@@ -976,7 +976,7 @@
                 if ((n(), "sell" === a)) return setTimeout(() => sellCarCard(e), 50);
                 if (state.age < 18)
                   return notice("Too young", "You must be at least 18 years old to buy a car.");
-                if (!state.license) return setTimeout(() => drivingLicenseCard(), 50);
+                if (!state.license && !isOldEra()) return setTimeout(() => drivingLicenseCard(), 50);
                 const o = (e, t) =>
                   notice(
                     "Not enough",
@@ -1231,6 +1231,7 @@
           state.drivePrompted ||
           state.age < driveAge() ||
           state.age > driveAge() + 1 ||
+          isOldEra() ||
           setTimeout(() => {
             overlayOpen() ||
               state.drivePrompted ||
@@ -1416,7 +1417,7 @@
                     )
                   );
                 if ("drive" === o)
-                  return state.license || e.stolen
+                  return state.license || isOldEra() || e.stolen
                     ? e.driven === state.age
                       ? a("Drive", `You already took your ${carName(e)} for a drive this year.`)
                       : ((e.driven = state.age),

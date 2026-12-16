@@ -163,6 +163,21 @@ if (P) {
   const beforeReno = P.valueOf(own3);
   P.renovateLux(own3);
   ok(P.valueOf(own3) > beforeReno, "renovation raises value");
+  own3.value = undefined;
+  own3.am = [];
+  own3.projects = [];
+  P.renovate(own3, P.AM_BY.gym);
+  ok(P.valueOf(own3) === own3.base + P.AM_BY.gym.value, "instant amenity adds value once");
+  own3.value = undefined;
+  own3.am = [];
+  own3.projects = [{ id: "infpool", name: "Infinity pool", doneYear: A.w.state.birthYear + A.w.state.age }];
+  P.completeProjects(own3);
+  ok(P.valueOf(own3) === own3.base + P.AM_BY.infpool.value, "completed amenity adds value once");
+  own3.am = null;
+  ok(Array.isArray(P.S().owned[0].am), "old amenity data is normalized");
+  P.liveHere(own3);
+  P.sell(own3);
+  ok(!P.S().homeUid, "selling the luxury home clears homeUid");
 }
 
 // ------------------------------------------------------------------ luxury living

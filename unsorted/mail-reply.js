@@ -1965,6 +1965,7 @@
   }),
     (window.mailCompose = function (e, t) {
       if (state.age < 10) return notice("Too young", "You need to be at least 10 to email people.", t, !0);
+      if (!e || !(state.emails || []).some((m) => m.addr === e.addr && !m.hacked)) return notice("Email needed", "You need a working email address first. Make one in Assets → Email.", t, !0);
       const a = p().filter((e) => e.age >= 10);
       if (!a.length)
         return notice(

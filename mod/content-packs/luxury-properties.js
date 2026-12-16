@@ -242,6 +242,12 @@
   const S = () => {
     const s = (state.luxProps ||= {});
     if (!Array.isArray(s.owned)) s.owned = [];
+    s.owned = s.owned.filter((o) => o && typeof o === "object");
+    s.owned.forEach((o) => {
+      if (!Array.isArray(o.am)) o.am = [];
+      if (!Array.isArray(o.projects)) o.projects = [];
+      if (!Array.isArray(o.residents)) o.residents = [];
+    });
     if (!s.listings || typeof s.listings !== "object") s.listings = {};
     if (s.year == null) s.year = -1;
     if (s.plan === undefined) s.plan = null;
@@ -469,7 +475,7 @@
     if (l.sold) return notify("Sold", "That property is already sold this year.");
     if ((Number(state.money) || 0) < l.price)
       return notify("Not enough money", `You need ${money(l.price)} to buy ${esc(l.name)}.`);
-    state.money -= l.price;
+    state.money = (Number(state.money) || 0) - l.price;
     const s = S();
     s.owned.push({
       uid: s.uid++,
@@ -587,8 +593,9 @@
       ? '<div class="sec">Under construction</div>' +
         projects
           .map((p) => {
-            const left = Math.max(0, (Number(p.doneYear) || 0) - yearNow());
-            return `<div class="row" style="cursor:default"><img src="${amImage(p.id, o.uid) || "emoji/1f527.png"}" alt=""${amImage(p.id, o.uid) ? ' style="object-fit:contain"' : ""}><div class="t"><b>${esc(p.name)}</b><span>Ready in ${p.doneYear}${left ? ` (${left} year${left === 1 ? "" : "s"})` : " (this year)"}</span></div></div>`;
+            const doneYear = Number(p.doneYear) || yearNow();
+            const left = Math.max(0, doneYear - yearNow());
+            return `<div class="row" style="cursor:default"><img src="${amImage(p.id, o.uid) || "emoji/1f527.png"}" alt=""${amImage(p.id, o.uid) ? ' style="object-fit:contain"' : ""}><div class="t"><b>${esc(p.name)}</b><span>Ready in ${doneYear}${left ? ` (${left} year${left === 1 ? "" : "s"})` : " (this year)"}</span></div></div>`;
           })
           .join("")
       : "";
@@ -626,7 +633,7 @@
     const cost = Math.round(5000 + valueOf(o) * 0.002);
     if ((Number(state.money) || 0) < cost)
       return notify("Not enough money", `You need ${money(cost)} to throw a party at ${o.name}.`, null, true);
-    state.money -= cost;
+    state.money = (Number(state.money) || 0) - cost;
     o.partyAt = state.age;
     o.parties = (o.parties || 0) + 1;
     const guests = 12 + Math.floor(Math.random() * 30) + Math.floor(valueOf(o) / 1e6);
@@ -653,7 +660,7 @@
       cost = Math.round(v * 0.05);
     if ((Number(state.money) || 0) < cost)
       return notify("Not enough money", `You need ${money(cost)} to renovate ${o.name}.`, null, true);
-    state.money -= cost;
+    state.money = (Number(state.money) || 0) - cost;
     o.value = v + Math.round(v * 0.1);
     o.renos = (o.renos || 0) + 1;
     sayIt(`I renovated ${o.name} for ${money(cost)}.`);
@@ -662,6 +669,7 @@
   }
   function liveHere(o) {
     S().homeUid = o.uid;
+    if (Array.isArray(state.props)) state.props.forEach((p) => (p.home = false));
     state.homeless = null;
     sayIt(`I moved into ${o.name}.`);
     notify("Welcome home", `You live at ${o.name} now.`, () => openOwned(o.uid), true);
@@ -670,7 +678,7 @@
     const friends = (Array.isArray(state.friends) ? state.friends : []).filter((f) => f && !f.dead && f.name);
     if (!friends.length) return notify("No one to invite", "Make friends first.", null, true);
     const f = friends.slice().sort((a, b) => (Number(b.rel) || 0) - (Number(a.rel) || 0))[0];
-    o.residents = o.residents || [];
+    if (!Array.isArray(o.residents)) o.residents = [];
     if (o.residents.includes(f.name))
       return notify("Already here", `${f.name} already lives here.`, () => openOwned(o.uid), true);
     if ((Number(f.rel) || 0) < 40)
@@ -680,16 +688,20 @@
     notify("They said yes", `${f.name} is moving in with you.`, () => openOwned(o.uid), true);
   }
   function completeProjects(o) {
-    const done = (o.projects || []).filter((p) => yearNow() >= (Number(p.doneYear) || 0));
+    if (!Array.isArray(o.projects)) o.projects = [];
+    const done = o.projects.filter((p) => yearNow() >= (Number(p.doneYear) || 0));
     if (!done.length) return;
+    const before = valueOf(o);
+    let added = 0;
     o.am = o.am || [];
     done.forEach((p) => {
       if (!o.am.includes(p.id)) {
         o.am.push(p.id);
-        o.value = valueOf(o) + ((AM_BY[p.id] && AM_BY[p.id].value) || 0);
+        added += (AM_BY[p.id] && AM_BY[p.id].value) || 0;
         if (p.id === "design" && !o.style) o.style = STYLES[0];
       }
     });
+    o.value = before + added;
     o.projects = (o.projects || []).filter((p) => !done.includes(p));
     const names = done.map((p) => p.name).join(", ");
     sayIt(`Construction finished at ${o.name}: ${names}.`);
@@ -697,12 +709,15 @@
   }
   function renovate(o, a) {
     if (!a) return;
-    if ((o.am || []).includes(a.id)) return;
-    if ((o.projects || []).some((p) => p.id === a.id)) return;
+    if (!Array.isArray(o.am)) o.am = [];
+    if (!Array.isArray(o.projects)) o.projects = [];
+    if (o.am.includes(a.id)) return;
+    if (o.projects.some((p) => p.id === a.id)) return;
     const cost = Math.round(a.value * 1.15);
     if ((Number(state.money) || 0) < cost)
       return notify("Not enough money", `You need ${money(cost)} for ${esc(a.name)}.`, null, true);
-    state.money -= cost;
+    state.money = (Number(state.money) || 0) - cost;
+    const before = valueOf(o);
     const years = Number(a.years) || 0;
     if (years > 0) {
       o.projects = o.projects || [];
@@ -713,7 +728,7 @@
     } else {
       o.am = o.am || [];
       o.am.push(a.id);
-      o.value = valueOf(o) + a.value;
+      o.value = before + a.value;
       if (a.id === "design" && !o.style) o.style = STYLES[0];
       sayIt(`I added ${a.name} to ${o.name} for ${money(cost)}.`);
       refresh();
@@ -724,6 +739,7 @@
     const s = S(),
       back = Math.round(valueOf(o) * 0.8);
     state.money = (Number(state.money) || 0) + back;
+    if (s.homeUid === o.uid) s.homeUid = null;
     s.owned = s.owned.filter((x) => x !== o);
     sayIt(`I sold ${o.name} for ${money(back)}.`);
     refresh();
@@ -744,7 +760,7 @@
         const perks = `${p.limit === Infinity ? "Unlimited" : p.limit} properties · ${money(p.yearly)} a year · +${Math.round(p.rent * 100)}% rent · 20% less upkeep${active ? " · ACTIVE" : ""}`;
         return row("plan", k, planImage(k), p.name, `${perks} · setup ${p.setup ? money(p.setup) : "Free"} · ${p.sellers.join(" / ")}`);
       }).join("") +
-      '<div class="mm-foot" style="padding:10px 14px;text-align:left">A plan covers its number of properties. Its maintenance discount and rent bonus apply to the homes it covers. Ambients beyond the plan limit pay normal upkeep.</div>';
+      '<div class="mm-foot" style="padding:10px 14px;text-align:left">A plan covers its number of properties. Its maintenance discount and rent bonus apply to the homes it covers. Properties beyond the plan limit pay normal upkeep.</div>';
     openScreen("OWNERSHIP PLANS", openHub, html);
     byKind = {
       plan: (k) => {
@@ -753,7 +769,7 @@
         confirmAsk("Ownership Plan", `Activate ${p.name}? Setup costs ${money(p.setup)} once, then ${money(p.yearly)} a year.`, () => {
           if ((Number(state.money) || 0) < p.setup)
             return notify("Not enough money", `You need ${money(p.setup)} for the setup fee.`);
-          state.money -= p.setup;
+          state.money = (Number(state.money) || 0) - p.setup;
           s.plan = k;
           sayIt(`I joined the ${p.name}.`);
           refresh();

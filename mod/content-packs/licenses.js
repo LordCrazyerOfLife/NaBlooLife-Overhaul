@@ -432,7 +432,7 @@
     window.openActivities = function () {
       const r = origAct.apply(this, arguments);
       try {
-        if (typeof sTitle !== "undefined" && sTitle.textContent === "ACTIVITIES" && !document.getElementById("flLicRow")) {
+        if (typeof sTitle !== "undefined" && sTitle.textContent === "ACTIVITIES" && !(typeof isOldEra === "function" && isOldEra()) && !document.getElementById("flLicRow")) {
           const owned = LIC.filter((l) => has(l.id)).length;
           // a normal activity row, placed right above the "Surrender..." button
           const html = `<div class="row" id="flLicRow"><img src="cars/ui-license.png" alt="" style="object-fit:contain"><div class="t"><b>Licenses</b><span>${owned}/${LIC.length} licenses: driving, boats, planes, guns</span></div>${chev()}</div>`;

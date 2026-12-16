@@ -10,6 +10,15 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-15-luxury-property-fixes", date: "2026-12-15", title: "Luxury Property Fixes", icon: "emoji/1f527.png",
+      items: [
+        "FIX: Amenities no longer count their value twice on old saves.",
+        "FIX: Selling the luxury home clears the home flag.",
+        "FIX: Old or empty amenity data loads safely.",
+        "FIX: Construction dates always show a valid year.",
+      ],
+    },
+    {
       id: "2026-12-15-luxury-property-options", date: "2026-12-15", title: "Luxury Property Options and Amenities", icon: "ghost/party.png",
       items: [
         "NEW: Luxury houses now have the same options as normal houses: Party, Renovate, Live here, Ask someone to move in and Sell.",

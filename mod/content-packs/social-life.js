@@ -30,23 +30,39 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   const money = (n) => (typeof usd === "function" ? usd(n) : "$" + Math.round(n).toLocaleString("en-US"));
   const price = (n) => (!n ? 0 : typeof localPrice === "function" ? localPrice(n) : n);
   const yr = () => (state.birthYear || 2026 - (state.age || 0)) + (state.age || 0);
+  // Social Life had its own state inside state.social, the same field the base game uses for social media accounts.
+  // That mixed both states and let the number guard add junk keys to our maps. Keep it in state.socialLife now.
+  const LIFE_KEYS = ["v", "yr", "en", "p", "groups", "rivals", "rep", "news", "seen", "apps", "pro", "wed", "invites", "tickedAt"];
+  const cleanMap = (m, valid) => {
+    if (!m || typeof m !== "object" || Array.isArray(m)) return {};
+    for (const k of Object.keys(m)) if (!valid(m[k], k)) delete m[k];
+    return m;
+  };
   const S = () => {
-    if (!state.social || state.social.v !== 1) {
-      const old = state.social || {};
-      state.social = Object.assign({ v: 1, yr: 0, en: 0, p: {}, groups: {}, rivals: {}, rep: { com: 40, pro: 40, soc: 30 }, news: [], seen: {}, apps: {}, pro: {}, wed: {}, invites: [] }, old);
-      state.social.v = 1;
+    if (!state.socialLife || typeof state.socialLife !== "object" || Array.isArray(state.socialLife)) {
+      const legacy = state.social && typeof state.social === "object" ? state.social : null;
+      const oldLife = legacy && legacy.v === 1 ? {} : null;
+      if (oldLife) for (const k of LIFE_KEYS) if (legacy[k] !== undefined) oldLife[k] = legacy[k];
+      state.socialLife = Object.assign({ v: 1, yr: 0, en: 0, p: {}, groups: {}, rivals: {}, rep: { com: 40, pro: 40, soc: 30 }, news: [], seen: {}, apps: {}, pro: {}, wed: {}, invites: [] }, oldLife || {});
     }
-    const s = state.social;
-    s.p = s.p || {};
-    s.groups = s.groups || {};
-    s.rivals = s.rivals || {};
-    s.rep = s.rep || { com: 40, pro: 40, soc: 30 };
-    s.news = s.news || [];
-    s.seen = s.seen || {};
-    s.apps = s.apps || {};
-    s.pro = s.pro || {};
-    s.wed = s.wed || {};
-    s.invites = s.invites || [];
+    // remove the Social Life fields that older builds wrote into the base social-media accounts object
+    const legacy = state.social;
+    if (legacy && typeof legacy === "object" && legacy.v === 1) for (const k of LIFE_KEYS) delete legacy[k];
+    const s = state.socialLife;
+    s.v = 1;
+    s.p = cleanMap(s.p, (p) => p && typeof p === "object" && !Array.isArray(p) && p.a && typeof p.a === "object" && p.prefs);
+    s.groups = cleanMap(s.groups, (g) => g && typeof g === "object" && !Array.isArray(g) && Array.isArray(g.members));
+    s.rivals = cleanMap(s.rivals, (v) => v && typeof v === "object" && !Array.isArray(v));
+    s.apps = cleanMap(s.apps, (v) => v && typeof v === "object" && !Array.isArray(v));
+    s.wed = cleanMap(s.wed, (v) => v && typeof v === "object" && !Array.isArray(v));
+    s.pro = s.pro && typeof s.pro === "object" && !Array.isArray(s.pro) ? s.pro : {};
+    const rep = s.rep && typeof s.rep === "object" ? s.rep : {};
+    s.rep = { com: rep.com == null ? 40 : rep.com, pro: rep.pro == null ? 40 : rep.pro, soc: rep.soc == null ? 30 : rep.soc };
+    s.news = Array.isArray(s.news) ? s.news : [];
+    s.seen = s.seen && typeof s.seen === "object" && !Array.isArray(s.seen) ? s.seen : {};
+    s.invites = Array.isArray(s.invites) ? s.invites : [];
+    s.yr = s.yr || 0;
+    s.en = s.en == null ? 0 : s.en;
     return s;
   };
   const ENERGY = 3; // acciones con peso por anio; hablar puede repetirse con rendimientos decrecientes
@@ -324,6 +340,10 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   function commOk(id, p) {
     const c = COMMS.find((x) => x.id === id);
     if (!c || nowYear() < c.since) return false;
+    if (id === "email") {
+      if ((state.age || 0) < 10) return false;
+      if (!(state.emails || []).some((e) => !e.hacked)) return false;
+    }
     if (id !== "visit" && !samePlace(p)) return true; // remoto siempre posible segun epoca
     if (id === "visit" && !samePlace(p)) return false;
     return true;
@@ -1196,6 +1216,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       `<div class="row" data-sla="talk"><img src="${ICON("1f4ac")}"><div class="t"><b>Talk</b><span>${samePlace(p) ? "In person" : "From a distance"} about ${esc(p.prefs.topic)}</span></div>${DOTS_()}</div>` +
       (commOk("visit", p) ? `<div class="row" data-sla="visit"><img src="${ICON("1f465")}"><div class="t"><b>Visit</b><span>Spend the afternoon together</span></div>${DOTS_()}</div>` : "") +
       `<div class="row" data-sla="deep"><img src="${ICON("1f4a1")}"><div class="t"><b>Deep conversation</b><span>Trust and respect, or an argument</span></div>${DOTS_()}</div>` +
+      (p.kind === "friend" ? `<div class="row" data-sla="checkin"><img src="${ICON("1f4ac")}"><div class="t"><b>Check in</b><span>Find out how ${esc(p.first)} is really doing</span></div>${DOTS_()}</div>` : "") +
       `<div class="row" data-sla="help"><img src="${ICON("1f91d")}"><div class="t"><b>Help them out</b><span>Money and time, but loyalty lasts</span></div>${DOTS_()}</div>` +
       (p.kind === "match" ? `<div class="row" data-sla="date"><img src="${ICON("1f48c")}"><div class="t"><b>Ask them out</b><span>Coffee, dinner or a weekend away</span></div>${DOTS_()}</div>` : "") +
       (p.kind === "match" ? `<div class="row" data-sla="start"><img src="${ICON("2764-fe0f")}"><div class="t"><b>Start dating</b><span>Make it official</span></div>${DOTS_()}</div>` : "") +
@@ -1222,6 +1243,15 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         if (a === "date") return dateCard(p);
         if (a === "start") { startDating(p); return open(); }
         if (a === "wed") return wedScreen(p);
+        if (a === "checkin") {
+          const src = p.src;
+          if (src && typeof window.checkInFriend === "function") {
+            window.checkInFriend(src, p);
+            personScreen(p);
+            return;
+          }
+          return notice("Not possible", "You can't check in with them right now.", null, true);
+        }
         const r = act(p, a);
         personScreen(p);
         return r;

@@ -381,6 +381,11 @@ que el usuario diga "es mio" no cuenta.
   // =========================================================================
   window.FL_SEND_GMAIL = (person) => {
     if (!person) return;
+    if ((state.age || 0) < 10) return notice("Too young", "You need to be at least 10 to email people.", null, true);
+    const mails = (state.emails || []).filter((e) => !e.hacked);
+    if (!mails.length) return notice("Email needed", (state.emails || []).length ? "You're locked out of your email, so you can't send mail. Recover it or make a new address in Assets → Email." : "You need an email address first. Make one in Assets → Email.", null, true);
+    const otherAge = person.age != null ? person.age : (person.ageAtBirth != null ? person.ageAtBirth + (state.age || 0) : null);
+    if (otherAge != null && otherAge < 10) return notice("Too young", "People need to be at least 10 to get email.", null, true);
     const name = person.first || person.name || "Family Member";
     const role = (person.role || "relative").toLowerCase();
 

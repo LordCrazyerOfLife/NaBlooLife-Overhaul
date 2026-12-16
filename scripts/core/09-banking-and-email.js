@@ -1213,6 +1213,7 @@
         return (d[u] = { y: o, p: c, t: m }), m;
       }
       function newEmailCard(e) {
+        if (state.age < 13) return notice("Too young", "You must be at least 13 to create an email address.", null, !0);
         const t = EMAIL_PROV[e],
           a = emailDomain(e),
           o = t.min;

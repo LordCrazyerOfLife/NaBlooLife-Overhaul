@@ -1421,7 +1421,7 @@
                   say(
                     `I emigrated to ${state.city}, ${COUNTRIES[a][0]} ${"golden" === mode ? "using my golden passport" : "legal" === mode ? "through the legal route" : "illegally"}.`,
                   ),
-                  state.job &&
+                  state.job && !state.job.football &&
                     (say(
                       `I lost my job as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t} when I moved away.`,
                     ),

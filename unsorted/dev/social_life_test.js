@@ -205,7 +205,7 @@ const all = A.people();
 ok(all.length <= 60, "demasiados NPC guardados: " + all.length);
 ok(all.every((p) => !isNaN(p.a.aff) && !isNaN(p.a.ten)), "atributo NaN tras los años");
 ok(all.every((p) => p.age === undefined || p.age >= 0), "edad rara");
-const j = JSON.stringify(state.social);
+const j = JSON.stringify(state.socialLife);
 ok(j.length < 120000, "estado social enorme: " + j.length);
 ok(JSON.parse(j).v === 1, "no sobrevive el round-trip JSON");
 
@@ -217,8 +217,20 @@ HTML = "";
 global.openRelationships();
 ok(/data-sl=/.test(HTML), "no se inyectó la fila Social Life en Relationships");
 
+// ---- old saves: Social Life lived inside state.social with social media accounts and guard junk
+state.socialLife = null;
+state.social = {
+  v: 1, yr: 0, en: 2, p: { "friend:Old|Pal|2000": { id: "friend:Old|Pal|2000", first: "Old", last: "Pal", kind: "friend", a: { aff: 50, tru: 50, res: 50, fam: 50, loy: 50, cmp: 50, com: 50, rel: 50, ten: 5, inf: 10 }, prefs: {}, flags: {}, links: {}, mem: [] }, subs: 0, momentum: 0 },
+  groups: { subs: 0, momentum: 0 }, rivals: {}, rep: { com: 50, pro: 50, soc: 50, subs: 0, momentum: 0 }, news: [], seen: {}, apps: {}, pro: {}, wed: {}, invites: [], youtube: { subs: 123, banned: false },
+};
+const migrated = A.stats();
+ok(migrated.p["friend:Old|Pal|2000"] && !migrated.groups.subs, "mapas migrados sin basura del guard");
+ok(state.social.youtube && state.social.youtube.subs === 123 && !state.social.p && !state.social.groups, "cuentas de redes separadas de Social Life");
+A.open();
+ok(global.sTitle.textContent === "SOCIAL LIFE", "no abre tras migrar un guardado viejo");
+
 // ---- 10. una vida entera, de 1800 a 1890, con gente nueva cada tanto
-state.birthYear = 1800; state.age = 10; state.social = null; state.friends = []; state.family = []; state.parents = []; state.lovers = [];
+state.birthYear = 1800; state.age = 10; state.social = null; state.socialLife = null; state.friends = []; state.family = []; state.parents = []; state.lovers = [];
 const seenComms = new Set();
 for (let i = 0; i < 80; i++) {
   state.age = 10 + i;
@@ -239,7 +251,7 @@ for (let i = 0; i < 80; i++) {
 ok(seenComms.has("letter") && !seenComms.has("sms"), "la época no cambió los medios: " + [...seenComms]);
 ok(A.people().length <= 60, "circulo sin podar: " + A.people().length);
 ok(A.people().every((p) => !isNaN(p.a.aff) && !isNaN(p.a.loy) && !isNaN(p.a.ten)), "NaN tras 80 años");
-const bigJ = JSON.stringify(state.social);
+const bigJ = JSON.stringify(state.socialLife);
 ok(bigJ.length < 200000, "estado social gigante: " + bigJ.length);
 ok(/"v":1/.test(bigJ), "no guarda la versión");
 console.log("vida 1800-1890: personas " + A.people().length + ", noticias " + A.stats().news.length + ", json " + bigJ.length + " bytes");
@@ -247,7 +259,7 @@ console.log("vida 1800-1890: personas " + A.people().length + ", noticias " + A.
 // ---- 11. apps de citas y redes (año 2000)
 let weddings = 0;
 global.MARRIAGE = { weddingCard: () => weddings++ };
-state.birthYear = 2000; state.age = 26; state.social = null; state.money = 1e6;
+state.birthYear = 2000; state.age = 26; state.social = null; state.socialLife = null; state.money = 1e6;
 state.lovers = []; state.friends = [{ first: "Daniel", last: "Vega", g: "m", rel: 52, ageOffset: 1, look: {} }];
 state.family = []; state.parents = []; state.career = null; state.job = null;
 let socialApps = A.appsFor().map((a) => a.id);
@@ -278,9 +290,9 @@ A.post("friends", "music");
 ok(A.stats().apps.friends.f > f0, "postear no dio seguidores");
 ok(A.stats().apps.friends.posts.length === 1, "no se guardó el post");
 A.stats().en = 3;
-const beforeLike = state.social.rep.soc;
+const beforeLike = state.socialLife.rep.soc;
 A.likePost(A.people()[0]);
-ok(state.social.rep.soc >= beforeLike, "dar like bajó la reputación social");
+ok(state.socialLife.rep.soc >= beforeLike, "dar like bajó la reputación social");
 
 // ---- 12. planificador de boda
 const partner = A.people().find((p) => p.kind === "lover" && state.lovers.includes(p.src));
@@ -329,12 +341,12 @@ ok(everyone.every((p) => { const l = p.links || {}; return Object.keys(l).every(
 ok(A.stats().invites.every((i) => i.who && i.type), "invitaciones mal formadas");
 const known = everyone[0];
 const inv = { who: known.id, y: 2026 + state.age, type: "wedding" };
-state.social.invites.unshift(inv);
+state.socialLife.invites.unshift(inv);
 state.money = 1e6;
 const affBefore = known.a.aff;
 A.inviteAction(inv, "go");
 ok(known.a.aff >= affBefore, "ir a la invitación no mejoró la relación");
-ok(!state.social.invites.includes(inv), "la invitación no se consumió");
+ok(!state.socialLife.invites.includes(inv), "la invitación no se consumió");
 
 // ---- 15. la UI nueva se pinta
 HTML = "";
@@ -387,7 +399,7 @@ if (catRow) {
   ok(/data-wo=/.test(HTML), "las opciones de la categoría no pintaron");
 }
 
-const finalJ = JSON.stringify(state.social);
+const finalJ = JSON.stringify(state.socialLife);
 ok(finalJ.length < 400000, "estado social gigante: " + finalJ.length);
 ok(!/NaN|"undefined"/.test(finalJ), "el estado guarda NaN/undefined");
 console.log("estado final: " + finalJ.length + " bytes");

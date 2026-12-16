@@ -638,7 +638,7 @@
   // ------------------------------------------------------------------ cards
   function card(o) {
     if (typeof jCard !== "function") return;
-    jCard({ tag: CAREER, ...o });
+    jCard({ tag: CAREER, ...o, keep: true });
   }
 
   function statusCard(f, next, extraRows) {
@@ -1494,6 +1494,7 @@
             });
           }
           f.club = o.club;
+          relocateToClub(o.club);
           f.youth = true;
           f.pro = false;
           f.academy = true;
@@ -1597,6 +1598,7 @@
               T("Take the trial"),
               () => {
                 f.club = club;
+                relocateToClub(club);
                 f.youth = false;
                 f.pro = true;
                 f.academy = false;
@@ -1624,6 +1626,7 @@
               () => {
                 const abroad = randomClubs(1, { min: 45, max: 68, exclude: f.club ? [clubKey(f.club)] : [] })[0] || club;
                 f.club = abroad;
+                relocateToClub(abroad);
                 f.youth = false;
                 f.pro = true;
                 f.academy = false;
@@ -1908,6 +1911,10 @@
   };
   const natBlocking = (f) => {
     if (f && f.natCup && f.natCup.year !== year()) f.natCup = null; // stale camp from another year
+    if (f && f.natCup && !f.natCup.done && state.weekNo && state.weekNo.age === state.age && state.weekNo.n >= 52) {
+      // no weeks left in this year: end the camp quietly so the player is not stuck
+      f.natCup = null;
+    }
     return !!(f && f.active && !f.retired && !state.dead && !state.prison && f.natCup && !f.natCup.done);
   };
 
@@ -3052,8 +3059,29 @@
     return interestClubs(f, count || 3);
   }
 
+  function relocateToClub(c) {
+    if (!c || !state || typeof COUNTRIES === "undefined") return false;
+    const l = (c.lId && leagueById(c.lId)) || findLeagueOfClub(c);
+    const cname = (l && l.country) || c.country || "";
+    const alias = { England: "gb", Scotland: "gb", Wales: "gb", "United Kingdom": "gb", USA: "us", "United States": "us" };
+    const code = (c.flag && COUNTRIES[c.flag] ? c.flag : null) || alias[cname] || countryCode(cname);
+    if (!code || !COUNTRIES[code] || state.country === code) return false;
+    if (!state.birthCountry) bornCode(); // keep the national team country
+    state.country = code;
+    const cities = (window.CITIES && CITIES[code]) || [];
+    state.city = cities.length ? pick(cities) : COUNTRIES[code][1] || state.city;
+    try {
+      renderAvatar();
+      const flag = document.querySelector(".phone > .profile .pflag");
+      flag && ((flag.src = `flags/${code}.png`), (flag.alt = COUNTRIES[code][0]));
+      if (typeof updateDockTab === "function") updateDockTab();
+    } catch {}
+    sayIt(`I moved to ${state.city}, ${COUNTRIES[code][0]} for my club.`);
+    return true;
+  }
   function joinClub(f, c) {
     f.club = c;
+    relocateToClub(c);
     f.wage = Math.round(wageFor(c, f.skill, f.fame) * (1 + f.fame / 220));
     f.contract = { wage: f.wage, years: 4, release: f.wage * 12 };
     f.clubRel = 55;
@@ -4326,6 +4354,10 @@
     });
     tap("fbPlay", () => {
       if (f.pending) {
+        if (flowActive && flowStalled() && resumeFlow) {
+          const r = resumeFlow;
+          try { r(); return; } catch (e) { console.warn("[futbol] resume", e); }
+        }
         noticeIt(T("Season in progress"), T("Answer the question on screen to continue the season."), null, true);
         return;
       }
@@ -5006,18 +5038,24 @@ tap("fbCountryLeague", () => {
   (function hookWeek() {
     const wb = document.getElementById("weekBtn");
     if (!wb) return void setTimeout(hookWeek, 500);
-    let before = 0;
     const wk = () => (state.weekNo && state.weekNo.age === state.age ? state.weekNo.n : 0);
-    wb.addEventListener("click", () => { before = wk(); }, true);
+    let lastAge = state.age;
+    let lastN = wk();
     wb.addEventListener("click", () => {
-      const f = state && state.futbol;
-      if (wk() <= before) return;
-      let run = null;
-      if (natBlocking(f)) run = () => natMatchStep(f);
-      else if (contBlocking(f)) run = () => contMatchStep(f);
-      if (!run) return;
-      if (typeof queuePopup === "function") queuePopup(run);
-      else setTimeout(run, 400);
+      // run after week.js bumps state.weekNo, whatever order the listeners were added
+      setTimeout(() => {
+        const f = state && state.futbol;
+        const now = wk();
+        if (state.age !== lastAge) { lastAge = state.age; lastN = 0; }
+        if (now <= lastN) { lastN = Math.max(lastN, now); return; }
+        lastN = now;
+        let run = null;
+        if (natBlocking(f)) run = () => natMatchStep(f);
+        else if (contBlocking(f)) run = () => contMatchStep(f);
+        if (!run) return;
+        if (typeof queuePopup === "function") queuePopup(run);
+        else setTimeout(run, 400);
+      }, 0);
     });
   })();
 

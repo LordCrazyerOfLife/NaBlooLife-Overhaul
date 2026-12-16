@@ -7,6 +7,77 @@
   const exit = document.exitFullscreen || document.webkitExitFullscreen;
   const button = document.getElementById("fsBtn");
   if (!button) return;
+
+  // Phones: hide the system status bar (time, wifi, battery) so it never covers the game buttons.
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isMobile = /Android/i.test(navigator.userAgent) || isIOS;
+  // iOS Safari has no way to hide the status bar. It can cover the top bar in browser and Home Screen mode:
+  // if the safe-area value comes back as 0, reserve a small gap below it so the settings button stays clickable.
+  const padIosStatusBar = () => {
+    if (!isIOS) return;
+    try {
+      const C = window.Capacitor;
+      if (C && typeof C.isNativePlatform === "function" && C.isNativePlatform()) return;
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none";
+      (document.body || document.documentElement).appendChild(probe);
+      const inset = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+      probe.remove();
+      if (inset > 0) return;
+      const h = Math.min(64, Math.max(44, Math.round(((window.screen && screen.height) || window.innerHeight || 800) * 0.062)));
+      root.style.setProperty("--safe-top", h + "px");
+      const bar = document.getElementById("topSafeBar");
+      if (bar) bar.style.height = h + "px";
+    } catch {}
+  };
+  if (isIOS) {
+    padIosStatusBar();
+    document.addEventListener("DOMContentLoaded", padIosStatusBar);
+    window.addEventListener("resize", padIosStatusBar);
+    window.addEventListener("orientationchange", () => setTimeout(padIosStatusBar, 250));
+  }
+  const hideNativeBars = () => {
+    try {
+      const C = window.Capacitor;
+      const native = C && typeof C.isNativePlatform === "function" && C.isNativePlatform();
+      if (!native) return;
+      const sb = (C.Plugins && C.Plugins.StatusBar) || window.StatusBar || null;
+      if (sb && typeof sb.hide === "function") {
+        const r = sb.hide();
+        if (r && r.catch) r.catch(() => {});
+      }
+      if (sb && typeof sb.setOverlaysWebView === "function") {
+        const r = sb.setOverlaysWebView({ overlay: false });
+        if (r && r.catch) r.catch(() => {});
+      }
+    } catch {}
+  };
+  if (isMobile) {
+    hideNativeBars();
+    document.addEventListener("DOMContentLoaded", hideNativeBars);
+    setTimeout(hideNativeBars, 600);
+    // browsers need a tap before they allow full screen; do it once on the first tap
+    window.addEventListener(
+      "pointerdown",
+      function once() {
+        window.removeEventListener("pointerdown", once);
+        hideNativeBars();
+        try {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            const rq = root.requestFullscreen || root.webkitRequestFullscreen;
+            if (rq) {
+              const r = rq.call(root, { navigationUI: "hide" });
+              if (r && r.catch) r.catch(() => {});
+            }
+          }
+        } catch {}
+      },
+      { passive: true },
+    );
+  }
   // inside the Android/iOS app the window is already full screen, so the button is useless there
   if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
     button.hidden = true;

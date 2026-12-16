@@ -429,6 +429,7 @@
         (sList.innerHTML =
           `<div class="row sm" data-prof="1"><i class="ffc" data-ff="${e}"></i><div class="t"><b>${t.first} ${t.last} <em>(Age ${friendAge(t)})</em></b>${relBar(t.rel)}</div>${DOTS}</div>\n       <div class="row sm" data-a="edit"><img src="rel/edit.png"><div class="t"><b>Edit</b><span>Edit ${a}</span></div>${GOD_SEAL}</div>\n       <div class="sec">Activities</div>` +
           relActRows(a, [
+            ["checkin", "rel/talk.png", "Check In", "Find out how they're doing"],
             ["end", "love/exes.png", "End Friendship", `Stop being friends with ${a}`],
             ...(state.age >= 12 && canDate(friendAge(t))
               ? [["askout", "occ/cw-askout.png", "Ask Out", `Ask ${a} out`]]
@@ -444,6 +445,7 @@
             () => openFriend(e),
             {
               edit: () => godEdit(t, { role: "Friend", age: friendAge(t), g: t.g }, () => openFriend(e)),
+              checkin: () => checkInFriend(t),
               hookup: () => hookUpWith(t, `${t.first} ${t.last}`, "friend", friendAge(t)),
               askout: () => askOutFriend(t),
               end: () =>
@@ -497,6 +499,89 @@
           i,
         );
       }
+      function checkInFriend(e, socialP) {
+        if (!e) return;
+        const age = friendAge(e),
+          s = "f" === e.g ? "she" : "he",
+          i = "f" === e.g ? "her" : "him",
+          l = "f" === e.g ? "her" : "his",
+          S = s[0].toUpperCase() + s.slice(1);
+        screen.classList.remove("open");
+        if (e.checkedInAt === state.age)
+          return notice("Already caught up", `You already checked in with ${e.first} this year.`, null, !0);
+        e.checkedInAt = state.age;
+        let L = e.life;
+        if (!L) {
+          const poor = chance(age < 18 ? 0.22 : 0.3),
+            rich = !poor && chance(0.12),
+            drugs = age >= 14 && chance(0.15),
+            smokes = !drugs && age >= 15 && chance(0.18),
+            drinks = age >= 18 && chance(0.4),
+            lonely = chance(0.18),
+            sick = chance(0.12);
+          L = e.life = {
+            job:
+              age < 18
+                ? chance(0.5)
+                  ? "is doing okay at school"
+                  : "is not enjoying school much"
+                : pickR([
+                    "works at a shop",
+                    "works at a restaurant",
+                    "works in an office",
+                    "works at a warehouse",
+                    "is looking for a job",
+                    "works at a school",
+                    "works at a hospital",
+                    "drives for a delivery company",
+                  ]),
+            home:
+              age < 18
+                ? ""
+                : pickR(["lives with family", "lives with roommates", "lives alone", "recently moved to a new place"]),
+            money:
+              age < 18
+                ? poor
+                  ? `${e.first}'s family is struggling with money`
+                  : rich
+                    ? `${e.first}'s family is well off`
+                    : `${e.first}'s family gets by`
+                : poor
+                  ? `${e.first} is short on money right now`
+                  : rich
+                    ? `${e.first} is doing very well for themselves`
+                    : `${e.first} pays the bills`,
+            drugs: drugs ? "has been using drugs" : smokes ? "smokes" : drinks ? "drinks often" : "does not use drugs",
+            lonely,
+            sick,
+          };
+        }
+        const gain = relGain(e, 3, 6);
+        e.rel = clamp(e.rel + gain);
+        if (socialP && socialP.a) {
+          socialP.a.aff = clamp(socialP.a.aff + gain);
+          socialP.a.fam = clamp(socialP.a.fam + 2);
+          socialP.a.com = clamp(socialP.a.com + 1);
+          if (typeof nowYear === "function") socialP.seen = nowYear();
+        }
+        renderStats();
+        const lines = [
+          `${e.first} ${L.job}.`,
+          L.home ? `${e.first} ${L.home}.` : "",
+          `${L.money[0].toUpperCase() + L.money.slice(1)}.`,
+          `${S} ${L.drugs}.`,
+          L.lonely ? `${S} has been feeling lonely and was glad you asked.` : "",
+          L.sick ? `${S} has been feeling sick lately.` : "",
+        ].filter(Boolean);
+        say(`I checked in with ${e.first} to see how ${s} was doing.`);
+        return notice(
+          `Checked in with ${e.first}`,
+          `You asked ${i} how ${l} life was going.<br><br>${lines.join("<br>")}<br><br><b>Relationship +${gain}</b>`,
+          null,
+          !0,
+        );
+      }
+      window.checkInFriend = checkInFriend;
       function askOutFriend(e) {
         const t = `${e.first} ${e.last}`,
           a = friendAge(e),

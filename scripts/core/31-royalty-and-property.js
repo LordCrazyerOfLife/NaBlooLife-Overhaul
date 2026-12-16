@@ -1709,6 +1709,7 @@
         return Array.isArray(e && e.residents) ? e.residents : [];
       }
       function isMyHome(e) {
+        if (state.luxProps && state.luxProps.homeUid) return false;
         return !!(e && (e.home || (state.props.length === 1 && state.props[0] === e)));
       }
       function liveHere(e) {

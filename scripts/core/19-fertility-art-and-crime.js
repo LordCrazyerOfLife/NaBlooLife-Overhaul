@@ -1212,6 +1212,7 @@
         surprise: u,
         close: h,
         ok: p,
+        keep: K,
       }) {
         if (state.dead) return;
         if (runPopupQueue.auto && isModernText([e, s, r, ...d.map((e) => e[0])].join(" "))) return;
@@ -1281,6 +1282,7 @@
             (document.getElementById("jcX").onclick = () => {
               play("dismiss"), f(), "function" == typeof h && h();
             }),
+          (ev.dataset.keep = K ? "1" : ""),
           evWrap.classList.add("open"),
           h &&
             queueMicrotask(() => {

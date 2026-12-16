@@ -1,8 +1,3 @@
-# Your Life UI dictionary. Columns: english<TAB>español<TAB>português (BR). Lines starting with # are comments.
-# Matching is case-insensitive; ALL-CAPS screen titles are upper-cased automatically.
-# Trailing ":" "!" "?" "." "..." are handled automatically, so "Name" also covers "Name:".
-# Rebuild the .js files with: python build_i18n.py
-## --- main screen ---
 Age	Edad	Idade
 1 Week	1 semana	1 semana
 Assets	Bienes	Bens
@@ -25,7 +20,6 @@ TIME TRAVELER	VIAJERO DEL TIEMPO	VIAJANTE DO TEMPO
 Reverse age	Retroceder edad	Voltar idade
 Menu	Menú	Menu
 Tap anywhere to continue	Toca en cualquier parte para continuar	Toque em qualquer lugar para continuar
-## --- new life ---
 Become someone else in YourLife.	Conviértete en otra persona en YourLife.	Torne-se outra pessoa no YourLife.
 Start by picking a gender.	Empieza eligiendo un género.	Comece escolhendo um gênero.
 Now, pick someone to become.	Ahora, elige en quién convertirte.	Agora, escolha quem você vai ser.
@@ -48,7 +42,6 @@ Almost ready	Casi listo	Quase pronto
 Ready	Listo	Pronto
 Done	Listo	Pronto
 Starting your life	Empezando tu vida	Começando sua vida
-## --- profile / general ---
 You	Tú	Você
 Profile	Perfil	Perfil
 Gender	Género	Gênero
@@ -58,7 +51,7 @@ Education	Educación	Educação
 None	Ninguna	Nenhuma
 Location	Ubicación	Localização
 Name	Nombre	Nome
-Status	Estado	Status
+Status	Estado	Estado
 Title	Título	Título
 Rank	Rango	Patente
 Type	Tipo	Tipo
@@ -88,8 +81,7 @@ My finances	Mis finanzas	Minhas finanças
 Social media	Redes sociales	Redes sociais
 Social Media	Redes sociales	Redes sociais
 Manage your online identity	Administra tu identidad en línea	Gerencie sua identidade online
-## --- buttons / common choices ---
-OK	OK	OK
+OK	OK	Está bem.
 Yes	Sí	Sim
 No	No	Não
 Back	Atrás	Voltar
@@ -209,7 +201,6 @@ Pick your victim	Elige a tu víctima	Escolha sua vítima
 Pick your method	Elige tu método	Escolha seu método
 Pick your move	Elige tu jugada	Escolha sua jogada
 Pick your time	Elige tu momento	Escolha seu momento
-## --- assets ---
 Investments	Inversiones	Investimentos
 Manage your investment portfolio	Administra tu portafolio de inversiones	Gerencie sua carteira de investimentos
 Bank	Banco	Banco
@@ -238,7 +229,6 @@ Withdraw Cash	Retirar efectivo	Sacar dinheiro
 Stock	Acciones	Ações
 Current Price	Precio actual	Preço atual
 Realized Profit	Ganancia realizada	Lucro realizado
-## --- family tree ---
 FAMILY TREE	ÁRBOL GENEALÓGICO	ÁRVORE GENEALÓGICA
 Family Tree	Árbol genealógico	Árvore genealógica
 Map	Mapa	Mapa
@@ -275,7 +265,6 @@ No family history	Sin historial familiar	Sem histórico familiar
 Famous History	Historia de fama	Histórico de fama
 She got lucky in the family lottery	Le tocó la lotería familiar	Ela tirou a sorte grande na loteria familiar
 He got lucky in the family lottery	Le tocó la lotería familiar	Ele tirou a sorte grande na loteria familiar
-## --- relatives ---
 Father	Padre	Pai
 Mother	Madre	Mãe
 Your Father	Tu padre	Seu pai
@@ -324,7 +313,6 @@ Clan Elder	Anciano del clan	Ancião do clã
 Their Son	Su hijo	Filho deles
 Maternal	Materno	Materno
 Paternal	Paterno	Paterno
-## --- relationship actions ---
 Ask for Money	Pedir dinero	Pedir dinheiro
 Ask him for money	Pedirle dinero	Pedir dinheiro a ele
 Ask her for money	Pedirle dinero	Pedir dinheiro a ela
@@ -373,7 +361,6 @@ Proposal	Propuesta	Pedido
 Wedding	Boda	Casamento
 Divorced	Divorciado	Divorciado
 Single	Soltero	Solteiro
-## --- activities ---
 Premium Activities	Actividades premium	Atividades premium
 Vampire Mode	Modo vampiro	Modo vampiro
 Become a vampire	Conviértete en vampiro	Torne-se um vampiro
@@ -443,7 +430,6 @@ Eye Patch	Parche en el ojo	Tapa-olho
 Put on an eye patch	Ponte un parche en el ojo	Coloque um tapa-olho
 Headwear	Sombreros	Chapéus
 Put on some headwear	Ponte algo en la cabeza	Coloque algo na cabeça
-## --- main menu ---
 MAIN MENU	MENÚ PRINCIPAL	MENU PRINCIPAL
 My Lives	Mis vidas	Minhas vidas
 New Life	Nueva vida	Nova vida
@@ -461,7 +447,6 @@ Configure	Configurar	Configurar
 Settings	Ajustes	Configurações
 Themes	Temas	Temas
 A solo-made project	Un proyecto hecho por una sola persona	Um projeto feito por uma pessoa só
-## --- settings ---
 Accessibility	Accesibilidad	Acessibilidade
 Turn on voice navigation	Activa la navegación por voz	Ative a navegação por voz
 Age Down Button	Botón para bajar edad	Botão de diminuir idade
@@ -510,7 +495,6 @@ Match the theme sounds	Usa los sonidos del tema	Usa os sons do tema
 Icon Pack	Paquete de íconos	Pacote de ícones
 Match the theme icons	Usa los íconos del tema	Usa os ícones do tema
 Restore Earlier Purchase	Restaurar compra anterior	Restaurar compra anterior
-## --- traits / conditions ---
 Persistent Low Mood	Ánimo bajo persistente	Humor baixo persistente
 Seasonal Depression	Depresión estacional	Depressão sazonal
 Mood Swings	Cambios de humor	Mudanças de humor
@@ -542,12 +526,11 @@ cigarettes	cigarrillos	cigarros
 horse racing and casinos	carreras de caballos y casinos	corridas de cavalos e cassinos
 heroin	heroína	heroína
 weed	marihuana	maconha
-vodka	vodka	vodka
+vodka	vodka	Vodca
 whiskey	whisky	uísque
 hashish	hachís	haxixe
 dice and cards	dados y cartas	dados e cartas
 chewing tobacco and cigars	tabaco de mascar y puros	tabaco de mascar e charutos
-## --- school / jobs / misc frequent ---
 School	Escuela	Escola
 High School	Secundaria	Ensino médio
 Middle School	Escuela intermedia	Ensino fundamental II
@@ -641,13 +624,11 @@ Feedback	Comentarios	Feedback
 Sexuality	Sexualidad	Sexualidade
 Straight	Heterosexual	Hétero
 Gay	Gay	Gay
-Bisexual	Bisexual	Bissexual
-## --- found while testing ---
+Bisexual	Bisexuales	Bissexual
 Your new life has begun!	¡Tu nueva vida ha comenzado!	Sua nova vida começou!
 Insanity	Locura	Insanidade
 Bank Balance:	Saldo bancario:	Saldo bancário:
 Two age-ups per year	Dos cumpleaños por año	Dois aniversários por ano
-## --- chess mod (chess.js) ---
 Play, train and compete	Juega, entrena y compite	Jogue, treine e compita
 My Chess	Mi ajedrez	Meu xadrez
 Improve	Mejorar	Melhorar
@@ -792,7 +773,7 @@ Simulate the rest	Simular el resto	Simular o resto
 You have the white pieces.	Tienes las piezas blancas.	Você tem as peças brancas.
 My chess league team released me.	Mi equipo de la liga de ajedrez me dejó ir.	Meu time da liga de xadrez me dispensou.
 english	español	português
-Rating	Rating	Rating
+Rating	Valoración	Classificação
 Followers	Seguidores	Seguidores
 Online rating	Rating en línea	Rating online
 Banned	Suspendido	Suspenso
@@ -1101,10 +1082,10 @@ Two weeks of intense training with the best. You came back a different player.	D
 I went to an elite chess training camp.	Fui a un campamento de entrenamiento de ajedrez de élite.	Fui a um campo de treinamento de xadrez de elite.
 Too expensive. You'll keep training on your own.	Muy caro. Vas a seguir entrenando por tu cuenta.	Caro demais. Você vai continuar treinando sozinho.
 I skipped an elite chess training camp.	No fui a un campamento de ajedrez de élite.	Não fui a um campo de xadrez de elite.
-Gang Bang	Gang Bang	Gang Bang
+Gang Bang	Gang Bang	Bang de Gang
 Gun Fight	Tiroteo	Tiroteio
 OG	OG	OG
-Big Homie	Big Homie	Big Homie
+Big Homie	Big Homie	Grande Homie
 Homie	Homie	Parça
 Lil Homie	Lil Homie	Pivete
 Rapper	Rapero	Rapper
@@ -1307,7 +1288,7 @@ Rail	Riel	Trilho
 Trigger	Gatillo	Gatilho
 Red Dot Sight	Mira de punto rojo	Mira de ponto vermelho
 Suppressor	Silenciador	Silenciador
-Switch	Switch	Switch
+Switch	Interruptor	Mudar
 Auto Sear	Auto sear	Auto sear
 Red	Rojo	Vermelho
 Blue	Azul	Azul
@@ -1329,11 +1310,11 @@ Lil Ray	Lil Ray	Lil Ray
 Corner guy. Glocks, switches and Glock mags.	El de la esquina. Glocks, switches y cargadores de Glock.	O cara da esquina. Glocks, switches e pentes de Glock.
 Mr. Ortiz	Don Ortiz	Seu Ortiz
 Gun runner. Dracos, big and mini.	Traficante de armas. Dracos, grandes y mini.	Traficante de armas. Dracos, grandes e mini.
-Ghost	Ghost	Ghost
+Ghost	Fantasma	Fantasma
 Parts guy. Attachments and magazines for everything.	El de las piezas. Accesorios y cargadores para todo.	O cara das peças. Acessórios e pentes para tudo.
 Automatic	Automática	Automática
 Illegal	Ilegal	Ilegal
-Legal	Legal	Legal
+Legal	Legal	Jurídico
 Street Dealers	Dealers de la calle	Dealers da rua
 My Arsenal	Mi arsenal	Meu arsenal
 No guns yet	Todavía sin armas	Ainda sem armas
@@ -1939,8 +1920,6 @@ You have no actions left this year.	No te quedan acciones este año.	Não restam
 I left politics to take another job.	Dejé la política por otro trabajo.	Deixei a política por outro trabalho.
 Run for office and climb the political ladder	Postúlate y sube la escalera política	Candidate-se e suba a escada política
 Official dealership	Concesionario oficial	Concessionária oficial
-
-## --- new mods & UI (2026-11-24) ---
 Football Career	Carrera de fútbol	Carreira de futebol
 Striker	Delantero centro	Atacante
 Left Winger	Extremo izquierdo	Ponta esquerda
@@ -4684,7 +4663,6 @@ Nothing · tap to choose	Nada · toca para elegir	Nada · toque para escolher
 Hair	Pelo	Cabelo
 your full look, live	tu look completo, en vivo	seu visual completo, ao vivo
 Hairstyle	Peinado	Penteado
-## --- custom people / cities / teams / zoo trip (2026-11-25) ---
 Custom People	Personas custom	Pessoas personalizadas
 Custom Cities	Ciudades custom	Cidades personalizadas
 Edit Sports Teams	Editar equipos deportivos	Editar times esportivos
@@ -4742,8 +4720,6 @@ Already went this year	Ya fuiste este año	Já foi este ano
 Already visited	Ya fuiste este año	Já visitou este ano
 You went to the zoo this year. Come back next age.	Ya fuiste al zoo este año. Vuelve en la próxima edad.	Você já foi ao zoo este ano. Volte na próxima idade.
 Not enough cash	Dinero insuficiente	Dinheiro insuficiente
-
-## --- drift boy & jdm mods (2026-11-25) ---
 Street Racer	Corredor Callejero	Street Racer
 Illegal runs after midnight	Carreras ilegales después de medianoche	Corridas ilegais depois da meia-noite
 Local Circuit Driver	Piloto de Circuito Local	Piloto de circuito local
@@ -5614,7 +5590,6 @@ Try to escape	Intentar escapar	Tentar escapar
 Negotiate for cash	Negociar por dinero	Negociar por dinheiro
 Demand a vehicle	Exigir un vehículo	Exigir um veículo
 Send the crew to work	Mandar a la tripulación a trabajar	Mandar a equipe trabalhar
-
 Master	Maestro	Mestre
 Transformation	Transformación	Transformação
 Combat	Combate	Combate
@@ -5698,7 +5673,6 @@ Start Dragon Ball Z	Empezar Dragon Ball Z	Começar Dragon Ball Z
 back to base form	volver a la forma base	voltar à forma base
 +1 dragon ball	+1 esfera del dragón	+1 esfera do dragão
 I can't use {f}: not enough power or full ki.	No puedo usar {f}: no tengo suficiente poder o el ki no está lleno.	Não consigo usar {f}: falta poder ou o ki não está cheio.
-## --- 2026-12-12: event card cap, quality of life, creative jobs ---
 Fewer event cards	Menos tarjetas de eventos	Menos cartões de eventos
 On: 3 to 5 cards a year	Activado: de 3 a 5 tarjetas al año	Ativado: de 3 a 5 cartões por ano
 Off: every event card shows	Desactivado: salen todas las tarjetas	Desativado: todos os cartões aparecem
@@ -5720,7 +5694,6 @@ Taller rows on touch screens	Filas más altas en pantallas táctiles	Linhas mais
 Track and Field: go straight past result cards; the lines still go to your life log	Atletismo: salta las tarjetas de resultado; las líneas igual van a tu registro de vida	Atletismo: pule os cartões de resultado; as linhas vão para o seu registro de vida
 1 trophy on your shelf	1 trofeo en tu vitrina	1 troféu na sua estante
 Music Producer	Productor musical	Produtor musical
-## --- 2026-12-12 batch 1: workplaces and jobs ---
 Small Business	Pequeña empresa	Pequena empresa
 Bronze Star	Estrella de Bronce	Estrela de Bronze
 The Newspaper	El periódico	O jornal
@@ -5799,7 +5772,6 @@ Road Rage	Furia al volante	Fúria no trânsito
 spec ops	operaciones especiales	operações especiais
 a patrol	una patrulla	uma patrulha
 the fighting	los combates	os combates
-## --- 2026-12-12 batch 2: ranks, school and life ---
 Swimming Pool	Piscina	Piscina
 Birth Control	Control de natalidad	Controle de natalidade
 Group Therapy	Terapia grupal	Terapia em grupo
@@ -5938,7 +5910,6 @@ Burn Them	Quémalos	Queime eles
 Bear Trap	Trampa para osos	Armadilha de urso
 Tech Help	Ayuda técnica	Ajuda técnica
 a tornado	un tornado	um tornado
-## --- 2026-12-12 gun choices ---
 Draw your gun and shoot first	Saca tu arma y dispara primero	Saque sua arma e atire primeiro
 Pull your gun and shoot	Saca tu arma y dispara	Saque sua arma e atire
 Shoot and defend myself with my firearm	Disparar y defenderme con mi arma	Atirar e me defender com minha arma

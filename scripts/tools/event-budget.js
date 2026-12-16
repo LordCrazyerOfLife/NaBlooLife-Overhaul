@@ -75,6 +75,7 @@
   // decide: true = show it, false = it was handled silently
   function gate(ev) {
     if (!on()) return true;
+    if (ev.dataset && ev.dataset.keep === "1") return true;
     const s = st();
     const auto = S.cur !== undefined ? S.cur : isAuto();
     if (!s || s.dead || !auto) return true;
