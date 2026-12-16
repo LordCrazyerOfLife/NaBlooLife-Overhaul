@@ -586,7 +586,7 @@
       ],
     });
   }
-  const P = (e) => (null == e.bc && (e.bc = chance(e.married ? 0.45 : 0.8)), e.bc),
+  const P = (e) => (null == e.bc && (e.bc = !1), e.bc),
     E = (e) => ("f" === BIO() ? !!state.bc : "f" === e.g && P(e));
   function A(e) {
     const t = l(e),
@@ -692,7 +692,7 @@
           : 50
         : (e.fertility ??= rint(20, 100)),
       n = r <= 30 ? 1 : r <= 35 ? 0.8 : r <= 40 ? 0.5 : 0.2;
-    return Math.min(0.7, (t ? 0.03 : 0.6) * Math.max(0.2, a / 50) * n * (bcOn ? 0.1 : 1)); // pill alone is not 100%
+    return Math.min(0.7, (t ? 0.03 : 0.45) * Math.max(0.2, a / 50) * n * (bcOn ? 0.1 : 1)); // unprotected: 45% base
   }
   function B(e) {
     l(e);

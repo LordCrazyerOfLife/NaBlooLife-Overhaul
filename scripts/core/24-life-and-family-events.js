@@ -2119,7 +2119,7 @@
                     (e.rel = clamp(e.rel + 6)),
                     hookupSound(),
                     e.g !== BIO() &&
-                      chance(0.08) &&
+                      chance(0.45) &&
                       (state.babies ||= []).push({
                         due: state.age + 1,
                         keep: "f" === BIO() || chance(0.7),
@@ -2821,7 +2821,7 @@
                     fx({ Happiness: +rint(4, 9) }, ""),
                     hookupSound(),
                     e.g !== BIO() &&
-                      chance(0.08) &&
+                      chance(0.45) &&
                       (state.babies ||= []).push({
                         due: state.age + 1,
                         keep: "f" === BIO() || chance(0.7),

@@ -1460,7 +1460,7 @@
         )
           return;
         const c = state.attrs && null != state.attrs.Fertility ? state.attrs.Fertility : 50;
-        return chance(Math.min(0.85, (t ? 0.04 : 0.4) * Math.max(0.2, c / 50)))
+        return chance(Math.min(0.85, (t ? 0.04 : 0.45) * Math.max(0.2, c / 50)))
           ? "f" === BIO() && window.LOVE
             ? queuePopup(() =>
                 LOVE.pregnancyCard(
