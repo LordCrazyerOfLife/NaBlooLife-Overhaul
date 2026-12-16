@@ -1,5 +1,3 @@
-# Valores en minúscula que el juego mete dentro de las frases (no salen en el código como texto suelto).
-# build_i18n.py los suma al diccionario de eventos (los de ui.tsv ganan siempre).
 man	hombre	homem
 men	hombres	homens
 boy	niño	menino
@@ -27,7 +25,7 @@ judge	juez	juiz
 cashier	cajero	caixa
 waiter	mesero	garçom
 waitress	mesera	garçonete
-bartender	bartender	barman
+bartender	barman	barman
 driver	conductor	motorista
 janitor	conserje	zelador
 tenant	inquilino	inquilino

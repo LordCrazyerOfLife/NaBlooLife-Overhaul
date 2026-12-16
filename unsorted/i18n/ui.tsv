@@ -3099,7 +3099,7 @@ the slot machine	la máquina tragamonedas	a máquina caça-níqueis
 Pull the lever!	¡Jala la palanca!	Puxe a alavanca!
 Line up three symbols. Two lemons on the left still pay.	Alinea tres símbolos. Dos limones a la izquierda igual pagan.	Alinhe três símbolos. Dois limões à esquerda ainda pagam.
 Paytable: lemon x7, banana x14, bell x27, star x55, gem x130, jackpot x500	Tabla de pagos: limón x7, plátano x14, campana x27, estrella x55, gema x130, premio mayor x500	Tabela de pagos: limão x7, banana x14, sino x27, estrela x55, gema x130, jackpot x500
-JACKPOT!	¡PREMIO MAYOR!	JACKPOT!
+JACKPOT!	¡PREMIO MAYOR!	Jackpot!
 Two lemons: money back	Dos limones: te devuelven el dinero	Dois limões: dinheiro de volta
 So close...	Casi...	Quase...
 You Lost!	¡Perdiste!	Você perdeu!
@@ -3114,7 +3114,7 @@ Cashed out!	¡Cobrado!	Saque feito!
 Pot	Bote	Pote
 Streak	Racha	Sequência
 Wrong!	¡Mal!	Errado!
-Craps	Craps	Craps
+Craps	Cangrejo	Dados
 the craps table	la mesa de craps	a mesa de craps
 Grab the dice!	¡Toma los dados!	Pegue os dados!
 Bet on the shooter. Pass line wins on 7 or 11, loses on 2, 3 or 12; otherwise the number rolled is the point.	Apuesta al tirador. La línea de pase gana con 7 u 11, pierde con 2, 3 o 12; si no, el número que sale es el punto.	Aposte no atirador. A linha de passe ganha com 7 ou 11, perde com 2, 3 ou 12; caso contrário, o número sorteado é o ponto.
@@ -3124,7 +3124,7 @@ Come-out roll	Tirada inicial	Rolagem inicial
 Roll the dice	Tirar los dados	Rolar os dados
 Roll again	Tirar otra vez	Rolar de novo
 Natural.	Natural.	Natural.
-Craps.	Craps.	Craps.
+Craps.	¡Craps!	- Dados.
 The point is	El punto es	O ponto é
 Roll it again before a 7.	Tíralo otra vez antes de un 7.	Role de novo antes de um 7.
 The point is made.	Punto hecho.	Ponto feito.
@@ -3180,9 +3180,9 @@ Pair	Pareja	Par
 Two pair	Doble pareja	Dois pares
 Three of a kind	Trío	Trinca
 Flush	Color	Flush
-Full house	Full	Full house
+Full house	Full	Casa cheia
 Four of a kind	Póker	Quadra
-Straight flush	Escalera de color	Straight flush
+Straight flush	Escalera de color	Fluxo reto
 Play at a craps table	Jugar en una mesa de craps	Jogar numa mesa de craps
 Play at a high-low table	Jugar en una mesa de alto-bajo	Jogar numa mesa de alto-baixo
 Play at a keno table	Jugar en una mesa de keno	Jogar numa mesa de keno
@@ -3255,7 +3255,7 @@ Rivals	Rivales	Rivais
 wants revenge	quiere venganza	quer vingança
 New catalogue every year. Buyer's premium 10-25%. Fakes are real: authenticate expensive lots. Collectibles move with the market (and bubbles pop).	Catálogo nuevo cada año. Comisión del comprador 10-25%. Las falsificaciones existen: autentica los lotes caros. Los coleccionables se mueven con el mercado (y las burbujas revientan).	Novo catálogo todo ano. Comissão do comprador 10-25%. Falsificações existem: autentique os lotes caros. Colecionáveis se movem com o mercado (e as bolhas estouram).
 catalogue	catálogo	catálogo
-est.	est.	est.
+est.	Est.	est.
 Unappraised	Sin tasar	Sem avaliação
 Brand new	Nuevo	Novo
 Digital collectibles	Coleccionables digitales	Colecionáveis digitais
@@ -3268,7 +3268,7 @@ US Marshals seizure	Confiscación de los US Marshals	Apreensão dos US Marshals
 BIDDING WAR!	¡GUERRA DE PUJAS!	GUERRA DE LANCES!
 Exotic	Exótico	Exótico
 Surplus	Excedente	Excedente
-On-chain	En cadena	On-chain
+On-chain	En cadena	Em cadeia
 Steel Dress Watch	Reloj de vestir de acero	Relógio social de aço
 Stainless Steel	Acero inoxidable	Aço inoxidável
 Gold Chronograph	Cronógrafo de oro	Cronógrafo de ouro
@@ -3291,7 +3291,7 @@ Don't be silly	No seas tonto	Não seja bobo
 Invested	Invertido	Investido
 Now worth	Ahora vale	Agora vale
 Ouch	Ay	Ai
-Memecoin	Memecoin	Memecoin
+Memecoin	Memecoin	Memecoína
 $SILLY - Silly Penguin	$SILLY - Pingüino Tonto	$SILLY - Pinguim Bobo
 World Championship board	Tablero del Campeonato Mundial	Tabuleiro do Campeonato Mundial
 The board from my World Championship match was added to my auction collection.	El tablero de mi match por el Campeonato Mundial se sumó a mi colección de subastas.	O tabuleiro do meu match do Campeonato Mundial entrou na minha coleção de leilões.
@@ -4720,39 +4720,39 @@ Already went this year	Ya fuiste este año	Já foi este ano
 Already visited	Ya fuiste este año	Já visitou este ano
 You went to the zoo this year. Come back next age.	Ya fuiste al zoo este año. Vuelve en la próxima edad.	Você já foi ao zoo este ano. Volte na próxima idade.
 Not enough cash	Dinero insuficiente	Dinheiro insuficiente
-Street Racer	Corredor Callejero	Street Racer
+Street Racer	Corredor Callejero	Racer de rua
 Illegal runs after midnight	Carreras ilegales después de medianoche	Corridas ilegais depois da meia-noite
 Local Circuit Driver	Piloto de Circuito Local	Piloto de circuito local
 Local tournaments and sponsors	Torneos locales y patrocinadores	Torneios locais e patrocinadores
 Pro Drift Driver	Piloto Profesional de Drift	Piloto de drift profissional
 The pro league	La liga profesional	A liga profissional
-Drift King	Rey del Drift	Drift King
+Drift King	Rey del Drift	Rei da deriva
 The name everyone knows	El nombre que todos conocen	O nome que todo mundo conhece
 Abandoned Port Lot	Lote Abandonado del Puerto	Estacionamento abandonado do porto
 Concrete, cranes and one very tired security guard.	Concreto, grúas y un guardia de seguridad muerto de sueño.	Concreto, guindastes e um guarda de segurança muito cansado.
 Tokyo · Daikoku & the Shuto	Tokio · Daikoku y el Shuto	Tokyo · Daikoku e o Shuto
 Neon, tunnels and a parking area full of legends.	Neón, túneles y un estacionamiento lleno de leyendas.	Neon, túneis e um estacionamento cheio de lendas.
-Local Circuit	Circuito Local	Local Circuit
+Local Circuit	Circuito Local	Circuito Local
 A small track with real judges and real tyre walls.	Una pista pequeña con jueces de verdad y llantas de verdad.	Uma pista pequena com juízes de verdade e barreiras de pneus de verdade.
 Mountain hairpins in the mist. One mistake and the guardrail wins.	Horquillas de montaña entre la neblina. Un error y gana el guardarraíl.	Curvas fechadas na montanha na neblina. Um erro e a mureta vence.
 Long straights, huge crowds and the mountain watching.	Rectas largas, un montón de público y la montaña mirando.	Retas longas, multidões enormes e a montanha observando.
 Balanced, tuneable and the drift car everyone dreams about.	Equilibrado, fácil de ajustar y el carro de drift con el que todos sueñan.	Equilibrado, ajustável e o carro de drift com que todo mundo sonha.
 Light, tail-happy and legendary in the mountains.	Ligero, juguetón de cola y leyenda en las montañas.	Leve, com a traseira solta e lendário na montanha.
 Rotary scream and perfect weight balance.	El grito del rotativo y un balance de peso perfecto.	Grito de motor rotativo e equilíbrio de peso perfeito.
-Tires	Llantas	Tires
+Tires	Llantas	Pneus
 Grip you can slide on	Agarre para poder deslizar	Aderência pra deslizar
 Coilovers and a lower stance	Coilovers y una postura más baja	Coilovers e uma altura mais baixa
-Differential	Diferencial	Differential
+Differential	Diferencial	Diferencial
 A locked rear that kicks the tail out on demand	Un trasero bloqueado que saca la cola cuando quieras	Um diferencial travado que solta a traseira quando você quiser
 More boost, more smoke	Más soplado, más humo	Mais turbo, mais fumaça
-no car	sin carro	no car
-Reflexes	Reflejos	Reflexes
-Car condition	Estado del carro	Car condition
-Blue lights	Luces azules	Blue lights
+no car	sin carro	sem carro
+Reflexes	Reflejos	Reflexos
+Car condition	Estado del carro	Condição do carro
+Blue lights	Luces azules	Luzes azuis
 Sirens behind you. The officer is not in a good mood and neither is your tyre pressure.	Sirenas detrás de ti. El oficial no está de buen humor, y tu presión de llantas tampoco.	Sirenes atrás de você. O policial não está de bom humor e a pressão dos seus pneus também não.
 Floor it and drift away	A fondo y escapas derrapando	Acelere a fundo e saia derrapando
 You slide through the last junction sideways and the lights vanish in your mirror. Legends are made of nights like this.	Cruzas la última intersección de lado y las luces desaparecen del espejo. Las leyendas nacen en noches como esta.	Você atravessa a última interseção de lado e as luzes somem no seu espelho. Lendas se fazem em noites assim.
-Busted	Te agarraron	Busted
+Busted	Te agarraron	Apanhado
 They boxed you in. It is over.	Te encerraron. Se acabó.	Te encurralaram. Acabou.
 Pull over and talk	Detenerte y hablar	Encoste e converse
 I got stopped by the police after a night of drifting.	La policía me paró después de una noche de drift.	Fui parado pela polícia depois de uma noite de drift.
@@ -4762,41 +4762,41 @@ The first corner is coming up fast.	La primera curva llega rapidísimo.	A primei
 Huge angle on the entry	Ángulo enorme en la entrada	Ângulo enorme na entrada
 Match their speed	Igualar su velocidad	Iguale a velocidade deles
 Take the clean line in	Entrar por la línea limpia	Entre pela linha limpa
-Mid-corner	Mitad de curva	Mid-corner
+Mid-corner	Mitad de curva	Meio-fresco
 You are sideways in the middle of the bend.	Vas de lado en medio de la curva.	Você está de lado no meio da curva.
 Add more throttle and stay sideways	Dar más acelerador y mantenerte de lado	Dê mais acelerador e fique de lado
 Hold the drift steady	Mantener el derrape estable	Mantenha o drift estável
 Straighten up a little and stay smooth	Enderezar un poco y mantenerte suave	Endireite um pouco e mantenha a suavidade
-Transition	Transición	Transition
+Transition	Transición	Transição
 A fast change of direction is next.	Ahora viene un cambio de dirección rápido.	Agora vem uma mudança de direção rápida.
 Flick it as hard as you can	Sacudirlo con todo	Gire o volante com tudo o que tiver
 Time the weight transfer	Calcular el traslado de peso	Acerte o momento da transferência de peso
 Slow transition, perfect line	Transición lenta, línea perfecta	Transição lenta, linha perfeita
-Clipping point	Punto de clip	Clipping point
+Clipping point	Punto de clip	Ponto de recorte
 The inside clipping point is right there.	El punto de clip interior está ahí mismo.	O ponto de referência interno está bem ali.
 Kiss the wall	Rozar el muro	Beije a parede
 Aim for the clipping point	Apuntar al punto de clip	Aponte para o ponto de referência
 Leave a metre and stay safe	Dejar un metro y no arriesgar	Deixe um metro e fique seguro
-Exit	Salida	Exit
+Exit	Salida	Sair
 The exit opens onto the straight.	La salida abre a la recta.	A saída se abre para a reta.
 Full power, tail hanging out	A fondo, con la cola afuera	A fundo, traseira solta
 Catch it and go	Atraparlo y salir	Segure o drift e siga
-Straighten early	Enderezar temprano	Straighten early
-Final corner	Curva final	Final corner
+Straighten early	Enderezar temprano	Endireitar cedo
+Final corner	Curva final	Canto final
 The last corner decides everything.	La última curva lo decide todo.	A última curva decide tudo.
 Throw it in with everything	Tirarlo con todo	Entre com tudo
 Commit to the line	Comprometerte con la línea	Não hesite, siga a linha
 Don't risk it, bring it home	No arriesgar, llevarlo a casa	Não arrisque, leve o carro pra casa
-Angle	Ángulo	Angle
-Judges' score	Puntaje de los jueces	Judges' score
+Angle	Ángulo	Ângulo
+Judges' score	Puntaje de los jueces	Pontuação dos juízes
 One More Time!	¡Una vez más!	Mais uma vez!
 Go all in	Ir con todo	Vá com tudo
 Drive your line	Seguir tu línea	Siga sua linha
-Lead run	Manga de líder	Lead run
-Chase run	Manga de perseguidor	Chase run
+Lead run	Manga de líder	Execução de chumbo
+Chase run	Manga de perseguidor	Perseguir correr
 You lead and set the pace.	Tú vas adelante y marcas el ritmo.	Você lidera e dita o ritmo.
-Venue	Sede	Venue
-Your run	Tu manga	Your run
+Venue	Sede	Local
+Your run	Tu manga	A tua corrida
 Clean. The crowd noise says it all.	Limpio. El grito del público lo dice todo.	Limpo. O barulho da plateia diz tudo.
 Smoke everywhere and the car obeys.	Humo por todos lados y el carro obedece.	Fumaça por toda parte e o carro obedece.
 You nail it.	Te sale perfecto.	Você mandou bem.
@@ -4805,33 +4805,33 @@ A little wide. You lose some points.	Un poco abierto. Pierdes algunos puntos.	Um
 The tyres let go a bit too early.	Las llantas sueltan un poco temprano.	Os pneus soltam um cedo demais.
 Not your best, but you stay on the road.	No es tu mejor manga, pero te quedas en la vía.	Não foi seu melhor, mas você ficou na pista.
 You lose the angle and get it back.	Pierdes el ángulo y lo recuperas.	Você perde o ângulo e recupera.
-Messy	Desastre	Messy
-Nailed it	Clavado	Nailed it
+Messy	Desastre	Desorganizado
+Nailed it	Clavado	Acertei-lhe.
 I crashed my car in a drift battle.	Choqué mi carro en una batalla de drift.	Bati o carro numa batalha de drift.
-Crash!	¡Choque!	Crash!
+Crash!	¡Choque!	- Quebrem!
 You lose the car and hit the wall. Glass, dust, silence. Then the crowd starts breathing again.	Pierdes el carro y das contra el muro. Vidrio, polvo, silencio. Después el público vuelve a respirar.	Você perde o carro e bate na parede. Vidro, poeira, silêncio. Depois a plateia volta a respirar.
 Get out of the car	Salir del carro	Saia do carro
-Challenge	Reto	Challenge
+Challenge	Reto	Desafio
 Accept the battle	Aceptar la batalla	Aceite a batalha
-Not tonight	Hoy no	Not tonight
-Opponent skill	Nivel del rival	Opponent skill
+Not tonight	Hoy no	Esta noite não.
+Opponent skill	Nivel del rival	Capacidade oposta
 Higher than yours	Más alto que el tuyo	Mais alto que o seu
 Lower than yours	Más bajo que el tuyo	Mais baixo que o seu
-About even	Parejo	About even
-Out	Fuera	Out
+About even	Parejo	Quase até
+Out	Fuera	Sair
 It took a One More Time and you were the one still sliding.	Hizo falta un "Una vez más" y el que seguía deslizando eras tú.	Precisou de mais uma vez e quem continuava deslizando era você.
 The judges did not need a second look.	Los jueces no necesitaron mirar dos veces.	Os juízes não precisaram olhar de novo.
 A crash is a loss. The car goes on a trailer.	Un choque es derrota. El carro se va en tráiler.	Uma batida é derrota. O carro vai de guincho.
 Local tournaments want a name first. Win some street battles and build a reputation.	Los torneos locales quieren un nombre primero. Gana batallas callejeras y construye reputación.	Os torneios locais querem um nome primeiro. Ganhe algumas batalhas nas ruas e construa sua reputação.
-Wins needed	Victorias necesarias	Wins needed
-Reputation needed	Reputación necesaria	Reputation needed
-Already entered	Ya inscrito	Already entered
+Wins needed	Victorias necesarias	Ganha o que é necessário
+Reputation needed	Reputación necesaria	Reputação necessária
+Already entered	Ya inscrito	Já inserido
 You already ran a tournament this year. The next one is next season.	Ya corriste un torneo este año. El próximo es la temporada que viene.	Você já correu um torneio este ano. O próximo é na próxima temporada.
 Round of 8	Octavos de final	Oitavas de final
-Pro league	Liga profesional	Pro league
-Local tournament	Torneo local	Local tournament
+Pro league	Liga profesional	Liga Pro
+Local tournament	Torneo local	Torneio local
 Start the battle	Empezar la batalla	Inicie a batalha
-Crashed out	Fuera por choque	Crashed out
+Crashed out	Fuera por choque	Caiu.
 Your run ends against the wall.	Tu manga termina contra el muro.	Sua passagem termina na parede.
 The bracket closes. Next year is another chance.	Se cierra el cuadro. El año que viene hay otra oportunidad.	A chave se fecha. O ano que vem é outra chance.
 Local tournaments and sponsors open up.	Se abren los torneos locales y los patrocinadores.	Torneios locais e patrocinadores se abrem.
@@ -4839,7 +4839,7 @@ The pro league wants you, and Japan wants to see you.	La liga profesional te qui
 Everybody knows the name.	Todo el mundo conoce el nombre.	Todo mundo conhece o nome.
 You need a car to drift. Visit the garage section to pick one.	Necesitas un carro para driftear. Ve a la sección del garaje y elige uno.	Você precisa de um carro para drifting. Visite a seção da garagem para escolher um.
 Choose a car	Elegir un carro	Escolha um carro
-Later	Después	Later
+Later	Después	Mais tarde.
 Rest a bit	Descansa un poco	Descanse um pouco
 You already drove your tyres off this year. Give the body and the car a break until next year.	Ya gastaste las llantas este año. Dale un descanso al cuerpo y al carro hasta el año que viene.	Você já gastou os pneus este ano. Dê um descanso ao seu corpo e ao carro até o ano que vem.
 Parking lot practice	Práctica en el estacionamiento	Prática no estacionamento
@@ -4849,14 +4849,14 @@ A perfect donut and a clean transition. You finally feel the weight shift.	Un do
 The security guard chases you out, but you got a good hour of practice first.	El guardia te saca corriendo, pero primero te diste una buena hora de práctica.	O guarda te expulsa, mas antes você conseguiu uma boa hora de prática.
 You spin out twice and nearly hit a shopping cart, then you nail the next one.	Te patinas dos veces y casi le das a un carrito de compras, pero la siguiente te sale perfecta.	Você gira duas vezes e quase bate num carrinho de compras, mas a próxima sai perfeita.
 Somebody films the whole session and tags you. Free clips.	Alguien graba toda la sesión y te etiqueta. Clips gratis.	Alguém filma toda a sessão e te marca. Clipes grátis.
-Track day	Día de pista	Track day
+Track day	Día de pista	Dia da faixa
 A real circuit. Tyres are not cheap	Un circuito de verdad. Las llantas no son baratas	Um circuito de verdade. Pneus não são baratos
 An instructor rides along and fixes your entry in three laps.	Un instructor se sube contigo y te corrige la entrada en tres vueltas.	Um instrutor vai com você e corrige sua entrada em três voltas.
 Clean laps all day. The lap time falls and so does your fear.	Vueltas limpias todo el día. Baja el tiempo y también baja el miedo.	Voltas limpas o dia todo. O tempo cai e seu medo também.
 You push too hard and put a wheel in the gravel. Dirty car, clean lesson.	Aprietas de más y metes una rueda en la gravilla. Carro sucio, lección limpia.	Você força demais e coloca uma roda na brita. Carro sujo, lição limpa.
 Another driver lets you follow him for a session. You copy every move.	Otro piloto te deja seguirlo una sesión. Copias cada movimiento.	Outro piloto deixa você segui-lo numa sessão. Você copia cada movimento.
 A tyre goes on lap nine. Expensive, but you learned to catch a slide.	Se revienta una llanta en la vuelta nueve. Costoso, pero aprendiste a atrapar un derrape.	Um pneu estoura na volta nove. Caro, mas você aprendeu a segurar um drift.
-Simulator	Simulador	Simulator
+Simulator	Simulador	Simulador
 Cheap. Small gains, zero crashes	Barato. Pocas mejoras, cero choques	Barato. Pequenos ganhos, zero batidas
 Two hours on a rig. Your inputs get smoother.	Dos horas en el simulador. Tus movimientos salen más suaves.	Duas horas num simulador. Seus comandos ficam mais suaves.
 A friend's wheel and pedals. You beat his ghost lap and nothing breaks.	El volante y los pedales de un amigo. Le ganas su vuelta fantasma y no se rompe nada.	O volante e os pedais de um amigo. Você bate a volta fantasma dele e nada quebra.
@@ -4877,7 +4877,7 @@ A sensei makes you catch falling sticks for an hour. Your hands wake up.	Un sens
 Intense cardio and core work. Your back hurts, your stamina does not.	Cardio intenso y trabajo de core. Te duele la espalda, no la resistencia.	Cardio intenso e treino de core. Suas costas doem, sua resistência não.
 You overtrain and pull a muscle, but your reflexes are better than ever.	Te sobreentrenas y te desgarras un músculo, pero tus reflejos están mejor que nunca.	Você treina demais e puxa um músculo, mas seus reflexos estão melhores do que nunca.
 A morning run, a strong breakfast and a very focused day.	Una carrera por la mañana, un buen desayuno y un día de mucha concentración.	Uma corrida matinal, um café da manhã reforçado e um dia bem focado.
-Car meet	Quedada de carros	Car meet
+Car meet	Quedada de carros	Encontro de carro
 Free. Sponsors, rivals and senseis show up	Gratis. Llegan patrocinadores, rivales y senseis	Grátis. Patrocinadores, rivais e senseis aparecem
 Street & Community	Calle y comunidad	Rua & comunidade
 A sponsor scout hands you a card. He liked how you parked.	Un cazatalentos de patrocinadores te da una tarjeta. Le gustó cómo estacionaste.	Um olheiro de patrocinadores te dá um cartão. Ele gostou de como você estacionou.
@@ -4885,7 +4885,7 @@ A rival laughs at your car. You answer on the next run.	Un rival se ríe de tu c
 An old driver watches you leave. He nods and says you have the hands.	Un piloto viejo te ve irte. Asiente y dice que tienes manos.	Um piloto veterano te vê sair. Ele balança a cabeça e diz que você tem mãos.
 Pizza, music and car talk until sunrise. Nothing happens. Perfect night.	Pizza, música y conversación de carros hasta el amanecer. No pasa nada. Noche perfecta.	Pizza, música e conversa de carro até o amanhecer. Não acontece nada. Noite perfeita.
 Somebody calls the police and everybody scatters.	Alguien llama a la policía y todo el mundo se esfuma.	Alguém chama a polícia e todo mundo sai correndo.
-Street takeover	Toma de calle	Street takeover
+Street takeover	Toma de calle	Optação de ruas
 Fast fame. The heat comes with it	Fama rápida. El calor viene incluido	Fama rápida. E a polícia vem junto
 You block the intersection and burn a perfect donut. Phones everywhere.	Bloqueas la intersección y quemas un donut perfecto. Teléfonos por todos lados.	Você bloqueia o cruzamento e queima um donut perfeito. Celulares por toda parte.
 The crowd goes wild. It is the best night of your life so far.	El público enloquece. Es la mejor noche de tu vida hasta ahora.	A plateia enlouquece. É a melhor noite da sua vida até agora.
@@ -4905,24 +4905,24 @@ You are too young to drive, let alone drift.	Eres muy joven para manejar, y meno
 I became a drift boy.	Me convertí en drift boy.	Virei um drift boy.
 Welcome to the scene	Bienvenido a la escena	Bem-vindo à cena
 Midnight, a quiet parking lot and a car that wants to slide. Win battles, build a name and see where it goes.	Medianoche, un estacionamiento tranquilo y un carro que quiere deslizar. Gana batallas, hazte un nombre y mira hasta dónde llegas.	Meia-noite, um estacionamento tranquilo e um carro que quer derrapar. Ganhe batalhas, faça um nome e veja até onde vai.
-Your car	Tu carro	Your car
-Tandem battles	Batallas en tandem	Tandem battles
+Your car	Tu carro	O teu carro.
+Tandem battles	Batallas en tandem	Batalhas de Tandem
 You lead, you chase, and the judges score Angle, Speed and Line	Tú vas adelante, tú persigues, y los jueces puntúan ángulo, velocidad y línea	Você lidera, persegue e os juízes avaliam Ângulo, Velocidade e Linha
 Any car can drift	Cualquier carro puede driftear	Qualquer carro pode fazer drift
 A Silvia, an AE86 and an RX-7 are the best to start. Tuning counts.	Un Silvia, un AE86 y un RX-7 son los mejores para empezar. Los ajustes cuentan.	Uma Silvia, uma AE86 e uma RX-7 são as melhores para começar. O tuning conta.
-The risk	El riesgo	The risk
+The risk	El riesgo	O risco
 Crash your car, or let the police heat climb on the street	Choca tu carro o deja que suba el calor policial en la calle	Bata o carro, ou deixe a pressão policial subir na rua
-Japan	Japón	Japan
+Japan	Japón	Japão
 Compete	Competir	Compete
-Train	Entrenar	Train
-Quit drifting	Dejar el drift	Quit drifting
+Train	Entrenar	Comboio
+Quit drifting	Dejar el drift	Pára de te arrastar
 Hang up the keys	Cuelga las llaves	Pendure as chaves
-Quit drifting?	¿Dejar el drift?	Quit drifting?
+Quit drifting?	¿Dejar el drift?	Parar de andar à deriva?
 Your sponsors, team and ranking go away. The car stays in the garage.	Tus patrocinadores, tu equipo y tu ranking desaparecen. El carro se queda en el garaje.	Seus patrocinadores, equipe e ranking vão embora. O carro fica na garagem.
 Stay in the scene	Seguir en la escena	Fique na cena
 I quit drifting.	Dejé el drift.	Parei com o drifting.
 From illegal street runs to the pro league.	De las carreras ilegales en la calle a la liga profesional.	Das corridas ilegais na rua à liga profissional.
-Tandem battle	Batalla en tandem	Tandem battle
+Tandem battle	Batalla en tandem	Batalha de Tandem
 Challenge someone on the street	Reta a alguien en la calle	Desafie alguém na rua
 A battle at a venue near you	Una batalla en una sede cerca de ti	Uma batalha num local perto de você
 Enter a tournament	Inscribirte en un torneo	Inscreva-se num torneio
@@ -4932,11 +4932,11 @@ Local bracket: three battles	Cuadro local: tres batallas	Chave local: três bata
 Needs a reputation first	Primero necesita reputación	Precisa de reputação primeiro
 Travel to Japan	Viajar a Japón	Viaje para o Japão
 Tokyo, Hakone and Fuji	Tokio, Hakone y Fuji	Tokyo, Hakone e Fuji
-Tuning shop	Taller de ajustes	Tuning shop
+Tuning shop	Taller de ajustes	Loja de sintonização
 Tires, suspension, differential, turbo	Llantas, suspensión, diferencial, turbo	Pneus, suspensão, diferencial, turbo
 Garage & chassis	Garaje y chasis	Garagem & chassi
 Change your drift car or find a classic	Cambia tu carro de drift o busca un clásico	Troque seu carro de drift ou encontre um clássico
-Meet sponsors	Conocer patrocinadores	Meet sponsors
+Meet sponsors	Conocer patrocinadores	Conheça patrocinadores
 Negotiate a contract	Negociar un contrato	Negocie um contrato
 Build your team	Arma tu equipo	Monte sua equipe
 Hire a co-driver or a mechanic	Contrata un copiloto o un mecánico	Contrate um co-piloto ou um mecânico
@@ -4946,11 +4946,11 @@ A rival appears	Aparece un rival	Aparece um rival
 You now have a sensei, and he will answer when you ask.	Ahora tienes un sensei, y te responderá cuando le preguntes.	Agora você tem um sensei, e ele responde quando você pergunta.
 Nothing to fix	No hay nada que arreglar	Nada para consertar
 The car is in perfect shape.	El carro está en perfecto estado.	O carro está em perfeito estado.
-Overcharged	Te cobraron de más	Overcharged
+Overcharged	Te cobraron de más	Sobrecarga
 The bill has parts you cannot find on the car. You paid anyway. Trust drops.	La factura trae piezas que no están en el carro. Igual pagaste. Baja la confianza.	A conta tem peças que você não encontra no carro. Você pagou mesmo assim. A confiança cai.
-Trust	Confianza	Trust
+Trust	Confianza	Confiança
 Friends and family price	Precio de amigos y familia	Preço de amigos e família
-Fixed	Arreglado	Fixed
+Fixed	Arreglado	Fixado
 He knocks 30% off. 'For the legend,' he says.	Te rebaja 30%. "Para la leyenda", dice.	Ele dá 30% de desconto. 'Pela lenda,' diz ele.
 Good as new, and the paint even matches.	Como nuevo, y hasta la pintura combina.	Como novo, e até a pintura combina.
 He shows you how to read the tyre wear. Your entries get cleaner.	Te enseña a leer el desgaste de las llantas. Tus entradas salen más limpias.	Ele te mostra como ler o desgaste dos pneus. Suas entradas ficam mais limpas.
@@ -4958,7 +4958,7 @@ He tells you the diff setup of a pro champion. You keep notes.	Te cuenta la conf
 He only wants to talk about his divorce. You listen for an hour.	Solo quiere hablar de su divorcio. Lo escuchas una hora.	Ele só quer falar do divórcio. Você escuta por uma hora.
 He lets you work on the car with him. Greasy hands, happy face.	Te deja trabajar en el carro con él. Manos grasosas, cara feliz.	Ele deixa você trabalhar no carro com ele. Mãos sujas de óleo, rosto feliz.
 He warns you your suspension needs love. He is right.	Te advierte que la suspensión necesita cariño. Tiene razón.	Ele avisa que sua suspensão precisa de carinho. Ele tem razão.
-Mechanic talk	Charla de mecánico	Mechanic talk
+Mechanic talk	Charla de mecánico	Conversa mecânica
 Your mechanic is on the team	Tu mecánico está en el equipo	Seu mecânico está na equipe
 Offer him a team job	Ofrécele un puesto en el equipo	Ofereça um cargo na equipe pra ele
 On the team	En el equipo	Na equipe
@@ -4969,8 +4969,8 @@ He took the money and fitted the cheap part from the other box. It is not what y
 He gives you the friends price: 25% off.	Te da el precio de amigos: 25% menos.	Ele te dá o preço de amigo: 25% de desconto.
 The part fits perfectly and he aligns the car for free. You feel it right away.	La pieza encaja perfecto y te alinea el carro gratis. Lo sientes al instante.	A peça encaja perfeitamente e ele alinha o carro de graça. Você sente na hora.
 He upsells you a bonus tweak. You pay a little more and the car feels sharper.	Te vende un ajuste extra. Pagas un poco más y el carro se siente más preciso.	Ele te empurra um ajuste extra. Você paga um pouco mais e o carro fica mais preciso.
-Paid	Pagado	Paid
-Tuning	Ajustes	Tuning
+Paid	Pagado	Pago
+Tuning	Ajustes	Afinação
 Pick the car you drive, buy a new one or hunt for a Japanese classic.	Elige el carro que manejas, compra uno nuevo o busca un clásico japonés.	Escolha o carro que você dirige, compre um novo ou procure um clássico japonês.
 Drive this one	Manejar este	Dirija este
 Start-up cars: Silvia, AE86, RX-7	Carros para empezar: Silvia, AE86, RX-7	Carros iniciais: Silvia, AE86, RX-7
@@ -4986,33 +4986,33 @@ Your cousin lets you take the old hatchback. It is slow, light and every bit of 
 New drift car	Carro de drift nuevo	Carro de drift novo
 Japanese classics for sale	Clásicos japoneses en venta	Clássicos japoneses à venda
 A broker has four to show you this year. Condition matters.	Un corredor tiene cuatro para mostrarte este año. El estado importa.	Um intermediário tem quatro para te mostrar este ano. O estado importa.
-(rough)	(maltratado)	(rough)
-(clean)	(impecable)	(clean)
-Classic found	Clásico encontrado	Classic found
+(rough)	(maltratado)	(em bruto)
+(clean)	(impecable)	(limpo)
+Classic found	Clásico encontrado	Clássico encontrado
 It needs a lot of love.	Necesita mucho cariño.	Precisa de muito carinho.
 It is almost mint.	Está casi como nuevo.	Está quase impecável.
 A decent car, a decent price.	Un carro decente a un precio decente.	Um carro decente, um preço decente.
-Sponsors	Patrocinadores	Sponsors
+Sponsors	Patrocinadores	Patrocinadores
 You already have two sponsors. That is all the stickers the car can take.	Ya tienes dos patrocinadores. Son todas las calcomanías que aguanta el carro.	Você já tem dois patrocinadores. É esse o máximo de adesivos que o carro aguenta.
 Nobody new wants to talk right now.	Nadie nuevo quiere hablar ahora mismo.	Ninguém novo quer conversar agora.
-They walk	Se van	They walk
-Yearly pay	Pago anual	Yearly pay
+They walk	Se van	Eles andam.
+Yearly pay	Pago anual	Pagamento anual
 Wins per year	Victorias por año	Vitórias por ano
-Contract signed	Contrato firmado	Contract signed
+Contract signed	Contrato firmado	Contrato assinado
 agrees to your price.	acepta tu precio.	aceita seu preço.
 welcomes you to the family.	te da la bienvenida a la familia.	te dá as boas-vindas à família.
 Sponsors only look at drivers with a name. Win a few battles first.	Los patrocinadores solo miran a pilotos con nombre. Gana unas batallas primero.	Os patrocinadores só olham para pilotos com nome. Ganhe umas batalhas primeiro.
 Your current contracts:	Tus contratos actuales:	Seus contratos atuais:
 You have no sponsors yet.	Todavía no tienes patrocinadores.	Você ainda não tem patrocinadores.
 Meet a new sponsor	Conoce a un patrocinador nuevo	Conheça um novo patrocinador
-Dropped	Terminado	Dropped
-Your team	Tu equipo	Your team
+Dropped	Terminado	Largado
+Your team	Tu equipo	A tua equipa.
 A co-driver rides along and calls the course. A mechanic keeps the car alive. Both cost salary every year.	Un copiloto va contigo y te canta el recorrido. Un mecánico mantiene vivo el carro. Los dos cuestan sueldo cada año.	Um co-piloto vai com você e avisa o traçado. Um mecânico mantém o carro vivo. Os dois custam salário todo ano.
 Your co-driver leaves the team.	Tu copiloto deja el equipo.	Seu co-piloto sai da equipe.
 You cannot pay his first year.	No puedes pagarle el primer año.	Você não pode pagar o primeiro ano dele.
-Let go	Despedirlo	Let go
+Let go	Despedirlo	Larga-me.
 Your mechanic goes back to the shop.	Tu mecánico vuelve a su taller.	Seu mecânico volta para a oficina.
-Co-driver	Copiloto	Co-driver
+Co-driver	Copiloto	Co-piloto
 Japan is for drivers with a name. Build your reputation first.	Japón es para pilotos con nombre. Construye tu reputación primero.	O Japão é para pilotos com nome. Construa sua reputação primeiro.
 Hakone: train in the mountains	Hakone: entrenar en las montañas	Hakone: treine nas montanhas
 Tokyo: compete at the Shuto	Tokio: competir en el Shuto	Tokyo: compita no Shuto
@@ -5022,19 +5022,19 @@ A touge legend lets you follow his car for three days. You come home different.	
 Rain and fog for six days. You learn to drive on the edge of nothing.	Seis días de lluvia y neblina. Aprendes a manejar al borde de la nada.	Chuva e neblina por seis dias. Você aprende a dirigir na beira do nada.
 The guardrail gets close once. You also get your best week of practice ever.	El guardarraíl se acerca una vez. También te llevas tu mejor semana de práctica.	A mureta chega perto uma vez. Você também tem a melhor semana de prática da vida.
 Great food, great roads and a new friend who tells everyone about you.	Buena comida, buenas carreteras y un amigo nuevo que le habla de ti a todo el mundo.	Comida boa, estradas boas e um amigo novo que conta pra todo mundo sobre você.
-Battle him	Retarlo	Battle him
-Spectator	Espectador	Spectator
+Battle him	Retarlo	- Lute com ele.
+Spectator	Espectador	Espectador
 You watch from the grass and take notes.	Miras desde la grama y tomas notas.	Você assiste da grama e anota tudo.
 A scout in the crowd	Un cazatalentos entre el público	Um olheiro na plateia
 A man in a jacket without any logo has been watching you all night. He walks up after the last run.	Un hombre con una chaqueta sin logo te ha estado mirando toda la noche. Se acerca después de la última manga.	Um homem com uma jaqueta sem nenhum logo te observou a noite toda. Ele chega depois da última passagem.
 Hear him out	Escucharlo	Ouça ele
 He works for a team and gives you a contact. Doors start to open.	Trabaja para un equipo y te da un contacto. Empiezan a abrirse puertas.	Ele trabalha para uma equipe e te dá um contato. As portas começam a se abrir.
 He leaves. You never find out who he worked for.	Se va. Nunca te enteras de para quién trabajaba.	Ele vai embora. Você nunca descobre para quem ele trabalhava.
-Flat tyres	Llantas pinchadas	Flat tyres
+Flat tyres	Llantas pinchadas	Pneus planos
 You come back to the car after a meet and all four tyres are cut.	Vuelves al carro después de una quedada y las cuatro llantas están cortadas.	Você volta ao carro depois de um encontro e os quatro pneus estão cortados.
-Replace them	Cambiarlas	Replace them
+Replace them	Cambiarlas	Substituir
 Four new tyres. Expensive, but the scene will see you came back stronger.	Cuatro llantas nuevas. Costoso, pero la escena verá que volviste más fuerte.	Quatro pneus novos. Caro, mas a cena vai ver que você voltou mais forte.
-Ask around	Preguntar por ahí	Ask around
+Ask around	Preguntar por ahí	Perguntar por aí
 A friend finds who did it. He apologises in public and pays half.	Un amigo descubre quién fue. Se disculpa en público y paga la mitad.	Um amigo descobre quem foi. Ele pede desculpas em público e paga metade.
 A drone over the hill	Un dron sobre la loma	Um drone sobre a colina
 A video team wants to film your next run from a drone.	Un equipo de video quiere grabar tu próxima manga con un dron.	Uma equipe de vídeo quer filmar sua próxima passagem com um drone.
@@ -5060,20 +5060,20 @@ A pro event has an empty spot and the organizers think of you.	Un evento pro tie
 Take the spot	Tomar el lugar	Pegue a vaga
 You do not win, but the cameras like you.	No ganas, pero a las cámaras les gustas.	Você não ganha, mas as câmeras gostam de você.
 You hit a barrier on the second run.	Chocas contra una barrera en la segunda manga.	Você bate na barreira na segunda passada.
-Not ready	No estoy listo	Not ready
+Not ready	No estoy listo	Não pronto
 You are not ready, and you know it.	No estás listo, y lo sabes.	Você não está pronto, e sabe disso.
-Engine trouble	Problemas de motor	Engine trouble
+Engine trouble	Problemas de motor	Problemas com o motor
 A knock from the engine on the way to the meet. Not a good sound.	Un golpeteo en el motor camino a la quedada. No suena bien.	Uma batida no motor no caminho do encontro. Não soa bem.
-Rebuild it	Reconstruirlo	Rebuild it
+Rebuild it	Reconstruirlo	Reconstruir
 A rebuild fixes everything and adds a little bit of confidence.	Una reconstrucción lo arregla todo y te da un poco de confianza.	Uma reconstrução resolve tudo e dá um pouco mais de confiança.
-Keep driving	Seguir manejando	Keep driving
+Keep driving	Seguir manejando	Continua a conduzir.
 You keep driving.	Sigues manejando.	Você continua dirigindo.
 The engine gives up on a long straight.	El motor se rinde en una recta larga.	O motor desiste numa reta longa.
 A fan sends a package	Un fan manda un paquete	Um fã envia um pacote
 A fan from another country sends you a hand-painted helmet.	Un fan de otro país te manda un casco pintado a mano.	Um fã de outro país te envia um capacete pintado à mão.
-Wear it	Usarlo	Wear it
+Wear it	Usarlo	Use-o
 You wear it in the next clip. It looks great.	Lo usas en el próximo clip. Se ve brutal.	Você usa no próximo clipe. Fica ótimo.
-Frame it	Enmarcarlo	Frame it
+Frame it	Enmarcarlo	Emoldurar
 It goes on the garage wall.	Termina en la pared del garaje.	Vai parar na parede da garagem.
 An article trashes you	Un artículo te destroza	Uma matéria te arrasa
 A magazine calls you 'a kid with a car and no style'.	Una revista te llama "un niño con un carro y cero estilo".	Uma revista te chama de 'um garoto com carro e sem estilo'.
@@ -5082,12 +5082,12 @@ You answer with a perfect run. The internet picks a side.	Respondes con una mang
 It stings for a week.	Escuece una semana.	Dói por uma semana.
 Words from the sensei	Palabras del sensei	Palavras do sensei
 Your sensei says you are fast but not calm.	Tu sensei dice que eres rápido pero no tranquilo.	Seu sensei diz que você é rápido, mas não é calmo.
-Practice calm	Practicar la calma	Practice calm
+Practice calm	Practicar la calma	Pratique calma
 A week of breathing and slow drives. It works.	Una semana de respiración y manejo lento. Funciona.	Uma semana de respiração e direção devagar. Funciona.
 You keep driving the old way.	Sigues manejando a la vieja usanza.	Você continua dirigindo do jeito antigo.
 Your partner is tired of the garage	Tu pareja está cansada del garaje	Seu parceiro está cansado da garagem
 Your partner asks how many weekends the car will take this year.	Tu pareja pregunta cuántos fines de semana le va a quitar el carro este año.	Seu parceiro pergunta quantos fins de semana o carro vai roubar este ano.
-Make time	Hacer tiempo	Make time
+Make time	Hacer tiempo	Criar tempo
 You hand over a whole Saturday. It was a good Saturday.	Le entregas un sábado completo. Fue un buen sábado.	Você entrega um sábado inteiro. Foi um bom sábado.
 You win a battle and lose an argument.	Ganas una batalla y pierdes una discusión.	Você ganha uma batalha e perde uma discussão.
 Towed from a meet	Se lo llevó la grúa	Rebocado do encontro
@@ -5111,18 +5111,18 @@ They cut a small part of your payment.	Te recortan una parte del pago.	Eles cort
 A tire shop wants you	Una llantera te quiere	Uma loja de pneus te quer
 A small tire shop offers free tyres for a clip.	Una llantera pequeña te ofrece llantas gratis por un clip.	Uma loja de pneus pequena oferece pneus grátis por um clipe.
 Free tyres and a little pocket money.	Llantas gratis y algo de dinero para el bolsillo.	Pneus grátis e um dinheiro extra no bolso.
-Pass	Pasar	Pass
+Pass	Pasar	Passar
 You keep your independence.	Mantienes tu independencia.	Você mantém sua independência.
 A random street race	Una carrera callejera cualquiera	Uma corrida de rua aleatória
 A stranger at a red light revs his engine.	Un desconocido en un semáforo acelera el motor.	Um desconhecido no semáforo faz o motor roncar.
-Race him	Correr contra él	Race him
+Race him	Correr contra él	- Corre com ele.
 You win by half a car. A passer-by cheers.	Ganas por medio carro. Un transeúnte celebra.	Você ganha por meio carro. Um transeunte torce.
 He was faster than he looked.	Era más rápido de lo que parecía.	Ele era mais rápido do que parecia.
 Let him go	Dejarlo ir	Deixe ele ir
 You wait for the green.	Esperas el verde.	Você espera o verde.
 A crowdfunding idea	Una idea de financiamiento colectivo	Uma ideia de crowdfunding
 Fans ask if you want a donation page.	Los fans preguntan si quieres una página de donaciones.	Os fãs perguntam se você quer uma página de doações.
-Open it	Abrirla	Open it
+Open it	Abrirla	Abre.
 It makes more than you expected.	Junta más de lo que esperabas.	Arrecada mais do que você esperava.
 You keep it simple.	Lo mantienes simple.	Você mantém simples.
 A stiff neck	Cuello tieso	Um pescoço travado
@@ -5146,10 +5146,10 @@ You watch the champions all night.	Ves a los campeones toda la noche.	Você assi
 A little cash for tyres.	Algo de efectivo para llantas.	Um dinheiro extra pra pneus.
 Rain at the meet	Lluvia en la quedada	Chuva no encontro
 The road is wet and everyone looks at their tyres.	La vía está mojada y todos miran sus llantas.	A pista está molhada e todo mundo olha os próprios pneus.
-Drive anyway	Manejar igual	Drive anyway
+Drive anyway	Manejar igual	Conduza de qualquer maneira.
 You learn rain control.	Aprendes a controlar la lluvia.	Você aprende a dirigir na chuva.
 The back end goes first.	La parte de atrás se va primero.	A traseira vai primeiro.
-Wait	Esperar	Wait
+Wait	Esperar	Espera.
 The rain stops by midnight.	La lluvia para a medianoche.	A chuva para antes da meia-noite.
 A cheap part online	Una pieza barata por internet	Uma peça barata na internet
 A seller offers you a turbo for a third of the price.	Un vendedor te ofrece un turbo por un tercio del precio.	Um vendedor te oferece um turbo por um terço do preço.
@@ -5158,9 +5158,9 @@ It fails on the first run.	Falla en la primera manga.	Falha na primeira passada.
 If it looks too good, it is.	Si se ve demasiado bueno, no lo es.	Se parece bom demais, não é.
 A kid asks for a ride	Un niño pide una vuelta	Um garoto pede uma carona
 A kid from the neighbourhood asks you to take him for a ride.	Un niño del barrio te pide que lo lleves a dar una vuelta.	Um garoto do bairro te pede para dar uma volta com ele.
-Take him	Llevarlo	Take him
+Take him	Llevarlo	Leva-o.
 He screams the whole time and begs for more.	Grita todo el camino y pide más.	Ele grita o tempo todo e pede mais.
-Safety first.	La seguridad primero.	Safety first.
+Safety first.	La seguridad primero.	Segurança primeiro.
 A magazine cover	Una portada de revista	A capa de uma revista
 A car magazine wants you for the cover.	Una revista de carros te quiere en la portada.	Uma revista de carros te quer na capa.
 The cover shows you drifting the Hakone hairpin.	La portada te muestra drifteando la horquilla de Hakone.	A capa mostra você derrapando na curva de Hakone.
@@ -5170,38 +5170,38 @@ A wealthy fan bets you cash that you cannot beat his car.	Un fan adinerado te ap
 You win and he pays.	Ganas y paga.	Você ganha e ele paga.
 He wins and you pay.	Gana él y pagas tú.	Ele ganha e você paga.
 You keep your money.	Te quedas con tu dinero.	Você guarda seu dinheiro.
-Tyre alignment	Alineación de llantas	Tyre alignment
+Tyre alignment	Alineación de llantas	Alinhamento do pneu
 The car pulls slightly to the left.	El carro se va un poco hacia la izquierda.	O carro puxa um pouco para a esquerda.
-Fix it	Arreglarlo	Fix it
-Straight again.	Otra vez derecho.	Straight again.
-Drive on	Seguir manejando	Drive on
+Fix it	Arreglarlo	Consertar.
+Straight again.	Otra vez derecho.	Reto outra vez.
+Drive on	Seguir manejando	Conduza.
 You adjust your hands.	Ajustas las manos.	Você ajusta as mãos.
 A friendly warning	Una advertencia amistosa	Um aviso amigável
 A police officer who watches your clips warns you to be careful.	Un policía que ve tus clips te advierte que tengas cuidado.	Um policial que assiste seus clipes te avisa para tomar cuidado.
-Listen	Escuchar	Listen
+Listen	Escuchar	Ouve.
 You promise to take the mountain from now on.	Prometes quedarte en la montaña de ahora en adelante.	Você promete ir para a montanha de agora em diante.
 He writes your plate down.	Anota tu placa.	Ele anota sua placa.
 A drift festival	Un festival de drift	Um festival de drift
 A festival wants a demo from you.	Un festival quiere una demostración tuya.	Um festival quer uma demonstração sua.
-Perform	Presentarte	Perform
+Perform	Presentarte	Executar
 Thousands cheer and you leave with a trophy and tired arms.	Miles celebran y te vas con un trofeo y los brazos cansados.	Milhares torcem e você sai com um troféu e os braços cansados.
 You stay home.	Te quedas en casa.	Você fica em casa.
 A friend crashes	Un amigo choca	Um amigo bate o carro
 Your best drift friend crashes badly. He is okay, but shaken.	Tu mejor amigo del drift choca fuerte. Está bien, pero sacudido.	Seu melhor amigo de drift bate feio. Ele está bem, mas abalado.
-Visit him	Visitarlo	Visit him
+Visit him	Visitarlo	Visita-o.
 You sit with him all afternoon. He is back in a month.	Te quedas con él toda la tarde. Vuelve en un mes.	Você fica com ele a tarde toda. Ele volta em um mês.
 Send a message	Mandar un mensaje	Envie uma mensagem
 A short message. He answers in two days.	Un mensaje corto. Contesta en dos días.	Uma mensagem curta. Ele responde em dois dias.
 A track owner's offer	La oferta de un dueño de pista	A oferta do dono da pista
 A track owner offers you free sessions if you teach his students.	El dueño de una pista te ofrece sesiones gratis si le enseñas a sus alumnos.	O dono da pista te oferece sessões grátis se você ensinar os alunos dele.
-Teach	Enseñar	Teach
+Teach	Enseñar	Ensinar
 Teaching makes you better too.	Enseñar también te hace mejor.	Ensinar também melhora você.
-No time.	No hay tiempo.	No time.
-Fuel prices	Precios del combustible	Fuel prices
+No time.	No hay tiempo.	Não há tempo.
+Fuel prices	Precios del combustible	Preços dos combustíveis
 Fuel is expensive this month.	La gasolina está cara este mes.	A gasolina está cara este mês.
-Drive less	Manejar menos	Drive less
+Drive less	Manejar menos	Conduza menos
 You skip two meets.	Te salta dos quedadas.	Você pula dois encontros.
-Pay it	Pagarla	Pay it
+Pay it	Pagarla	Paga-o.
 Burning cash and rubber.	Quemando plata y caucho.	Queimando dinheiro e borracha.
 An old trophy	Un trofeo viejo	Um troféu velho
 A collector wants to buy a trophy you won.	Un coleccionista quiere comprar un trofeo que ganaste.	Um colecionador quer comprar um troféu que você ganhou.
@@ -5213,7 +5213,7 @@ She calls the danger from the corner. It helps.	Te avisa el peligro desde la esq
 You drive alone.	Manejas solo.	Você dirige sozinho.
 A dyno day	Un día de dinamómetro	Um dia de dinamômetro
 A shop offers a free dyno day.	Un taller ofrece un día de dinamómetro gratis.	Uma oficina oferece um dia grátis de dinamômetro.
-Do it	Hacerlo	Do it
+Do it	Hacerlo	Fá-lo.
 The numbers are better than you expected.	Los números son mejores de lo que esperabas.	Os números são melhores do que você esperava.
 A hater cuts you off	Un hater te cierra	An hater cuts you off
 A hater squeezes you into a guardrail on purpose.	Un hater te empuja contra el guardarraíl a propósito.	Um hater te empurra para a grade de proteção de propósito.
@@ -5224,15 +5224,15 @@ You touch and both cars get hurt.	Se tocan y los dos carros salen dañados.	Voc�
 A night in Tokyo	Una noche en Tokio	Uma noite em Tóquio
 A friend takes you to Daikoku parking area at night.	Un amigo te lleva al estacionamiento de Daikoku de noche.	Um amigo te leva ao Daikoku Parking Area à noite.
 A hundred legends and a thousand lights. You come home inspired.	Cien leyendas y mil luces. Vuelves a casa inspirado.	Cem lendas e mil luzes. Você volta para casa inspirado.
-Stay	Quedarte	Stay
+Stay	Quedarte	Fica.
 Someone stole your clip	Alguien robó tu clip	Alguém roubou seu clipe
 A big page posts your best clip without credit.	Una página grande publica tu mejor clip sin darte crédito.	Uma página grande posta seu melhor clipe sem crédito.
-Demand credit	Exigir el crédito	Demand credit
+Demand credit	Exigir el crédito	Crédito à procura
 They credit you and tag you.	Te dan el crédito y te etiquetan.	Eles te dão crédito e te marcam.
 It gets views anyway.	Igual consigue vistas.	Mesmo assim, dá views.
 A rookie wants to learn	Un novato quiere aprender	Um novato quer aprender
 A rookie asks you to teach him.	Un novato te pide que le enseñes.	Um novato te pede para ensinar ele.
-Teach him	Enseñarle	Teach him
+Teach him	Enseñarle	Ensine-o.
 You see yourself in him.	Te ves a ti mismo en él.	Você se vê nele.
 Maybe next year.	Quizás el año que viene.	Talvez ano que vem.
 A storm is coming	Viene una tormenta	Vem uma tempestade
@@ -5246,44 +5246,44 @@ Your money gets tight	La plata se te aprieta	Seu dinheiro fica apertado
 Your account is running low after the last few months.	Tu cuenta está baja después de los últimos meses.	Sua conta está baixa depois dos últimos meses.
 Take a part-time job	Tomar un trabajo de medio tiempo	Pegue um emprego meio período
 It pays the bills.	Paga las cuentas.	Paga as contas.
-Sell parts	Vender piezas	Sell parts
+Sell parts	Vender piezas	Peças de venda
 It hurts, but it pays.	Duele, pero paga.	Dói, mas paga.
 A small crew wants to film a documentary about you.	Un equipo pequeño quiere filmar un documental sobre ti.	Uma equipe pequena quer filmar um documentário sobre você.
-Say yes	Decir que sí	Say yes
+Say yes	Decir que sí	Diz que sim.
 It premieres to a full room.	Se estrena con sala llena.	Estreia com a sala cheia.
 You prefer privacy.	Prefieres la privacidad.	Você prefere privacidade.
-Sponsor unhappy	Patrocinador molesto	Sponsor unhappy
-Sponsor payments	Pagos de patrocinadores	Sponsor payments
+Sponsor unhappy	Patrocinador molesto	Patrocinador infeliz
+Sponsor payments	Pagos de patrocinadores	Pagamentos aos patrocinadores
 Your sponsors paid for the year.	Tus patrocinadores pagaron el año.	Seus patrocinadores pagaram o ano.
 Engine & Turbo	Motor y turbo	Motor & Turbo
 Intake & Cooling	Admisión y refrigeración	Admissão & Refrigeração
 Suspension & Steering	Suspensión y dirección	Suspensão & Direção
-Brakes	Frenos	Brakes
+Brakes	Frenos	Travões
 Wheels & Tires	Rines y llantas	Rodas & Pneus
 Interior & Safety	Interior y seguridad	Interior & Segurança
 Body & Aero	Carrocería y aerodinámica	Carroceria & Aerodinâmica
 Drift cars and parts, straight from Japan	Carros y piezas de drift, directo de Japón	Carros de drift e peças, direto do Japão
-Drift cars	Carros de drift	Drift cars
-Your cars	Tus carros	Your cars
-Installed parts	Piezas instaladas	Installed parts
-Sold out	Agotado	Sold out
+Drift cars	Carros de drift	Carros de deriva
+Your cars	Tus carros	Os teus carros.
+Installed parts	Piezas instaladas	Peças instaladas
+Sold out	Agotado	Vendido
 New stock next year	Inventario nuevo el próximo año	Novo estoque ano que vem
 The showroom gets a new random selection of drift cars every year.	El salón recibe una selección aleatoria nueva de carros de drift cada año.	A loja recebe uma seleção aleatória nova de carros de drift todo ano.
 Drift cars and performance parts	Carros de drift y piezas de rendimiento	Carros de drift e peças de alta performance
-Drift bonus	Bono de drift	Drift bonus
+Drift bonus	Bono de drift	Bónus de deriva
 You must be at least 18 to buy a car.	Debes tener al menos 18 años para comprar un carro.	Você precisa ter pelo menos 18 anos para comprar um carro.
-Delivered	Entregado	Delivered
+Delivered	Entregado	Administrado
 You need a car to fit parts on. Buy one first.	Necesitas un carro para instalar piezas. Compra uno primero.	Você precisa de um carro para instalar peças. Compre um primeiro.
-Rating bonus	Bono de rating	Rating bonus
-Installed	Instalado	Installed
-Drift rating	Rating de drift	Drift rating
-Keep shopping	Seguir comprando	Keep shopping
-No cars	Sin carros	No cars
+Rating bonus	Bono de rating	Bónus de notação
+Installed	Instalado	Instalado
+Drift rating	Rating de drift	Classificação de deriva
+Keep shopping	Seguir comprando	Continuar as compras
+No cars	Sin carros	Não há carros.
 Buy one at JDM Mods or any dealer	Compra uno en JDM Mods o en cualquier concesionario	Compre um na JDM Mods ou em qualquer concessionária
 No aftermarket parts yet.	Todavía no hay piezas de repuesto.	Ainda não tem peças aftermarket.
-Installed parts:	Piezas instaladas:	Installed parts:
+Installed parts:	Piezas instaladas:	Peças instaladas:
 Big Frame Turbo	Turbo de marco grande	Turbo de Grande Chassi
-Ball-Bearing Turbo	Turbo de cojinete de bolas	Ball-Bearing Turbo
+Ball-Bearing Turbo	Turbo de cojinete de bolas	Turbo de rolamento de esferas
 Twin-Scroll Turbo (Bronze)	Turbo twin-scroll (bronce)	Turbo Twin-Scroll (Bronze)
 Billet Wheel Turbo	Turbo de rueda billet	Turbo de Rotor Usinado
 Turbo Engine Swap (4-Cyl)	Swap de motor turbo (4 cil.)	Swap de Motor Turbo (4 cilindros)
@@ -5301,45 +5301,45 @@ Big-Bend Piping Kit	Kit de tubería de curvas grandes	Kit de Tubulação de Curv
 Polished Piping Kit	Kit de tubería pulida	Kit de Tubulação Polida
 Silicone Hose Kit	Kit de mangueras de silicona	Kit de Mangueiras de Silicone
 Rubber Boot Set	Juego de botas de goma	Kit de Capas de Borracha
-Front-Mount Intercooler	Intercooler frontal	Front-Mount Intercooler
-Large Intercooler	Intercooler grande	Large Intercooler
-Aluminum Radiator	Radiador de aluminio	Aluminum Radiator
-Compact Radiator	Radiador compacto	Compact Radiator
-Wide Radiator	Radiador ancho	Wide Radiator
-Small Radiator	Radiador pequeño	Small Radiator
-Dual-Pass Radiator	Radiador de doble paso	Dual-Pass Radiator
+Front-Mount Intercooler	Intercooler frontal	Intercooler de frente
+Large Intercooler	Intercooler grande	Grande Intercooler
+Aluminum Radiator	Radiador de aluminio	Radiador de alumínio
+Compact Radiator	Radiador compacto	Radiador Compacto
+Wide Radiator	Radiador ancho	Radiador de largura
+Small Radiator	Radiador pequeño	Radiador Pequeno
+Dual-Pass Radiator	Radiador de doble paso	Radiador de duplo-pass
 Radiator with Fan	Radiador con ventilador	Radiador com Ventoinha
 Oil Cooler Core	Núcleo de enfriador de aceite	Núcleo do Resfriador de Óleo
 Flat Oil Cooler	Enfriador de aceite plano	Resfriador de Óleo Plano
 Aluminum Catch Tank	Tanque de recuperación de aluminio	Tanque Coletor de Alumínio
-Radiator Cap	Tapón de radiador	Radiator Cap
-Street Coilovers	Coilovers de calle	Street Coilovers
+Radiator Cap	Tapón de radiador	Tampa de Radiador
+Street Coilovers	Coilovers de calle	Coilos de rua
 Red Spring Coilovers	Coilovers con resortes rojos	Coilovers com Mola Vermelha
 Yellow Spring Coilovers	Coilovers con resortes amarillos	Coilovers com Mola Amarela
-Black Coilovers	Coilovers negros	Black Coilovers
-Damper Set	Juego de amortiguadores	Damper Set
-Long-Travel Coilovers	Coilovers de recorrido largo	Long-Travel Coilovers
-Purple Coilovers	Coilovers morados	Purple Coilovers
-Rear Shocks	Amortiguadores traseros	Rear Shocks
-Gas Shock	Amortiguador de gas	Gas Shock
+Black Coilovers	Coilovers negros	Coilos pretos
+Damper Set	Juego de amortiguadores	Conjunto de Damper
+Long-Travel Coilovers	Coilovers de recorrido largo	Coilovers de longa viagem
+Purple Coilovers	Coilovers morados	Coilos Roxos
+Rear Shocks	Amortiguadores traseros	Choques Trasais
+Gas Shock	Amortiguador de gas	Choque de Gás
 Front Lower Control Arms	Brazos de control inferiores delanteros	Braços de Controle Inferiores Dianteiros
 Rear Control Arms	Brazos de control traseros	Braços de Controle Traseiros
-Front Knuckles	Manguetas delanteras	Front Knuckles
+Front Knuckles	Manguetas delanteras	Partes dianteiras
 Angle Kit Knuckles	Manguetas de kit de ángulo	Mancas do Kit de Ângulo
-Toe Rod	Barra de convergencia	Toe Rod
-Camber Arm	Brazo de camber	Camber Arm
-Adjustable Arm	Brazo ajustable	Adjustable Arm
-Traction Rod	Barra de tracción	Traction Rod
+Toe Rod	Barra de convergencia	Vara do dedo do pé
+Camber Arm	Brazo de camber	Braço Camber
+Adjustable Arm	Brazo ajustable	Braço ajustável
+Traction Rod	Barra de tracción	Roda de Tração
 Tension Rod Pair	Par de barras de tensión	Par de Hastes de Tração
 Sway Bar Kit	Kit de barra estabilizadora	Kit de Barra Estabilizadora
 Bent Tension Arm	Brazo de tensión curvado	Braço de Tração Curvado
-Offset Arm	Brazo con offset	Offset Arm
+Offset Arm	Brazo con offset	Braço Deslocado
 Drilled Brake Disc	Disco de freno perforado	Disco de Freio Furado
 Slotted Brake Disc	Disco de freno ranurado	Disco de Freio Ranhurado
 Red 6-Pot Caliper Kit	Kit de calipers de 6 pistones rojos	Kit de Pinças Vermelhas de 6 Pistões
 Gold Caliper Kit	Kit de calipers dorados	Kit de Pinças Douradas
 Race Brake Pads	Pastillas de freno de carrera	Pastilhas de Freio de Corrida
-Red Caliper	Caliper rojo	Red Caliper
+Red Caliper	Caliper rojo	Calibre Vermelho
 Street Brake Pads	Pastillas de freno de calle	Pastilhas de Freio de Rua
 Sport Brake Pads	Pastillas de freno deportivas	Pastilhas de Freio Esportivas
 Drift Brake Pads	Pastillas de freno de drift	Pastilhas de Freio para Drift
@@ -5350,54 +5350,54 @@ Mesh and Spoke Wheel Set	Juego de rines de malla y rayos	Kit de Rodas de Malha e
 White 5-Spoke Wheel	Rin blanco de 5 rayos	Roda Branca de 5 Raios
 Grip Tire Stack	Juego de llantas de agarre	Pilha de Pneus de Aderência
 Sport Tire Pair	Par de llantas deportivas	Par de Pneus Esportivos
-Slick Tire	Llanta slick	Slick Tire
+Slick Tire	Llanta slick	Pneu Slick
 Black Bucket Seat	Asiento bucket negro	Banco Bucket Preto
 Red Bucket Seat	Asiento bucket rojo	Banco Bucket Vermelho
 Blue Bucket Seat	Asiento bucket azul	Banco Bucket Azul
 Full Bucket Seat	Asiento bucket completo	Banco Bucket Integral
-Racing Seat	Asiento de carreras	Racing Seat
+Racing Seat	Asiento de carreras	Assentos de corrida
 Drift Steering Wheel	Volante de drift	Volante de Drift
 Steering Hub Adapter	Adaptador de maza de volante	Adaptador de Cubo do Volante
 Weighted Shift Knob	Pomo de cambios con peso	Manopla de Câmbio Ponderada
 Carbon Vented Hood	Capó de carbono ventilado	Capô de Carbono com Saídas de Ar
-Carbon Hood	Capó de carbono	Carbon Hood
-Dual-Vent Hood	Capó de doble ventilación	Dual-Vent Hood
+Carbon Hood	Capó de carbono	Capuchinho de Carbono
+Dual-Vent Hood	Capó de doble ventilación	Capuchinho de dupla vagem
 White Front Bumper Kit	Kit de bumper delantero blanco	Kit de Para-choque Dianteiro Branco
 Carbon Front Bumper	Bumper delantero de carbono	Para-choque Dianteiro de Carbono
 Aero Front Bumper	Bumper delantero aero	Para-choque Dianteiro Aerodinâmico
 Wide Front Bumper	Bumper delantero ancho	Para-choque Dianteiro Largo
-Wide Fender	Guardafango ancho	Wide Fender
+Wide Fender	Guardafango ancho	Fender Ampla
 GT Wing	Alerón GT	GT Wing
 Carbon GT Wing	Alerón GT de carbono	Asa GT de Carbono
-Duck-Tail Spoiler	Spoiler duck-tail	Duck-Tail Spoiler
-Low Spoiler	Spoiler bajo	Low Spoiler
-Front Canards	Canards delanteros	Front Canards
-Roll Cage	Jaula antivuelco	Roll Cage
+Duck-Tail Spoiler	Spoiler duck-tail	Aileron de Pato
+Low Spoiler	Spoiler bajo	Baixo Spoiler
+Front Canards	Canards delanteros	Canards frontais
+Roll Cage	Jaula antivuelco	Rolar a gaiola
 Vented Front Fender	Guardafango delantero ventilado	Para-lama Dianteiro com Saídas de Ar
 Red Racing Harness	Arnés de carreras rojo	Arnês de Corrida Vermelho
 Blue Racing Harness	Arnés de carreras azul	Arnês de Corrida Azul
-NOS Bottle	Botella de NOS	NOS Bottle
-Side Skirt	Faldón lateral	Side Skirt
+NOS Bottle	Botella de NOS	Frasco de NOS
+Side Skirt	Faldón lateral	Saia lateral
 Rear Diffuser Lip	Labio de difusor trasero	Lábio do Difusor Traseiro
-White Mirror	Espejo blanco	White Mirror
-Black Mirror	Espejo negro	Black Mirror
+White Mirror	Espejo blanco	Espelho Branco
+Black Mirror	Espejo negro	Espelho preto
 Smoked Tail Lights	Calaveras ahumadas	Lanternas Traseiras Fumê
 Red Tail Lights	Calaveras rojas	Luzes traseiras vermelhas
-Projector Headlights	Faros proyector	Projector Headlights
-Seat Base	Base de asiento	Seat Base
-Fuel Cell	Celda de combustible	Fuel Cell
+Projector Headlights	Faros proyector	Faróis do projetor
+Seat Base	Base de asiento	Base de assentos
+Fuel Cell	Celda de combustible	Célula de Combustível
 Japanese License Plate	Placa japonesa	Placa japonesa
 Visit your mechanic	Visitar a tu mecánico	Visite seu mecânico
 Repairs, advice and the occasional scam	Reparaciones, consejos y alguna que otra estafa	Consertos, conselhos e de vez em quando uma golpada
 You keep the money.	Te quedas con el dinero.	Fica com o dinheiro.
-You stay.	Te quedas.	You stay.
-No time	Sin tiempo	No time
-Motorsport	Automovilismo	Motorsport
-Drift scene	Escena del drift	Drift scene
+You stay.	Te quedas.	Fica.
+No time	Sin tiempo	Não há tempo.
+Motorsport	Automovilismo	Motoresport
+Drift scene	Escena del drift	Cena de deriva
 /yr	/año	/yr
-no co-driver	sin copiloto	no co-driver
-no mechanic	sin mecánico	no mechanic
-mechanic	mecánico	mechanic
+no co-driver	sin copiloto	sem co- driver
+no mechanic	sin mecánico	sem mecânico
+mechanic	mecánico	mecânico
 Drive the track	Manejar en la pista	Pilotar na pista
 Slide it yourself: combos, crowds and surprises	Derrapa tú mismo: combos, público y sorpresas	Derrape você mesmo: combos, público e surpresas
 You drive this one yourself. Slide for points, chain combos and deal with whatever the night throws at you.	Esta la manejas tú. Derrapa por puntos, encadena combos y aguanta lo que la noche te tire.	Essa você pilota. Derrape por pontos, encadeie combos e encare o que a noite trouxer.
@@ -5471,7 +5471,7 @@ Throw sand on it	Echarle arena	Jogar areia
 x1.5 points while sliding on oil	x1.5 puntos derrapando sobre el aceite	x1.5 pontos derrapando no óleo
 Oil	Aceite	Óleo
 Cleaned up	Limpiado	Limpo
-Gymkhana	Gymkhana	Gymkhana
+Gymkhana	Gymkhana	Ginkhana
 Some kids set up a line of cones and dare you to thread it sideways.	Unos chamacos pusieron una fila de conos y te retan a pasarla de lado.	Uns moleques montaram uma fileira de cones e te desafiam a passar de lado.
 Run the gymkhana	Hacer la gymkhana	Fazer a gymkhana
 Drive around them	Rodearlos	Desviar deles

@@ -1,5 +1,3 @@
-# Bulk event/log text. Columns: english<TAB>Bahasa Indonesia.
-# Templates use {1} {2} {n}... tokens; rebuild the .js files with: python build_i18n.py
 A World Leader Requests an Audience	Seorang Pemimpin Dunia Meminta Penonton
 Watch the verdict	Perhatikan putusannya.
 It's all rigged	Semuanya dicurangi.
@@ -46319,3 +46317,151 @@ Your cousin told {rel} {name} that strangers are messaging them about @{h} too.	
 I hated every outfit my {mom} picked out.	Aku benci setiap pakaian yang {mom} pilih.
 I can feel my {petSpecies} {petName}'s ribs more than I used to.	Aku bisa merasakan tulang iga {petSpecies} {petName}-ku lebih dari dulu.
 {1} founded the royal line in {2}, becoming the very first {3} of {4}. Every {5} royal since descends from {6}.	{1} mendirikan garis kerajaan di {2}, menjadi {3} pertama dari {4}. Setiap {5} royal sejak turun dari {6}.
+{1}-{2}% of face · wants {3} more this year{4}	{1}-{2}% dari wajah{3}lebih banyak tahun ini{4}
+Casting Calls · {1} · {2} audition{3} left	Casting Calls{1}!{2}audisi{3}kiri
+I was cast as {1} ({2}) in {3} '{4}' and got paid {5}.	Aku telah dilemparkan sebagai{1}({2}){3}'{4}'Dan dibayar{5}.
+I broke into {1} and stole {2} painting{3} worth an estimated {4}.	Aku masuk tanpa izin.{1}dan mencuri{2}lukisan{3}layak diperkirakan{4}.
+I finished my {1} season as a professional basketball player, averaging {2} points, {3} rebounds and {4} assists for the {5} ({6}-{7}, {8} in the {9}).	Aku selesai aku{1}musim sebagai pemain basket profesional, rata-rata{2}poin,{3}rebound dan{4}assists untuk{5}({6}-{7},{8}di{9}).
+To {1} · worth {2}	Ke{1}layak{2}
+I collected {1} owed to {2} from {3} {4} and kept {5}.	Aku mengumpulkan{1}dipinjam ke{2}dari{3} {4}dan terus{5}.
+{1} · Age {2} · Pope since {3}	{1}Umur{2}sejak{3}
+After {1} ballot{2}, Cardinal {3} {4} of {5} was elected Pope and took the name {6}.	Setelah{1}suara{2}, Kardinal{3} {4}dari{5}terpilih Paus dan mengambil nama{6}.
+He served as Pope {1} for {2} year{3}, from {4} to {5}. {6}{7}	Dia menjabat sebagai Paus{1}untuk{2}tahun{3}, dari{4}ke{5}.{6}{7}
+{1} · {2} for {3} · paper for {4}	{1}!{2}untuk{3}'Kertas untuk{4}
+Batches up to {1} · {2} cooks a year	Batch up to{1}!{2}memasak setahun
+Read your books · {1} left this year	Baca buku-bukumu{1}kiri tahun ini
+Batches up to {1} · {2} cooks a year · makes {3}	Batch up to{1}!{2}memasak setahun{3}
+{1} cook{2} and {3} harvest{4} left this year · batches up to {5}	{1}masak{2}dan{3}panen{4}kiri tahun ini{5}
+enough for {1} · {2}	cukup untuk{1}!{2}
+{1} {2} from you · {3} more {4} they'll buy this year	{1} {2}dari kamu{3}lagi{4}Mereka akan membeli tahun ini
+{1}EA agents raid your {2}. They seize {3}every piece of equipment and every supply you had. Your crew scatters.	{1}Agen EA menyerang Mu{2}. Mereka merebut{3}Setiap peralatan dan semua perlengkapan yang kau miliki. Awak Mu taburan.
+Your {1}, {2}, has remarried! {3} married {4} {5}, a {6}-year-old {7}, and they honeymooned in {8}.	Kamu{1},{2}, telah menikah lagi!{3}menikah{4} {5}, a{6}-tahun- tua{7}, dan mereka berbulan madu di{8}.
+Your {1} wants you to move into {2}'s house with {3}{4}.	Kamu{1}ingin kamu untuk pindah ke{2}rumah dengan{3}{4}.
+My {1}, {2}, and my {3}, {4}, had a baby {5}: my new {6}, {7}.	Aku{1},{2}, dan aku{3},{4}, punya bayi{5}: baru aku{6},{7}.
+I thanked {rel} {name} for $20 in my birthday card.	Aku berterima kasih{rel} {name}untuk$20 di kartu ulang tahunku.
+{rel} {name} gave me $100 for my future.	{rel} {name}memberi aku$100 untuk masa depanku.
+I sent my {rel} {name} $500 after {he} lost {his} job.	Aku mengirim aku{rel} {name} $500 setelahhehilangmiliknyapekerjaan.
+Your {rel} {name} slips you $20 "for being a good kid."	Kamu{rel} {name}Menghindar kamu$2"0" untuk menjadi anak yang baik ".
+Your {rel} {name} asks if {he} can borrow $40 until Friday.	Kamu{rel} {name}bertanya apakahhebisa meminjam$40 sampai Jumat.
+Your {rel} {name} asks to borrow $500.	Kamu{rel} {name}meminta untuk meminjam$500.
+I lent my {rel} {name} $500.	Aku meminjamkan aku{rel} {name} $500.
+{1} session{2} left this year · {3}	{1}sesi{2}meninggalkan tahun ini{3}
+I got a part-time job as {1} {2} at {3}{4}.	Aku punya pekerjaan pesta-waktu sebagai{1} {2}di{3}{4}.
+You got a part-time job as {1} {2} at {3}!{4}{5}	Kau punya pekerjaan paruh waktu sebagai{1} {2}di{3}!{4}{5}
+{1} · from {2} a month	{1}dari{2}sebulan
+Active Conflicts · {1}	Konflik Aktif{1}
+You earned this {1} in {2}{3} in the {4}{5}{6}.	Kamu pantas mendapatkan ini{1}in{2}{3}di{4}{5}{6}.
+{1} · earned at age {2}	{1}Diperoleh pada usia{2}
+Your {1}br/{2}ba {3}.	Kamu{1}br /{2}ba{3}.
+{1} · Fame {2}% · {3} followers	{1}Fame{2}%{3}pengikut
+Available Balance {1} · {2}% APY	Keseimbangan Tersedia{1}!{2}% APY
+{1} in all · {2} last year	{1}dalam semua{2}tahun lalu
+My {1}, {2}, unlocked my bank account{3}.	Aku{1},{2}, membuka rekening bank aku{3}.
+{1} paid in all · {2} last year	{1}Dibayar dalam semua{2}tahun lalu
+Passbook Savings · {1}	Penyimpanan Buku Paskah{1}
+{1} · {2} entr{3} in the passbook	{1}!{2}endr{3}dalam buku catatan
+Loan · {1} owed	Pinjaman{1}dipinjam
+{1} due each year · {2} year{3} left	{1}karena setiap tahun{2}tahun{3}kiri
+Cash Kept at Home · {1}	Uang yang disimpan di rumah{1}
+{1} yours · {2} from strangers	{1}Mu{2}dari orang asing
+{1}Open Discord in your browser	{1}Buka Discord dalam peramban Mu
+{1} gave my account back after I appealed{2}{3}.	{1}Memberikan account aku kembali setelah aku mengajukan banding{2}{3}.
+I sold my {1} username @{2} to {3}{4} for {5}.	Aku menjual{1}username @{2}ke{3}{4}untuk{5}.
+I sold my {1} username @{2} to {3} for {4}{5}.	Aku menjual{1}username @{2}ke{3}untuk{4}{5}.
+Asking {1} in {2} · listed {3}	Meminta{1}in{2}terdaftar{3}
+{1} accounts · {2} · {3} threads	{1}akun{2}!{3}thread
+{1} · Joined {2} · {3} posts	{1}Bergabung{2}!{3}posting
+Trade Tix for Robux ({1} Tix = R$ 1)	Dagang untuk Robux ({1}Tix = R $1)
+You have {1} Tix. This year's rate is {2} Tix for R$ 1.	Kamu memiliki{1}Tix. Tingkat tahun ini adalah{2}Tix untuk R $1.
+You need at least {1} Tix to get R$ 1.	Kau butuh setidaknya{1}Tix untuk mendapatkan R $1.
+(including the R$ 100 signing bonus)	(Termasuk R $100 bonus penandatanganan)
+Your {1} membership is active again{2}.	Kamu{1}keanggotaan aktif lagi{2}.
+Subscribed · {1} months	Berlangganan{1}bulan
+Boosting · {1} months	Memboosting{1}bulan
+Tap to eat · {1}	Tap untuk makan{1}
+{1} · {2} · {3} yrs · health {4}%	{1}!{2}!{3}Yrs{4}%
+Day {1} of {2} · in {3}	Hari{1}dari{2}di{3}
+Wanted Posters · {1} caught · {2} hunts left this year	Popter yang Dicari{1}tertangkap{2}berburu kiri tahun ini
+Last seen near {1} · Danger {2}{3}	Terakhir terlihat dekat{1}Bahaya{2}{3}
+{1} · {2} · day {3} of {4}	{1}!{2}hari{3}dari{4}
+Not licensed · {1} for this year	Tidak berlisensi{1}untuk tahun ini
+Go Out · {1}	Keluar{1}
+{1} in your Assets · {2}	{1}dalam Aset Kamu{2}
+Ammunition · {1} cartridges · {2} shells	Amunisi{1}kartrid{2}kerang
+You missed! The {1} is running. You have {2} more {3}{4} loaded in your {5}.	Kau meleset! The{1}Sedang berjalan. Kamu memiliki{2}lagi{3}{4}dimuat dalam Mu{5}.
+Sell Everything · {1}	Jual Semuanya{1}
+Your Map · {1}	Peta-Mu{1}
+Supplies · {1} candles · {2} {3}	Persediaan{1}lilin{2} {3}
+Minerals · about {1}	Mineral{1}
+Last Harvest · {1}	Terakhir Dipanen{1}
+Fields · {1} of {2} acres planted · work {3} of {4}	Fields{1}dari{2}hektar ditanam{3}dari{4}
+{1} · seed {2} an acre · sells for {3} a {4}	{1}!{2}satu hektar{3}a{4}
+Your {1} acres can't keep more than {2} {3}s.	Kamu{1}hektar tidak dapat menyimpan lebih dari{2} {3}s.
+Hard Times · {1}	Masa-masa sulit{1}
+{1} · owned since {2}{3}	{1}'dimiliki sejak{2}{3}
+Last Year · {1}	Tahun lalu{1}
+Workers · {1} of {2}	Pekerja{1}dari{2}
+Wages · {1} Pay	Wages{1}Bayar
+Insured · {1} a year	Diyakini{1}setahun
+Not insured · {1} a year to be paid {2} if it burns	Tidak diasuransikan{1}satu tahun harus dibayar{2}jika terbakar
+{1} · room for {2} {3}	{1}kamar untuk{2} {3}
+Age {1} · {2} · {3} a year	Umur{1}!{2}!{3}setahun
+Ideas in {1} · {2}	Ide masuk{1}!{2}
+Patented {1} · expires {2} · earned {3}	Dipatenkan{1}berakhir{2}!{3}
+Go Cutting · {1} · you can haul {2} board feet	Pergi Potong{1}Kau bisa mengangkut{2}kaki papan
+{1} an ounce · {2} this year · {3} in 5 years	{1}satu ons{2}Tahun ini{3}dalam 5 tahun
+Your Vault · worth {1}	Lemari-Mu{1}
+Worth {1} · {2} since you bought in {3}	Layak{1}!{2}Karena kau yang membelinya{3}
+{1} an ounce · {2}	{1}satu ons{2}
+You and your {1}, {2}, are {3} about {4}.	Kau dan kau{1},{2}, adalah{3}tentang{4}.
+You delivered {1} {2} to your {3}, {4}'s, {5}!{6}	Kamu telah menyelamatkan{1} {2}to thy{3},{4}'s,{5}!{6}
+At the {1} Games in {2}, {3} won gold in {4}{5}.	Di{1}Permainan dimulai{2},{3}memenangkan emas{4}{5}.
+{1} cooked for the family from the age of {2} and opened {3} first restaurant in {4} in {5}.	{1}dimasak untuk keluarga dari usia{2}dan dibuka{3}restoran pertama di{4}in{5}.
+Like many children of the Stone Age, {1} never grew up: {2} died of {3} at just {4}{5} old.	Seperti banyak anak-anak Zaman Batu,{1}tidak pernah tumbuh.{2}meninggal karena{3}hanya{4}{5}tua.
+Juggling {1}{2}{3} with school stressed me out, and my grades slipped.	Juggling{1}{2}{3}dengan sekolah membuatku stres, dan nilaiku menurun.
+Universities in {1} · {2}	Universitasdi{1}!{2}
+In progress · {1} year{2} left	Dalam proses{1}tahun{2}kiri
+Ages {1}–{2}{3} · {4} years	Jaman{1}-{2}{3}!{4}tahun
+suggests that {1}, author of a bestselling vampire romance series, is your favorite author, and you intend to grant {2} the nation's highest honor for {3} contribution to literature	menunjukkan bahwa{1}, penulis dari laris serial romantisme vampir, adalah penulis favorit-Mu, dan kamu berniat untuk memberikan{2}kehormatan tertinggi bangsa untuk{3}kontribusi untuk sastra
+You sold your {1} at {2} to {3} for {4}!{5}	Kau menjual milikmu{1}di{2}ke{3}untuk{4}!{5}
+Sell your {1}br/{2}ba {3} today!	Jual Mu{1}br /{2}ba{3}Hari ini!
+{1} Coupon · {2}-yr term	{1}Kupon{2}-yr term
+{1} each · {2} cash left	{1}masing-masing{2}cash kiri
+Day {1}/365 · {2} on the last trading day	Hari{1}/ 365{2}pada hari perdagangan terakhir
+Your Portfolio · Weeks 1-{1}	Mu Portfolio{1}
+Week {1} · {2} · Day {3}/7	Minggu{1}!{2}Hari{3}/ 7
+You have chosen to marry {1} {2} at {3} {4}{5}.	Kamu telah memilih untuk menikah{1} {2}di{3} {4}{5}.
+Your {1}, {2}, found out you cheated on {3}{4}!	Kamu{1},{2}, menemukan kamu berselingkuh{3}{4}!
+I signed a {1}-year contract with {2} to produce {3} music {4}.	Aku menandatangani{1}-tahun kontrak dengan{2}untuk menghasilkan{3}musik{4}.
+and your band, {1},	dan pengikut-pengikutmu yang tetap mempertahankan kebatilan sampai datang waktu siksa Kami untuk mereka.{1},
+My {mom} gave me $500.	Aku{mom}memberi aku$500.
+My {1} was arrested for {2} and sentenced to {3} year{4} in prison.	Aku{1}ditangkap karena{2}dan divonis{3}tahun{4}di penjara.
+{1} was sentenced to {2} year{3} in prison.	{1}dijatuhi hukuman{2}tahun{3}di penjara.
+{1} review{2} on {3}{4}	{1}ulasan{2}nyala{3}{4}
+My {1} was booked for {2} nights on {3} and earned {4}{5}.	Aku{1}sudah dipesan untuk{2}malam pada{3}dan mendapatkan{4}{5}.
+Hidden at home · {1}	Tersembunyi di rumah{1}
+{1} purchased lists · {2} unused targets	{1}daftar yang dibeli{2}target yang tidak digunakan
+{1} · {2}% quality · {3} targets	{1}!{2}% Kualitas{3}target
+{1}% quality · {2}/{3} targets left · List #{4}	{1}% Kualitas{2}/{3}target tersisa #{4}
+{1}% data quality · {2}/{3} unused targets. {4}	{1}% Kualitas data{2}/{3}target yang tidak digunakan.{4}
+{1} · Target used{2}	{1}Target digunakan{2}
+{1} · {2} security · Haul {3}–{4}	{1}!{2}Keamanan Haul{3}-{4}
+My SIM-swap partner, {1}, ran off with all {2} of the {3} we stole from {4} and quit {5} job.	Rekan kerja siM-swap-ku,{1}, lari dengan semua{2}dari{3}kami mencuri dari{4}dan berhenti{5}pekerjaan.
+Jobs this year · {1} open	Pekerjaan tahun ini{1}terbuka
+Delivered · made {1}	Dikirim{1}
+The lottery jackpot is huge. Buy $100 worth of tickets?	Jackpot lotere sangat besar. Beli$1Tiket senilai 00?
+An email says you won $10,000. Just pay a $300 processing fee!	Sebuah email mengatakan Kamu menang$1$10.000. Bayar saja$3Ongkos pemrosesan 00!
+{1} · {2}-Year Price	{1}!{2}- Harga Tahun
+Your Stocks · {1}	Stocks-Mu{1}
+{1} · {2} this year	{1}!{2}tahun ini
+The Market in {1} · {2} this year	Pasar di{1}!{2}tahun ini
+This Year {1} · Total Profit {2}	Tahun ini{1}Secara keseluruhan mungkin{2}
+Week {1} of {2} · {3} weeks left	Minggu{1}dari{2}!{3}minggu tersisa
+{1} spent {2} life as {3} and was remembered as {4} and {5}. {6} died of {7} at {8}.	{1}dihabiskan{2}kehidupan sebagai{3}dan dikenang sebagai{4}dan{5}.{6}meninggal karena{7}di{8}.
+{1} was born in {2} in {3}. {4}The family remembers {5} as {6} and {7}.	{1}lahir di{2}in{3}.{4}Keluarga ingat{5}sebagai{6}dan{7}.
+{1} passed away in {2} from {3}, aged {4}{5}.	{1}Meninggal dalam{2}dari{3}, Berusia,{4}{5}.
+Active duty · {1}, {2}	Tugas aktif{1},{2}
+You are now working undercover against the {1}. You have {2} years to gather enough evidence.{3}	Kamu sekarang bekerja menyamar terhadap{1}. Kamu memiliki{2}tahun untuk mengumpulkan cukup bukti.{3}
+- {1} {2}{3}{4}: worth {5} now, they paid {6} ({7}){8}.	-{1} {2}{3}{4}: worth{5}Sekarang, mereka membayar{6}({7}){8}.
+YOUR OWN HISTORY WITH THE PLAYER (from the player's life story, written by the player as "I"; "{1}" is you): {2}	Sejarah dirimu sendiri dengan pemain (dari cerita hidup pemain, ditulis oleh pemain sebagai "I"; "{1}"adalah kamu):{2}
+{1} ({2}) wallet address: {3}	{1}({2}) alamat dompet:{3}
